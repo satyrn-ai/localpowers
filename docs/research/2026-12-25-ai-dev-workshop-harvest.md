@@ -99,7 +99,7 @@ No raw evidence goes into Git.
 
 - The extension set moves steering from prompt text into code. This is the
   LP.4 input and the prior art for the persuasion question.
-- The scripted tests check the loop with a scripted model. They do not prove
+- The scripted tests examine the loop with a scripted model. They do not prove
   model behavior.
 - The app source has permission from the author and no license file. A public
   case needs a recorded permission state under Satyrn Evals #63.

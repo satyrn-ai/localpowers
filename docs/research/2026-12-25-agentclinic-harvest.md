@@ -53,17 +53,17 @@ files, including `project-search.ts`, which `ext.json` also enables.
 
 | Source part | What it gives Localpowers | Destination |
 | --- | --- | --- |
-| `pi/arms/noext.json`, `pi/arms/ext.json` | Two arm definitions with pinned tools, compaction, and Superpowers. | Satyrn Evals #60 arm policy; LP.2 arm work |
-| `setups/` and `engines.toml` | Model, engine, and download pins per setup. | Satyrn Evals #47 model profiles; LP.3 model profile |
-| `src/agentclinic/metrics.py` and `table.py` | Run metrics from the Pi session and the server log. | Satyrn Evals #68 trace metrics; new arm matrix and decision report cycle |
-| `src/agentclinic/run.py`, `driver.py`, `batch.py`, `pihome.py` | Headless run loop, one Pi home per run, and repeat batches. | LP.3 baseline runner input; Satyrn Evals run matrix |
+| `pi/arms/noext.json`, `pi/arms/ext.json` | Two arm definitions with pinned tools, compaction, and Superpowers. | Satyrn Evals #60 arm policy. LP.2 arm work |
+| `setups/` and `engines.toml` | Model, engine, and download pins per setup. | Satyrn Evals #47 model profiles. LP.3 model profile |
+| `src/agentclinic/metrics.py` and `table.py` | Run metrics from the Pi session and the server log. | Satyrn Evals #68 trace metrics. New arm matrix and decision report cycle |
+| `src/agentclinic/run.py`, `driver.py`, `batch.py`, `pihome.py` | Headless run loop, one Pi home per run, and repeat batches. | LP.3 baseline runner input. Satyrn Evals run matrix |
 | `docs/decisions.md` | Task, stage, arm, and timing decisions. | LP.3 preregistration input |
-| `docs/results.md`, `docs/metrics.md` | Earlier results tables and metric definitions. | LP.3 design input; LP.8 evidence record |
+| `docs/results.md`, `docs/metrics.md` | Earlier results tables and metric definitions. | LP.3 design input. LP.8 evidence record |
 | `docs/running.md`, `docs/setup.md`, `docs/analysis.md` | Operator guide, setup guide, and analysis guide. | LP.8 docs |
-| `starter/` and `prompts/` | Phase 1 app, starter layout, and the four stage prompts. | Satyrn Evals AgentClinic workshop cases; LP.3 fixture |
+| `starter/` and `prompts/` | Phase 1 app, starter layout, and the four stage prompts. | Satyrn Evals AgentClinic workshop cases. LP.3 fixture |
 | `.agents/skills/` | Run, setup, and analyze skills. | LP.8 docs |
-| `tests/` | Tests for config, metrics, and run logic. | LP.3 harness test prior art |
-| `bench/` | SSD streaming timing inputs and script. | LP.3 throughput reference; LP.8 results note |
+| `tests/` | Tests for configuration, metrics, and run logic. | LP.3 harness test prior art |
+| `bench/` | SSD streaming timing inputs and script. | LP.3 throughput reference. LP.8 results note |
 | `work/`, `.cache/`, `results/` | Run workspaces, engine downloads, and result tables. | Local evidence store only |
 
 ## Notes for later cycles

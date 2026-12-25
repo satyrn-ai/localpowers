@@ -22,7 +22,7 @@ directory counts, file hashes, and issue numbers.
 | --- | --- | --- | --- | --- | --- |
 | Mellum Worker | `../pauleveritt/mellum-worker` | `7d4576ec814335d333ce7acd38f1b10caf7726cb` on `docs/sft-tunes-easy-screen` | MIT, Copyright 2026 Paul Everitt | `runs/` 15 GB stays local. `evals/` 13 MB is prior art. | [Mellum Worker harvest](2026-12-25-mellum-worker-harvest.md) |
 | Mellum snapshot | `mellum-source` | No Git metadata. Tree SHA-256 `ea99e258b23d6324d572a740fb36c909504c79ddb75cb829c08c0048271e11ec` | MIT (same source) | `runs/` 41 MB stays local. | [Mellum Worker harvest](2026-12-25-mellum-worker-harvest.md) |
-| AI Dev Workshop | `../jetbrains/ai-dev-workshop` | `dev` `6364f8f06d38fa9ff89417d1e964917d0b3bf134`; `phase-4-run` `0442e265d1569cc96d93f1c6fbdbc0d7a955c567` | No `LICENSE` file. Permission: Paul Everitt, JetBrains. Case state: Satyrn Evals #63. | Raw evidence stays local. | [AI Dev Workshop harvest](2026-12-25-ai-dev-workshop-harvest.md) |
+| AI Dev Workshop | `../jetbrains/ai-dev-workshop` | `dev` `6364f8f06d38fa9ff89417d1e964917d0b3bf134`. `phase-4-run` `0442e265d1569cc96d93f1c6fbdbc0d7a955c567` | No `LICENSE` file. Permission: Paul Everitt, JetBrains. Case state: Satyrn Evals #63. | Raw evidence stays local. | [AI Dev Workshop harvest](2026-12-25-ai-dev-workshop-harvest.md) |
 | AI Dev Workshop evidence | `../jetbrains/ai-dev-workshop-mellum-evidence` | JSONL manifest SHA-256 `2cf8c997e2d172b26d0226901bf0a43322c4e56074008941f97221d458f075f3` | Same permission. Raw data stays local. | 16,823,501,875 bytes. 800,739 files. 974 JSONL files. Local manifest in `raw-evidence/`. | [Evidence index](2026-12-25-ai-dev-workshop-evidence-index.md) |
 | AgentClinic | `../pauleveritt/agentclinic` | `ac5de471d7eb90f331572e8f17586be4efc83f96` on `main` | MIT, Copyright 2026 Paul Everitt | `work/`, `.cache/`, `node_modules/`, and `results/` stay local. | [AgentClinic harvest](2026-12-25-agentclinic-harvest.md) |
 | Superpowers | `../../PycharmProjects/superpowers` | `522986dabe61efd8bee711a6ffe30df679cf6195` on `main`, version `7.1.0` | MIT, Copyright 2025 Jesse Vincent | No raw telemetry. | [Superpowers harvest](2026-12-25-superpowers-harvest.md) |
@@ -30,9 +30,9 @@ directory counts, file hashes, and issue numbers.
 | Pydantic Deep Agents | `../../PycharmProjects/pydantic-deepagents` | `5c19bf2b5ca7c0679e3f78ed2cc5443e03b5ffb4` on `main`, version `0.2.21` | MIT | No raw telemetry. | [Pydantic and ACP harvest](2026-12-25-pydantic-acp-harvest.md) |
 | ACP SDK | `../../PycharmProjects/python-acp-sdk` | `8cd8391e4e5031d734044d8120a89f988a62b54b` on `main`, version `0.10.1` | Apache 2.0 | No raw telemetry. | [Pydantic and ACP harvest](2026-12-25-pydantic-acp-harvest.md) |
 | Tinypowers tickets | `satyrn-ai/satyrn-agent` #41 to #45, #54, #101 | Open on 2026-12-25 | GitHub issue text | Do not copy the secret gist or prompts. | [Tinypowers harvest](2026-12-25-tinypowers-harvest.md) |
-| Satyrn Evals and worktrees | `satyrn-evals` and `.worktrees/` | Checkout `414ed8f01613d3bdf4c03010648cebc4da515748`; integration `67c9442`; prototype `30d7436`; spike `fc89980` | MIT, Copyright 2026 Satyrn AI | Worktrees stay local. Do not push. | [Satyrn Evals gap harvest](2026-12-25-satyrn-evals-gap-harvest.md) |
-| Satyrn Agent and worktree | `satyrn-agent` and `.worktrees/` | `main` `642693dc2a03264b3ef9aa77106149c20d18fe06`; integration `c24c392` | MIT, Copyright 2026 Satyrn AI | Worktrees stay local. Do not push. | [Satyrn Evals gap harvest](2026-12-25-satyrn-evals-gap-harvest.md) |
-| ds4-py and worktree | `ds4-py` and `.worktrees/` | `main` `fae3980952a6f0c02dc6621fab991fbf1967f888`; integration `fb813a8` | No project license file. Two fixture license files under `tests/fixtures/ds4-headers/`. Origin `github.com/rochecompaan/ds4-py`. | Worktrees stay local. Do not redistribute. | [Satyrn Evals gap harvest](2026-12-25-satyrn-evals-gap-harvest.md) |
+| Satyrn Evals and worktrees | `satyrn-evals` and `.worktrees/` | Checkout `414ed8f01613d3bdf4c03010648cebc4da515748`. Integration `67c9442`. Prototype `30d7436`. Spike `fc89980` | MIT, Copyright 2026 Satyrn AI | Worktrees stay local. Do not push. | [Satyrn Evals gap harvest](2026-12-25-satyrn-evals-gap-harvest.md) |
+| Satyrn Agent and worktree | `satyrn-agent` and `.worktrees/` | `main` `642693dc2a03264b3ef9aa77106149c20d18fe06`. Integration `c24c392` | MIT, Copyright 2026 Satyrn AI | Worktrees stay local. Do not push. | [Satyrn Evals gap harvest](2026-12-25-satyrn-evals-gap-harvest.md) |
+| ds4-py and worktree | `ds4-py` and `.worktrees/` | `main` `fae3980952a6f0c02dc6621fab991fbf1967f888`. Integration `fb813a8` | No project license file. Two fixture license files under `tests/fixtures/ds4-headers/`. Origin `github.com/rochecompaan/ds4-py`. | Worktrees stay local. Do not redistribute. | [Satyrn Evals gap harvest](2026-12-25-satyrn-evals-gap-harvest.md) |
 
 ## License and permission notes
 
@@ -71,20 +71,20 @@ and is in `.gitignore`.
 
 | Source group | Main destination |
 | --- | --- |
-| Mellum Worker ladder and suites | LP.3 trusted baseline; Satyrn Evals #65 and #69 |
-| Mellum Worker remedies and extensions | LP.4 deterministic Pi extensions; LP.5 state-keyed hooks |
-| Mellum Worker flow harness and learnings | LP.5 workflow candidates; LP.3 design input |
-| Mellum Worker learning center and pathologies | LP.8 learning center; LP.3 pathology list |
-| AI Dev Workshop extensions and scripted tests | LP.4; LP.5 hooks; Satyrn Evals #60 tool and skill policy |
-| AI Dev Workshop app, grader, and prompts | LP.3 fixture and grading reference; Satyrn Evals #29, #33, and #63 |
-| AI Dev Workshop raw evidence | Local evidence store; LP.3 and LP.4 analysis |
-| AgentClinic arms, setups, and metrics | LP.2 arm work; LP.3 baseline; Satyrn Evals #47, #60, and #68 |
-| Superpowers skills, workflow, and artifact paths | LP.7 compatibility; Localpowers cycle process |
+| Mellum Worker ladder and suites | LP.3 trusted baseline. Satyrn Evals #65 and #69 |
+| Mellum Worker remedies and extensions | LP.4 deterministic Pi extensions. LP.5 state-keyed hooks |
+| Mellum Worker flow harness and learnings | LP.5 workflow candidates. LP.3 design input |
+| Mellum Worker learning center and pathologies | LP.8 learning center. LP.3 pathology list |
+| AI Dev Workshop extensions and scripted tests | LP.4. LP.5 hooks. Satyrn Evals #60 tool and skill policy |
+| AI Dev Workshop app, grader, and prompts | LP.3 fixture and grading reference. Satyrn Evals #29, #33, and #63 |
+| AI Dev Workshop raw evidence | Local evidence store. LP.3 and LP.4 analysis |
+| AgentClinic arms, setups, and metrics | LP.2 arm work. LP.3 baseline. Satyrn Evals #47, #60, and #68 |
+| Superpowers skills, workflow, and artifact paths | LP.7 compatibility. Localpowers cycle process |
 | Pydantic AI Harness and Coder | LP.5 agent-level candidates from `satyrn-agent#44` |
-| Pax and ACP SDK | LP.5 Pax extensions; new Satyrn Evals Pax cycle; `satyrn-agent#54` |
+| Pax and ACP SDK | LP.5 Pax extensions. New Satyrn Evals Pax cycle. `satyrn-agent#54` |
 | Pydantic Deep Agents | LP.5 design input |
-| Tinypowers patterns and requirements | LP.3 to LP.6; Satyrn Evals gaps and the new measurement cycles |
-| Satyrn Evals issues and integration worktree | LP.2 gap workstream; LP.3 trusted baseline |
+| Tinypowers patterns and requirements | LP.3 to LP.6. Satyrn Evals gaps and the new measurement cycles |
+| Satyrn Evals issues and integration worktree | LP.2 gap workstream. LP.3 trusted baseline |
 
 ## Open questions for LP.2 and LP.3
 

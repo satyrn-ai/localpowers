@@ -85,22 +85,22 @@ are `learn/code/suites/easy`, `learn/code/suites/medium`, and
 
 | Source part | What it gives Localpowers | Destination |
 | --- | --- | --- |
-| `ladder/` | Rung runner, score, sandbox, Pi launch and trace, and baseline method. | LP.3 trusted baseline; Satyrn Evals #29, #33, #64, and #69 |
+| `ladder/` | Rung runner, score, sandbox, Pi launch and trace, and baseline method. | LP.3 trusted baseline. Satyrn Evals #29, #33, #64, and #69 |
 | `docs/flow-harness.md`, `extensions/mellum-flow.ts`, `learn/code/flow_run.py` | Flow harness with phase tools, per-phase gates, fixture restore, and hidden final grader. | LP.5 workflow candidates |
 | `docs/harness-learnings.md` | Measured lessons: oracle against proxy, per-phase scoring, fixture restore, schema injection, failure feedback. | LP.5 design input, LP.3 design input |
 | `docs/recipe.md`, `docs/local-primary.md` | Worker role inversion and prompt facts. | LP.3 baseline input, LP.8 |
 | `docs/developing-with-extensions.md` | Extension guidance and boundaries. | LP.4 design input |
 | `docs/sdd.md`, `docs/superpowers/` | Local SDD process and Superpowers-format specs, plans, and research. | LP.7 compatibility input, LP.1 reference |
 | Root notes (`README.md`, `LEARNING.md`, `LESSONS.md`, `THEORIES.md`, `HANDOVER.md`, `ROADMAP*.md`) | Prior-art narrative and roadmap. | LP.8 learning content, LP.3 design reference |
-| `extensions/` | 34 TypeScript extensions, including guard, flow, remedy, learning, and tool-call assist parts. | LP.4 ports; LP.5 workflow parts; LP.6 tool-call candidate |
-| `remedies/` | 25 remedy units and 5 presets, including nudge, guard, context, prompt, tool, and workflow units. | LP.4 extension units; Satyrn Evals #60 arm policy |
-| `learn/code/suites/` | Easy, medium, and hard suites with expected checks and layout. | Satyrn Evals #65 suite metadata; LP.3 suite selection |
-| `learn/` | Lessons, pathologies, glossary, scoreboard, and challenges. | LP.8 learning center; LP.3 pathology list |
-| `evals/` | 55 trial directories and the ladder evidence. | Local evidence store; LP.3 method and results |
+| `extensions/` | 34 TypeScript extensions, including guard, flow, remedy, learning, and tool-call assist parts. | LP.4 ports. LP.5 workflow parts. LP.6 tool-call candidate |
+| `remedies/` | 25 remedy units and 5 presets, including nudge, guard, context, prompt, tool, and workflow units. | LP.4 extension units. Satyrn Evals #60 arm policy |
+| `learn/code/suites/` | Easy, medium, and hard suites with expected checks and layout. | Satyrn Evals #65 suite metadata. LP.3 suite selection |
+| `learn/` | Lessons, pathologies, glossary, scoreboard, and challenges. | LP.8 learning center. LP.3 pathology list |
+| `evals/` | 55 trial directories and the ladder evidence. | Local evidence store. LP.3 method and results |
 | `runs/` | 15 GB of raw run output. | Local evidence store only |
 | `docs/backends/` | Backend setup notes for llama.cpp, mlx-lm, ollama, and omlx. | LP.8 docs |
 | `skills/mellum-setup/SKILL.md` | Setup skill for a local Mellum host. | LP.8 docs |
-| `scripts/`, `templates/`, `dashboard/` | Support scripts, templates, and scoreboard source. | LP.3 support; LP.8 evaluation |
+| `scripts/`, `templates/`, `dashboard/` | Support scripts, templates, and scoreboard source. | LP.3 support. LP.8 evaluation |
 | `prompts/` | Prompt reference. | LP.4 and LP.5 prompt input |
 
 The docs, learning center, templates, and prompts need a port decision and a

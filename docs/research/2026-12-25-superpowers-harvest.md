@@ -73,15 +73,15 @@ cycle. The artifact path difference is open work for LP.7.
 
 | Source part | What it gives Localpowers | Destination |
 | --- | --- | --- |
-| Skill workflow and sequence | The design, plan, execute, review, and finish process. | LP.7 compatibility target; [development process](../sdd.md) |
-| `brainstorming`, `writing-plans`, `executing-plans` | Design approval, plan tasks, ledger, and per-task checks. | LP.7; Localpowers cycle process |
+| Skill workflow and sequence | The design, plan, execute, review, and finish process. | LP.7 compatibility target. See [development process](../sdd.md) |
+| `brainstorming`, `writing-plans`, `executing-plans` | Design approval, plan tasks, ledger, and per-task checks. | LP.7. Localpowers cycle process |
 | `requesting-code-review`, `receiving-code-review`, `verification-before-completion` | Review and evidence rules. | Localpowers cycle process |
 | `finishing-a-development-branch` | Branch completion menu and cleanup rules. | Localpowers cycle closure |
 | `subagent-driven-development`, `dispatching-parallel-agents`, `using-git-worktrees` | Parallel and isolated execution patterns. | LP.7 compatibility input |
 | `systematic-debugging`, `test-driven-development` | Fault and test-first rules. | Localpowers cycle process |
 | `writing-skills`, `diagnosing-superpowers` | Skill authoring and diagnosis. | LP.8 docs and LP.7 |
 | `docs/superpowers/specs/` and `docs/superpowers/plans/` | Default artifact paths. | LP.7 compatibility decision |
-| `.pi/extensions/superpowers.ts` and the bootstrap injection | Runtime skill delivery and bootstrap behavior. | LP.4 `superpowers-unbootstrap` counter; LP.7 |
+| `.pi/extensions/superpowers.ts` and the bootstrap injection | Runtime skill delivery and bootstrap behavior. | LP.4 `superpowers-unbootstrap` counter. LP.7 |
 | `tests/` and `scripts/` | Skill layout, size, and harness checks. | LP.7 check reference |
 | `docs/porting-to-a-new-harness.md` | Guidance for another harness. | LP.7 and LP.5 input |
 

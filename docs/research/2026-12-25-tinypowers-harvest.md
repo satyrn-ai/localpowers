@@ -69,7 +69,7 @@ acceptance checks. The runs were headless with the README prompts. There were
 | Hard blocks (for example the server guard) | Blocked every attempt |
 | Thinking share of execution output | 81% (range 70% to 92%, 20 runs) |
 | Edits that fail to apply | 191 of 658 (29%), in 38 of 61 runs |
-| Runs where an applied edit left a file that would not parse | 3 of 61. One then made 82 failed edits and hit the 20-minute limit. |
+| Runs where an applied edit left a file that did not parse | 3 of 61. One then made 82 failed edits and hit the 20-minute limit. |
 | Execution time lost to plan tests that cannot pass | 36% (16 runs), 21% after the extension removed one kind at plan save (25 runs) |
 | Final review after `save_review` | Median 78 s to 27 s (23 runs against 20) |
 | Reviews that found anything | 1 of 19. Both runs that failed an acceptance check were reviewed `ready`. |
@@ -181,8 +181,8 @@ Limits for each item:
   typed results small and take code as a fenced block the host parses.
 - Item 3: Syntax anchors do not cover templates, where many failures were. A
   small template can be better as a whole rewrite, with tests as the check.
-  Whole-file writes can drop content silently. The field data did not check the
-  68 whole-file writes it saw.
+  Whole-file writes can drop content silently. The field data did not examine
+  the 68 whole-file writes it saw.
 - Item 4: Every hook is a policy the model cannot see. A wrong hook fails
   silently, and a rewritten command hides what ran.
 - Item 5: A message snapshot and the workspace must be restored together.
@@ -297,7 +297,7 @@ such as prompt caching, cost tracking, and code mode are on by default. Pax
 shows Harness `0.75` to `0.76` against the ds4-py pin of `0.59.0`, so the move
 includes a large Harness bump.
 
-Pax would add a `detect_loops` plugin, rewind and fork in the UI (conversation
+Pax offers a `detect_loops` plugin, rewind and fork in the UI (conversation
 only, not files), and permission modes with opt-in sandboxes.
 
 Proposed spike list:
@@ -335,25 +335,25 @@ Related issues: `satyrn-evals#59`, `satyrn-agent#41` to `#45`.
 
 | Ticket item | Localpowers or Satyrn Evals destination |
 | --- | --- |
-| #41 pattern 1: refused-action loop | LP.4 refusal and terminate guards; LP.5 state-keyed hooks |
-| #41 pattern 2: compaction overhead | LP.4 `drop-old-thinking`; LP.5 snapshots; Satyrn Evals #68 metrics |
-| #41 pattern 3: lost tool calls | LP.6 forced envelope; LP.4 tool-call assist; satyrn-agent#101 event kinds |
-| #41 pattern 4: live server | LP.4 no-live-server guard; LP.5 narrow toolset; Satyrn Evals #60 policy |
-| #41 pattern 5: grader change | LP.3 trusted baseline; Satyrn Evals #29 and #33 |
-| #41 pattern 6: workflow against a small model | LP.7 compatibility; LP.4 `superpowers-unbootstrap`; LP.5 workflows |
-| #41 pattern 7: framework mistakes | LP.3 fixture design; LP.5; negative input for the persuasion question |
-| #41 pattern 8: outdated edits | LP.4 whitespace edit rule; LP.5 non-stale edits |
-| #41 pattern 9: bare Python | LP.4 `frozen-python`; LP.5 state-keyed command hook |
-| #41 pattern 10: skill reads | LP.4 skill hiding; LP.7; Satyrn Evals #61 and #68 |
-| #41 pattern 11: pytest volume | LP.4 and LP.5 quiet defaults and output limits; Satyrn Evals #68 |
-| #42 requirements 1 to 4 | LP.5 workflow loop, narrow tools, snapshots; LP.6 per-step thinking |
-| #42 requirements 5 to 9 | LP.5 non-stale edits and red-green; LP.3 and LP.5 acceptance gate; LP.4 facts; LP.6 envelopes |
-| #42 requirements 10 and 11 | LP.5 levels and replay; Satyrn Evals new cycle for step success and replay |
+| #41 pattern 1: refused-action loop | LP.4 refusal and terminate guards. LP.5 state-keyed hooks |
+| #41 pattern 2: compaction overhead | LP.4 `drop-old-thinking`. LP.5 snapshots. Satyrn Evals #68 metrics |
+| #41 pattern 3: lost tool calls | LP.6 forced envelope. LP.4 tool-call assist. satyrn-agent#101 event kinds |
+| #41 pattern 4: live server | LP.4 no-live-server guard. LP.5 narrow toolset. Satyrn Evals #60 policy |
+| #41 pattern 5: grader change | LP.3 trusted baseline. Satyrn Evals #29 and #33 |
+| #41 pattern 6: workflow against a small model | LP.7 compatibility. LP.4 `superpowers-unbootstrap`. LP.5 workflows |
+| #41 pattern 7: framework mistakes | LP.3 fixture design. LP.5. Negative input for the persuasion question |
+| #41 pattern 8: outdated edits | LP.4 whitespace edit rule. LP.5 non-stale edits |
+| #41 pattern 9: bare Python | LP.4 `frozen-python`. LP.5 state-keyed command hook |
+| #41 pattern 10: skill reads | LP.4 skill hiding. LP.7. Satyrn Evals #61 and #68 |
+| #41 pattern 11: pytest volume | LP.4 and LP.5 quiet defaults and output limits. Satyrn Evals #68 |
+| #42 requirements 1 to 4 | LP.5 workflow loop, narrow tools, snapshots. LP.6 per-step thinking |
+| #42 requirements 5 to 9 | LP.5 non-stale edits and red-green. LP.3 and LP.5 acceptance gate. LP.4 facts. LP.6 envelopes |
+| #42 requirements 10 and 11 | LP.5 levels and replay. Satyrn Evals new cycle for step success and replay |
 | #43 items 1 to 5 | LP.6 low-level experiments |
 | #44 items 1 to 6 | LP.5 agent-level candidates |
 | #45 items 1 to 7 | LP.5 workflow-level candidates |
-| #54 Pax spikes | New Satyrn Evals Pax cycle; LP.5 Pax extensions; `satyrn-agent#54` |
-| #101 headless metadata | Satyrn Evals #59; new Satyrn Evals trace metadata cycle |
+| #54 Pax spikes | New Satyrn Evals Pax cycle. LP.5 Pax extensions. `satyrn-agent#54` |
+| #101 headless metadata | Satyrn Evals #59. New Satyrn Evals trace metadata cycle |
 
 ## Notes for later cycles
 

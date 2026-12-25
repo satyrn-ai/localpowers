@@ -122,7 +122,7 @@ git commit -m "docs(research): index the AI Dev Workshop evidence"
 - Modify: `zensical.toml`
 
 **Interfaces:**
-- Consumes: the evidence index from Task 1; the branch facts:
+- Consumes: the evidence index from Task 1 and the branch facts:
   `dev` at `6364f8f06d38fa9ff89417d1e964917d0b3bf134`,
   `phase-4-run` at `0442e265d1569cc96d93f1c6fbdbc0d7a955c567`,
   current checkout branch `satyrn-accept` at
@@ -212,13 +212,14 @@ Name the main documents: `docs/flow-harness.md`, `docs/harness-learnings.md`,
 
 - [ ] **Step 3: Write the port map**
 
-Make a table of source parts and destinations: the ladder to LP.3; the flow
-harness, `mellum-flow.ts`, and learnings to LP.5; remedies and extensions to
-LP.4 and LP.5; the suites to Satyrn Evals #65 and the LP.3 baseline; the
-learning center and pathologies to LP.8 and LP.3; the evals directory and
-`runs/` to the local evidence store and LP.3; the backend notes to LP.8; the
-`mellum-setup` skill to LP.8. State that the docs, learning center, and
-templates need a port decision and a sanitized copy in a reviewed cycle.
+Make a table of source parts and destinations. Map the ladder to LP.3. Map the
+flow harness, `mellum-flow.ts`, and learnings to LP.5. Map remedies and
+extensions to LP.4 and LP.5. Map the suites to Satyrn Evals #65 and the LP.3
+baseline. Map the learning center and pathologies to LP.8 and LP.3. Map the
+evals directory and `runs/` to the local evidence store and LP.3. Map the
+backend notes to LP.8. Map the `mellum-setup` skill to LP.8. State that the
+docs, learning center, and templates need a port decision and a sanitized copy
+in a reviewed cycle.
 
 - [ ] **Step 4: Add the page to nav and run the site build**
 
@@ -262,12 +263,12 @@ directories, and the local-only `work/` (2.0 GB), `.cache/` (401 MB), and
 `prism-b12335-2a9effa`, and antirez ds4 at `68112aa`. Record that the Superpowers
 pin is read from the arms and `install.py`.
 
-Write the port map: the two arms and model/nonext choice to Satyrn Evals #60
-and the LP.2 arm work; `metrics.py` and the results tables to Satyrn Evals #68
-and the new arm matrix and decision report cycle; `docs/decisions.md` and
-`docs/results.md` to LP.3 preregistration inputs; the starter app to the
-AgentClinic workshop cases; the skills to LP.8; and `work/`, `.cache/`, and
-`results/` to the local evidence store.
+Write the port map. Map the two arms and model/nonext choice to Satyrn Evals
+#60 and the LP.2 arm work. Map `metrics.py` and the results tables to Satyrn
+Evals #68 and the new arm matrix and decision report cycle. Map
+`docs/decisions.md` and `docs/results.md` to LP.3 preregistration inputs. Map
+the starter app to the AgentClinic workshop cases. Map the skills to LP.8. Map
+`work/`, `.cache/`, and `results/` to the local evidence store.
 
 - [ ] **Step 2: Write the Superpowers harvest note**
 
@@ -344,8 +345,8 @@ ACP path.
 Record the issue numbers, titles, states, and URLs. For #41, record the setup
 and the 11 failure patterns with their counts and known fixes in a compact
 table. Record the caveats. For #42, record the 61-run findings table, the two
-observations (facts work and rules of conduct do not; per-step reliability does
-not multiply), the 11 requirements, and the caveats. For #43, #44, and #45,
+observations (facts work and rules of conduct do not, and per-step reliability
+does not multiply), the 11 requirements, and the caveats. For #43, #44, and #45,
 record the opportunity tables, verdicts, first candidates, open questions, and
 what counts against each. Record the #54 five in-process capabilities, the Pax
 risks, the spike list, and the unverified items. Record the #101 contract
@@ -440,13 +441,13 @@ git commit -m "docs(research): harvest the Satyrn Evals gap state"
 - [ ] **Step 1: Write the harvest inventory index**
 
 Write `docs/research/2026-12-25-harvest-inventory.md`. Include:
-- the purpose, date, cycle, method, and read-only recon statement;
+- the purpose, date, cycle, method, and read-only recon statement.
 - the source register table with source, path, revision or hash, license or
-  permission, evidence handling, and harvest note link;
-- the permission notes for AI Dev Workshop, `ds4-py`, and the MIT sources;
-- the raw-evidence summary and the statement that no raw evidence is in Git;
+  permission, evidence handling, and harvest note link.
+- the permission notes for AI Dev Workshop, `ds4-py`, and the MIT sources.
+- the raw-evidence summary and the statement that no raw evidence is in Git.
 - the summary port map from source groups to LP.2 to LP.8 and the Satyrn Evals
-  gaps;
+  gaps.
 - the open questions for LP.2 and LP.3: the larger phase run from #45, the model
   difference, the AI Dev Workshop license and permission state, the missing
   Localpowers GitHub remote, and the source names that need a port decision.

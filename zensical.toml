@@ -29,6 +29,7 @@ nav = [
     "plans/2026-12-25-lp1-harvest-inventory.md",
   ] },
   { "Research" = [
+    "research/2026-12-25-ai-dev-workshop-harvest.md",
     "research/2026-12-25-ai-dev-workshop-evidence-index.md",
   ] },
 ]

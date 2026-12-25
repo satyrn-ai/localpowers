@@ -172,5 +172,7 @@ prompts, or large trial output into Git. A committed excerpt must remove home
 paths, email addresses, credentials, and private names. Track each selected
 piece with its hash and source note. No excerpt is committed in this cycle.
 
+Related record: [AI Dev Workshop harvest](2026-12-25-ai-dev-workshop-harvest.md)
+
 See [research and eval evidence rules](../sdd.md#research-and-eval-evidence)
 and the raw evidence rule in `PATHS.md`.

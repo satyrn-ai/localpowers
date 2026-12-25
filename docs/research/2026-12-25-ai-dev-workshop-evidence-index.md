@@ -85,9 +85,9 @@ file.
 
 The most frequent file extensions are `py` (457,822), `pyc` (118,040),
 `md` (23,375), and `typed` (13,344). The next group is `txt` (12,295), `pyi`
-(12,117), `proto` (8,127), `sh` (7,135), `json` (6,377), and `pxd` (5,994).
-The large Python counts come from copied workspaces and environments inside
-trial directories.
+(12,117), `proto` (8,127), `sh` (7,135), `json` (6,512), and `pxd` (5,994).
+The counts include hidden regular files. The large Python counts come from
+copied workspaces and environments inside trial directories.
 
 ## Local manifest
 

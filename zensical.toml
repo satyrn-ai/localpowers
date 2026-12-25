@@ -25,6 +25,9 @@ nav = [
     "adr/0001-use-open-weight-models.md",
     "adr/template.md",
   ] },
+  { "Plans" = [
+    "plans/2026-12-25-lp1-harvest-inventory.md",
+  ] },
 ]
 
 [project.theme]

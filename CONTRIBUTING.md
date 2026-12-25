@@ -64,9 +64,9 @@ install.
 ## Contributor workflow
 
 Follow the [feature-cycle workflow](docs/sdd.md#feature-cycle-workflow) for
-brainstorming, specs and plans, implementation, checks, and the PR review
-loop. Use one GitHub issue and one branch or Git worktree for each cycle. Link
-the pull request to the issue with `Closes #N`.
+brainstorming, specs, user documentation, plans, implementation, checks, and
+the PR review loop. Use one GitHub issue and one branch or Git worktree for each
+cycle. Link the pull request to the issue with `Closes #N`.
 
 If you change the Python dependencies in `pyproject.toml`, run
 `devenv shell -- uv lock`.

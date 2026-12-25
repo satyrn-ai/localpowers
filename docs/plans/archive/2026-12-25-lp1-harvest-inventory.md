@@ -570,5 +570,6 @@ now names the two test fixture license files, the AI Dev Workshop test count
 is correct, the Mellum port map adds `docs/sdd.md` and the root notes, the
 AgentClinic port map adds `bench/`, the evidence index names Satyrn Evals #61
 for a selected sanitized sample, and long sentences are split for the
-documentation language. The checks ran again after the fixes. The plan stays
-open for the human integration decision.
+documentation language. The checks ran again after the fixes. The
+implementation plan is closed. The local cycle change awaits the human
+integration decision.

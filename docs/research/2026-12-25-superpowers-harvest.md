@@ -62,9 +62,12 @@ writing-plans, execution choice, executing-plans or subagent-driven-development,
 review, and finishing-a-development-branch.
 
 Superpowers injects a synthetic bootstrap message with the `using-superpowers`
-rule during initial requests and after compaction. The AI Dev Workshop
-`superpowers-unbootstrap.ts` extension hides that bootstrap and several skills
-that the session cannot use.
+rule. The `session_start` and `session_compact` events refresh the
+`injectBootstrap` flag and the bootstrap timestamp. The `context` handler
+injects the request-local bootstrap on every prompt unless the incoming
+messages already contain it. The injection stays active for the whole session.
+The AI Dev Workshop `superpowers-unbootstrap.ts` extension removes that
+bootstrap and disables automatic selection of the listed skills.
 
 The Localpowers `docs/sdd.md` and `AGENTS.md` already adopt the Superpowers
 cycle. The artifact path difference is open work for LP.7.

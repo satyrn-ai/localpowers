@@ -73,7 +73,7 @@ schema, and local manifest. No product code changes.
   `2cf8c997e2d172b26d0226901bf0a43322c4e56074008941f97221d458f075f3`.
 - Produces: the evidence index page and a `Research` section in the site nav.
 
-- [ ] **Step 1: Generate the per-directory index table**
+- [x] **Step 1: Generate the per-directory index table**
 
 Run a one-off Python script against the evidence directory. Record for each of
 the 53 top-level directories: file count, JSONL count, and size. Record the
@@ -82,7 +82,7 @@ extensions. Do not print or copy file content.
 
 Expected: the table has 53 rows and the JSONL counts total 974.
 
-- [ ] **Step 2: Record the session event schema**
+- [x] **Step 2: Record the session event schema**
 
 Examine the top-level keys and event `type` values of a sample of JSONL files.
 Record the common keys and event types in field terms. State that the schema
@@ -91,7 +91,7 @@ varies by trial and that Pi session logging wrote the file.
 Expected: the record names field names and types only. It contains no real
 transcript text.
 
-- [ ] **Step 3: Write the evidence index page**
+- [x] **Step 3: Write the evidence index page**
 
 Write `docs/research/2026-12-25-ai-dev-workshop-evidence-index.md`. Include the
 source path, size, file count, and JSONL totals. Include the per-directory
@@ -102,12 +102,12 @@ Workshop harvest note.
 
 Add a `Research` section to `nav` in `zensical.toml` with this page.
 
-- [ ] **Step 4: Run the site build**
+- [x] **Step 4: Run the site build**
 
 Run: `uv run --frozen zensical build --strict --clean`
 Expected: exit code 0.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add docs/research/2026-12-25-ai-dev-workshop-evidence-index.md zensical.toml
@@ -130,14 +130,14 @@ git commit -m "docs(research): index the AI Dev Workshop evidence"
   `a744bcca582747fc33fc0ad4e13de7d7d5048de1`.
 - Produces: the AI Dev Workshop source record and its port map.
 
-- [ ] **Step 1: Write the source and permission record**
+- [x] **Step 1: Write the source and permission record**
 
 State the path `../jetbrains/ai-dev-workshop`, the two supported branches, and
 the current checkout branch. State the absence of a `LICENSE` file. State the
 permission fact from `PATHS.md`: the code is the work of Paul Everitt, and he
 is with JetBrains. State that the raw evidence stays outside Git.
 
-- [ ] **Step 2: Record the branch inventory**
+- [x] **Step 2: Record the branch inventory**
 
 Record that both branches have 12 `.ts` extension files. Record the branch
 difference. `dev` holds the Phase 1 to Phase 4 app and root test files.
@@ -147,7 +147,7 @@ that `plan-approval.ts` differs by 2 insertions and 1 deletion between the
 branches. Record the pinned Superpowers package in `.pi/settings.json`:
 `git:github.com/obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7`.
 
-- [ ] **Step 3: Record the extension inventory and port map**
+- [x] **Step 3: Record the extension inventory and port map**
 
 Make a table with each of the 12 extension files. Give its line count on
 `phase-4-run`, its function in one sentence, and its destination. Use these
@@ -162,13 +162,13 @@ directory, the grader, and the grading notes.
 State that the raw evidence, `../jetbrains/ai-dev-workshop-mellum-evidence`,
 stays local. Link to the evidence index.
 
-- [ ] **Step 4: Add the page to nav and run the site build**
+- [x] **Step 4: Add the page to nav and run the site build**
 
 Add the page to the `Research` section in `zensical.toml`.
 Run: `uv run --frozen zensical build --strict --clean`
 Expected: exit code 0.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add docs/research/2026-12-25-ai-dev-workshop-harvest.md zensical.toml
@@ -193,7 +193,7 @@ git commit -m "docs(research): harvest the AI Dev Workshop source"
   (excluding runs, caches, and editor directories).
 - Produces: the Mellum Worker source record and its port map.
 
-- [ ] **Step 1: Write the source and license record**
+- [x] **Step 1: Write the source and license record**
 
 State the path, the commit, the branch, and the untracked file. State the MIT
 license (Copyright 2026 Paul Everitt) and the snapshot facts. State that the
@@ -201,7 +201,7 @@ license (Copyright 2026 Paul Everitt) and the snapshot facts. State that the
 worktree at detached HEAD `0e4a9b6859cbe447adbca537c5738f24a862d214`. State
 that its core docs match the current checkout.
 
-- [ ] **Step 2: Record the inventory**
+- [x] **Step 2: Record the inventory**
 
 Record the tracked file counts per top-level area. The counts are `evals`
 2,750, `runs` 2,245, `learn` 608, `docs` 241, and `ladder` 224. The other
@@ -213,7 +213,7 @@ documents: `docs/flow-harness.md`, `docs/harness-learnings.md`,
 `learn/index.md`, `learn/pathologies.md`, `learn/lessons/`,
 `learn/code/flow_run.py`, and `learn/code/suites/`.
 
-- [ ] **Step 3: Write the port map**
+- [x] **Step 3: Write the port map**
 
 Make a table of source parts and destinations. Map the ladder to LP.3. Map the
 flow harness, `mellum-flow.ts`, and learnings to LP.5. Map remedies and
@@ -224,13 +224,13 @@ backend notes to LP.8. Map the `mellum-setup` skill to LP.8. State that the
 docs, learning center, and templates need a port decision and a sanitized copy
 in a reviewed cycle.
 
-- [ ] **Step 4: Add the page to nav and run the site build**
+- [x] **Step 4: Add the page to nav and run the site build**
 
 Add the page to the `Research` section in `zensical.toml`.
 Run: `uv run --frozen zensical build --strict --clean`
 Expected: exit code 0.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add docs/research/2026-12-25-mellum-worker-harvest.md zensical.toml
@@ -254,7 +254,7 @@ git commit -m "docs(research): harvest the Mellum Worker source"
   MIT license (Copyright 2025 Jesse Vincent).
 - Produces: the AgentClinic and Superpowers source records and port maps.
 
-- [ ] **Step 1: Write the AgentClinic harvest note**
+- [x] **Step 1: Write the AgentClinic harvest note**
 
 Record the path, commit, license, and the README purpose. Record the inventory
 with a bullet for each area:
@@ -280,7 +280,7 @@ Evals #68 and the new arm matrix and decision report cycle. Map
 the starter app to the AgentClinic workshop cases. Map the skills to LP.8. Map
 `work/`, `.cache/`, and `results/` to the local evidence store.
 
-- [ ] **Step 2: Write the Superpowers harvest note**
+- [x] **Step 2: Write the Superpowers harvest note**
 
 Record the path, commit, version, license, and the 15 skills with one-line
 purposes. Record the artifact paths: Superpowers writes specs to
@@ -297,13 +297,13 @@ Write the port map. Map the workflow and skills to LP.7. Map the review and
 branch skills to the Localpowers cycle process. Map the artifact formats to
 LP.7. Map the bootstrap behavior to LP.4 and the learning material to LP.8.
 
-- [ ] **Step 3: Add both pages to nav and run the site build**
+- [x] **Step 3: Add both pages to nav and run the site build**
 
 Add both pages to the `Research` section in `zensical.toml`.
 Run: `uv run --frozen zensical build --strict --clean`
 Expected: exit code 0.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add docs/research/2026-12-25-agentclinic-harvest.md docs/research/2026-12-25-superpowers-harvest.md zensical.toml
@@ -332,7 +332,7 @@ git commit -m "docs(research): harvest AgentClinic and Superpowers"
 - Produces: the Pydantic and ACP source record, the Tinypowers ticket record,
   and their port maps.
 
-- [ ] **Step 1: Write the Pydantic and ACP harvest note**
+- [x] **Step 1: Write the Pydantic and ACP harvest note**
 
 Record the three paths, commits, versions, and licenses. Record the relevant
 parts of `pydantic_ai_harness`. They include capabilities, `Coder`, workspaces
@@ -351,7 +351,7 @@ LP.5. Map Pax to LP.5 and the new Satyrn Evals Pax cycle. Map the Deep Agents
 prior art to LP.5. Map the ACP path to the new Satyrn Evals Pax cycle and
 `satyrn-agent#54`.
 
-- [ ] **Step 2: Write the Tinypowers ticket harvest note**
+- [x] **Step 2: Write the Tinypowers ticket harvest note**
 
 Record the issue numbers, titles, states, and URLs. For #41, record the setup
 and the 11 failure patterns with their counts and known fixes in a compact
@@ -369,13 +369,13 @@ Satyrn Evals gaps. Record that the tickets measured Mellum 2.1 and Qwen3.8-27B,
 not the Localpowers target Ternary Bonsai 2 9B. Record the open question from
 #45: the first experiment is a larger phase on the current setup.
 
-- [ ] **Step 3: Add both pages to nav and run the site build**
+- [x] **Step 3: Add both pages to nav and run the site build**
 
 Add both pages to the `Research` section in `zensical.toml`.
 Run: `uv run --frozen zensical build --strict --clean`
 Expected: exit code 0.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add docs/research/2026-12-25-pydantic-acp-harvest.md docs/research/2026-12-25-tinypowers-harvest.md zensical.toml
@@ -401,7 +401,7 @@ git commit -m "docs(research): harvest Pydantic, ACP, and Tinypowers"
   #63, #64, #65, #69 and pull request #68.
 - Produces: the Satyrn Evals gap record and port map.
 
-- [ ] **Step 1: Record the repository state and licenses**
+- [x] **Step 1: Record the repository state and licenses**
 
 Record the checkout and worktree commits. Record that `satyrn-evals` and
 `satyrn-agent` are MIT, and that `ds4-py` has no license file in the local
@@ -412,7 +412,7 @@ imported AgentClinic medium and hard suites and the Satyrn Agent spike. The
 rest are the trace metric events, the seeded agent environment, Darwin shell
 grants, and Darwin cleanup. Record that the branches are local only.
 
-- [ ] **Step 2: Write the gap and port map table**
+- [x] **Step 2: Write the gap and port map table**
 
 Make one table with each gap and its issue or pull request. Give the state,
 the requirement in one sentence, and the Localpowers cycle. Include the new
@@ -421,13 +421,13 @@ report. Add step success and replay, and the evidence index and retention
 policy. Record the issues that the integration branch partially covers and
 name the commit or issue.
 
-- [ ] **Step 3: Add the page to nav and run the site build**
+- [x] **Step 3: Add the page to nav and run the site build**
 
 Add the page to the `Research` section in `zensical.toml`.
 Run: `uv run --frozen zensical build --strict --clean`
 Expected: exit code 0.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add docs/research/2026-12-25-satyrn-evals-gap-harvest.md zensical.toml
@@ -450,7 +450,7 @@ git commit -m "docs(research): harvest the Satyrn Evals gap state"
 - Produces: the harvest index and summary port map, the new glossary terms, the
   home-page research link, and the roadmap status update.
 
-- [ ] **Step 1: Write the harvest inventory index**
+- [x] **Step 1: Write the harvest inventory index**
 
 Write `docs/research/2026-12-25-harvest-inventory.md`. Include:
 - the purpose, date, cycle, method, and read-only recon statement.
@@ -465,26 +465,26 @@ Write `docs/research/2026-12-25-harvest-inventory.md`. Include:
   and permission state. They also cover the missing Localpowers GitHub remote
   and the source names that need a port decision.
 
-- [ ] **Step 2: Update the glossary**
+- [x] **Step 2: Update the glossary**
 
 Add definitions for terms that the harvest records use and that the glossary
 lacks: `Arm`, `Port map`, `Raw evidence`, and `Suite`. Keep each definition to
 one or two sentences. Link related glossary terms.
 
-- [ ] **Step 3: Update the home page, roadmap, and nav**
+- [x] **Step 3: Update the home page, roadmap, and nav**
 
 Add the harvest inventory link to `docs/index.md` under project records. Set
 the LP.0 status to `complete` and the LP.1 status to `current` in `ROADMAP.md`.
 Add the harvest inventory page to the `Research` section in `zensical.toml`.
 
-- [ ] **Step 4: Run the quality gate and site build**
+- [x] **Step 4: Run the quality gate and site build**
 
 Run: `uv run --frozen prek run --all-files --show-diff-on-failure`
 Expected: all hooks pass.
 Run: `uv run --frozen zensical build --strict --clean`
 Expected: exit code 0.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add docs/research/2026-12-25-harvest-inventory.md docs/glossary.md docs/index.md ROADMAP.md zensical.toml
@@ -506,28 +506,28 @@ git commit -m "docs(research): add the harvest inventory and port map"
 - Produces: the final link and gate evidence, the closed plan with a Result
   section, and the review record.
 
-- [ ] **Step 1: Make sure that every local Markdown link and anchor resolves**
+- [x] **Step 1: Make sure that every local Markdown link and anchor resolves**
 
 Run a one-off Python script over all Markdown files in the repository. Resolve
 each relative file link and each local heading anchor. Ignore HTTP links, code
 spans, and code fences.
 Expected: `OK: all local Markdown links and anchors resolve`.
 
-- [ ] **Step 2: Set the plan result and archive it**
+- [x] **Step 2: Set the plan result and archive it**
 
 Add a `## Result` section to the plan. Give the files created and the direct
 checks used. Give the evidence that the Testing Value Gate allowed no new test.
 Set `- Status: closed`. Move the plan to `docs/plans/archive/`. Update the
 `Plans` nav entry.
 
-- [ ] **Step 3: Run the final verification**
+- [x] **Step 3: Run the final verification**
 
 Run: `uv run --frozen zensical build --strict --clean`
 Expected: exit code 0.
 Run: `uv run --frozen prek run --all-files --show-diff-on-failure`
 Expected: all hooks pass.
 
-- [ ] **Step 4: Perform the self-review**
+- [x] **Step 4: Perform the self-review**
 
 Read the reviewer guidance in the Superpowers `requesting-code-review` skill.
 Review the branch as a separate pass. Examine the Review Focus items and the
@@ -535,7 +535,7 @@ tasks. Fix Critical and Important findings and run the checks again. Record the
 result in the SDD ledger. State in the final reply that no subagent tool was
 available, so the review is a self-review.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add docs/plans docs/plans/archive zensical.toml docs/research docs/glossary.md docs/index.md ROADMAP.md
@@ -588,5 +588,6 @@ review corrected these Important findings before commit:
 - The evidence index names Satyrn Evals #61 for a selected sanitized sample.
 - The language pass splits long sentences.
 
-The checks ran again after the fixes. The implementation plan is closed. The
-local cycle change awaits the human integration decision.
+The checks ran again after the fixes. The review pass also marked the plan task
+boxes as complete. The implementation plan is closed. The local cycle change
+awaits the human integration decision.

@@ -41,6 +41,115 @@ Before a trial or a port, run `git status` in the named checkout and confirm
 the branch and commit. The integration worktree commits are local evidence of
 the current stack. They can change during later cycles.
 
+## Worktree contents
+
+### Satyrn Evals integration worktree
+
+Branch `integration/agentclinic-bonsai9b` at `67c9442`. This worktree combines
+the macOS harness fixes, prompt sequences, workshop cases, and imported
+AgentClinic suites:
+
+- Merged PR #57 multi-model runs, PR #66 Darwin shell grants, PR #67 seeded agent
+  environment, and PR #68 trace throughput and budget events.
+- Added ordered prompt sequences for `inputs.prompts`. The loader reads sorted
+  Markdown prompts. Attempts write `prompts/NN.md` artifacts. Pi uses one
+  persistent session with `--session-dir` and `--session-id eval`. Satyrn
+  Agent uses one process with `--prompt-sequence-file`. Commits `8107982` and
+  `9ebb4c6` contain the implementation, tests, and quality fixes.
+- Added the three AgentClinic workshop cases:
+  `agentclinic-workshop-01-complaints-board`,
+  `agentclinic-workshop-02-add-complaint`, and
+  `agentclinic-workshop-03-resolve-complaint`. Each has a workspace, grader,
+  baselines, and approved manifest entry.
+- Imported the MIT AgentClinic medium and hard suites from `mellum-worker`
+  commit `7d4576ec814335d333ce7acd38f1b10caf7726cb`. Medium has 4 prompts and
+  18 checks. Hard has 11 prompts and 34 checks. Both have MIT provenance and
+  `SUITE-LICENSE`. The hard migration idempotence check uses an offline
+  `Migrations` shim over a temporary copy of `data.db` because the verifier
+  workspace is read-only and offline.
+- Added `integration/agentclinic-bonsai9b.lock.json` and
+  `integration/agentclinic-bonsai9b.md`. They record the exact stack, model
+  choices, prompt-sequence contract, ACP state, and trial results.
+- Adapted the Satyrn Agent harness spike to the model profile design.
+- Recorded the initial Bonsai workshop trial, the second trial, and the Phase 2
+  and Phase 3 trial results. All branches and commits remain local.
+
+### Satyrn Agent integration worktree
+
+Branch `integration/agentclinic-bonsai9b` at `c24c392`. This worktree holds
+the current Satyrn Agent stack for the integration:
+
+- Latest main merged with Bonsai 2.5 Metal stack PRs #51, #52, and #90.
+- Merged Bonsai 2 9B Metal and CUDA PRs #106 and #107.
+- Merged PR #108 TMPDIR session payload staging and renumbered its patch to
+  `patches/qwen35/0122-...` after the Bonsai patch stack.
+- Keeps the ds4-py pin at commit `fb813a8`.
+- Added the `satyrn-agent acp` entrypoint through the Pax launcher and
+  entrypoint. It strips the `acp` token, launches Pax in ACP mode with the
+  Satyrn extension, and removes the incompatible `--minimal` flag.
+- Added ordered prompt sequence support with `--prompt-sequence-file`. The
+  command validates a JSON list of non-empty strings, runs the prompts in order
+  through `ds4py.noninteractive.run_noninteractive`, and stops on the first
+  non-zero result. It rejects incompatible `--ui pax` and prompt options and
+  needs `--non-interactive`. Tests cover the prompt file and banner behavior.
+- Local worktree setup note: the repository root `.git/config` had `bare = true`.
+  It was corrected to `false` so the worktree status worked. The worktree has a
+  local `.venv` built offline.
+
+### ds4-py integration worktree
+
+Branch `integration/agentclinic-bonsai9b` at `fb813a8`. This worktree matches
+the current ds4-py main commit used by the Satyrn Agent integration. It has no
+local changes. Recent content includes the Pax hosted runtime foundation, tool
+profiles, context paging, the experimental frontend, and cooperative hooks
+outside think regions in PR #73.
+
+### AgentClinic workshop prototype worktree
+
+Branch `prototype/agentclinic-workshop-case` at `30d7436`. This is the early
+Phase 1 prototype for the AgentClinic workshop case. It contains
+`agentclinic-workshop-01-complaints-board`, its design, plan, and research
+records, and the follow-up issue links. It was rebased onto current main and
+became the source for the integration worktree. It does not contain the later
+workshop phases or the imported medium and hard suites.
+
+### Satyrn Agent harness spike worktree
+
+Branch `experiment/agentclinic-satyrn-agent` at `fc89980`. This prototype adds
+Satyrn Agent support to the eval harness. It adds `--agent satyrn-agent`, an
+`AgentSpec`, agent-phase GPU and model grants, no harness inference server, an
+event trace adapter, and tests. It is a spike and did not merge directly. The
+integration worktree adapts it to model profiles.
+
+### Integration helper assets worktree
+
+`satyrn-evals/.worktrees/agentclinic-satyrn-agent-aux` is a local helper
+worktree, not product source. It holds the original case, manifest, and source
+files, the `run-bonsai-workshop.sh` runner, `bin/` wrappers including
+`satyrn-agent-ternary`, the `ternary-lib-21c1b17/libds4.dylib` library, a
+Satyrn Agent source snapshot, and local evidence. The helper files support the
+Bonsai workshop trials.
+
+## Prior-art checkouts
+
+- `mellum-source` is a local snapshot of an older Mellum Worker checkout used
+  for prior-art comparison.
+- `../pauleveritt/mellum-worker` is the current MIT Mellum Worker checkout. It
+  holds the learning center, ladder, evals, remedies, extensions, flow harness,
+  and suites. Its 15 GB `runs/` directory stays outside Git.
+- `../pauleveritt/agentclinic` is the AgentClinic prior-art checkout. It is MIT
+  licensed and holds the app, prompts, setups, bench, and early results.
+- `../jetbrains/ai-dev-workshop` holds the workshop material on branches `dev`
+  and `phase-4-run`. `phase-4-run` has `pi-extension.md`, the Phase 4
+  extensions, and scripted tests.
+- `../jetbrains/ai-dev-workshop-mellum-evidence` holds the raw evidence
+  directory. Keep it outside Git.
+- `../../PycharmProjects/superpowers` is the local Superpowers checkout used for
+  artifact compatibility and workflow alignment.
+- `../../PycharmProjects/pydantic-ai`, `../../PycharmProjects/pydantic-deepagents`,
+  and `../../PycharmProjects/python-acp-sdk` are local checkouts for the Pax and
+  Pydantic AI Harness layer.
+
 ## AI Dev Workshop source correction
 
 The repository does not use `main` or `phase4-main` branch names. Use these

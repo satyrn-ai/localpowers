@@ -28,7 +28,9 @@ several records. Link the related records instead.
 ## Operating rules
 
 - Obey the workflow in the [SDD rules](docs/sdd.md) with
-  [Superpowers](https://github.com/obra/superpowers). Use the
+  [Superpowers](https://github.com/obra/superpowers). Write or draft user
+  documentation between the spec and the plan, and update it after
+  implementation. Use the
   [PR review loop](https://github.com/rochecompaan/pi-config/tree/main/skills/pr-review-loop)
   before human review and after changes to a reviewed pull request.
 - Use Pax as the development agent. DeepSeek Flash

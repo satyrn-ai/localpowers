@@ -16,15 +16,16 @@ Each record has one purpose:
 | GitHub issues | Individual feature cycles, discussions, problem reports, or unscheduled ideas |
 | GitHub pull request | Implementation and review for one feature cycle |
 | `docs/specs/` | Designs for product behavior and public contracts |
+| User documentation in `docs/` | Public pages that explain how to use Localpowers |
 | `docs/plans/` | Implementation plans for work that needs them |
 | `docs/research/` | Investigations, screens, harvest notes, and verdicts |
 | [Architecture decision records](adr/README.md) | Durable cross-cycle decisions |
 | [Glossary](glossary.md) | Project-specific or potentially ambiguous terms |
 
 Link each feature-cycle pull request to its GitHub issue with `Closes #N`.
-Link supporting specs, plans, research, and ADRs from the issue or pull
-request. When the repository has a GitHub remote, move roadmap tracking to
-GitHub Milestones and use the root roadmap as a proposed plan only.
+Link supporting specs, user documentation, plans, research, and ADRs from the
+issue or pull request. When the repository has a GitHub remote, move roadmap
+tracking to GitHub Milestones and use the root roadmap as a proposed plan only.
 
 ## Roadmap and feature cycles
 
@@ -60,20 +61,44 @@ implement workflow:
    decision that affects several cycles. Put it in
    `docs/adr/NNNN-short-title.md`. Do not create an ADR for a correction to a
    proposal that is under review.
-3. Write a plan when the work has dependent steps, substantial risk, external
+3. Write or draft the user documentation from the spec. Put it in `docs/` and
+   add it to `nav` in `zensical.toml`. When the cycle changes no user-facing
+   behavior, record that fact in the spec or the issue.
+4. Write a plan when the work has dependent steps, substantial risk, external
    effects, or an uncertain implementation path. Put it in
-   `docs/plans/YYYY-MM-DD-<topic>.md`.
-4. Implement one bounded cycle, apply the
+   `docs/plans/YYYY-MM-DD-<topic>.md`. The plan includes the user documentation
+   work.
+5. Implement one bounded cycle, apply the
    Testing Value Gate (`.agents/skills/testing-value-gate/SKILL.md`), and
-   update its documentation.
-5. Review the result and evidence before cycle closure. Before human review,
-   use the [PR review loop](https://github.com/rochecompaan/pi-config/tree/main/skills/pr-review-loop).
+   update the user documentation to match the result.
+6. Review the result, the user documentation, and the evidence before cycle
+   closure. Before human review, use the
+   [PR review loop](https://github.com/rochecompaan/pi-config/tree/main/skills/pr-review-loop).
    Use it again after pushing changes to a reviewed pull request. Record every
    finding and its outcome in the pull request description.
 
 Small housekeeping work needs no spec or plan. It still needs proportionate
 brainstorming, human approval before implementation, and review. The GitHub
-issue and pull request can carry its record.
+issue and pull request can carry its record. If the work changes user-facing
+behavior, it also needs the user documentation step.
+
+## User documentation
+
+User documentation is the public material in `docs/` that explains how to use
+Localpowers. It is not a spec, plan, research note, or ADR.
+
+Write or draft the user documentation after the spec and before the plan. Use
+the spec to state the behavior the user will see. The draft makes the proposed
+behavior concrete before the plan divides it into tasks.
+
+After implementation, update the user documentation to match the result. Make
+sure that every new public page is in `nav` in `zensical.toml` and that the
+strict site build passes.
+
+When a cycle changes no user-facing behavior, record that fact in the spec, the
+plan, or the GitHub issue. Do not write a placeholder page.
+
+Related: [user documentation in each feature cycle](adr/0002-user-documentation-in-each-cycle.md).
 
 ## Research and eval evidence
 
@@ -139,7 +164,8 @@ Before you merge the pull request:
 
 1. Include `Closes #N` and links to supporting evidence in the pull request
    description.
-2. Update the documentation and glossary terms introduced by the cycle.
+2. Update the user documentation, the process records, and the glossary terms
+   introduced by the cycle.
 3. Write or update the plan `## Result` and move the completed plan to
    `docs/plans/archive/` when a plan exists.
 4. Make sure that every claim has supporting evidence.

@@ -92,3 +92,10 @@ One recorded run of one [arm](#arm) on one case. A trial record names the
 model, configuration, outputs, and metrics.
 
 Related: [retained evidence](#retained-evidence).
+
+## User documentation
+
+The public pages in `docs/` that explain how to use Localpowers. A spec, plan,
+research note, or ADR is not user documentation.
+
+Related: [development process](sdd.md#user-documentation).

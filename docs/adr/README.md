@@ -11,6 +11,7 @@ proposal that is under review. Update the existing record instead.
 | ADR | Date | Decision scope |
 | --- | --- | --- |
 | [0001 - Use open-weight models](0001-use-open-weight-models.md) | 2026-12-25 | Development, eval, implementation, and review use open-weight models. |
+| [0002 - Write user documentation in each feature cycle](0002-user-documentation-in-each-cycle.md) | 2026-12-25 | Every feature cycle writes user documentation between the spec and the plan and updates it after implementation. |
 
 ## File rules
 

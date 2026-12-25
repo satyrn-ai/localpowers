@@ -291,11 +291,12 @@ fork rewrite history. DFlash and logits stay in the decode layer. Stop between
 tokens is probably kept but unverified. Engine identity stays below the agent,
 but `/model` must not swap the engine.
 
-Other changes: `--agent` takes an instance, not a factory. There is no
-documented plugin flag surface, so flags become settings. Hosted-model defaults
-such as prompt caching, cost tracking, and code mode are on by default. Pax
-shows Harness `0.75` to `0.76` against the ds4-py pin of `0.59.0`, so the move
-includes a large Harness bump.
+Other changes: `--agent` takes an instance, not a factory. Loading a custom
+`Model` instance through `--agent` is unverified. The docs show model-name
+strings only. There is no documented plugin flag surface, so flags become
+settings. Hosted-model defaults such as prompt caching, cost tracking, and code
+mode are on by default. Pax shows Harness `0.75` to `0.76` against the ds4-py
+pin of `0.59.0`, so the move includes a large Harness bump.
 
 Pax offers a `detect_loops` plugin, rewind and fork in the UI (conversation
 only, not files), and permission modes with opt-in sandboxes.

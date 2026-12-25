@@ -107,8 +107,10 @@ done and 18 passed every acceptance check. "About 63% of runs are clean" is
 about tidiness, not outcomes. The 8-task plan predates most extensions. Whether
 the current setup degrades on a larger phase is not measured, and that run
 comes first. Much of the list is already contained. The data covers one
-model, one small FastAPI task, and one machine. Nothing proposed in the three
-issues has a measurement yet.
+model, one small FastAPI task, and one machine. Another model or a larger
+codebase can reorder the table. Nothing proposed in the three issues has a
+measurement yet. The time split behind the 36% and 21% figures was marked by
+hand from timelines.
 
 ## Issue #43: low-level engine opportunities
 
@@ -125,10 +127,25 @@ Everything in this issue is unmeasured on Mellum in this engine.
 | 4 | Closed choices read from the logits. | None measured. A similar readout separated two checkpoints' stop decisions in 23 of 23 sessions (`satyrn-ai/satyrn-models#57`). Not built. |
 | 5 | A session snapshot per task. | Targets compaction (#41 pattern 2) and skill rereads (pattern 10). Small now. Not built. |
 
-What counts against each item is in the issue. For item 2, a step that needed
-thought fails quietly, and per-step budgets are more numbers to tune. For item
-3, a retry needs a different sample, which pulls against the low temperature.
-For item 4, a closed set forces an answer, so every set needs "none of these".
+Limits for each item:
+
+- Item 1: A forced prefix puts the model in a state it did not choose. It is
+  safe only where the step has exactly one legitimate output.
+- Item 2: The #27 result is on the 27B on another task, and the saving ran from
+  1% to 32% by run. Mellum is unmeasured. A step that needed thought fails
+  quietly, and per-step budgets add more numbers to tune.
+- Item 3: A retry needs a different sample. That works against the low
+  temperature in item 2.
+- Item 4: A closed set forces an answer when the right one is outside it, so
+  every set needs "none of these". Calibration is unmeasured.
+- Item 5: A task in isolation does not know what earlier tasks built. The
+  workflow issue covers how the loop supplies that.
+
+What counts against the layer: forced envelopes on Mellum can produce worse
+slot content than unforced calls on the same steps. A thinking budget can lower
+the per-step success rate by more than the time it saves. Retries after rewind
+can succeed no more often than retries with the failure left in context.
+
 Masks are not assessed. Speculative decoding as a headline is not proposed.
 
 What the agent level needs from this: a way for a step to declare its envelope,
@@ -156,9 +173,26 @@ value claimed is reliability by construction and longer phases. That claim is
 unmeasured. The first candidate is item 3, which has the largest count behind
 it.
 
-What counts against this layer: syntax-anchored edits fail as often as text
-edits, and narrow toolsets cause more dead ends than the misbehavior they
-prevent.
+Limits for each item:
+
+- Item 1: A step that truly needs a missing tool is a dead end. Each step needs
+  a way to say so.
+- Item 2: A large nested result is where a small model's JSON breaks. Keep
+  typed results small and take code as a fenced block the host parses.
+- Item 3: Syntax anchors do not cover templates, where many failures were. A
+  small template can be better as a whole rewrite, with tests as the check.
+  Whole-file writes can drop content silently. The field data did not check the
+  68 whole-file writes it saw.
+- Item 4: Every hook is a policy the model cannot see. A wrong hook fails
+  silently, and a rewritten command hides what ran.
+- Item 5: A message snapshot and the workspace must be restored together.
+  Keeping them consistent is ours to build.
+- Item 6: These tests examine the loop, not the model. They stayed green while
+  live runs found new failures.
+
+What counts against the layer: syntax-anchored edits failing as often as text
+edits on the same tasks, or narrow toolsets causing more dead ends than the
+misbehavior they prevent.
 
 What the workflow level needs from this: steps with declared tools, a typed
 result, a restore point, and edit tools that report their changes as data.
@@ -193,22 +227,35 @@ The case for this package rests on larger phases, where there is no data. The
 first experiment is a larger phase run on today's setup to measure how it
 degrades, before anything is built.
 
-Details in the issue:
+Limits and details for each item:
 
-- Task isolation gives each task the design and the cycle spec. Code reads the
-  diff after each task and extracts files, signatures, routes, and test names.
-  Names and signatures form a contract for the cycle. The cycle acceptance
-  tests go from red to green.
-- Red-green by construction must require a failed assertion, not only a failing
-  test. It does not help a test that can never pass. The repair ratchet reaches
+- Item 1: A model that did not make a step can lose track of it. At this task
+  size there is little to gain.
+- Item 2: Task isolation gives each task the design and the cycle spec. The
+  task does not know what earlier tasks built, so code reads the diff after
+  each task and extracts files, signatures, routes, and test names. Names and
+  signatures form a contract for the cycle, and code checks them after each
+  task. A task can pass alone while the whole fails, so the cycle acceptance
+  tests come first and must go from red to green. Every fresh task re-reads the
+  same files unless the loop restores the shared snapshot.
+- Item 3: Red-green by construction must require a failed assertion, not only a
+  failing test. A test can fail for an import error and pass the gate. The gate
+  does not help a test that can never pass. Only the ladder in item 4 reaches
   that case.
-- The repair ratchet keeps a change only if more tests pass and none that
-  passed now fail. Each attempt starts clean with the failing output as its
-  input. The ladder is: retry implementation, regenerate the test if the same
-  test fails the same way across implementations, split the task, and stop with
-  a named outcome. Every rung has a budget.
-- Acceptance tests as the human gate replace reading every plan. The person
-  approves the cycle acceptance tests. The machine does the rest.
+- Item 4: The repair ratchet keeps a change only if more tests pass and none
+  that passed now fail. Each attempt starts clean with the failing output as
+  its input. The ladder is: retry the implementation, regenerate the test if
+  the same test fails the same way across implementations, split the task, and
+  stop with a named outcome. Every rung has a budget. The ratchet is only as
+  good as its oracle. A loop that trusts a bad test can discard good code. The
+  "same failure across implementations" rung is a heuristic.
+- Item 5: Acceptance tests as the human gate replace reading every plan. The
+  person approves the cycle acceptance tests, and the machine does the rest.
+  It asks people to read tests, not a plan.
+- Item 6: This is a platform risk. Build the first workflow by hand against a
+  few primitives: judge, check, repair, and for each task. Let the second
+  workflow test the abstraction.
+- Item 7: A step measured alone misses side effects on other steps.
 
 Open questions: store the workflow position as explicit state for resume. The
 ladder length needs per-step success rates. A repair attempt can start clean

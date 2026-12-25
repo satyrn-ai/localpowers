@@ -84,9 +84,10 @@ file.
 | **Total** | **800,739** | **974** | **16,823,501,875** |
 
 The most frequent file extensions are `py` (457,822), `pyc` (118,040),
-`md` (23,375), `typed` (13,344), `txt` (12,295), `pyi` (12,117), `proto`
-(8,127), `sh` (7,135), `json` (6,377), and `pxd` (5,994). The large Python
-counts come from copied workspaces and environments inside trial directories.
+`md` (23,375), and `typed` (13,344). The next group is `txt` (12,295), `pyi`
+(12,117), `proto` (8,127), `sh` (7,135), `json` (6,377), and `pxd` (5,994).
+The large Python counts come from copied workspaces and environments inside
+trial directories.
 
 ## Local manifest
 
@@ -170,7 +171,9 @@ holds 35 JSONL files and working trial output.
 The raw evidence directory stays local. Do not copy raw transcripts, full
 prompts, or large trial output into Git. A committed excerpt must remove home
 paths, email addresses, credentials, and private names. Track each selected
-piece with its hash and source note. No excerpt is committed in this cycle.
+piece with its hash and source note. No excerpt is committed in this cycle. A
+selected sanitized sample belongs to the case converter work in Satyrn Evals
+#61.
 
 Related record: [AI Dev Workshop harvest](2026-12-25-ai-dev-workshop-harvest.md)
 

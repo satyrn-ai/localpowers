@@ -24,9 +24,11 @@ behind `origin/main`. Read the integration worktree before a new evaluation
 cycle. The worktree commits are local evidence. Do not push or switch branches
 in these worktrees.
 
-The `ds4-py` checkout has no `LICENSE` file at the root or in its integration
-worktree. Its origin is `github.com/rochecompaan/ds4-py`. Treat it as local
-prior art and do not redistribute it without a recorded decision.
+The `ds4-py` checkout has no project `LICENSE` file at the root or in its
+integration worktree. Two test fixture files named `LICENSE` exist under
+`tests/fixtures/ds4-headers/`. Its origin is `github.com/rochecompaan/ds4-py`.
+Treat it as local prior art and do not redistribute it without a recorded
+decision.
 
 ## Integration worktree contents
 

@@ -14,9 +14,9 @@ schema, and local manifest. No product code changes.
 
 **Tech Stack:** Markdown, Zensical, prek (Ruff, ty, yamllint, file hygiene).
 
-**Design:** `KICKOFF.md`, `ROADMAP.md`, `PATHS.md`, [development process](../sdd.md)
+**Design:** `KICKOFF.md`, `ROADMAP.md`, `PATHS.md`, [development process](../../sdd.md)
 
-- Status: active
+- Status: closed
 - Date: 2026-12-25
 - Cycle: LP.1 Harvest inventory
 - Approval: The user approved the start of LP.1 on 2026-12-25.
@@ -527,3 +527,48 @@ available, so the review is a self-review.
 git add docs/plans docs/plans/archive zensical.toml docs/research docs/glossary.md docs/index.md ROADMAP.md
 git commit -m "docs(research): close the LP.1 harvest inventory cycle"
 ```
+
+## Result
+
+Status: closed on 2026-12-25.
+
+The cycle created nine records in `docs/research/`:
+
+- `2026-12-25-harvest-inventory.md`
+- `2026-12-25-ai-dev-workshop-evidence-index.md`
+- `2026-12-25-ai-dev-workshop-harvest.md`
+- `2026-12-25-mellum-worker-harvest.md`
+- `2026-12-25-agentclinic-harvest.md`
+- `2026-12-25-superpowers-harvest.md`
+- `2026-12-25-pydantic-acp-harvest.md`
+- `2026-12-25-tinypowers-harvest.md`
+- `2026-12-25-satyrn-evals-gap-harvest.md`
+
+It also updated `docs/glossary.md`, `docs/index.md`, `ROADMAP.md`, and
+`zensical.toml`.
+
+Direct checks:
+
+- `uv run --frozen zensical build --strict --clean` passed with exit code 0.
+- `uv run --frozen prek run --all-files --show-diff-on-failure` passed with
+  exit code 0.
+- The local Markdown link and anchor check resolved 123 links in 25 Markdown
+  files. Output: `OK: all local Markdown links and anchors resolve`.
+
+The local manifest `raw-evidence/ai-dev-workshop-evidence-jsonl-manifest.jsonl`
+has 974 records and SHA-256
+`2cf8c997e2d172b26d0226901bf0a43322c4e56074008941f97221d458f075f3`. It is not
+in Git.
+
+Testing Value Gate: The cycle adds static records only. The gate permits
+direct verification for documentation text. No new automated test was added.
+
+Review: The session had no subagent tool. The author performed a self-review
+against the Review Focus list. The review found no Critical finding. It
+corrected these Important findings before commit: the `ds4-py` license note
+now names the two test fixture license files, the AI Dev Workshop test count
+is correct, the Mellum port map adds `docs/sdd.md` and the root notes, the
+AgentClinic port map adds `bench/`, the evidence index names Satyrn Evals #61
+for a selected sanitized sample, and long sentences are split for the
+documentation language. The checks ran again after the fixes. The plan stays
+open for the human integration decision.

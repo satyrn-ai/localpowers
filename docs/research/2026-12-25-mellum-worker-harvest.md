@@ -51,17 +51,25 @@ The main documents are `docs/flow-harness.md`, `docs/harness-learnings.md`,
 `docs/local-primary.md`. The backend notes are in `docs/backends/` for
 llama.cpp, mlx-lm, ollama, and omlx.
 
-The extension files are `bounded.ts`, `content-tool-call-assist/`,
-`mellum-acceptance.ts`, `mellum-check.ts`, `mellum-commands.ts`,
-`mellum-context.ts`, `mellum-control.ts`, `mellum-facts.ts`, `mellum-feed.ts`,
-`mellum-files.ts`, `mellum-flow.ts`, `mellum-guards.ts`, `mellum-knowledge.ts`,
-`mellum-last.ts`, `mellum-learn.ts`, `mellum-lesson-tutor.ts`,
-`mellum-lessons.ts`, `mellum-loop.ts`, `mellum-loopguard.ts`,
-`mellum-nonblock.ts`, `mellum-override.ts`, `mellum-plan.ts`,
-`mellum-quality.ts`, `mellum-record.ts`, `mellum-recorder.ts`,
-`mellum-remedies.ts`, `mellum-replay.ts`, `mellum-rethink.ts`,
-`mellum-surgical.ts`, `mellum-think-tags.ts`, `mellum-verify.ts`,
-`mellum-vision.ts`, and `mellum-worker.ts`.
+The 34 TypeScript files in `extensions/` are:
+- Commands and plan: `bounded.ts`, `mellum-check.ts`, `mellum-commands.ts`,
+  `mellum-control.ts`, `mellum-plan.ts`, `mellum-worker.ts`, and
+  `mellum-acceptance.ts`.
+- Context and facts: `mellum-context.ts`, `mellum-facts.ts`, `mellum-feed.ts`,
+  `mellum-knowledge.ts`, `mellum-last.ts`, `mellum-nonblock.ts`,
+  `mellum-override.ts`, and `mellum-think-tags.ts`.
+- Guards and quality: `mellum-guards.ts`, `mellum-loop.ts`,
+  `mellum-loopguard.ts`, `mellum-quality.ts`, `mellum-surgical.ts`,
+  `mellum-verify.ts`, and `mellum-vision.ts`.
+- Flow and records: `mellum-flow.ts`, `mellum-record.ts`,
+  `mellum-recorder.ts`, and `mellum-replay.ts`.
+- Files and remedies: `mellum-files.ts`, `mellum-remedies.ts`, and
+  `mellum-rethink.ts`.
+- Learning: `mellum-learn.ts`, `mellum-lesson-tutor.ts`, and
+  `mellum-lessons.ts`. The `skills/` directory holds the `mellum-setup`
+  skill.
+- Tool call assist: `content-tool-call-assist/index.ts` and
+  `content-tool-call-assist/parse.ts`.
 
 The remedy directory has 25 units, `install.ts`, and 5 presets. The remedy
 categories are `check`, `context`, `delegate`, `guard`, `nudge`, `prompt`,
@@ -82,6 +90,8 @@ are `learn/code/suites/easy`, `learn/code/suites/medium`, and
 | `docs/harness-learnings.md` | Measured lessons: oracle against proxy, per-phase scoring, fixture restore, schema injection, failure feedback. | LP.5 design input, LP.3 design input |
 | `docs/recipe.md`, `docs/local-primary.md` | Worker role inversion and prompt facts. | LP.3 baseline input, LP.8 |
 | `docs/developing-with-extensions.md` | Extension guidance and boundaries. | LP.4 design input |
+| `docs/sdd.md`, `docs/superpowers/` | Local SDD process and Superpowers-format specs, plans, and research. | LP.7 compatibility input, LP.1 reference |
+| Root notes (`README.md`, `LEARNING.md`, `LESSONS.md`, `THEORIES.md`, `HANDOVER.md`, `ROADMAP*.md`) | Prior-art narrative and roadmap. | LP.8 learning content, LP.3 design reference |
 | `extensions/` | 34 TypeScript extensions, including guard, flow, remedy, learning, and tool-call assist parts. | LP.4 ports; LP.5 workflow parts; LP.6 tool-call candidate |
 | `remedies/` | 25 remedy units and 5 presets, including nudge, guard, context, prompt, tool, and workflow units. | LP.4 extension units; Satyrn Evals #60 arm policy |
 | `learn/code/suites/` | Easy, medium, and hard suites with expected checks and layout. | Satyrn Evals #65 suite metadata; LP.3 suite selection |

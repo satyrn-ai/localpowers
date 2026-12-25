@@ -42,12 +42,12 @@ secret gist. Do not copy them.
 | 7. Framework mistakes | A Flask route path became a literal FastAPI route. One run debugged it for two 20-minute turns and 9 compactions. | A short FastAPI note did not help in an 8-against-8 trial and was removed. |
 | 8. Edits retried with outdated text | 230 failed edit calls in 48 of 108 sessions. The longest streak was 25 edits with no re-read. | `keepRecentTokens` 8000 roughly halved the failed edits (14 against 6). |
 | 9. Bare `python` that fails | 118 bare `python` commands in 27 sessions. Outside PyCharm Air: 114 commands in 25 of 91 sessions, and 98 returned errors. | The plan rewrite fixes plans. A shell command rewrite was not tried in this report. |
-| 10. Tokens spent reading skills | 412 reads of `SKILL.md`, about 790k tokens across 108 sessions. 114 reads repeated in one session. | Hide skills the demo does not need from automatic selection. |
+| 10. Tokens spent reading skills | 412 reads of `SKILL.md`, about 790k tokens across 108 sessions. 114 were repeat reads in the same session. | Hide skills the demo does not need from automatic selection. |
 | 11. pytest output volume | 803 pytest runs, median 9 per session, up to 57. pytest output was 17% to 23% of tool-result tokens. 599 of 803 runs used `-v`. | Not tried in this report: quieter defaults and trimmed passing lines. |
 
 At the last commit in the report, a scripted run scored 12/12 in about 3.7
-minutes: planning 108 s with one `Continue.`, execution 91 s, and no
-compactions. Problems 3, 8, 9, and 11 still occurred.
+minutes. Planning took 108 s with one `Continue.`, execution took 91 s, and
+there were no compactions. Problems 3, 8, 9, and 11 still occurred.
 
 Caveats from the issue: the trials have 6 to 8 runs per arm. The source table
 mixes setups from before and after the fixes. `other_scripted` mixes Codex and
@@ -132,7 +132,8 @@ For item 4, a closed set forces an answer, so every set needs "none of these".
 Masks are not assessed. Speculative decoding as a headline is not proposed.
 
 What the agent level needs from this: a way for a step to declare its envelope,
-its thinking budget, and its sampling, and a restore point it can return to.
+its thinking budget, and its sampling. It also needs a restore point it can
+return to.
 
 ## Issue #44: agent-level opportunities
 
@@ -209,11 +210,13 @@ Details in the issue:
 - Acceptance tests as the human gate replace reading every plan. The person
   approves the cycle acceptance tests. The machine does the rest.
 
-Open questions: store the workflow position as explicit state for resume, the
-ladder length needs per-step success rates, and a repair attempt can start
-clean or carry what was tried. What counts against this layer: a fixed workflow
-does no better than the prose-steered runs (18 of 20 pass every check, median
-339 s), or the ratchet discards correct work more often than it recovers failed
+Open questions: store the workflow position as explicit state for resume. The
+ladder length needs per-step success rates. A repair attempt can start clean
+or carry what was tried.
+
+What counts against this layer: a fixed workflow does no better than the
+prose-steered runs, where 18 of 20 pass every check and the median is 339 s.
+The ratchet can also discard correct work more often than it recovers failed
 work.
 
 ## Issue #54: Pax spike
@@ -248,7 +251,7 @@ shows Harness `0.75` to `0.76` against the ds4-py pin of `0.59.0`, so the move
 includes a large Harness bump.
 
 Pax would add a `detect_loops` plugin, rewind and fork in the UI (conversation
-only), and permission modes with opt-in sandboxes.
+only, not files), and permission modes with opt-in sandboxes.
 
 Proposed spike list:
 

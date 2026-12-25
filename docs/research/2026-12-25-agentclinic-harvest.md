@@ -63,6 +63,7 @@ files, including `project-search.ts`, which `ext.json` also enables.
 | `starter/` and `prompts/` | Phase 1 app, starter layout, and the four stage prompts. | Satyrn Evals AgentClinic workshop cases; LP.3 fixture |
 | `.agents/skills/` | Run, setup, and analyze skills. | LP.8 docs |
 | `tests/` | Tests for config, metrics, and run logic. | LP.3 harness test prior art |
+| `bench/` | SSD streaming timing inputs and script. | LP.3 throughput reference; LP.8 results note |
 | `work/`, `.cache/`, `results/` | Run workspaces, engine downloads, and result tables. | Local evidence store only |
 
 ## Notes for later cycles

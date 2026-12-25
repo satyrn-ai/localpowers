@@ -32,7 +32,7 @@ directory counts, file hashes, and issue numbers.
 | Tinypowers tickets | `satyrn-ai/satyrn-agent` #41 to #45, #54, #101 | Open on 2026-12-25 | GitHub issue text | Do not copy the secret gist or prompts. | [Tinypowers harvest](2026-12-25-tinypowers-harvest.md) |
 | Satyrn Evals and worktrees | `satyrn-evals` and `.worktrees/` | Checkout `414ed8f01613d3bdf4c03010648cebc4da515748`; integration `67c9442`; prototype `30d7436`; spike `fc89980` | MIT, Copyright 2026 Satyrn AI | Worktrees stay local. Do not push. | [Satyrn Evals gap harvest](2026-12-25-satyrn-evals-gap-harvest.md) |
 | Satyrn Agent and worktree | `satyrn-agent` and `.worktrees/` | `main` `642693dc2a03264b3ef9aa77106149c20d18fe06`; integration `c24c392` | MIT, Copyright 2026 Satyrn AI | Worktrees stay local. Do not push. | [Satyrn Evals gap harvest](2026-12-25-satyrn-evals-gap-harvest.md) |
-| ds4-py and worktree | `ds4-py` and `.worktrees/` | `main` `fae3980952a6f0c02dc6621fab991fbf1967f888`; integration `fb813a8` | No license file. Origin `github.com/rochecompaan/ds4-py`. | Worktrees stay local. Do not redistribute. | [Satyrn Evals gap harvest](2026-12-25-satyrn-evals-gap-harvest.md) |
+| ds4-py and worktree | `ds4-py` and `.worktrees/` | `main` `fae3980952a6f0c02dc6621fab991fbf1967f888`; integration `fb813a8` | No project license file. Two fixture license files under `tests/fixtures/ds4-headers/`. Origin `github.com/rochecompaan/ds4-py`. | Worktrees stay local. Do not redistribute. | [Satyrn Evals gap harvest](2026-12-25-satyrn-evals-gap-harvest.md) |
 
 ## License and permission notes
 
@@ -43,9 +43,10 @@ directory counts, file hashes, and issue numbers.
 - The AI Dev Workshop raw evidence stays local. It holds full prompts, host
   paths, and private data. A future committed sample must remove those values
   and carry a hash and source note.
-- `ds4-py` has no license file in the local checkout or its integration
-  worktree. Treat it as local prior art and do not redistribute it without a
-  recorded decision.
+- `ds4-py` has no project license file in the local checkout or its
+  integration worktree. Only two test fixture license files exist under
+  `tests/fixtures/ds4-headers/`. Treat it as local prior art and do not
+  redistribute it without a recorded decision.
 - Mellum Worker, AgentClinic, Superpowers, Pydantic AI, Pydantic AI Harness,
   Pax, Pydantic Deep Agents, Satyrn Evals, and Satyrn Agent use MIT.
 - The ACP SDK uses Apache 2.0. Keep the license notice with any copied code.

@@ -35,15 +35,15 @@ stays local. See the [evidence index](2026-12-25-ai-dev-workshop-evidence-index.
 Both branches have 12 TypeScript extension files in `pi-extensions/`. The
 extensions differ by 2 insertions and 1 deletion in `plan-approval.ts`.
 
-`dev` holds the Phase 1 to Phase 4 FastAPI complaint app, `templates/`,
-`models.py`, `app.py`, two Python tests under `tests/`, three root test files,
-and specification and plan records for Phases 1 to 4. Its
+`dev` holds the Phase 1 to Phase 4 FastAPI complaint app and its `templates/`,
+`models.py`, and `app.py`. It also has two Python tests under `tests/`, three
+root test files, and specification and plan records for Phases 1 to 4. Its
 `specs/roadmap.md` lists Phases 1 to 4 and marks only Phase 1 as done.
 
-`phase-4-run` holds `pi-extension.md`, the Phase 4 app tests,
-`tests/conftest.py`, five Python tests under `tests/`, and 17 scripted
-extension tests under `tests/pi/`. Its `specs/roadmap.md` marks Phases 2 and
-3 as done. Its Superpowers records use dated file names for Phases 1 to 3.
+`phase-4-run` holds `pi-extension.md`, `tests/conftest.py`, four Python test
+files under `tests/`, and 17 scripted extension tests under `tests/pi/`. Its
+`specs/roadmap.md` marks Phases 2 and 3 as done. Its Superpowers records use
+dated file names for Phases 1 to 3.
 
 Both branches enable 10 extension paths in `.pi/settings.json`. The settings
 set `keepRecentTokens` to 8000, add the `find` and `grep` tools, and pin the
@@ -89,7 +89,7 @@ in `satyrn-agent#44`.
 | `app.py`, `models.py`, `templates/`, `tests/` | The FastAPI complaint app and its tests. | LP.3 fixture, Satyrn Evals AgentClinic cases |
 | Evidence grader | `grader/phase4_acceptance.py` and `grading/` in the evidence directory. | LP.3 grading reference, Satyrn Evals #29 and #33 |
 | `../jetbrains/ai-dev-workshop-mellum-evidence` | Raw session and trial evidence. | Local evidence store, LP.3 and LP.4 analysis |
-| `README.md` prompts | Design, plan, approval, and finish prompts. | LP.3 baseline prompt input, Satyrn Evals #60 |
+| `README.md` prompts and `setup.md` | Design, plan, approval, and finish prompts, plus host setup. | LP.3 baseline prompt input, Satyrn Evals #60, LP.8 setup |
 
 The evidence directory index is in
 [the AI Dev Workshop evidence index](2026-12-25-ai-dev-workshop-evidence-index.md).

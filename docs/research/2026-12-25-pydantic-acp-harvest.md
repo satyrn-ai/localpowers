@@ -40,10 +40,11 @@ sessions, resume and fork, rewind, sandboxes, code mode, and `--agent
 module:attr`. `PLUGINS.md` and `docs/reference.md` describe the extension
 surface.
 
-`pydantic_deep` supplies a deep-agent pattern with middleware hooks, processors
-for eviction, history archive, and patches, toolsets for checkpointing,
-context, memory, teams, and web, 11 bundled skills, plan mode, sub-agents, and
-human-in-the-loop. It is prior art and not a Localpowers dependency.
+`pydantic_deep` supplies a deep-agent pattern with middleware hooks. It has
+processors for eviction, history archive, and patches, and toolsets for
+checkpointing, context, memory, teams, and web. It also has 11 bundled skills,
+plan mode, sub-agents, and human-in-the-loop. It is prior art and not a
+Localpowers dependency.
 
 `agent-client-protocol` supplies Python agent and client roles, connection,
 router, stdio transport, other transports, schema, task, telemetry, and helper

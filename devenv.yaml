@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://devenv.sh/devenv.schema.json
+inputs:
+  nixpkgs:
+    url: github:cachix/devenv-nixpkgs/rolling
+  llm-agents:
+    url: github:numtide/llm-agents.nix/413e23fe4d8be2d4316dfb80a2049beefc77c26a
+
+# The pinned llama.cpp build uses the CUDA packages, which are unfree.
+allow_unfree: true
+
+# If you're not willing to allow unsupported packages:
+# allow_unsupported_system: false
+
+# If you're willing to use a package that's vulnerable
+# permitted_insecure_packages:
+#  - "openssl-1.1.1w"
+
+# If you have more than one devenv you can merge them
+#imports:
+# - ./backend

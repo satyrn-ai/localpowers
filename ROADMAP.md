@@ -1,0 +1,69 @@
+# Localpowers roadmap
+
+This file is the proposed development plan for Localpowers. It groups related
+work into candidate feature cycles. A cycle needs its own issue, design record,
+plan when needed, and review before implementation. The order below is a
+proposal. Change it when evidence requires a change.
+
+The roadmap becomes a GitHub Milestones plan after the repository has a remote.
+Until then, this file is the single roadmap record.
+
+## Goals
+
+- Capture the prior art from Mellum Worker, AI Dev Workshop, AgentClinic, and
+  the Tinypowers tickets.
+- Build a trusted baseline for small models with no help.
+- Follow the Mellum escalation path.
+- Test or disprove the persuasion thesis.
+- Test deterministic Pi extensions, Pax extensions, Pydantic AI Harness
+  workflows, and ds4 low-level controls.
+- Keep Superpowers artifact formats and workflow so Localpowers can replace
+  Superpowers later.
+- Drive Satyrn Evals development from the gaps found in this work.
+
+## Proposed cycles
+
+| Cycle | Proposed work | Exit evidence | Status |
+| --- | --- | --- | --- |
+| LP.0 Bootstrap and kickoff | Create the repository, Satyrn development setup, Zensical site and theme, SDD records, `KICKOFF.md`, `PATHS.md`, and this roadmap. | Strict site build and the quality gate pass. The initial commit exists. | current |
+| LP.1 Harvest inventory | Build a source inventory and port map for `mellum-worker`, AI Dev Workshop, AgentClinic, Superpowers, Pydantic AI, and the Tinypowers tickets. Record license, permission, paths, and raw-evidence handling. | Harvest records in `docs/research/` with source hashes and a port map. No raw evidence in Git. | candidate |
+| LP.2 Satyrn Evals gap closure | Turn the kickoff gap analysis into small Satyrn Evals issues and plans. Cover trusted isolation, Pax agent support, arm selection, extension and skill configuration, trace metadata, JSONL conversion, suite metadata, and host gates. | Satyrn Evals issues link to a Localpowers gap record. The first gap cycle has a reviewed pull request. | candidate |
+| LP.3 Trusted baseline | Run a preregistered baseline of the selected small model with no help on the selected suites. Record failures, costs, and timing. Define the escalation arms before the deciding run. | A preregistered research record and retained trial evidence. The baseline is reproducible from a clean checkout. | candidate |
+| LP.4 Deterministic Pi extensions | Port and clean up the AI Dev Workshop extension behavior from `phase-4-run`. Recreate the tests with scripted and live checks. Compare against the baseline. | One or more reviewed extension cycles with scripted-model tests and a measured comparison. | candidate |
+| LP.5 Pax and Pydantic AI Harness workflows | Implement workflow-level candidates from Tinypowers #44 and #45. Start with narrow tools, typed results, non-stale edits, step snapshots, red-green checks, and a repair ratchet. Measure each change. | Reviewed workflow cycles with run records and a verdict for each experiment. | candidate |
+| LP.6 Low-level ds4 experiments | Evaluate the candidates in Tinypowers #43. Start with think-until-first-write and per-step decode policy. Decide if forced envelopes, rewind, and logit choices earn their cost. | A research verdict for each candidate, including a null result when the mechanism does not help. | candidate |
+| LP.7 Superpowers compatibility | Keep the artifact formats and workflow of Superpowers. Document the differences and test compatibility against the local Superpowers checkout. | A compatibility map, reference workflows, and checks that use Superpowers-shaped plans and records. | candidate |
+| LP.8 Learning center and evidence site | Port selected Mellum learning material and prior-art notes into the Zensical site. Add scoreboards, decision records, and links to retained evidence. | Public site build passes strict mode. Published pages have no secrets, host paths, or private data. | candidate |
+
+## Satyrn Evals gap workstream
+
+The Localpowers work must drive these Satyrn Evals changes. Each item belongs
+in its own Satyrn Evals issue and review cycle.
+
+| Gap | Satyrn Evals issue or source |
+| --- | --- |
+| Verifier isolation and hidden-grader protection | `#29` |
+| Same-user process environment isolation | `#33` |
+| Darwin quality gate | `#64` |
+| Container host guide | `#69` |
+| Satyrn Agent support and headless metadata | `#59`, `satyrn-agent#101` |
+| Pax agent support, host profile, trace adapter, and ACP path | New Satyrn Evals cycle, related `satyrn-agent#54` |
+| Prompt sequences and extension, skill, and approval policy | `#60` |
+| Pi JSONL session converter and sanitizer | `#61` |
+| Manifest license and permission state | `#63` |
+| Suite grouping and dependency metadata | `#65` |
+| Lazy import rule for phase graders | `#62` |
+| Multiple models and repeated arms | `#47` and later arm work |
+| Trace throughput and budget metrics | `#68` |
+| Arm matrix, repeat comparison, and decision report | New Satyrn Evals cycle |
+| Step success, scripted-model workflow test, and snapshot replay | New Satyrn Evals cycle |
+| Raw evidence index and retention policy | New Localpowers and Satyrn Evals cycles |
+
+## Cycle rules
+
+- Each cycle needs a human decision before implementation.
+- Do not make a comparative claim without preregistration.
+- Do not put raw telemetry, full prompts, or large trial output into Git.
+- Keep the Superpowers artifact formats and workflow as a compatibility target.
+- Use the Testing Value Gate before adding a test.
+- Record model roles and pin changes in `PATHS.md`.

@@ -1,0 +1,29 @@
+# Devenv
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+
+# direnv
+.direnv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.coverage
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+
+# Worktrees
+.worktrees/
+
+# Raw evidence and trial output
+/raw-evidence/
+/runs/
+
+# Core dumps
+core.*
+
+# Zensical
+site/

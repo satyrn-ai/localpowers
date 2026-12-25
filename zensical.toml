@@ -29,13 +29,14 @@ nav = [
     "plans/2026-12-25-lp1-harvest-inventory.md",
   ] },
   { "Research" = [
+    "research/2026-12-25-harvest-inventory.md",
+    "research/2026-12-25-tinypowers-harvest.md",
     "research/2026-12-25-ai-dev-workshop-harvest.md",
     "research/2026-12-25-ai-dev-workshop-evidence-index.md",
     "research/2026-12-25-mellum-worker-harvest.md",
     "research/2026-12-25-agentclinic-harvest.md",
     "research/2026-12-25-superpowers-harvest.md",
     "research/2026-12-25-pydantic-acp-harvest.md",
-    "research/2026-12-25-tinypowers-harvest.md",
     "research/2026-12-25-satyrn-evals-gap-harvest.md",
   ] },
 ]

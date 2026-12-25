@@ -106,16 +106,16 @@ size the prose-steered setup already works: 20 of the last 20 runs were marked
 done and 18 passed every acceptance check. "About 63% of runs are clean" is
 about tidiness, not outcomes. The 8-task plan predates most extensions. Whether
 the current setup degrades on a larger phase is not measured, and that run
-should come first. Much of the list is already contained. The data covers one
+comes first. Much of the list is already contained. The data covers one
 model, one small FastAPI task, and one machine. Nothing proposed in the three
-issues has been measured.
+issues has a measurement yet.
 
 ## Issue #43: low-level engine opportunities
 
 The verdict is that this is the least necessary of the three layers. Only item
 2 has a large measured loss behind it, and it has a replication. If one thing
-is tried first, it should be think-until-first-write on Mellum. Everything in
-this issue is unmeasured on Mellum in this engine.
+is tried first, the first candidate is think-until-first-write on Mellum.
+Everything in this issue is unmeasured on Mellum in this engine.
 
 | Item | Opportunity | Evidence and state |
 | --- | --- | --- |
@@ -189,8 +189,8 @@ task. A cycle has acceptance tests, and a task has its own test.
 The verdict is that the field evidence supports items 3 and 5 directly. Items
 1, 2, and 4 are arguments from compounding that this task is too small to test.
 The case for this package rests on larger phases, where there is no data. The
-first experiment should be a larger phase run on today's setup to measure how
-it degrades, before anything is built.
+first experiment is a larger phase run on today's setup to measure how it
+degrades, before anything is built.
 
 Details in the issue:
 
@@ -254,14 +254,14 @@ Proposed spike list:
 
 1. Load an `Agent` that holds a `DS4Model` instance through `pax --agent` and
    run a turn.
-2. Press Ctrl+C during a long prefill and during decode. Confirm the engine
-   stops and the KV equals the kept tokens.
+2. Press Ctrl+C during a long prefill and during decode. Make sure that the
+   engine stops and the KV equals the kept tokens.
 3. Write a plugin that saves `session.kv` on session end and reloads it on
-   resume. Confirm no prefill on resume.
+   resume. Make sure that no prefill occurs on resume.
 4. Disable delegation, background forks, session naming, timers, prompt
-   caching, code mode, and Pax compaction. Confirm no second model request
-   reaches the live session.
-5. Confirm that `/model` cannot replace the engine.
+   caching, code mode, and Pax compaction. Make sure that no second model
+   request reaches the live session.
+5. Make sure that `/model` cannot replace the engine.
 
 ## Issue #101: headless eval metadata
 

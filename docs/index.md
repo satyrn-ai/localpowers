@@ -21,3 +21,4 @@ Read [What is Localpowers?](about.md) for the project vision. Read the
 - [Glossary](glossary.md)
 - [Contributing](contributing.md)
 - [Architecture decision records](adr/README.md)
+- [Harvest inventory](research/2026-12-25-harvest-inventory.md)

@@ -3,6 +3,13 @@
 This file defines project-specific or potentially ambiguous terms used across
 Localpowers documentation.
 
+## Arm
+
+A variant of an evaluation run that changes one factor, such as a skill, an
+extension, or a workflow. All arms use the same case and grader.
+
+Related: [preregistration](#preregistration), [suite](#suite).
+
 ## Baseline
 
 A recorded run of a fixed small model with no added help. The baseline is the
@@ -42,10 +49,24 @@ and workflow for small local models.
 A failure shape in which a small model gets stuck, does the wrong thing, or
 takes too long.
 
+## Port map
+
+A table that assigns each part of a prior-art source to a Localpowers record,
+a cycle, or a Satyrn Evals requirement.
+
+Related: [harvest](#harvest).
+
 ## Preregistration
 
 A written record of the arms, run count, measurements, and decision rule saved
 before a decision-making eval run starts.
+
+Related: [research and evidence rules](sdd.md#research-and-eval-evidence).
+
+## Raw evidence
+
+The original transcripts, prompts, trial output, and workspaces. Raw evidence
+stays in a local store and does not go into Git.
 
 Related: [research and evidence rules](sdd.md#research-and-eval-evidence).
 
@@ -58,3 +79,16 @@ can inspect and trust the result.
 
 A local model that fits on a developer workstation. Its limited context and
 reasoning budget make workflow reliability a design problem.
+
+## Suite
+
+A named group of related eval cases with their fixtures and checks.
+
+Related: [arm](#arm).
+
+## Trial
+
+One recorded run of one [arm](#arm) on one case. A trial record names the
+model, configuration, outputs, and metrics.
+
+Related: [retained evidence](#retained-evidence).

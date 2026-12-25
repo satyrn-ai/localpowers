@@ -27,7 +27,7 @@ harness ports, and a porting guide at `docs/porting-to-a-new-harness.md`.
 | `diagnosing-superpowers` | Explain a session failure and build a bug report. |
 | `dispatching-parallel-agents` | Split independent work across agents. |
 | `executing-plans` | Execute a plan in the current session with a ledger and per-task checks. |
-| `finishing-a-development-branch` | Verify, merge, push, or keep a branch and clean up. |
+| `finishing-a-development-branch` | Test the branch, then merge, push, or keep it, and clean up. |
 | `receiving-code-review` | Examine review feedback before a change. |
 | `requesting-code-review` | Dispatch a review with a focused package. |
 | `subagent-driven-development` | Run a plan with a fresh implementer and reviewer per task. |
@@ -37,7 +37,7 @@ harness ports, and a porting guide at `docs/porting-to-a-new-harness.md`.
 | `using-superpowers` | Load the applicable skill before an action. |
 | `verification-before-completion` | Require evidence before a completion claim. |
 | `writing-plans` | Write an implementation plan from the spec. |
-| `writing-skills` | Create, edit, and verify a skill. |
+| `writing-skills` | Create, edit, and test a skill. |
 
 The workflow helpers include `task-start`, `task-done`, `sdd-workspace`,
 `task-brief`, `sdd-repo`, and `review-package`. They keep a plan ledger and

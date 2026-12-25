@@ -337,7 +337,7 @@ Related issues: `satyrn-evals#59`, `satyrn-agent#41` to `#45`.
 | --- | --- |
 | #41 pattern 1: refused-action loop | LP.4 refusal and terminate guards; LP.5 state-keyed hooks |
 | #41 pattern 2: compaction overhead | LP.4 `drop-old-thinking`; LP.5 snapshots; Satyrn Evals #68 metrics |
-| #41 pattern 3: lost tool calls | LP.6 forced envelope; LP.4 tool-call assist; Satyrn Evals #101 event kinds |
+| #41 pattern 3: lost tool calls | LP.6 forced envelope; LP.4 tool-call assist; satyrn-agent#101 event kinds |
 | #41 pattern 4: live server | LP.4 no-live-server guard; LP.5 narrow toolset; Satyrn Evals #60 policy |
 | #41 pattern 5: grader change | LP.3 trusted baseline; Satyrn Evals #29 and #33 |
 | #41 pattern 6: workflow against a small model | LP.7 compatibility; LP.4 `superpowers-unbootstrap`; LP.5 workflows |

@@ -94,7 +94,7 @@ The requirements table maps evidence to a requirement:
 | Thinking is 81% of output | A thinking budget per step type, and steps small enough to need little. |
 | Context growth and reviews restarting after compaction | Each task runs from a snapshot, with no compaction inside a task. |
 | 29% of edits fail, and one bad edit cost a run | Edits that cannot go stale, attempts that start clean, and a cap on attempts. |
-| Unpassable plan tests | The loop checks that a new test fails first. A repeated identical failure sends the test back, not the code. |
+| Unpassable plan tests | The loop makes sure that a new test fails first. A repeated identical failure sends the test back, not the code. |
 | Reviews find nothing | Acceptance tests, not review, are the safety net. |
 | Facts beat rules | Step inputs are facts computed by code. |
 | Mangled commands and broken tool-call JSON | The model never copies a command and never puts code inside a JSON string. |
@@ -234,10 +234,10 @@ Limits and details for each item:
 - Item 2: Task isolation gives each task the design and the cycle spec. The
   task does not know what earlier tasks built, so code reads the diff after
   each task and extracts files, signatures, routes, and test names. Names and
-  signatures form a contract for the cycle, and code checks them after each
-  task. A task can pass alone while the whole fails, so the cycle acceptance
-  tests come first and must go from red to green. Every fresh task re-reads the
-  same files unless the loop restores the shared snapshot.
+  signatures form a contract for the cycle. Code makes sure that the contract
+  holds after each task. A task can pass alone while the whole fails, so the
+  cycle acceptance tests come first and must go from red to green. Every fresh
+  task re-reads the same files unless the loop restores the shared snapshot.
 - Item 3: Red-green by construction must require a failed assertion, not only a
   failing test. A test can fail for an import error and pass the gate. The gate
   does not help a test that can never pass. Only the ladder in item 4 reaches

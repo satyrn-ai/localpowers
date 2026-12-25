@@ -1,0 +1,16 @@
+# Research records
+
+Research records hold investigations, harvest notes, and verdicts. Each record
+uses the date and topic name in its file name.
+
+| Date | Record | Summary |
+| --- | --- | --- |
+| 2026-12-25 | [Harvest inventory](2026-12-25-harvest-inventory.md) | Source register and summary port map for LP.1. |
+| 2026-12-25 | [Tinypowers ticket harvest](2026-12-25-tinypowers-harvest.md) | Findings from the Tinypowers tickets and their port map. |
+| 2026-12-25 | [AI Dev Workshop harvest](2026-12-25-ai-dev-workshop-harvest.md) | Source inventory and port map for the AI Dev Workshop. |
+| 2026-12-25 | [AI Dev Workshop evidence index](2026-12-25-ai-dev-workshop-evidence-index.md) | Counts, session schema, and local manifest for the raw evidence. |
+| 2026-12-25 | [Mellum Worker harvest](2026-12-25-mellum-worker-harvest.md) | Source inventory and port map for Mellum Worker. |
+| 2026-12-25 | [AgentClinic harvest](2026-12-25-agentclinic-harvest.md) | Source inventory and port map for AgentClinic. |
+| 2026-12-25 | [Superpowers harvest](2026-12-25-superpowers-harvest.md) | Workflow, artifact formats, and skill inventory for Superpowers. |
+| 2026-12-25 | [Pydantic and ACP harvest](2026-12-25-pydantic-acp-harvest.md) | Pydantic AI Harness, Pax, Deep Agents, and ACP SDK inventory. |
+| 2026-12-25 | [Satyrn Evals gap harvest](2026-12-25-satyrn-evals-gap-harvest.md) | Satyrn Evals gaps, issues, and integration worktree state. |

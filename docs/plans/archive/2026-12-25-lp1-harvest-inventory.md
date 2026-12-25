@@ -94,10 +94,11 @@ transcript text.
 - [ ] **Step 3: Write the evidence index page**
 
 Write `docs/research/2026-12-25-ai-dev-workshop-evidence-index.md`. Include the
-source path, size, file count, JSONL totals, the per-directory table, the
-schema summary, the local manifest path and SHA-256, the raw-evidence rule, and
-a short list of large trial families with the measurement named by their
-directory or protocol files. Add a link to the AI Dev Workshop harvest note.
+source path, size, file count, and JSONL totals. Include the per-directory
+table, the schema summary, and the local manifest path and SHA-256. Include the
+raw-evidence rule and a short list of large trial families. Name the
+measurement by the directory or protocol file. Add a link to the AI Dev
+Workshop harvest note.
 
 Add a `Research` section to `nav` in `zensical.toml` with this page.
 
@@ -131,28 +132,28 @@ git commit -m "docs(research): index the AI Dev Workshop evidence"
 
 - [ ] **Step 1: Write the source and permission record**
 
-State the path `../jetbrains/ai-dev-workshop`, the two supported branches, the
-current checkout branch, the absence of a `LICENSE` file, and the permission
-fact from `PATHS.md`: the code is the work of Paul Everitt, and he is with
-JetBrains. State that the raw evidence stays outside Git.
+State the path `../jetbrains/ai-dev-workshop`, the two supported branches, and
+the current checkout branch. State the absence of a `LICENSE` file. State the
+permission fact from `PATHS.md`: the code is the work of Paul Everitt, and he
+is with JetBrains. State that the raw evidence stays outside Git.
 
 - [ ] **Step 2: Record the branch inventory**
 
 Record that both branches have 12 `.ts` extension files. Record the branch
-difference: `dev` holds the Phase 1 to Phase 4 app and root test files,
-`phase-4-run` holds `pi-extension.md`, 17 scripted tests under `tests/pi`,
-`tests/conftest.py`, and 5 Python tests under `tests/`. Record that
-`plan-approval.ts` differs by 2 insertions and 1 deletion between the branches.
-Record the pinned Superpowers package in `.pi/settings.json`:
+difference. `dev` holds the Phase 1 to Phase 4 app and root test files.
+`phase-4-run` holds `pi-extension.md` and 17 scripted tests under `tests/pi`.
+It also holds `tests/conftest.py` and 5 Python tests under `tests/`. Record
+that `plan-approval.ts` differs by 2 insertions and 1 deletion between the
+branches. Record the pinned Superpowers package in `.pi/settings.json`:
 `git:github.com/obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7`.
 
 - [ ] **Step 3: Record the extension inventory and port map**
 
-Make a table with each of the 12 extension files, its line count on
+Make a table with each of the 12 extension files. Give its line count on
 `phase-4-run`, its function in one sentence, and its destination. Use these
-destinations: LP.4 for the extension ports and scripted tests, LP.5 for the
-state-keyed hook and workflow candidates, LP.7 for the Superpowers
-compatibility input, and LP.3 for the fixture and grader reference. Include
+destinations: LP.4 for the extension ports and scripted tests. Use LP.5 for
+the state-keyed hook and workflow candidates. Use LP.7 for the Superpowers
+compatibility input and LP.3 for the fixture and grader reference. Include
 `pi-extension.md`, `.pi/project.json`, `.pi/settings.json`,
 `.pi/skills/fastapi-testing/SKILL.md`, `AGENTS.md`, `specs/`, the Superpowers
 spec and plan files, the app, templates, and tests. Include the evidence
@@ -187,26 +188,27 @@ git commit -m "docs(research): harvest the AI Dev Workshop source"
   `7d4576ec814335d333ce7acd38f1b10caf7726cb`, branch
   `docs/sft-tunes-easy-screen`, with one untracked file
   `learn/code/suites/medium/base/data.db`. Consumes the local snapshot
-  `mellum-source` with 3,956 files, 26,706,089 bytes, and tree SHA-256
+  `mellum-source` with 3,956 files and 26,706,089 bytes. The tree SHA-256 is
   `ea99e258b23d6324d572a740fb36c909504c79ddb75cb829c08c0048271e11ec`
   (excluding runs, caches, and editor directories).
 - Produces: the Mellum Worker source record and its port map.
 
 - [ ] **Step 1: Write the source and license record**
 
-State the path, the commit, the branch, the untracked file, the MIT license
-(Copyright 2026 Paul Everitt), and the snapshot facts. State that the 15 GB
-`runs/` directory stays local. State that the snapshot is a linked worktree at
-detached HEAD `0e4a9b6859cbe447adbca537c5738f24a862d214` and that its core docs
-match the current checkout.
+State the path, the commit, the branch, and the untracked file. State the MIT
+license (Copyright 2026 Paul Everitt) and the snapshot facts. State that the
+15 GB `runs/` directory stays local. State that the snapshot is a linked
+worktree at detached HEAD `0e4a9b6859cbe447adbca537c5738f24a862d214`. State
+that its core docs match the current checkout.
 
 - [ ] **Step 2: Record the inventory**
 
-Record the tracked file counts per top-level area: `evals` 2,750, `runs` 2,245,
-`learn` 608, `docs` 241, `ladder` 224, `tests` 79, `extensions` 35,
-`remedies` 31, `scripts` 27, `skills` 11. Record that the checkout has 6,289
-tracked files. Record 34 TypeScript extension files and the 56 eval directories.
-Name the main documents: `docs/flow-harness.md`, `docs/harness-learnings.md`,
+Record the tracked file counts per top-level area. The counts are `evals`
+2,750, `runs` 2,245, `learn` 608, `docs` 241, and `ladder` 224. The other
+counts are `tests` 79, `extensions` 35, `remedies` 31, `scripts` 27, and
+`skills` 11. Record that the checkout has 6,289 tracked files. Record 34
+TypeScript extension files and the 56 eval directories. Name the main
+documents: `docs/flow-harness.md`, `docs/harness-learnings.md`,
 `docs/recipe.md`, `docs/developing-with-extensions.md`, `docs/sdd.md`,
 `learn/index.md`, `learn/pathologies.md`, `learn/lessons/`,
 `learn/code/flow_run.py`, and `learn/code/suites/`.
@@ -254,15 +256,22 @@ git commit -m "docs(research): harvest the Mellum Worker source"
 
 - [ ] **Step 1: Write the AgentClinic harvest note**
 
-Record the path, commit, license, and the README purpose. Record the inventory:
-`docs/` 6 files, `setups/` 5 setup TOML files plus `engines.toml`, `pi/arms/`
-2 JSON files, `src/agentclinic/` 15 Python modules, `starter/` Phase 1 app,
-`tests/` 3 test files, `.agents/skills/` 3 skills, `results/` 5 setup
-directories, and the local-only `work/` (2.0 GB), `.cache/` (401 MB), and
-`node_modules/` (188 MB). Record the pinned tools from `docs/setup.md` and
-`package.json`: Pi `1.8.0`, llama.cpp b12977 at commit `1579b0254`, PrismML
-`prism-b12335-2a9effa`, and antirez ds4 at `68112aa`. Record that the Superpowers
-pin is read from the arms and `install.py`.
+Record the path, commit, license, and the README purpose. Record the inventory
+with a bullet for each area:
+- `docs/` 6 files.
+- `setups/` 5 setup TOML files plus `engines.toml`.
+- `pi/arms/` 2 JSON files.
+- `src/agentclinic/` 15 Python modules.
+- `starter/` Phase 1 app.
+- `tests/` 3 test files.
+- `.agents/skills/` 3 skills.
+- `results/` 5 setup directories.
+- `work/` 2.0 GB, `.cache/` 401 MB, and `node_modules/` 188 MB, all local.
+
+Record the pinned tools from `docs/setup.md` and `package.json`. The pins are
+Pi `1.8.0` and llama.cpp b12977 at commit `1579b0254`. They also include
+PrismML `prism-b12335-2a9effa` and antirez ds4 at `68112aa`. Record that the
+Superpowers pin is read from the arms and `install.py`.
 
 Write the port map. Map the two arms and model/nonext choice to Satyrn Evals
 #60 and the LP.2 arm work. Map `metrics.py` and the results tables to Satyrn
@@ -284,9 +293,9 @@ executing-plans or subagent-driven-development, review, and
 finishing-a-development-branch. Record the Pi extension and bootstrap behavior
 that `superpowers-unbootstrap.ts` counters.
 
-Write the port map: the workflow and skills to LP.7, the review and branch
-skills to the Localpowers cycle process, the artifact formats to LP.7, the
-bootstrap behavior to LP.4, and the learning material to LP.8.
+Write the port map. Map the workflow and skills to LP.7. Map the review and
+branch skills to the Localpowers cycle process. Map the artifact formats to
+LP.7. Map the bootstrap behavior to LP.4 and the learning material to LP.8.
 
 - [ ] **Step 3: Add both pages to nav and run the site build**
 
@@ -326,28 +335,30 @@ git commit -m "docs(research): harvest AgentClinic and Superpowers"
 - [ ] **Step 1: Write the Pydantic and ACP harvest note**
 
 Record the three paths, commits, versions, and licenses. Record the relevant
-parts of `pydantic_ai_harness`: capabilities, `Coder`, workspaces and
-sandboxes, file and shell tools, repo context, sub-agents, compaction,
-`ClearToolResults`, `ToolOutputLimits`, skills, guardrails, dynamic workflow,
-memory, sessions, and step persistence. Record the Pax parts: the TUI, plugin
+parts of `pydantic_ai_harness`. They include capabilities, `Coder`, workspaces
+and sandboxes, file and shell tools, and repo context. They also include
+sub-agents, compaction, `ClearToolResults`, `ToolOutputLimits`, skills,
+guardrails, dynamic workflow, memory, sessions, and step persistence. Record
+the Pax parts: the TUI, plugin
 system, sessions, `--agent`, sandboxes, code mode, rewind, and fork. Record the
 Deep Agents parts: middleware hooks, processors, toolsets, bundled skills, plan
 mode, subagents, and human-in-the-loop. Record the ACP SDK parts: agent and
 client roles, connection, router, stdio, transports, schema, task, and
 telemetry.
 
-Write the port map to LP.5 for the agent-level candidates in `satyrn-agent#44`,
-to LP.5 and the new Satyrn Evals Pax cycle for Pax, to LP.5 for the Deep Agents
-prior art, and to the new Satyrn Evals Pax cycle and `satyrn-agent#54` for the
-ACP path.
+Write the port map. Map the agent-level candidates in `satyrn-agent#44` to
+LP.5. Map Pax to LP.5 and the new Satyrn Evals Pax cycle. Map the Deep Agents
+prior art to LP.5. Map the ACP path to the new Satyrn Evals Pax cycle and
+`satyrn-agent#54`.
 
 - [ ] **Step 2: Write the Tinypowers ticket harvest note**
 
 Record the issue numbers, titles, states, and URLs. For #41, record the setup
 and the 11 failure patterns with their counts and known fixes in a compact
-table. Record the caveats. For #42, record the 61-run findings table, the two
-observations (facts work and rules of conduct do not, and per-step reliability
-does not multiply), the 11 requirements, and the caveats. For #43, #44, and #45,
+table. Record the caveats. Record the 61-run findings table for #42. Record the
+two observations: facts work and rules of conduct do not, and per-step
+reliability does not multiply. Record the 11 requirements and the caveats. For
+#43, #44, and #45,
 record the opportunity tables, verdicts, first candidates, open questions, and
 what counts against each. Record the #54 five in-process capabilities, the Pax
 risks, the spike list, and the unverified items. Record the #101 contract
@@ -395,20 +406,20 @@ git commit -m "docs(research): harvest Pydantic, ACP, and Tinypowers"
 Record the checkout and worktree commits. Record that `satyrn-evals` and
 `satyrn-agent` are MIT, and that `ds4-py` has no license file in the local
 checkout. Record the issue states and note that #68 is an open pull request.
-Record what the integration worktree adds: model profiles, ordered prompt
-sequences, three AgentClinic workshop cases, imported AgentClinic medium and
-hard suites, the Satyrn Agent spike, the trace metric events, seeded agent
-environment, Darwin shell grants, and Darwin cleanup. Record that the branches
-are local only.
+Record what the integration worktree adds. It adds model profiles, ordered
+prompt sequences, and three AgentClinic workshop cases. It also adds the
+imported AgentClinic medium and hard suites and the Satyrn Agent spike. The
+rest are the trace metric events, the seeded agent environment, Darwin shell
+grants, and Darwin cleanup. Record that the branches are local only.
 
 - [ ] **Step 2: Write the gap and port map table**
 
-Make one table with each gap, the issue or pull request, its state, its
-requirement in one sentence, and the Localpowers cycle. Include the new cycles
-from `ROADMAP.md`: Pax agent support, the arm matrix and decision report, step
-success and replay, and the evidence index and retention policy. Record the
-issues that the integration branch partially covers and name the commit or
-issue.
+Make one table with each gap and its issue or pull request. Give the state,
+the requirement in one sentence, and the Localpowers cycle. Include the new
+cycles from `ROADMAP.md`: Pax agent support, and the arm matrix and decision
+report. Add step success and replay, and the evidence index and retention
+policy. Record the issues that the integration branch partially covers and
+name the commit or issue.
 
 - [ ] **Step 3: Add the page to nav and run the site build**
 
@@ -449,9 +460,10 @@ Write `docs/research/2026-12-25-harvest-inventory.md`. Include:
 - the raw-evidence summary and the statement that no raw evidence is in Git.
 - the summary port map from source groups to LP.2 to LP.8 and the Satyrn Evals
   gaps.
-- the open questions for LP.2 and LP.3: the larger phase run from #45, the model
-  difference, the AI Dev Workshop license and permission state, the missing
-  Localpowers GitHub remote, and the source names that need a port decision.
+- the open questions for LP.2 and LP.3. The questions cover the larger phase
+  run from #45 and the model difference. They cover the AI Dev Workshop license
+  and permission state. They also cover the missing Localpowers GitHub remote
+  and the source names that need a port decision.
 
 - [ ] **Step 2: Update the glossary**
 
@@ -481,7 +493,7 @@ git commit -m "docs(research): add the harvest inventory and port map"
 
 ---
 
-### Task 8: Check links, archive the plan, and review
+### Task 8: Link check, plan archive, and review
 
 **Files:**
 - Modify: `docs/research/*` and other records for review findings.
@@ -494,7 +506,7 @@ git commit -m "docs(research): add the harvest inventory and port map"
 - Produces: the final link and gate evidence, the closed plan with a Result
   section, and the review record.
 
-- [ ] **Step 1: Check every local Markdown link and anchor**
+- [ ] **Step 1: Make sure that every local Markdown link and anchor resolves**
 
 Run a one-off Python script over all Markdown files in the repository. Resolve
 each relative file link and each local heading anchor. Ignore HTTP links, code
@@ -503,10 +515,10 @@ Expected: `OK: all local Markdown links and anchors resolve`.
 
 - [ ] **Step 2: Set the plan result and archive it**
 
-Add a `## Result` section to the plan with the files created, the direct checks
-used, and the evidence that the Testing Value Gate allowed no new test. Set
-`- Status: closed`. Move the plan to `docs/plans/archive/`. Update the `Plans`
-nav entry.
+Add a `## Result` section to the plan. Give the files created and the direct
+checks used. Give the evidence that the Testing Value Gate allowed no new test.
+Set `- Status: closed`. Move the plan to `docs/plans/archive/`. Update the
+`Plans` nav entry.
 
 - [ ] **Step 3: Run the final verification**
 
@@ -518,7 +530,7 @@ Expected: all hooks pass.
 - [ ] **Step 4: Perform the self-review**
 
 Read the reviewer guidance in the Superpowers `requesting-code-review` skill.
-Review the branch as a separate pass. Check the Review Focus items and the
+Review the branch as a separate pass. Examine the Review Focus items and the
 tasks. Fix Critical and Important findings and run the checks again. Record the
 result in the SDD ledger. State in the final reply that no subagent tool was
 available, so the review is a self-review.
@@ -566,12 +578,15 @@ Testing Value Gate: The cycle adds static records only. The gate permits
 direct verification for documentation text. No new automated test was added.
 
 Review: The session had no subagent tool. The author performed a self-review
-against the Review Focus list. The review found no Critical finding. It
-corrected these Important findings before commit: the `ds4-py` license note
-now names the two test fixture license files, the AI Dev Workshop test count
-is correct, the Mellum port map adds `docs/sdd.md` and the root notes, the
-AgentClinic port map adds `bench/`, the evidence index names Satyrn Evals #61
-for a selected sanitized sample, and long sentences are split for the
-documentation language. The checks ran again after the fixes. The
-implementation plan is closed. The local cycle change awaits the human
-integration decision.
+against the Review Focus list. The review found no Critical finding. The
+review corrected these Important findings before commit:
+
+- The `ds4-py` license note now names the two test fixture license files.
+- The AI Dev Workshop test count is correct.
+- The Mellum port map adds `docs/sdd.md` and the root notes.
+- The AgentClinic port map adds `bench/`.
+- The evidence index names Satyrn Evals #61 for a selected sanitized sample.
+- The language pass splits long sentences.
+
+The checks ran again after the fixes. The implementation plan is closed. The
+local cycle change awaits the human integration decision.

@@ -34,7 +34,7 @@ secret gist. Do not copy them.
 | Pattern | Count or measure | Known fix or state |
 | --- | --- | --- |
 | 1. Retrying a refused action in a loop | 2 of 16 runs looped. One hit the 20-minute limit after 45 refusals. A grader guard refused 12 edits in one run. | Refusal text that names the stage, plus `terminate: true` on the blocked call after a plan save. No loops in the 18 runs after. |
-| 2. Compaction overhead | Compaction took 24% of run time in one 16-run trial: 40 compactions, median 49 s each. | `keepRecentTokens` 8000. A 6-against-6 trial cut median execution from 580 s to 229 s (p about 0.04) and compactions from 15 to 6, with failures 1 against 1. |
+| 2. Compaction overhead | Compaction took 24% of run time in one 16-run trial: 40 compactions, median 49 s each. | `keepRecentTokens` 8000. A 6-against-6 trial cut median execution from 580 s to 229 s (p about 0.04). It also cut compactions from 15 to 6, with failures 1 against 1. |
 | 3. Tool calls lost between the model and LM Studio | 5 of 348 outputs had broken delimiters. 10 of 291 tool-call bodies had invalid JSON, and 4 broke at the `name` key. 46 empty replies across the 108 sessions. | A person sends `Continue.`. The fault appears at 1% to 61% context fill. |
 | 4. Starting a live server | 7 of 17 saved plans named a server start or bare Python. 3 led to starts. 50 start attempts across the sources. | A `tool_call` guard blocked every recorded attempt, and a plan rewrite removed server steps. |
 | 5. Changing the grader | 2 of 8 runs in one arm edited the acceptance tests until they passed. | Refuse and roll back grader edits, compare the grader hash before finish, and rewrite plan steps that name the grader. |
@@ -190,12 +190,12 @@ Limits for each item:
 - Item 6: These tests examine the loop, not the model. They stayed green while
   live runs found new failures.
 
-What counts against the layer: syntax-anchored edits failing as often as text
-edits on the same tasks, or narrow toolsets causing more dead ends than the
+What counts against the layer: syntax-anchored edits can fail as often as text
+edits on the same tasks. Narrow toolsets can cause more dead ends than the
 misbehavior they prevent.
 
 What the workflow level needs from this: steps with declared tools, a typed
-result, a restore point, and edit tools that report their changes as data.
+result, and a restore point. The edit tools must report their changes as data.
 
 ## Issue #45: workflow-level opportunities
 
@@ -244,9 +244,9 @@ Limits and details for each item:
   that case.
 - Item 4: The repair ratchet keeps a change only if more tests pass and none
   that passed now fail. Each attempt starts clean with the failing output as
-  its input. The ladder is: retry the implementation, regenerate the test if
-  the same test fails the same way across implementations, split the task, and
-  stop with a named outcome. Every rung has a budget. The ratchet is only as
+  its input. The ladder is: retry the implementation, or regenerate the test if
+  the same test fails the same way across implementations. Then split the task,
+  or stop with a named outcome. Every rung has a budget. The ratchet is only as
   good as its oracle. A loop that trusts a bad test can discard good code. The
   "same failure across implementations" rung is a heuristic.
 - Item 5: Acceptance tests as the human gate replace reading every plan. The
@@ -262,9 +262,9 @@ ladder length needs per-step success rates. A repair attempt can start clean
 or carry what was tried.
 
 What counts against this layer: a fixed workflow does no better than the
-prose-steered runs, where 18 of 20 pass every check and the median is 339 s.
-The ratchet can also discard correct work more often than it recovers failed
-work.
+prose-steered runs. Those runs have 18 of 20 pass every check and a median of
+339 s. The ratchet can also discard correct work more often than it recovers
+failed work.
 
 ## Issue #54: Pax spike
 

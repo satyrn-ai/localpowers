@@ -14,9 +14,9 @@ Commit: `ac5de471d7eb90f331572e8f17586be4efc83f96` on branch `main`.
 License: MIT License, Copyright (c) 2026 Paul Everitt.
 
 The repository runs a shootout. It gives the same AgentClinic Phase 2 task to
-Pi with local models. It pins the starter app, the Pi version and settings, the
-Superpowers commit, the server binaries and arguments, the model files and
-revisions, and the prompts. It turns each result into a table.
+Pi with local models. It pins the starter app and the Pi version and settings.
+It also pins the Superpowers commit, the server binaries and arguments, the
+model files and revisions, and the prompts. It turns each result into a table.
 
 ## Inventory
 

@@ -34,6 +34,8 @@ nav = [
     "research/2026-12-25-mellum-worker-harvest.md",
     "research/2026-12-25-agentclinic-harvest.md",
     "research/2026-12-25-superpowers-harvest.md",
+    "research/2026-12-25-pydantic-acp-harvest.md",
+    "research/2026-12-25-tinypowers-harvest.md",
   ] },
 ]
 

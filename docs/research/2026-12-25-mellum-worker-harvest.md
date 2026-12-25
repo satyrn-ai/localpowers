@@ -23,9 +23,11 @@ local. The `evals/` directory is 13 MB and holds 55 trial directories. Raw
 transcripts, full prompts, and large trial output stay out of Git. See
 [research and eval evidence rules](../sdd.md#research-and-eval-evidence).
 
-The local snapshot `mellum-source` has no Git metadata. It has 3,956 files and
-26,706,089 bytes outside `runs/`, caches, and editor directories. Its tree
-SHA-256 is
+The local snapshot `mellum-source` is a linked worktree of
+`../pauleveritt/mellum-worker` at detached HEAD
+`0e4a9b6859cbe447adbca537c5738f24a862d214`. That commit is 13 commits behind
+the recorded checkout revision. It has 3,956 files and 26,706,089 bytes outside
+`runs/`, caches, and editor directories. Its tree SHA-256 is
 `ea99e258b23d6324d572a740fb36c909504c79ddb75cb829c08c0048271e11ec`.
 The README, license, and main docs match the current checkout. Its `runs/`
 directory is 41 MB and holds 2,242 files.

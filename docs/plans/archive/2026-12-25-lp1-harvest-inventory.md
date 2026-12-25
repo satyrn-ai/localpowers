@@ -196,8 +196,9 @@ git commit -m "docs(research): harvest the AI Dev Workshop source"
 
 State the path, the commit, the branch, the untracked file, the MIT license
 (Copyright 2026 Paul Everitt), and the snapshot facts. State that the 15 GB
-`runs/` directory stays local. State that the snapshot has no Git metadata and
-that its core docs match the current checkout.
+`runs/` directory stays local. State that the snapshot is a linked worktree at
+detached HEAD `0e4a9b6859cbe447adbca537c5738f24a862d214` and that its core docs
+match the current checkout.
 
 - [ ] **Step 2: Record the inventory**
 

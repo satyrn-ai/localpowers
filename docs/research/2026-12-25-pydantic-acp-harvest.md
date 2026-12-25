@@ -79,4 +79,5 @@ integration worktree.
   makes extra model calls by default.
 
 Related records: [Tinypowers harvest](2026-12-25-tinypowers-harvest.md),
+[Satyrn Evals gap harvest](2026-12-25-satyrn-evals-gap-harvest.md),
 `PATHS.md`, [development process](../sdd.md).

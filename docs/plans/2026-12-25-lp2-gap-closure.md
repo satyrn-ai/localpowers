@@ -54,25 +54,25 @@ requires.
 `fix/verifier-isolation`, plus the Satyrn Evals spec, plan, source, tests, and
 docs.
 
-- [ ] Step 1: Write the Satyrn Evals spec for `#29`.
-- [ ] Step 2: Write the Satyrn Evals plan for `#29`.
-- [ ] Step 3: Implement the separate application sandbox and the HTTP test
+- [x] Step 1: Write the Satyrn Evals spec for `#29`.
+- [x] Step 2: Write the Satyrn Evals plan for `#29`.
+- [x] Step 3: Implement the separate application sandbox and the HTTP test
   interface.
-- [ ] Step 4: Add the hostile application regressions and migrate the current
+- [x] Step 4: Add the hostile application regressions and migrate the current
   case grader.
-- [ ] Step 5: Run the Satyrn Evals tests and quality gate.
-- [ ] Step 6: Update the Satyrn Evals operator guide after implementation.
+- [x] Step 5: Run the Satyrn Evals tests and quality gate.
+- [x] Step 6: Update the Satyrn Evals operator guide after implementation.
 
 ### Task 2: Start the same-UID `/proc` cycle in Satyrn Evals
 
 **Files:** A new Satyrn Evals worktree from `origin/main`, plus the Satyrn Evals
 spec, plan, source, tests, and docs.
 
-- [ ] Step 1: Write the Satyrn Evals spec for `#33`.
-- [ ] Step 2: Write the Satyrn Evals plan for `#33`.
-- [ ] Step 3: Narrow the `/proc` grants and add the real Nono behavior row.
-- [ ] Step 4: Run the Satyrn Evals tests and quality gate.
-- [ ] Step 5: Update the Satyrn Evals operator guide after implementation.
+- [x] Step 1: Write the Satyrn Evals spec for `#33`.
+- [x] Step 2: Write the Satyrn Evals plan for `#33`.
+- [x] Step 3: Narrow the `/proc` grants and add the real Nono behavior row.
+- [x] Step 4: Run the Satyrn Evals tests and quality gate.
+- [x] Step 5: Update the Satyrn Evals operator guide after implementation.
 
 ### Task 3: Record the Localpowers closure evidence
 
@@ -80,7 +80,8 @@ spec, plan, source, tests, and docs.
 and the Localpowers roadmap.
 
 - [ ] Step 1: Record the Satyrn Evals cycle links when a Localpowers GitHub
-  remote exists.
-- [ ] Step 2: Record the reviewed pull request for the first gap cycle.
+  remote exists. No remote exists yet.
+- [x] Step 2: Record the reviewed local integration branch for the first
+  gap cycle. No pull request exists because the project is not pushed.
 - [ ] Step 3: Update this plan `## Result` and move it to
   `docs/plans/archive/` when LP.2 closes.

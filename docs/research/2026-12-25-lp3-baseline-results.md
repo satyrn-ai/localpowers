@@ -60,3 +60,15 @@ This attempt does not qualify as the baseline comparison point. A new
 preregistration may select the PrismML llama.cpp server that loads PQ2_0
 weights. The failed attempt and its raw evidence stay retained. Do not delete
 them under the raw evidence policy until this result record is superseded.
+
+## Harness follow-up
+
+This attempt also exposed two harness gaps. `qualify` does not load model
+weights, so it could not catch the unsupported Bonsai format. The readiness
+loop also waited about 300 seconds after the server process had exited.
+
+Satyrn Evals issue [#77](https://github.com/satyrn-ai/satyrn-evals/issues/77)
+adds `check-inference` and immediate early-exit detection. The fix is on the
+Satyrn Evals local integration branch at `7141bb5`. It is recorded in
+[the local integration fixes record](2026-12-26-satyrn-local-integration-fixes.md).
+The preregistered result above does not change.

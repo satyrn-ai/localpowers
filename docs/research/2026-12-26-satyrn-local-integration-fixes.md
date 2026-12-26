@@ -11,7 +11,7 @@ local. No branch or pull request was pushed.
 
 | Repository | Worktree | Branch and commit | Local state |
 | --- | --- | --- | --- |
-| Satyrn Evals | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `54f5476` | Clean. Ahead of `origin/main` by the local fixes below. |
+| Satyrn Evals | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `7141bb5` | Clean. Ahead of `origin/main` by the local fixes below. |
 | Satyrn Agent | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `def6d35` | Clean. Ahead of `origin/main` by the Bonsai stack and local integration fixes. |
 | ds4-py | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `fb813a8` | Clean. Matches the pinned commit used by Satyrn Agent. |
 
@@ -63,12 +63,13 @@ adapted into the integration branch.
 | Pax agent selection (#75) | The harness had no Pax selection path. | Add `run --agent pax` through the headless Satyrn Agent frontend, with shared sandbox, version, and trace handling. Prompt sequences stay unsupported with a clear error. | `85a146e` |
 | Satyrn Agent telemetry (#101) | The harness needed `model_usage` and `offload_state` evidence. | Map `model_usage` to message usage, support `offload_state`, and update the trace contract and guide. | `ee9d896`, `0a18e00`, `527f313` |
 | PrismML inference (#76) | Upstream llama.cpp `b9190` cannot load `Ternary-Bonsai-2-9B-PQ2_0.gguf`. | Add the `prism_llama_cpp` pin, accept either pinned inference revision, add `host-profile --inference-executable`, and document PrismML. Add ADR 0009. | `54f5476` |
+| Inference preflight (#77) | `qualify` does not load weights. Readiness waited about 300 seconds after the server had exited at model load. | Add `check-inference` to start the selected server and model in the inference sandbox, wait for health and offload evidence, then stop them. Detect an early server exit in the readiness loop and report the runtime diagnostic at once. Keep `qualify` model-free. Add the spec, plan, tests, glossary term, and operator guide. | `7141bb5` |
 
 ### Satyrn Evals verification
 
-On the integration branch at `54f5476`:
+On the integration branch at `7141bb5`:
 
-- `pytest -q`: 651 passed, 21 skipped, 34 subtests passed.
+- `pytest -q`: 655 passed, 21 skipped, 34 subtests passed.
 - `prek run --all-files --show-diff-on-failure`: passed.
 - `ty check --python-platform linux`: passed.
 - `zensical build --strict --clean`: passed.
@@ -108,9 +109,10 @@ art and do not redistribute it without a recorded decision.
 ## Open items and limits
 
 - Upstream llama.cpp `b9190` does not load the Bonsai PQ2_0 checkpoint. The
-  PrismML pin and host-profile override work around this. Qualification does
-  not yet load the model far enough to catch an unsupported format before a
-  long trial. That preflight check is not implemented.
+  PrismML pin and host-profile override work around this. An unsupported model
+  format is now caught by `check-inference`, and an early server exit fails
+  fast with the runtime diagnostic. An upstream llama.cpp patch remains
+  external work.
 - One PrismML baseline trial ended `invalid` with `agent_exit_code: 125` and
   no error block. The trial is retained in the LP.3 result. The cause is not
   yet diagnosed.
@@ -130,7 +132,7 @@ From the integration worktrees:
 git log --oneline --reverse origin/main..HEAD
 ```
 
-The range contains 80 non-merge commits in Satyrn Evals and 172 non-merge
+The range contains 81 non-merge commits in Satyrn Evals and 172 non-merge
 commits in Satyrn Agent. The Satyrn Agent range includes the Bonsai stack and
 the local integration work.
 

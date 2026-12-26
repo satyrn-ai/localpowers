@@ -58,6 +58,7 @@ in its own Satyrn Evals issue and review cycle.
 | Arm matrix, repeat comparison, and decision report | New Satyrn Evals cycle |
 | Step success, scripted-model workflow test, and snapshot replay | New Satyrn Evals cycle |
 | Raw evidence index and retention policy | New Localpowers and Satyrn Evals cycles |
+| Inference model-load qualification and early server exit | [satyrn-evals#77](https://github.com/satyrn-ai/satyrn-evals/issues/77) |
 
 ## Cycle rules
 

@@ -165,7 +165,7 @@ later when the user asks.
   yet diagnosed.
 - The Linux-only Nono verification rows and the live Linux CUDA Satyrn Agent
   trial were skipped. Docker is not part of the workflow.
-- The three workshop cases are `local-only` with `permission-pending` state.
+- The three workshop cases are `local-only` in the manifest with `permission-granted` state. `PATHS.md` (commit `39baecf`) records the permission, and the Satyrn Evals record is `docs/research/2026-12-26-ai-dev-workshop-permission.md` on the integration branch (commit `84f862e`); publication is a later decision.
   The medium and hard suites record MIT provenance.
 - The Satyrn Evals files `integration/agentclinic-bonsai9b.md` and
   `integration/agentclinic-bonsai9b.lock.json` still show older commits and

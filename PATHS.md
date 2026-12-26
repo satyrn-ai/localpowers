@@ -14,8 +14,8 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `67c9442` |
-| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `c24c392` |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `54f5476` |
+| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `def6d35` |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `fb813a8` |
 | AgentClinic workshop prototype | `satyrn-evals/.worktrees/agentclinic-workshop-case` | `prototype/agentclinic-workshop-case` at `30d7436` |
 | Satyrn Agent harness spike | `satyrn-evals/.worktrees/agentclinic-satyrn-agent` | `experiment/agentclinic-satyrn-agent` at `fc89980` |
@@ -45,9 +45,10 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `67c9442`. This worktree combines
-the macOS harness fixes, prompt sequences, workshop cases, and imported
-AgentClinic suites:
+Branch `integration/agentclinic-bonsai9b` at `54f5476`. This worktree combines
+the macOS harness fixes, prompt sequences, workshop cases, imported
+AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
+[the local integration fixes record](docs/research/2026-12-26-satyrn-local-integration-fixes.md).
 
 - Merged PR #57 multi-model runs, PR #66 Darwin shell grants, PR #67 seeded agent
   environment, and PR #68 trace throughput and budget events.
@@ -73,10 +74,15 @@ AgentClinic suites:
 - Adapted the Satyrn Agent harness spike to the model profile design.
 - Recorded the initial Bonsai workshop trial, the second trial, and the Phase 2
   and Phase 3 trial results. All branches and commits remain local.
+- Added verifier isolation, `/proc` narrowing, the Darwin type gate, the Pi
+  session converter, lazy-import and license rules, suite metadata, prompt
+  sequence policy, cleanup fixes, the Satyrn Agent contract, arm reporting,
+  evidence indexing, step replay, Pax selection, trace updates, and the
+  PrismML inference pin. The final branch has no unpushed review findings.
 
 ### Satyrn Agent integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `c24c392`. This worktree holds
+Branch `integration/agentclinic-bonsai9b` at `def6d35`. This worktree holds
 the current Satyrn Agent stack for the integration:
 
 - Latest main merged with Bonsai 2.5 Metal stack PRs #51, #52, and #90.
@@ -92,6 +98,8 @@ the current Satyrn Agent stack for the integration:
   through `ds4py.noninteractive.run_noninteractive`, and stops on the first
   non-zero result. It rejects incompatible `--ui pax` and prompt options and
   needs `--non-interactive`. Tests cover the prompt file and banner behavior.
+- Added the eval telemetry contract: `--version`, `model_usage` events, and
+  `offload_evidence` events for Metal and CUDA.
 - Local worktree setup note: the repository root `.git/config` had `bare = true`.
   It was corrected to `false` so the worktree status worked. The worktree has a
   local `.venv` built offline.
@@ -182,7 +190,10 @@ data.
   theme.
 - The pinned Pi version is `1.10.0`.
 - The pinned llama.cpp source is `b9190` at commit
-  `b64739ea393b3c9d07cc9907e0a611f707838051`.
+  `b64739ea393b3c9d07cc9907e0a611f707838051`. That build cannot load the
+  Bonsai PQ2_0 checkpoint. The integration also accepts the pinned PrismML
+  server `prism-b12335-2a9effa` at commit `2a9effa08`, selected with
+  `host-profile --inference-executable`.
 - Nono is pinned at `0.16.0`.
 - Do not install a second Python environment or a second hook runner.
 - Enter `devenv shell` before project commands. Use `uv sync --frozen` and
@@ -208,6 +219,8 @@ data.
   `--minimal` flag removed.
 - Localpowers uses Pax as its development agent. DeepSeek Flash
   (`deepseek:deepseek-flash`) is the implementer. Kimi K3.1 is the reviewer.
+  The local review rounds used DeepSeek V4 Pro because the Kimi K3.1 quota
+  failed.
 - The Satyrn Evals integration branch adds prompt sequences, model profiles,
   seeded agent environments, Darwin shell grants, and trace throughput and
   budget metrics. Read that branch before you start a new evaluation cycle.

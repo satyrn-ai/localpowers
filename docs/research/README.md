@@ -15,3 +15,5 @@ uses the date and topic name in its file name.
 | 2026-12-25 | [Pydantic and ACP harvest](2026-12-25-pydantic-acp-harvest.md) | Pydantic AI Harness, Pax, Deep Agents, and ACP SDK inventory. |
 | 2026-12-25 | [Satyrn Evals gap harvest](2026-12-25-satyrn-evals-gap-harvest.md) | Satyrn Evals gaps, issues, and integration worktree state. |
 | 2026-12-25 | [LP.3 baseline preregistration](2026-12-25-lp3-baseline-preregistration.md) | Arms, run count, metrics, and decision rule for the trusted baseline. |
+| 2026-12-25 | [LP.3 baseline attempt 1 result](2026-12-25-lp3-baseline-results.md) | All six trials failed at model load with the pinned upstream server. |
+| 2026-12-25 | [LP.3 baseline PrismML preregistration](2026-12-25-lp3-baseline-prism-preregistration.md) | Same baseline with the pinned PrismML server for PQ2_0 weights. |

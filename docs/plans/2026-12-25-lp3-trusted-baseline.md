@@ -62,15 +62,15 @@ their indexes.
 **Files:** Local host and model profile files outside Git, and the Satyrn Evals
 integration worktree.
 
-- [ ] Step 1: Enter `devenv shell` from the Satyrn Evals integration worktree
+- [x] Step 1: Enter `devenv shell` from the Satyrn Evals integration worktree
   and confirm the pinned Pi and llama.cpp versions.
-- [ ] Step 2: Confirm the model weights digest is
+- [x] Step 2: Confirm the model weights digest is
   `7a89ab48f5038c704480f60781f9b8d4035351f5f6beb7d11fad80001fde23f9`.
-- [ ] Step 3: Generate the model profile with `satyrn-evals model-profile`
+- [x] Step 3: Generate the model profile with `satyrn-evals model-profile`
   using the preregistered settings.
-- [ ] Step 4: Generate the host profile with `satyrn-evals host-profile` into
+- [x] Step 4: Generate the host profile with `satyrn-evals host-profile` into
   the local evidence location and record its SHA-256.
-- [ ] Step 5: Run `satyrn-evals qualify` for both selected cases with that host
+- [x] Step 5: Run `satyrn-evals qualify` for both selected cases with that host
   profile. If a case fails qualification, record the fault and stop before the
   baseline run.
 
@@ -80,25 +80,37 @@ integration worktree.
 `../localpowers-evidence/lp3-baseline-2026-12-25` from the Localpowers checkout,
 and the public records produced by Satyrn Evals.
 
-- [ ] Step 1: Create the local evidence root and run three trials of
+- [x] Step 1: Create the local evidence root and run three trials of
   `agentclinic-01-home-page` with `--agent pi --provider nono --runs 3`.
-- [ ] Step 2: Run three trials of `agentclinic-medium` with the same host,
+- [x] Step 2: Run three trials of `agentclinic-medium` with the same host,
   model profile, agent, and run root.
-- [ ] Step 3: Run `satyrn-evals report --run-root <raw-root>` and keep the
+- [x] Step 3: Run `satyrn-evals report --run-root <raw-root>` and keep the
   report output in the local evidence root.
-- [ ] Step 4: Run `satyrn-evals evidence-index --root <raw-root> --output
+- [x] Step 4: Run `satyrn-evals evidence-index --root <raw-root> --output
   <raw-root>/manifest.jsonl` and record the manifest SHA-256.
-- [ ] Step 5: Keep all raw records and artifacts in the local evidence root.
+- [x] Step 5: Keep all raw records and artifacts in the local evidence root.
   Do not copy them into Git.
+
+### Task 5: Retry the baseline with the PrismML server
+
+- [ ] Step 1: Generate the PrismML host profile with `host-profile
+  --inference-executable`.
+- [ ] Step 2: Run `qualify` for both cases with the PrismML host profile.
+- [ ] Step 3: Run three trials of each case into
+  `../localpowers-evidence/lp3-baseline-2026-12-25-prism` from the Localpowers
+  checkout.
+- [ ] Step 4: Write the PrismML result, report, and manifest.
+- [ ] Step 5: Close the cycle only after the result record and site checks
+  pass.
 
 ### Task 4: Record results and close the cycle
 
 **Files:** `docs/research/2026-12-25-lp3-baseline-results.md`, this plan,
 `ROADMAP.md`, `docs/plans/README.md`, and `docs/research/README.md`.
 
-- [ ] Step 1: Write the result record with case pass counts, per-check rates,
+- [x] Step 1: Write the result record with case pass counts, per-check rates,
   mechanical validity, metrics, faults, run duration, and local cost.
-- [ ] Step 2: Link the raw evidence root, public record paths, and manifest
+- [x] Step 2: Link the raw evidence root, public record paths, and manifest
   SHA-256 without committing raw evidence.
 - [ ] Step 3: Update this plan `## Result`, change its status to `closed`, and
   move it to `docs/plans/archive/`.

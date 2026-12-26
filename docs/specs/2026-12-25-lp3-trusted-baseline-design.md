@@ -1,6 +1,6 @@
 # LP.3 trusted baseline design
 
-- Status: proposed design
+- Status: approved design
 - Date: 2026-12-25
 - Cycle: LP.3 Trusted baseline
 - Related: `ROADMAP.md`, `PATHS.md`,

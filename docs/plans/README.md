@@ -8,10 +8,10 @@ plans live in `docs/plans/`. Completed plans move to `docs/plans/archive/`.
 | Date | Plan | Status |
 | --- | --- | --- |
 | 2026-12-25 | [LP.2 Satyrn Evals gap closure](2026-12-25-lp2-gap-closure.md) | Active |
-| 2026-12-25 | [LP.3 trusted baseline](2026-12-25-lp3-trusted-baseline.md) | Active |
 
 ## Archived plans
 
 | Date | Plan | Status |
 | --- | --- | --- |
 | 2026-12-25 | [LP.1 harvest inventory](archive/2026-12-25-lp1-harvest-inventory.md) | Closed |
+| 2026-12-25 | [LP.3 trusted baseline](archive/2026-12-25-lp3-trusted-baseline.md) | Closed |

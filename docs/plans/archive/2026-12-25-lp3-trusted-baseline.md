@@ -17,7 +17,7 @@ evidence store.
 
 **Design:** `docs/specs/2026-12-25-lp3-trusted-baseline-design.md`
 
-- Status: active
+- Status: closed
 - Date: 2026-12-25
 - Cycle: LP.3 Trusted baseline
 - Approval: The user approved starting the LP.3 preregistration on 2026-12-25.
@@ -93,14 +93,14 @@ and the public records produced by Satyrn Evals.
 
 ### Task 5: Retry the baseline with the PrismML server
 
-- [ ] Step 1: Generate the PrismML host profile with `host-profile
+- [x] Step 1: Generate the PrismML host profile with `host-profile
   --inference-executable`.
-- [ ] Step 2: Run `qualify` for both cases with the PrismML host profile.
-- [ ] Step 3: Run three trials of each case into
+- [x] Step 2: Run `qualify` for both cases with the PrismML host profile.
+- [x] Step 3: Run three trials of each case into
   `../localpowers-evidence/lp3-baseline-2026-12-25-prism` from the Localpowers
   checkout.
-- [ ] Step 4: Write the PrismML result, report, and manifest.
-- [ ] Step 5: Close the cycle only after the result record and site checks
+- [x] Step 4: Write the PrismML result, report, and manifest.
+- [x] Step 5: Close the cycle only after the result record and site checks
   pass.
 
 ### Task 4: Record results and close the cycle
@@ -112,7 +112,23 @@ and the public records produced by Satyrn Evals.
   mechanical validity, metrics, faults, run duration, and local cost.
 - [x] Step 2: Link the raw evidence root, public record paths, and manifest
   SHA-256 without committing raw evidence.
-- [ ] Step 3: Update this plan `## Result`, change its status to `closed`, and
+- [x] Step 3: Update this plan `## Result`, change its status to `closed`, and
   move it to `docs/plans/archive/`.
-- [ ] Step 4: Update the roadmap status for LP.3 and the relevant index links.
-- [ ] Step 5: Run the Localpowers quality gate and strict site build.
+- [x] Step 4: Update the roadmap status for LP.3 and the relevant index links.
+- [x] Step 5: Run the Localpowers quality gate and strict site build.
+
+
+## Result
+
+The first baseline attempt with the upstream llama.cpp `b9190` server failed in
+all six trials at model load. The PrismML llama.cpp rerun completed five valid
+trials and one invalid trial. No trial passed every expected check. The
+`agentclinic-01-home-page` valid trials passed 2 of 14 checks each, and the
+`agentclinic-medium` valid trials passed 1 of 18 checks each.
+
+The failed attempt and the PrismML baseline result are recorded in
+[attempt 1](../../research/2026-12-25-lp3-baseline-results.md) and
+[PrismML result](../../research/2026-12-25-lp3-baseline-prism-results.md). The raw
+evidence stays in `localpowers-evidence` outside Git. The PrismML baseline
+manifest SHA-256 is `679b15ea4189dcb28aab68c1cfb61d45b882abc3476f1e93303fa6ccf9eea71a`.
+No comparative claim follows from this descriptive baseline.

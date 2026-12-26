@@ -164,7 +164,26 @@ later when the user asks.
   filing until the user asks. Satyrn Evals ADR 0010 requires user
   documentation between the spec and the plan.
 
+### Give each verifier check a fresh application filesystem
+
+- Repository: `satyrn-ai/satyrn-evals`
+- Proposed title: `fix(verifier): give each check a fresh application filesystem`
+- Raised by review round 2 on PR #85 (verifier isolation, #29) and declined
+  for that PR.
+- Problem: the application workspace copy and the application temporary
+  directory are made once per proof or trial and reused by every check, so one
+  check can change the state a later check sees and the outcomes can depend on
+  order. The per-check restart removes process memory only.
+- Required result: copy the pristine application workspace again, and empty the
+  application temporary directory, before each application start, in the proof
+  and in the trial. Change `verifier_paths()` and both lifecycles, and add a
+  two-check regression that fails when state leaks between checks.
+- Evidence: PR #85 review round 2, item R2-2, ruled decline-for-this-PR because
+  PR #85 does not make the sharing worse and the spec does not ask for a fresh
+  copy; the rule keeps a pre-existing problem out of the fix step.
+
 ## Open items and limits
+
 
 - Upstream llama.cpp `b9190` does not load the Bonsai PQ2_0 checkpoint. The
   PrismML pin and host-profile override work around this. An unsupported model

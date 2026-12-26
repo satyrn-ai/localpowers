@@ -179,9 +179,14 @@ and trial output. Keep this raw evidence outside Git. Use a manifest and
 small selected samples in the repository.
 
 The AI Dev Workshop code is the work of Paul Everitt, and he is with JetBrains.
-Record that permission in the harvest record. The raw telemetry still stays
-outside Git because of its size and because transcripts can contain private
-data.
+On 2026-12-25, Paul stated in the Localpowers kickoff conversation that the AI
+Dev Workshop code is his work and that he is with JetBrains. The permission
+state is `permission-granted` for the Localpowers harvest and the Satyrn Evals
+AgentClinic workshop cases, including their derived workspace, prompts, and
+graders. The Satyrn Evals permission record is
+`satyrn-evals/.worktrees/integration-agentclinic/docs/research/2026-12-26-ai-dev-workshop-permission.md`
+from the `~/projects/satyrn` root. The raw telemetry still stays outside Git
+because of its size and because transcripts can contain private data.
 
 ## Development environment assumptions
 

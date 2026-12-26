@@ -218,3 +218,10 @@ The raw evidence directory stays local. Do not copy raw transcripts, full
 prompts, or large trial output into Git. Track each selected piece with a hash
 and a source note. Remove home paths, email addresses, credentials, and other
 private data from any committed excerpt.
+
+Use a JSON Lines manifest with `path`, `size`, and `sha256` for each regular
+file below a raw evidence root. Keep the raw root while its research record is
+open. When the record is published or superseded, keep the record and selected
+sanitized hashed excerpts, and remove a raw root that no record names. The
+full rule is in [ADR 0003](docs/adr/0003-raw-evidence-outside-git.md) and
+[the evidence page](docs/evidence.md).

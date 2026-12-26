@@ -12,7 +12,7 @@ local. No branch or pull request was pushed.
 | Repository | Worktree | Branch and commit | Local state |
 | --- | --- | --- | --- |
 | Satyrn Evals | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `7b8c13d` | Clean. Ahead of `origin/main` by the local fixes below. |
-| Satyrn Agent | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `def6d35` | Clean. Ahead of `origin/main` by the Bonsai stack and local integration fixes. |
+| Satyrn Agent | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `2cf74a3` | Clean. Ahead of `origin/main` by the Bonsai stack and local integration fixes. |
 | ds4-py | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `fb813a8` | Clean. Matches the pinned commit used by Satyrn Agent. |
 
 Related worktrees hold the individual cycles and prototypes. All Satyrn Evals
@@ -81,7 +81,7 @@ They still need a Linux host with `SATYRN_REAL_NONO=1` and a host profile.
 
 The integration branch merges the Bonsai 2.5 stack, the Bonsai 2 9B stack, the
 TMPDIR session fix, and local integration work. The local branch is ahead of
-`origin/main` by 198 commits, including merges and review fixes.
+`origin/main` by 199 commits, including merges and review fixes.
 
 | Area | Problem | Fix | Commit |
 | --- | --- | --- | --- |
@@ -94,10 +94,13 @@ TMPDIR session fix, and local integration work. The local branch is ahead of
 | Version probe (#101) | The harness could not validate the pinned Satyrn Agent version. | Add `--version`, printing the package semantic version with empty stderr. | `f9d13fb` |
 | Model usage trace (#101) | Eval traces had no per-request token usage from Satyrn Agent. | Emit `model_usage` events with `input`, `output`, and `totalTokens` after each model request. | `ff88b27` |
 | Offload evidence (#101) | Eval traces had no accelerator offload evidence from Satyrn Agent. | Emit `offload_evidence` with backend, GPU name, model identity, and offload state for Metal and CUDA. | `def6d35` |
+| Test-driver pax child cleanup (no issue) | The model-free pax banner test hung on macOS. `PaxTerminal.close()` killed only the pty child and then waited without a bound, so the pax child it started kept writing to a pty nothing read. | Kill the child process group with `killpg`, bound the wait with `WNOHANG` and a five second deadline, and document why. Test helper only, no production code. | `2cf74a3` |
 
 The targeted Satyrn Agent tests for the version probe, usage events, and
-offload events passed. The commit hooks passed. The live Linux CUDA trial was
-not run as requested.
+offload events passed. The commit hooks passed. With the test-driver fix at
+`2cf74a3`, the model-free suite completed with 646 passed in 25 seconds on
+macOS; without it the pax banner test hung on `origin/main` at `f481b46`. The
+live Linux CUDA trial was not run as requested.
 
 ## ds4-py
 
@@ -157,7 +160,7 @@ From the integration worktrees:
 git log --oneline --reverse origin/main..HEAD
 ```
 
-The range contains 81 non-merge commits in Satyrn Evals and 172 non-merge
+The range contains 81 non-merge commits in Satyrn Evals and 173 non-merge
 commits in Satyrn Agent. The Satyrn Agent range includes the Bonsai stack and
 the local integration work.
 

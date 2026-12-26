@@ -102,36 +102,6 @@ offload events passed. The commit hooks passed. With the test-driver fix at
 macOS; without it the pax banner test hung on `origin/main` at `f481b46`. The
 live Linux CUDA trial was not run as requested.
 
-## pydantic-ai
-
-Fixes made while running Pax through ACP, which is how T3 runs the agent. They
-live in the pydantic-ai fork line rather than in a Satyrn repository: Satyrn
-Agent pins only `pydantic-ai-slim` at `rochecompaan/pydantic-ai@396e93f27`, so it
-gets neither the harness shell change nor the ACP change; ds4-py pins
-`pydantic-ai-harness[cli]`, `pydantic-ai-pax` and `pydantic-ai-slim` at the same
-fork, so it gets both only after a pin bump or an upstream merge.
-
-Local branch `fix/pax-acp-fixes` in the pydantic-ai worktree
-`~/PycharmProjects/pydantic-ai/.worktrees/pax-acp-fixes`, two commits above
-`origin/main` at `4d81a9c27e` (fetched 2026-12-26), nothing pushed, no PR open.
-
-| Area | Problem | Fix | Commit |
-| --- | --- | --- | --- |
-| Shell command that removes the session workspace (no issue) | A shell command can delete the directory every command in the session starts in. The host workspace backend then reports the workspace gone, the shell tools let that end the run, and the ACP client shows only `Internal error`. Seen in the T3 thread "Multi-prompt PR", where the model ran `git worktree remove` on the worktree it was running in. | Refuse a command whose operands remove the workspace itself, as a `ModelRetry` naming the alternative. New check in `shell/_policy.py`, called from the three `ShellToolset` command paths, with tests and a `docs/harness/shell.md` line. Best-effort: `sh -c` gets past it. | `008ce2e227` |
-| Missing workspace named in ACP (no issue) | The turn ended with `WorkspaceUnavailableError` out of the ACP v1 adapter, which the wire sends as JSON-RPC `-32603 Internal error`, so the client showed no cause. | Answer the turn with the workspace's own message, as the v2 adapter already does. One `except` clause and one helper in `experimental/acp/_common.py`. | `c2ad4c5593` |
-
-Scheduled onto the same branch, not implemented: `pax acp` passes no
-`session_store` to the ACP harness adapters (`cli/acp.py` has no occurrence of
-it), so `sessions.db` holds no ACP conversation and `session/load` is never
-advertised. The harness supports a `SessionStore` already; the in-process step
-is `InMemorySessionStore()`, and durability needs schema for `StoredSession`
-against `sessions.db`. Note that pax already has a different `SqliteSessionStore`
-(`step_persistence.conversations`) over the same file.
-
-No upstream pydantic-ai issue is open for either item. Per
-[ADR 0004](../adr/0004-defer-github-issue-filing.md) no issue is filed until the
-user asks; the gate answers live in the submission queue record.
-
 ## ds4-py
 
 The integration worktree `ds4-py/.worktrees/integration-agentclinic` is at

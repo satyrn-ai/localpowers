@@ -11,7 +11,7 @@ local. No branch or pull request was pushed.
 
 | Repository | Worktree | Branch and commit | Local state |
 | --- | --- | --- | --- |
-| Satyrn Evals | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `7141bb5` | Clean. Ahead of `origin/main` by the local fixes below. |
+| Satyrn Evals | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `7b8c13d` | Clean. Ahead of `origin/main` by the local fixes below. |
 | Satyrn Agent | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `def6d35` | Clean. Ahead of `origin/main` by the Bonsai stack and local integration fixes. |
 | ds4-py | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `fb813a8` | Clean. Matches the pinned commit used by Satyrn Agent. |
 
@@ -63,11 +63,11 @@ adapted into the integration branch.
 | Pax agent selection (#75) | The harness had no Pax selection path. | Add `run --agent pax` through the headless Satyrn Agent frontend, with shared sandbox, version, and trace handling. Prompt sequences stay unsupported with a clear error. | `85a146e` |
 | Satyrn Agent telemetry (#101) | The harness needed `model_usage` and `offload_state` evidence. | Map `model_usage` to message usage, support `offload_state`, and update the trace contract and guide. | `ee9d896`, `0a18e00`, `527f313` |
 | PrismML inference (#76) | Upstream llama.cpp `b9190` cannot load `Ternary-Bonsai-2-9B-PQ2_0.gguf`. | Add the `prism_llama_cpp` pin, accept either pinned inference revision, add `host-profile --inference-executable`, and document PrismML. Add ADR 0009. | `54f5476` |
-| Inference preflight (#77) | `qualify` does not load weights. Readiness waited about 300 seconds after the server had exited at model load. | Add `check-inference` to start the selected server and model in the inference sandbox, wait for health and offload evidence, then stop them. Detect an early server exit in the readiness loop and report the runtime diagnostic at once. Keep `qualify` model-free. Add the spec, plan, tests, glossary term, and operator guide. | `7141bb5` |
+| Inference preflight (deferred issue) | `qualify` does not load weights. Readiness waited about 300 seconds after the server had exited at model load. | Add `check-inference` to start the selected server and model in the inference sandbox, wait for health and offload evidence, then stop them. Detect an early server exit in the readiness loop and report the runtime diagnostic at once. Keep `qualify` model-free. Add the spec, plan, tests, glossary term, and operator guide. | `7141bb5` |
 
 ### Satyrn Evals verification
 
-On the integration branch at `7141bb5`:
+On the integration branch at `7b8c13d`:
 
 - `pytest -q`: 655 passed, 21 skipped, 34 subtests passed.
 - `prek run --all-files --show-diff-on-failure`: passed.
@@ -105,6 +105,31 @@ The integration worktree `ds4-py/.worktrees/integration-agentclinic` is at
 `fb813a8`, the same commit pinned by Satyrn Agent. It has no local changes.
 The ds4-py checkout has no license file at the root. Treat it as local prior
 art and do not redistribute it without a recorded decision.
+
+## Deferred issue records
+
+No GitHub issue is open for these items. Record the issue here and file it
+later when the user asks.
+
+### Qualify model load before trials and fail fast on early server exit
+
+- Repository: `satyrn-ai/satyrn-evals`
+- Proposed title: `fix(harness): qualify model load before trials and fail fast on early server exit`
+- Implemented on the local integration branch at `7141bb5`.
+- Problem: `qualify` does not load model weights. The readiness loop waited
+  about 300 seconds after the server had exited during model load.
+- Required result: add `check-inference` to start the selected server and model
+  in the inference sandbox, wait for health and offload evidence, then stop
+  them. Detect an early server exit and report the runtime diagnostic at once.
+  Keep `qualify` model-free. Add tests and operator documentation.
+- Evidence: Satyrn Evals specification
+  `docs/specs/2026-12-26-inference-preflight-design.md`, archived plan
+  `docs/plans/archive/2026-12-26-inference-preflight.md`, and Localpowers
+  [LP.3 baseline result](2026-12-25-lp3-baseline-results.md#harness-follow-up).
+- Project rules: Satyrn Evals commit `7b8c13d` and Localpowers
+  [ADR 0004](../adr/0004-defer-github-issue-filing.md) defer GitHub issue
+  filing until the user asks. Satyrn Evals ADR 0010 requires user
+  documentation between the spec and the plan.
 
 ## Open items and limits
 

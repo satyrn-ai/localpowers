@@ -13,7 +13,7 @@ Each record has one purpose:
 | Record | Purpose |
 | --- | --- |
 | Roadmap (`ROADMAP.md`) | Proposed development plan until the repository has GitHub issues and milestones |
-| GitHub issues | Individual feature cycles, discussions, problem reports, or unscheduled ideas |
+| GitHub issues | Individual feature cycles, discussions, problem reports, or unscheduled ideas, when the user asks to file them |
 | GitHub pull request | Implementation and review for one feature cycle |
 | `docs/specs/` | Designs for product behavior and public contracts |
 | User documentation in `docs/` | Public pages that explain how to use Localpowers |
@@ -26,6 +26,13 @@ Link each feature-cycle pull request to its GitHub issue with `Closes #N`.
 Link supporting specs, user documentation, plans, research, and ADRs from the
 issue or pull request. When the repository has a GitHub remote, move roadmap
 tracking to GitHub Milestones and use the root roadmap as a proposed plan only.
+
+## Deferred issue filing
+
+Do not create GitHub issues until the user asks. Record proposed cycles,
+findings, and follow-ups in the Localpowers research record or plan. Keep the
+proposed title, problem, required result, and related records there. File the
+issues later when the user requests it.
 
 ## Roadmap and feature cycles
 
@@ -105,8 +112,8 @@ Related: [user documentation in each feature cycle](adr/0002-user-documentation-
 Store research notes and verdicts in
 `docs/research/YYYY-MM-DD-<topic>.md`. Store harvest notes in the same
 directory. Link them from the relevant GitHub issue, pull request, spec, plan,
-or ADR. If research finds promising unscheduled work, open a standalone GitHub
-issue with a link to the research document.
+or ADR. If research finds promising unscheduled work, record it in the
+research note. File a GitHub issue later when the user asks.
 
 An exploratory screen needs a short research note. Record the inputs, what the
 run showed, and the run count. It needs no spec, plan, or preregistration. Do

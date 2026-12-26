@@ -67,8 +67,8 @@ This attempt also exposed two harness gaps. `qualify` does not load model
 weights, so it could not catch the unsupported Bonsai format. The readiness
 loop also waited about 300 seconds after the server process had exited.
 
-Satyrn Evals issue [#77](https://github.com/satyrn-ai/satyrn-evals/issues/77)
-adds `check-inference` and immediate early-exit detection. The fix is on the
-Satyrn Evals local integration branch at `7141bb5`. It is recorded in
-[the local integration fixes record](2026-12-26-satyrn-local-integration-fixes.md).
+The Satyrn Evals inference preflight fix adds `check-inference` and immediate
+early-exit detection. The fix is on the Satyrn Evals local integration branch
+at `7141bb5`. The deferred issue record is in
+[the local integration fixes record](2026-12-26-satyrn-local-integration-fixes.md#deferred-issue-records).
 The preregistered result above does not change.

@@ -58,11 +58,15 @@ in its own Satyrn Evals issue and review cycle.
 | Arm matrix, repeat comparison, and decision report | New Satyrn Evals cycle |
 | Step success, scripted-model workflow test, and snapshot replay | New Satyrn Evals cycle |
 | Raw evidence index and retention policy | New Localpowers and Satyrn Evals cycles |
-| Inference model-load qualification and early server exit | [satyrn-evals#77](https://github.com/satyrn-ai/satyrn-evals/issues/77) |
+| Inference model-load qualification and early server exit | Deferred: [record](docs/research/2026-12-26-satyrn-local-integration-fixes.md#deferred-issue-records) |
 
 ## Cycle rules
 
 - Each cycle needs a human decision before implementation.
+- Write or draft user documentation between the spec and the plan, then update
+  it after implementation.
+- Do not create GitHub issues until the user asks. Record proposed cycles and
+  follow-ups in the report or research record, then file them later.
 - Do not make a comparative claim without preregistration.
 - Do not put raw telemetry, full prompts, or large trial output into Git.
 - Keep the Superpowers artifact formats and workflow as a compatibility target.

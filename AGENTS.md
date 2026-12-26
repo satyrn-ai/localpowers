@@ -28,11 +28,15 @@ several records. Link the related records instead.
 ## Operating rules
 
 - Obey the workflow in the [SDD rules](docs/sdd.md) with
-  [Superpowers](https://github.com/obra/superpowers). Write or draft user
-  documentation between the spec and the plan, and update it after
-  implementation. Use the
+  [Superpowers](https://github.com/obra/superpowers). Use the
   [PR review loop](https://github.com/rochecompaan/pi-config/tree/main/skills/pr-review-loop)
   before human review and after changes to a reviewed pull request.
+- Write or draft user documentation between the spec and the plan in each
+  cycle, then update it after implementation. Do not move from the spec to the
+  plan without it.
+- Do not create GitHub issues until the user asks. Record proposed cycles,
+  findings, and follow-ups in the local report or research record. File them
+  later when the user requests it.
 - Use Pax as the development agent. DeepSeek Flash
   (`deepseek:deepseek-flash`) is the implementer. Kimi K3.1 is the reviewer.
 - Use only models permitted by the

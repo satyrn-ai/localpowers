@@ -1,0 +1,106 @@
+# LP.3 Trusted baseline implementation plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use
+> superpowers:executing-plans to implement this plan task-by-task. Steps use
+> checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Record a preregistered baseline of Ternary Bonsai 2 9B with no added
+help on two published AgentClinic cases and retain the evidence outside Git.
+
+**Architecture:** Localpowers holds the design, preregistration, plan, and
+result record. Satyrn Evals integration holds the harness, cases, host
+profile, model profile, and public trial records. Raw runs stay in the local
+evidence store.
+
+**Tech Stack:** Markdown, Zensical, Satyrn Evals integration worktree,
+`devenv`, `uv`, Nono, Pi, and the local Mac Metal host.
+
+**Design:** `docs/specs/2026-12-25-lp3-trusted-baseline-design.md`
+
+- Status: active
+- Date: 2026-12-25
+- Cycle: LP.3 Trusted baseline
+- Approval: The user approved starting the LP.3 preregistration on 2026-12-25.
+  The baseline run waits for approval of the preregistration.
+
+## User documentation
+
+This cycle adds research records and a baseline result. It changes no
+Localpowers user-facing product behavior. It adds no user documentation page.
+This plan records that fact as the Localpowers SDD requires.
+
+## Global Constraints
+
+- Use ASD-STE100 Simplified Technical English, Issue 9, Strict mode for
+  Localpowers documents.
+- Do not use a CUDA or Linux host for this baseline. Use the local Mac Metal
+  host.
+- Do not put raw telemetry, full prompts, trial workspaces, or large trial
+  output in Git.
+- Keep raw evidence in the local evidence store and apply Localpowers ADR 0003.
+- Do not push without user approval.
+- Do not change the Satyrn Evals integration worktree, case files, grader,
+  model profile settings, or preregistration after the run starts.
+- Use the Testing Value Gate. This is a research cycle, so use the recorded
+  harness report and direct evidence checks instead of new Localpowers tests.
+
+## Tasks
+
+### Task 1: Freeze the design and preregistration
+
+**Files:** `docs/specs/2026-12-25-lp3-trusted-baseline-design.md`,
+`docs/research/2026-12-25-lp3-baseline-preregistration.md`, this plan, and
+their indexes.
+
+- [x] Step 1: Write the LP.3 design record and preregistration.
+- [x] Step 2: Add the records to the Localpowers indexes and site navigation.
+- [x] Step 3: Read the preregistration to the user and wait for approval before
+  the baseline run.
+
+### Task 2: Prepare the local profiles and qualify the cases
+
+**Files:** Local host and model profile files outside Git, and the Satyrn Evals
+integration worktree.
+
+- [ ] Step 1: Enter `devenv shell` from the Satyrn Evals integration worktree
+  and confirm the pinned Pi and llama.cpp versions.
+- [ ] Step 2: Confirm the model weights digest is
+  `7a89ab48f5038c704480f60781f9b8d4035351f5f6beb7d11fad80001fde23f9`.
+- [ ] Step 3: Generate the model profile with `satyrn-evals model-profile`
+  using the preregistered settings.
+- [ ] Step 4: Generate the host profile with `satyrn-evals host-profile` into
+  the local evidence location and record its SHA-256.
+- [ ] Step 5: Run `satyrn-evals qualify` for both selected cases with that host
+  profile. If a case fails qualification, record the fault and stop before the
+  baseline run.
+
+### Task 3: Run and retain the baseline
+
+**Files:** Local raw evidence below
+`../localpowers-evidence/lp3-baseline-2026-12-25` from the Localpowers checkout,
+and the public records produced by Satyrn Evals.
+
+- [ ] Step 1: Create the local evidence root and run three trials of
+  `agentclinic-01-home-page` with `--agent pi --provider nono --runs 3`.
+- [ ] Step 2: Run three trials of `agentclinic-medium` with the same host,
+  model profile, agent, and run root.
+- [ ] Step 3: Run `satyrn-evals report --run-root <raw-root>` and keep the
+  report output in the local evidence root.
+- [ ] Step 4: Run `satyrn-evals evidence-index --root <raw-root> --output
+  <raw-root>/manifest.jsonl` and record the manifest SHA-256.
+- [ ] Step 5: Keep all raw records and artifacts in the local evidence root.
+  Do not copy them into Git.
+
+### Task 4: Record results and close the cycle
+
+**Files:** `docs/research/2026-12-25-lp3-baseline-results.md`, this plan,
+`ROADMAP.md`, `docs/plans/README.md`, and `docs/research/README.md`.
+
+- [ ] Step 1: Write the result record with case pass counts, per-check rates,
+  mechanical validity, metrics, faults, run duration, and local cost.
+- [ ] Step 2: Link the raw evidence root, public record paths, and manifest
+  SHA-256 without committing raw evidence.
+- [ ] Step 3: Update this plan `## Result`, change its status to `closed`, and
+  move it to `docs/plans/archive/`.
+- [ ] Step 4: Update the roadmap status for LP.3 and the relevant index links.
+- [ ] Step 5: Run the Localpowers quality gate and strict site build.

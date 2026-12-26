@@ -14,3 +14,4 @@ uses the date and topic name in its file name.
 | 2026-12-25 | [Superpowers harvest](2026-12-25-superpowers-harvest.md) | Workflow, artifact formats, and skill inventory for Superpowers. |
 | 2026-12-25 | [Pydantic and ACP harvest](2026-12-25-pydantic-acp-harvest.md) | Pydantic AI Harness, Pax, Deep Agents, and ACP SDK inventory. |
 | 2026-12-25 | [Satyrn Evals gap harvest](2026-12-25-satyrn-evals-gap-harvest.md) | Satyrn Evals gaps, issues, and integration worktree state. |
+| 2026-12-25 | [LP.3 baseline preregistration](2026-12-25-lp3-baseline-preregistration.md) | Arms, run count, metrics, and decision rule for the trusted baseline. |

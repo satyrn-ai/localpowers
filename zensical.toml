@@ -22,6 +22,7 @@ nav = [
   { "Glossary" = "glossary.md" },
   { "Contributing" = "contributing.md" },
   { "Architecture decisions" = "adr/README.md" },
+  { "Specifications" = "specs/README.md" },
   { "Plans" = "plans/README.md" },
   { "Research" = "research/README.md" },
 ]

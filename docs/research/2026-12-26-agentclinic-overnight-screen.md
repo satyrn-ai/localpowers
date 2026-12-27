@@ -2,7 +2,7 @@
 
 Date: 2026-12-26
 
-Status: prepared
+Status: running
 
 This is an exploratory screen of the six AgentClinic cases with Ternary
 Bonsai 2 9B, Pi 1.10.0, and the PrismML server on the local Satyrn Evals
@@ -61,6 +61,6 @@ as the first trial.
 
 ## Result
 
-Pending the overnight run. Record the number of valid and invalid trials,
+Started at 2026-12-26 22:04 EST with a 28,800-second budget. Expected stop is about 2026-12-27 06:04 EST. Pending the overnight run. Record the number of valid and invalid trials,
 per-case pass counts, check rates, durations, and manifest SHA-256 after the
 runner stops. Keep raw evidence outside Git.

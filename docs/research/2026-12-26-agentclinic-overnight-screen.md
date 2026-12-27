@@ -2,7 +2,7 @@
 
 Date: 2026-12-26
 
-Status: running
+Status: completed
 
 This is an exploratory screen of the six AgentClinic cases with Ternary
 Bonsai 2 9B, Pi 1.10.0, and the PrismML server on the local Satyrn Evals
@@ -61,6 +61,43 @@ as the first trial.
 
 ## Result
 
-Started at 2026-12-26 22:04 EST with a 28,800-second budget. Expected stop is about 2026-12-27 06:04 EST. A local supervisor restarts the runner with the remaining time if it stops early. T3 check-ins are scheduled at 00:00, 02:00, 04:00, and 06:10 EST. Pending the overnight run. Record the number of valid and invalid trials,
-per-case pass counts, check rates, durations, and manifest SHA-256 after the
-runner stops. Keep raw evidence outside Git.
+The screen ran from 2026-12-26 22:04 EST to 2026-12-27 06:04 EST. The fixed
+deadline stopped the runner. It completed 172 trial records: 154 valid and 18
+invalid. Every valid trial failed the case as a whole, and no invalid trial
+was replaced.
+
+| Case | Trials | Valid | Invalid | Mean valid duration (s) | Checks with a pass |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `agentclinic-01-home-page` | 29 | 26 | 3 | 71.3 | 2 of 14 |
+| `agentclinic-workshop-01-complaints-board` | 28 | 23 | 5 | 111.4 | 11 of 13 |
+| `agentclinic-workshop-02-add-complaint` | 29 | 28 | 1 | 70.3 | 13 of 19 |
+| `agentclinic-workshop-03-resolve-complaint` | 29 | 20 | 9 | 118.7 | 20 of 22 |
+| `agentclinic-medium` | 28 | 28 | 0 | 239.6 | 1 of 18 |
+| `agentclinic-hard` | 29 | 29 | 0 | 392.9 | 1 of 34 |
+
+The scripted `agentclinic-hard` and `agentclinic-medium` trials passed only
+`test_complaint_model_contract_is_preserved`; all other checks failed. The
+workshop cases passed more checks, but none passed `test_phase1_home.py` as a
+complete case. The most common passing checks in the workshop cases were the
+model contract, timestamp, seed, and ID checks.
+
+The 18 invalid trials were all `sandbox_failed`, `mechanical_status: invalid`,
+and `agent_exit_code: 125`, with no error block. They were retained as
+observed. Their total recorded duration was 1,737.7 seconds. Valid trials
+totaled 26,863.4 seconds (7.46 hours), with a mean of 174.4 seconds and a range
+of 52.9 to 408.7 seconds.
+
+The report is at `report.json` in the raw evidence root. The evidence manifest
+is `localpowers-evidence/agentclinic-overnight-2026-12-26.manifest.jsonl` from
+`~/projects/satyrn`, SHA-256
+`d9a1097c7515b634d555b7e317680f60f29707f0b52a4e0104835f7837f2f655`, with
+500,066 files at 105 MB.
+
+## Disposition
+
+This is an exploratory screen and makes no comparative claim. Keep the raw
+evidence in the local evidence store under the shared retention policy. The
+next work is to diagnose the intermittent `agent_exit_code: 125` invalid
+summary pattern and use the per-check failures to choose the next
+preregistered intervention. Do not delete the raw evidence while this record
+is active.

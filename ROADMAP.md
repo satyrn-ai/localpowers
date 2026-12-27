@@ -27,15 +27,20 @@ Until then, this file is the single roadmap record.
 | --- | --- | --- | --- |
 | LP.0 Bootstrap and kickoff | Create the repository, Satyrn development setup, Zensical site and theme, SDD records, `KICKOFF.md`, `PATHS.md`, and this roadmap. | Strict site build and the quality gate pass. The initial commit exists. | complete |
 | LP.1 Harvest inventory | Build a source inventory and port map for `mellum-worker`, AI Dev Workshop, AgentClinic, Superpowers, Pydantic AI, and the Tinypowers tickets. Record license, permission, paths, and raw-evidence handling. | Harvest records in `docs/research/` with source hashes and a port map. No raw evidence in Git. | complete |
-| LP.2 Satyrn Evals gap closure | Turn the kickoff gap analysis into small Satyrn Evals issues and plans. Cover trusted isolation, Pax agent support, arm selection, extension and skill configuration, trace metadata, JSONL conversion, suite metadata, and host gates. | Satyrn Evals issues link to a Localpowers gap record. The first gap cycle has a reviewed pull request. | complete |
+| LP.2 Satyrn Evals gap closure | Turn the kickoff gap analysis into small Satyrn Evals issues and plans. Cover trusted isolation, Pax agent support, arm selection, extension and skill configuration, trace metadata, JSONL conversion, suite metadata, and host gates. | Satyrn Evals issues link to a Localpowers gap record. The first gap cycle has a reviewed pull request. | complete; follow-ups tracked |
 | LP.3 Trusted baseline | Run a preregistered baseline of the selected small model with no help on the selected suites. Record failures, costs, and timing. Define the escalation arms before the deciding run. | A preregistered research record and retained trial evidence. The baseline is reproducible from a clean checkout. | complete |
+| LP.3b Phase 2 benchmark qualification and starting line | Repair and qualify the Phase 2 Complaints Board case, define configuration identities, and establish the starting line for remediation experiments. | A qualified Phase 2 case hash, fixed grader regression fixtures, explicit A0 v2/A1 v2 identities, and a fresh n=2 exploratory preregistration and block. | current |
 | LP.4 Deterministic Pi extensions | Port and clean up the AI Dev Workshop extension behavior from `phase-4-run`. Recreate the tests with scripted and live checks. Compare against the baseline. | One or more reviewed extension cycles with scripted-model tests and a measured comparison. | held: Satyrn Agent work comes first |
-| LP.5 Pax and Pydantic AI Harness workflows | Implement workflow-level candidates from Tinypowers #44 and #45. Start with narrow tools, typed results, non-stale edits, step snapshots, red-green checks, and a repair ratchet. Measure each change. | Reviewed workflow cycles with run records and a verdict for each experiment. | candidate |
-| LP.6 Low-level ds4 experiments | Evaluate the candidates in Tinypowers #43. Start with think-until-first-write and per-step decode policy. Decide if forced envelopes, rewind, and logit choices earn their cost. | A research verdict for each candidate, including a null result when the mechanism does not help. | candidate |
-| LP.7 Superpowers compatibility | Keep the artifact formats and workflow of Superpowers. Document the differences and test compatibility against the local Superpowers checkout. | A compatibility map, reference workflows, and checks that use Superpowers-shaped plans and records. | candidate |
+| LP.5a Declared agent inputs and capability loading | Let cases declare explicit extensions and skills; make Satyrn Agent context and skill policy explicit; add project capability loading. | Reviewed Satyrn Evals and Satyrn Agent branches with model-free tests, ADR, guide, and strict site build. | current: implementation ready for review |
+| LP.5b Effective configuration and intervention evidence | Record explicit arm/configuration identity, effective agent arguments, input hashes, guard blocks, timeout replacements, and capability registration. | Records separate configurations and show which interventions fired; scorecard groups by arm and case hash. | next |
+| LP.5c Acceptance verification and completion enforcement | Test authoritative verification and completion requirements, including Harness `RequireVerification` and `Goal`, with case and arm separation. | A preregistered acceptance experiment with failure, quality, and budget results. | next experiment |
+| LP.5d Loop recovery and budget management | Evaluate `DetectLoops`, `ToolBudgets`, `WrapUpAtLimits`, `ClearToolResults`, and compaction tuning for invalid runs and budget spread. | Reviewed experiments with a measured verdict for each mechanism. | candidate |
+| LP.5e Pax workflows, task decomposition, and repair ratchet | Evaluate Pax `coder`, sub-agents, task control, skills, repo context, session recall, and repair-ratchet workflows. | Reviewed workflow cycles with run records and a verdict for each experiment. | candidate |
+| LP.6 Low-level ds4 experiments | Evaluate the candidates in Tinypowers #43. Start with think-until-first-write and per-step decode policy. Decide if forced envelopes, rewind, and logit choices earn their cost. | A research verdict for each candidate, including a null result when the mechanism does not help. | deferred |
+| LP.7 Superpowers compatibility | Keep the artifact formats and workflow of Superpowers. Document the differences and test compatibility against the local Superpowers checkout. | A compatibility map, reference workflows, and checks that use Superpowers-shaped plans and records. | continuing objective |
 | LP.8a Learning center skeleton | Recreate the Small AI Learning Center structure in the Localpowers Zensical site: introduction, getting started with Satyrn Agent, glossary, pathologies, lessons, scoreboard, and evidence links. | Public navigation and the first Satyrn Agent getting-started page pass the strict site build. Published pages have no secrets, host paths, or private data. | complete |
-| LP.8b Evidence pages | Generate sanitized scorecard and lesson pages from retained reports and research records. | First generated scorecard page links to sanitized entries; no raw evidence or host paths. | current |
-| LP.8c Challenge pages | Add challenge cases and progress pages after the Satyrn Agent evidence format is stable. | Challenge pages and checks pass. Comparative claims use preregistered runs only. | candidate |
+| LP.8b Versioned scorecards and measured lessons | Generate sanitized, arm-aware scorecard and lesson pages from retained reports and research records; publish the Phase 2 case review and measured lessons. | Scorecard entries and grouping include arm, case hash, agent version, and host profile; lessons cite retained evidence. | current |
+| LP.8c Challenge pages and progression | Add challenge cases and progress pages after the Satyrn Agent evidence format is stable. | Challenge pages and checks pass. Comparative claims use preregistered runs only. | next |
 
 ## Satyrn Evals gap workstream
 
@@ -50,7 +55,7 @@ in its own Satyrn Evals issue and review cycle.
 | Container host guide | `#69` |
 | Satyrn Agent support and headless metadata | `#59`, `satyrn-agent#101` |
 | Pax agent support, host profile, trace adapter, and ACP path | `#75` (open, held), related `satyrn-agent#54` |
-| Prompt sequences and extension, skill, and approval policy | `#60` |
+| Prompt sequences and extension, skill, and approval policy | `#60`; case inputs ADR 0012 |
 | Pi JSONL session converter and sanitizer | `#61` |
 | Manifest license and permission state | `#63` |
 | Suite grouping and dependency metadata | `#65` |
@@ -62,7 +67,8 @@ in its own Satyrn Evals issue and review cycle.
 | Raw evidence index and retention policy | Localpowers [evidence index](docs/research/2026-12-25-ai-dev-workshop-evidence-index.md); Satyrn Evals `#73` |
 | Inference model-load qualification and early server exit | `#77` (closed; the fail-fast is in PR #91, the `check-inference` command stays open) |
 | Prompt sequence execution in Satyrn Agent and repeated-prompt session keys in ds4-py | `satyrn-agent#112` and the ds4-py branch `fix/restore-repeated-message` (no issue) |
-| Case-declared Pi and Satyrn Agent extensions, skills, and context | proposed in [case agent inputs backlog](docs/research/2026-12-27-case-agent-inputs-backlog.md) (no issue yet) |
+| Case-declared Pi and Satyrn Agent extensions, skills, and context | [Case agent inputs backlog](docs/research/2026-12-27-case-agent-inputs-backlog.md); implementation on feature branches |
+| Phase 2 grader correctness and starting-line evidence | [Consolidated review](docs/research/2026-12-27-learning-center-consolidated-review.md); LP.3b |
 
 ## Cycle rules
 
@@ -76,3 +82,5 @@ in its own Satyrn Evals issue and review cycle.
 - Keep the Superpowers artifact formats and workflow as a compatibility target.
 - Use the Testing Value Gate before adding a test.
 - Record model roles and pin changes in `PATHS.md`.
+- Do not reuse a historical baseline under a changed agent policy or case hash.
+  Give each configuration an explicit identity.

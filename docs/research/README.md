@@ -25,3 +25,4 @@ uses the date and topic name in its file name.
 | 2026-12-27 | [Phase 2 minimum remediations comparison results](2026-12-27-phase2-minimum-remediations-results.md) | A1 0/6 passed, A0 2/6 passed; no improvement. |
 | 2026-12-27 | [Case agent inputs and Pax code quality backlog](2026-12-27-case-agent-inputs-backlog.md) | Proposed Satyrn Evals case agent-input feature and LP.5 backlog additions. |
 | 2026-12-27 | [Phase 2 case and remediation review](2026-12-27-phase2-case-review.md) | Kimi K3.2 deep review: Phase 2 case choice, Mellum match, case holes, starting-line limits, and unreported harness issues. |
+| 2026-12-27 | [Learning Center consolidated review and decisions](2026-12-27-learning-center-consolidated-review.md) | Merged reviews, configuration identities, roadmap and backlog actions. |

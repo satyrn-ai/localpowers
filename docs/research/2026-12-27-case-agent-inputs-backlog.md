@@ -2,7 +2,7 @@
 
 - Date: 2026-12-27
 - Source: Pax code quality tools thread
-- Status: proposed; no GitHub issue filed
+- Status: implementation started; issues filed after user approval
 
 ## Proposed Satyrn Evals feature request
 
@@ -86,8 +86,8 @@ Record these for later LP.5 work, not as new roadmap cycles.
   changes Pi and Satyrn Agent commands, records inputs in `agent-config.json`,
   and includes ADR 0012, a spec, user guide, plan, and tests. Full suite: 680
   passed, 21 skipped, 34 subtests; static gate and strict site build passed.
-- Do not merge these branches into the integration worktrees until review and
-  user approval.
+- User approved branch merge, grader repair first, and inclusion of the timeout
+  cap fix and intervention telemetry before the n=2 preview.
 
 ## Follow-ups from the Phase 2 deep review
 

@@ -96,15 +96,18 @@ Satyrn Agent report gives a measured lesson.
 
 ## Scoreboard
 
-The scoreboard will summarize retained Satyrn Agent reports by case, checks,
-valid trials, invalid trials, and duration. The first input is the
-[Satyrn Agent workshop screen](research/2026-12-27-satyrn-agent-workshop-overnight.md).
-It records no winner until a preregistered comparison exists.
+The scoreboard summarizes retained Satyrn Agent reports by case, checks,
+valid trials, invalid trials, and budget. The current generated entries are
+from the Phase 2 Complaints Board case: two passes, two valid failures, and two
+invalid trials in the plain arm. The Phase 2
+[minimum remediations result](research/2026-12-27-phase2-minimum-remediations-results.md)
+records the descriptive comparison and its limits. It names no winner.
 
 The scorecard source entries are stored in `scorecards/entries/<run-id>.json`.
 Each entry holds one sanitized trial record with failure, quality, and budget
 fields. Raw evidence stays in the local evidence store. Read the generated
-[scorecard](scorecard.md) for the current trials.
+[scorecard](scorecard.md) for the current trials. The next scorecard format
+must label the arm and case hash before it mixes arms in one summary row.
 
 ## Challenge
 

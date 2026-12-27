@@ -74,3 +74,43 @@ Record these for later LP.5 work, not as new roadmap cycles.
   exist. Code Puppy 1.0 and a few demos make up the community Pax plugin
   ecosystem. `haiku.rag` is an unrelated third-party RAG capability by Yiorgis
   Gozadinos (`ggozad`), not a Pax plugin.
+
+## Local implementation started
+
+- Satyrn Agent branch `feat/agent-input-policy` at `7fcf5fe` adds
+  `--no-context-files`, `--no-skills`, `--skill PATH`, and `--extension PATH`
+  with project-relative validation and explicit capability extension loading.
+  Model-free suite: 704 passed, 100% coverage, static gate passed.
+- Satyrn Evals branch `feat/case-agent-inputs` at `3f45c05` adds case
+  `inputs.extensions` and `inputs.skills`, validates and hashes declared paths,
+  changes Pi and Satyrn Agent commands, records inputs in `agent-config.json`,
+  and includes ADR 0012, a spec, user guide, plan, and tests. Full suite: 680
+  passed, 21 skipped, 34 subtests; static gate and strict site build passed.
+- Do not merge these branches into the integration worktrees until review and
+  user approval.
+
+## Follow-ups from the Phase 2 deep review
+
+- Satyrn Evals timeout reporting: keep deadline timeouts distinct from sandbox
+  failures and preserve cleanup diagnostics in `result.json`.
+- Satyrn Evals model outcomes: separate mechanical validity from model parser
+  errors and request-limit exits, or report both fixed-sample and valid-only
+  rates.
+- Satyrn Evals report: use the preregistered fixed-sample decision rule, label
+  arms explicitly, and compare multiple run roots or store arms in one root.
+- Satyrn Evals agent evidence: include effective agent arguments and input
+  hashes in the command digest and public agent block; copy host-profile
+  evidence after credential review.
+- Satyrn Evals trace metrics: carry guard block/replace and timeout
+  replacement events into public metrics.
+- Localpowers scorecard: add arm, case hash, agent version, and host profile
+  hash to entries and grouping before exporting A1 or n=2 entries.
+- Satyrn Agent tests: add an execution-level test that proves a guard refusal
+  reaches the scripted model and a timeout argument is replaced during a real
+  tool call.
+- Satyrn Agent composition: move from the `__dict__` hook and process-global
+  context state to a supported capability extension seam when ds4-py exposes
+  one; keep the temporary hook only when non-default inputs are needed.
+- Harness/runtime friction: investigate `TMPDIR` propagation to child shells,
+  leading-slash workspace paths, and trace session selection when an arm uses
+  more than one session.

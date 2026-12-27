@@ -58,8 +58,32 @@ made 198 turns and 11 compactions.
   - A0: `localpowers-evidence/satyrn-agent-workshop-n6-2026-12-27`
   - A1: `localpowers-evidence/satyrn-agent-workshop-phase2-a1-2026-12-27`
 
-## Open record items
+## Limits and disclosures
 
+- A0 is a convenience baseline from the earlier workshop campaign. Its results
+  were known before A1 preregistration. A0 ran Satyrn Agent `584a722`; A1 ran
+  `68adc68`. The harness Python source was unchanged between `f6d7121` and
+  `55de8a5`. The native library SHA-256 is
+  `f53809093d12dac9b114c5f64d2a15f0d38ec620f51f177f06d44e12ae4a2b27`.
+- Do not publish this case as a Mellum Worker easy result. It is an
+  AgentClinic Phase 2 case with a longer prompt, a prebuilt Phase 1, and 13
+  hidden checks. Mellum easy is Phase 1 from an empty base with 4 checks.
+- The A1 timeout trial `6e904c` is labeled `sandbox_failed` with
+  `agent_exit_code: 125` after the 1200-second deadline. A cleanup error during
+  the kill changed the timeout status. The sandbox and grader still completed
+  and graded the workspace. The A0 invalid trials ended on a model parser
+  error and on the 200-request limit, not on a sandbox fault.
+- The reported valid-only check rates are 45/52 (86.5%) for A0 and 46/65
+  (70.8%) for A1. With all trials, the rates are 65/78 (83.3%) for A0 and
+  53/78 (67.9%) for A1.
+- Raw roots currently have no generated aggregate report or JSON Lines hash
+  manifest. Record those hashes before closing the evidence record.
+
+## Related issues and open items
+
+- Filed: Satyrn Evals `#97` (repeatable host profile), `#98` (scorecard
+  export), `#99` (tracked resumable runner), and Satyrn Agent `#113`
+  (minimum guardrails).
 - The Satyrn Evals scorecard entry exporter does not yet label the arm
   configuration in each entry. Both arms share the same case, agent, and model
   strings, so a flat scorecard merge would blur A0 and A1.
@@ -68,3 +92,5 @@ made 198 turns and 11 compactions.
 - Satyrn Agent installs the new capabilities through a small runtime
   composition hook because the ds4-py extension protocol has no capability
   hook.
+- The deep review records additional follow-ups in
+  [2026-12-27-phase2-case-review.md](2026-12-27-phase2-case-review.md).

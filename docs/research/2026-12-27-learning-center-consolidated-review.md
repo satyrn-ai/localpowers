@@ -161,12 +161,21 @@ before this run.
 - Feature branches `feat/agent-input-policy` and `feat/case-agent-inputs`
   merged into the integration branches; integration heads are Satyrn Agent
   `235efea` and Satyrn Evals `b538f21`.
-- Timeout cap fix and guardrail events are at Satyrn Agent `235efea`.
-  Satyrn Evals maps guardrail events into `guard_blocks` and
+- Timeout cap fix and guardrail events are at Satyrn Agent `235efea`. An
+  omitted timeout keeps the baseline 30-second default; only an explicit
+  timeout above 60 seconds is clamped. The capability emits
+  `guardrail_block` and `guardrail_replace` events with the guardrail id, tool
+  name, and changed fields. Satyrn Evals maps them into `guard_blocks` and
   `guard_replacements` metrics at `f566d26`.
 - Phase 2 grader repaired and qualified at Satyrn Evals `b538f21`; new case
   hash is `b3d9f11260efe1b354a1a327a6a46ba4d38b3eacc02b96e77bdb93c12cd76372`.
-  `satyrn-evals qualify` passes for the new case.
+  `satyrn-evals qualify` passes for the new case. The repair uses runtime
+  model checks, matches card dates to complaint timestamps, accepts ISO dates
+  and keyword seeds, rejects redirect-following, trims future phases, adds the
+  layout and `AGENTS.md` pointer, and ignores `.pydantic-ai-harness/**`.
+- Verification after the changes: Satyrn Agent 705 tests with 100% coverage;
+  Satyrn Evals 681 passed, 21 skipped, 34 subtests; static gates and strict
+  site builds passed.
 - Issues filed: Satyrn Evals `#100` to `#104`, Satyrn Agent `#114` to `#119`,
   ds4-py `#95`; scope comment added to `#98`.
 - The fresh n=2 v2 block has not run yet.

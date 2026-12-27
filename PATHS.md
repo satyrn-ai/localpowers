@@ -14,8 +14,8 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `55de8a5` |
-| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `68adc68` |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `b538f21` |
+| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `235efea` |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `fb813a8` |
 | AgentClinic workshop prototype | `satyrn-evals/.worktrees/agentclinic-workshop-case` | `prototype/agentclinic-workshop-case` at `30d7436` |
 | Satyrn Agent harness spike | `satyrn-evals/.worktrees/agentclinic-satyrn-agent` | `experiment/agentclinic-satyrn-agent` at `fc89980` |
@@ -45,7 +45,7 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `55de8a5`. This worktree combines
+Branch `integration/agentclinic-bonsai9b` at `b538f21`. This worktree combines
 the macOS harness fixes, prompt sequences, workshop cases, imported
 AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
 [the local integration fixes record](docs/research/2026-12-26-satyrn-local-integration-fixes.md).
@@ -82,7 +82,7 @@ AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
 
 ### Satyrn Agent integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `68adc68`. This worktree holds
+Branch `integration/agentclinic-bonsai9b` at `235efea`. This worktree holds
 the current Satyrn Agent stack for the integration:
 
 - Latest main merged with Bonsai 2.5 Metal stack PRs #51, #52, and #90.
@@ -100,6 +100,9 @@ the current Satyrn Agent stack for the integration:
   needs `--non-interactive`. Tests cover the prompt file and banner behavior.
 - Added the eval telemetry contract: `--version`, `model_usage` events, and
   `offload_evidence` events for Metal and CUDA.
+- Added the explicit input policy (`--no-context-files`, `--no-skills`,
+  `--skill`, `--extension`), the 60-second explicit shell timeout cap, and
+  `guardrail_block`/`guardrail_replace` events.
 - Local worktree setup note: the repository root `.git/config` had `bare = true`.
   It was corrected to `false` so the worktree status worked. The worktree has a
   local `.venv` built offline.

@@ -110,15 +110,15 @@ before this run.
 
 | Priority | Work | Tracking |
 | --- | --- | --- |
-| P0 | Repair Phase 2 grader correctness and task contract | File new issue |
-| P0 | Record explicit arm and effective configuration identity | Extend `#98` |
-| P0 | Preserve timeout causes and cleanup diagnostics | File new issue |
-| P1 | Report fixed-sample and valid-only outcomes | Follow-up to `#72` |
-| P1 | Compare arms across run roots | Reporting follow-up |
-| P1 | Record effective arguments and input content identity | Partially implemented; extend `#98` |
-| P1 | Record guard and timeout intervention metrics | File new issue |
+| P0 | Repair Phase 2 grader correctness and task contract | `#100`; repaired at `b538f21` |
+| P0 | Record explicit arm and effective configuration identity | `#98` (scope comment added) |
+| P0 | Preserve timeout causes and cleanup diagnostics | `#101` |
+| P1 | Report fixed-sample and valid-only outcomes | `#102` |
+| P1 | Compare arms across run roots | `#102` |
+| P1 | Record effective arguments and input content identity | Partially implemented; `#98` |
+| P1 | Record guard and timeout intervention metrics | `#103`; mapped at `f566d26` |
 | P1 | Resumable registered experiments | `#99` |
-| P1 | Explicit rules and context inputs | File new issue |
+| P1 | Explicit rules and context inputs | `#104`, satyrn-agent `#117` |
 | P2 | Case variants | `#84` |
 | P2 | Repeatable macOS host setup | `#97` |
 
@@ -126,21 +126,21 @@ before this run.
 
 | Priority | Work | Tracking |
 | --- | --- | --- |
-| P0 | Review and integrate explicit agent input policy | File new issue |
-| P1 | Prove guard refusal and timeout replacement during actual execution | File new issue |
-| P1 | Emit capability registration and intervention events | File new issue |
-| P1 | Distinguish parser failures and request exhaustion from infrastructure faults | Shared with Satyrn Evals |
-| P1 | Support explicit rule-file loading | File new issue |
-| P2 | Investigate child-shell `TMPDIR` propagation | File new issue |
-| P2 | Investigate workspace absolute-path handling | File new issue |
-| P2 | Support repeatable headless Pax plugin configurations | File new issue |
+| P0 | Review and integrate explicit agent input policy | `#114`; merged at `7fcf5fe` |
+| P1 | Prove guard refusal and timeout replacement during actual execution | `#115` |
+| P1 | Emit capability registration and intervention events | `#116`; guard events at `235efea` |
+| P1 | Distinguish parser failures and request exhaustion from infrastructure faults | `#101` |
+| P1 | Support explicit rule-file loading | `#117` |
+| P2 | Investigate child-shell `TMPDIR` propagation | `#118` |
+| P2 | Investigate workspace absolute-path handling | `#118` |
+| P2 | Support repeatable headless Pax plugin configurations | `#119` |
 
 ### ds4-py
 
 | Priority | Work | Tracking |
 | --- | --- | --- |
-| P1 | Supported capability composition hook | Deferred record |
-| P1 | Explicit default capability and discovery policy | Deferred record |
+| P1 | Supported capability composition hook | ds4-py `#95` |
+| P1 | Explicit default capability and discovery policy | ds4-py `#95` |
 | P2 | Multi-session trace selection | Deferred record |
 | P2 | Repeated-prompt session restoration | Deferred record |
 
@@ -155,6 +155,21 @@ before this run.
 | P1 | Package reusable remedies | LP.5b |
 | P1 | Define the qualified starting line | LP.3b |
 | P2 | Publish challenge progression and comparative scoreboard | LP.8c |
+
+## Progress after decisions
+
+- Feature branches `feat/agent-input-policy` and `feat/case-agent-inputs`
+  merged into the integration branches; integration heads are Satyrn Agent
+  `235efea` and Satyrn Evals `b538f21`.
+- Timeout cap fix and guardrail events are at Satyrn Agent `235efea`.
+  Satyrn Evals maps guardrail events into `guard_blocks` and
+  `guard_replacements` metrics at `f566d26`.
+- Phase 2 grader repaired and qualified at Satyrn Evals `b538f21`; new case
+  hash is `b3d9f11260efe1b354a1a327a6a46ba4d38b3eacc02b96e77bdb93c12cd76372`.
+  `satyrn-evals qualify` passes for the new case.
+- Issues filed: Satyrn Evals `#100` to `#104`, Satyrn Agent `#114` to `#119`,
+  ds4-py `#95`; scope comment added to `#98`.
+- The fresh n=2 v2 block has not run yet.
 
 ## Execution order
 

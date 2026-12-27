@@ -89,6 +89,18 @@ Record these for later LP.5 work, not as new roadmap cycles.
 - User approved branch merge, grader repair first, and inclusion of the timeout
   cap fix and intervention telemetry before the n=2 preview.
 
+## Filed issues
+
+- Satyrn Evals `#100` Phase 2 grader repair, `#101` timeout/outcome causes and
+  cleanup diagnostics, `#102` fixed-sample report across roots, `#103` guard
+  and timeout metrics, `#104` explicit context and rules inputs.
+- Satyrn Agent `#114` explicit input policy, `#115` guard execution tests,
+  `#116` capability and intervention events, `#117` explicit rules loading,
+  `#118` TMPDIR and workspace-absolute paths, `#119` headless Pax plugin
+  configurations.
+- ds4-py `#95` supported capability composition and discovery hooks.
+- Satyrn Evals `#98` extended with arm and configuration identity scope.
+
 ## Follow-ups from the Phase 2 deep review
 
 - Satyrn Evals timeout reporting: keep deadline timeouts distinct from sandbox

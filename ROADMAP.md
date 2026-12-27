@@ -47,18 +47,19 @@ in its own Satyrn Evals issue and review cycle.
 | Darwin quality gate | `#64` |
 | Container host guide | `#69` |
 | Satyrn Agent support and headless metadata | `#59`, `satyrn-agent#101` |
-| Pax agent support, host profile, trace adapter, and ACP path | New Satyrn Evals cycle, related `satyrn-agent#54` |
+| Pax agent support, host profile, trace adapter, and ACP path | `#75` (open, held), related `satyrn-agent#54` |
 | Prompt sequences and extension, skill, and approval policy | `#60` |
 | Pi JSONL session converter and sanitizer | `#61` |
 | Manifest license and permission state | `#63` |
 | Suite grouping and dependency metadata | `#65` |
 | Lazy import rule for phase graders | `#62` |
-| Multiple models and repeated arms | `#47` and later arm work |
+| Multiple models and repeated arms | `#47` (closed by PR #57), arm comparison `#72` |
 | Trace throughput and budget metrics | `#68` |
-| Arm matrix, repeat comparison, and decision report | New Satyrn Evals cycle |
-| Step success, scripted-model workflow test, and snapshot replay | New Satyrn Evals cycle |
-| Raw evidence index and retention policy | New Localpowers and Satyrn Evals cycles |
-| Inference model-load qualification and early server exit | Deferred: [record](docs/research/2026-12-26-satyrn-local-integration-fixes.md#deferred-issue-records) |
+| Arm matrix, repeat comparison, and decision report | `#72` |
+| Step success, scripted-model workflow test, and snapshot replay | `#74` |
+| Raw evidence index and retention policy | Localpowers [evidence index](docs/research/2026-12-25-ai-dev-workshop-evidence-index.md); Satyrn Evals `#73` |
+| Inference model-load qualification and early server exit | `#77` (closed; the fail-fast is in PR #91, the `check-inference` command stays open) |
+| Prompt sequence execution in Satyrn Agent and repeated-prompt session keys in ds4-py | `satyrn-agent#112` and the ds4-py branch `fix/restore-repeated-message` (no issue) |
 
 ## Cycle rules
 

@@ -36,34 +36,36 @@ Until then, this file is the single roadmap record.
 | LP.5c Acceptance verification and completion enforcement | Test authoritative verification and completion requirements, including Harness `RequireVerification` and `Goal`, with case and arm separation. | A preregistered acceptance experiment with failure, quality, and budget results. | next experiment |
 | LP.5d Loop recovery and budget management | Evaluate `DetectLoops`, `ToolBudgets`, `WrapUpAtLimits`, `ClearToolResults`, and compaction tuning for invalid runs and budget spread. | Reviewed experiments with a measured verdict for each mechanism. | candidate |
 | LP.5e Pax workflows, task decomposition, and repair ratchet | Evaluate Pax `coder`, sub-agents, task control, skills, repo context, session recall, and repair-ratchet workflows. | Reviewed workflow cycles with run records and a verdict for each experiment. | candidate |
-| LP.5f Easy persuasion and configuration ladder | Measure Easy lessons that use only persuasion and project configuration; no extensions, guards, or workflow hooks. | Reviewed Easy lessons with measured deltas and a reusable lesson template for LP.8b and LP.8c. | candidate: Easy focus |
+| LP.5f Easy persuasion and configuration lessons | Measure Easy lessons that use only persuasion and project configuration; no extensions, guards, or workflow hooks. | One lesson writeup per trial or experiment, with measured deltas for LP.8b and LP.8c. | candidate: Easy focus |
 | LP.6 Low-level ds4 experiments | Evaluate the candidates in Tinypowers #43. Start with think-until-first-write and per-step decode policy. Decide if forced envelopes, rewind, and logit choices earn their cost. | A research verdict for each candidate, including a null result when the mechanism does not help. | deferred |
 | LP.7 Superpowers compatibility | Keep the artifact formats and workflow of Superpowers. Document the differences and test compatibility against the local Superpowers checkout. | A compatibility map, reference workflows, and checks that use Superpowers-shaped plans and records. | continuing objective |
 | LP.8a Learning center skeleton | Recreate the Small AI Learning Center structure in the Localpowers Zensical site: introduction, getting started with Satyrn Agent, glossary, pathologies, lessons, scoreboard, and evidence links. | Public navigation and the first Satyrn Agent getting-started page pass the strict site build. Published pages have no secrets, host paths, or private data. | complete |
 | LP.8b Versioned scorecards and measured lessons | Generate sanitized, arm-aware scorecard and lesson pages from retained reports and research records; publish the Phase 2 case review and measured lessons. | Scorecard entries and grouping include arm, case hash, agent version, and host profile; lessons cite retained evidence. | current |
 | LP.8c Challenge pages and progression | Add challenge cases and progress pages after the Satyrn Agent evidence format is stable. | Challenge pages and checks pass. Comparative claims use preregistered runs only. | next |
 
-## Easy lesson ladder (no extensions)
+## Easy lesson writeups (no extensions)
 
 The Easy group changes prompts, project notes, specs, project files, tool
 policy, or model settings only. It does not load an extension, guard, or
-acceptance gate. Harvest sources and measurements are in
+acceptance gate. Each trial or experiment gets its own lesson writeup, in the
+Mellum Worker lesson shape. The index is
+[Lessons](docs/lessons/README.md); sources and measurements are in
 [Easy persuasion and configuration harvest](docs/research/2026-12-27-easy-persuasion-configuration-harvest.md).
 
-| Lesson | Change | Status |
+| Writeup | Change | Status |
 | --- | --- | --- |
-| LPE1 Project facts and test command | Short `AGENTS.md` facts block for test command, uv, no server, and no dependency changes. | candidate |
-| LPE2 Name the layout | Point the model to the spec layout and exact paths. | candidate |
-| LPE3 Developer frame | Prepend the meticulous Python developer role. | candidate |
-| LPE4 Verify the whole spec | Require every spec requirement and a real test run before completion. | candidate |
-| LPE5 Quiet pytest output | Configure pytest `testpaths`, `addopts = "-q --tb=short"`, `verbosity_assertions = 0`, and warning filters in `pyproject.toml`. | candidate |
-| LPE6 Lean discovery and tools | Disable skills, context discovery, MCP, code mode, and tool search; expose simple file and shell tools. | candidate |
-| LPE7 Short prompt from the spec | Use a short task line and spec pointer instead of repeating the roadmap; compare short system prompt. | candidate |
-| LPE8 Scope fence and in-process checks | Current phase only; `TestClient`, `follow_redirects=False`, no live server. | candidate |
-| LPE9 No-bend project facts | Plain `Do not:` facts for dependencies, test config files, and weakened tests. | candidate |
-| LPE10 Recent-context compaction | Set `keepRecentTokens` to 8,000 and compare with the default. | candidate |
-| LPE11 Model and sampling profile | Pin context, max tokens, thinking level, sampling, and model identity checks. | candidate |
-| LPE12 Completion follow-up prompts | Capped `Continue.` after an empty reply or refused finish. | candidate |
+| [LPE1 Project facts and test command](docs/lessons/easy/lpe1-project-facts.md) | Short `AGENTS.md` facts block for test command, uv, no server, and no dependency changes. | planned |
+| [LPE2 Name the layout](docs/lessons/easy/lpe2-name-layout.md) | Point the model to the spec layout and exact paths. | planned |
+| [LPE3 Developer frame](docs/lessons/easy/lpe3-developer-frame.md) | Prepend the meticulous Python developer role. | planned |
+| [LPE4 Verify the whole spec](docs/lessons/easy/lpe4-verify-spec.md) | Require every spec requirement and a real test run before completion. | planned |
+| [LPE5 Quiet pytest output](docs/lessons/easy/lpe5-quiet-pytest.md) | Configure pytest `testpaths`, `addopts = "-q --tb=short"`, `verbosity_assertions = 0`, and warning filters in `pyproject.toml`. | planned |
+| [LPE6 Lean discovery and tools](docs/lessons/easy/lpe6-lean-discovery-tools.md) | Disable skills, context discovery, MCP, code mode, and tool search; expose simple file and shell tools. | planned |
+| [LPE7 Short prompt from the spec](docs/lessons/easy/lpe7-short-prompt.md) | Use a short task line and spec pointer instead of repeating the roadmap; compare short system prompt. | planned |
+| [LPE8 Scope fence and in-process checks](docs/lessons/easy/lpe8-scope-in-process.md) | Current phase only; `TestClient`, `follow_redirects=False`, no live server. | planned |
+| [LPE9 No-bend project facts](docs/lessons/easy/lpe9-no-bend.md) | Plain `Do not:` facts for dependencies, test config files, and weakened tests. | planned |
+| [LPE10 Recent-context compaction](docs/lessons/easy/lpe10-recent-context.md) | Set `keepRecentTokens` to 8,000 and compare with the default. | planned |
+| [LPE11 Model and sampling profile](docs/lessons/easy/lpe11-model-profile.md) | Pin context, max tokens, thinking level, sampling, and model identity checks. | planned |
+| [LPE12 Completion follow-up prompts](docs/lessons/easy/lpe12-completion-followups.md) | Capped `Continue.` after an empty reply or refused finish. | planned |
 
 Guards and gates stay in Medium and later. A guard is not credited unless its
 `guard_blocks` count shows that it fired.

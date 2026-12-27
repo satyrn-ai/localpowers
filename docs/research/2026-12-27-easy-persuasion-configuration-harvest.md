@@ -5,7 +5,7 @@
   `jetbrains/ai-dev-workshop` (`dev` and `phase-4-run`)
 - Focus: Easy lessons that use persuasion and project configuration only; no
   extensions, guards, or workflow hooks
-- Status: proposed lesson ladder; no lesson run yet
+- Status: proposed lesson experiments; no Localpowers lesson trial yet
 
 ## Rule for the Easy group
 
@@ -54,33 +54,34 @@ measured n=6 runs and an acceptance gate fired 0 times. The lesson
 | Model and context settings | `docs/decisions.md` | Thinking level, max tokens, compaction reserve, HTTP idle timeout, stage timeout, model check before every prompt. |
 | Project rules in `AGENTS.md` | `starter/AGENTS.md` | Same in-process test and finish rules as AI Dev Workshop. |
 
-## Proposed Easy lesson ladder
+## Proposed Easy lessons
 
-The lesson ID is `LPE` (Localpowers Easy). Each lesson is one bounded
-experiment with a fixed case, no extensions, and a measured delta against the
-plain control.
+Each lesson is one bounded experiment with a fixed case, no extensions, and a
+measured delta against the plain control. Each trial or experiment gets its own
+writeup in [docs/lessons](../lessons/README.md), following the Mellum Worker
+lesson shape.
 
-### First ladder
+### First experiments
 
-| Lesson | Change | Mechanism | Source and evidence | Measure |
+| Lesson writeup | Change | Mechanism | Source and evidence | Measure |
 | --- | --- | --- | --- | --- |
-| `LPE1 Project facts and test command` | Add a short `## AgentClinic` facts section in `AGENTS.md`: test command, uv command, no server, no new dependencies, no weakening tests. | Persuasion/context | Mellum project facts: 1/12 to 9/12; requests 50 to 26. | Pass count, request count, wrong test command, wall, tokens. |
-| `LPE2 Name the layout` | Point the model to the spec's own layout and exact paths. | Persuasion | Mellum E1: 0/3 to 2/3. | Pass count, out-of-layout files, turns. |
-| `LPE3 Developer frame` | Prepend the meticulous Python developer role. | Persuasion | Mellum E2: 2/3 to 3/3 screen; n=6 4/6. | Pass count, checks, turns. |
-| `LPE4 Verify the whole spec` | Require every spec requirement and a real test run before completion. | Persuasion | Mellum E3: 5/6 to 6/6; worker v5 rung 5: 0/3 to 3/3. | Pass count, failed checks, test commands, turns. |
-| `LPE5 Quiet pytest output` | Set `testpaths`, `addopts = "-q --tb=short"`, `verbosity_assertions = 0`, and warning filters in `pyproject.toml`. | Configuration | AgentClinic and AI Dev Workshop starter pyproject. | Tool output bytes, tokens, compactions, tool errors, wall. |
-| `LPE6 Lean discovery and tools` | Disable skills, context discovery, MCP, code mode, tool search, and prompt templates; expose the simple file and shell tools. | Configuration | Mellum worker profile; AgentClinic no-extension arm. | System prompt size, input tokens, tool errors, turns. |
+| [LPE1 Project facts and test command](../lessons/easy/lpe1-project-facts.md) | Add a short `## AgentClinic` facts section in `AGENTS.md`: test command, uv command, no server, no new dependencies, no weakening tests. | Persuasion/context | Mellum project facts: 1/12 to 9/12; requests 50 to 26. | Pass count, request count, wrong test command, wall, tokens. |
+| [LPE2 Name the layout](../lessons/easy/lpe2-name-layout.md) | Point the model to the spec's own layout and exact paths. | Persuasion | Mellum E1: 0/3 to 2/3. | Pass count, out-of-layout files, turns. |
+| [LPE3 Developer frame](../lessons/easy/lpe3-developer-frame.md) | Prepend the meticulous Python developer role. | Persuasion | Mellum E2: 2/3 to 3/3 screen; n=6 4/6. | Pass count, checks, turns. |
+| [LPE4 Verify the whole spec](../lessons/easy/lpe4-verify-spec.md) | Require every spec requirement and a real test run before completion. | Persuasion | Mellum E3: 5/6 to 6/6; worker v5 rung 5: 0/3 to 3/3. | Pass count, failed checks, test commands, turns. |
+| [LPE5 Quiet pytest output](../lessons/easy/lpe5-quiet-pytest.md) | Set `testpaths`, `addopts = "-q --tb=short"`, `verbosity_assertions = 0`, and warning filters in `pyproject.toml`. | Configuration | AgentClinic and AI Dev Workshop starter pyproject. | Tool output bytes, tokens, compactions, tool errors, wall. |
+| [LPE6 Lean discovery and tools](../lessons/easy/lpe6-lean-discovery-tools.md) | Disable skills, context discovery, MCP, code mode, tool search, and prompt templates; expose the simple file and shell tools. | Configuration | Mellum worker profile; AgentClinic no-extension arm. | System prompt size, input tokens, tool errors, turns. |
 
 ### Later Easy candidates
 
-| Lesson | Change | Mechanism | Source |
+| Lesson writeup | Change | Mechanism | Source |
 | --- | --- | --- | --- |
-| `LPE7 Short prompt from the spec` | Use a short task line that points to the spec instead of repeating the full roadmap in the prompt; compare with a replaced, short system prompt. | Persuasion/configuration | Mellum one-line prompt and 643-character worker prompt; measured prompt-size and prefill reduction. |
-| `LPE8 Scope fence and in-process checks` | State the current phase only; remove later-phase scope and test-writer notes; require in-process `TestClient` checks and `follow_redirects=False`; forbid live servers. | Persuasion/context | AI Dev Workshop and AgentClinic `AGENTS.md`; Phase 2 repair. |
-| `LPE9 No-bend project facts` | Add plain `Do not:` bullets: no new dependencies, no `__init__.py`, `conftest.py`, `pytest.ini`, or `setup.cfg`; keep existing tests. | Persuasion/context | Mellum `bent-project` pattern and facts section. |
-| `LPE10 Recent-context compaction` | Set `keepRecentTokens` to 8,000 and compare with the default. | Configuration | AI Dev Workshop and AgentClinic settings; Bonsai reserve notes. |
-| `LPE11 Model and sampling profile` | Pin context window, max tokens, thinking level, sampling, and model identity checks. | Configuration | AgentClinic decisions; AI Dev Workshop model settings; Mellum recipe. |
-| `LPE12 Completion follow-up prompts` | Add a capped `Continue.` after an empty reply or refused finish. | Persuasion/harness | AgentClinic decisions. |
+| [LPE7 Short prompt from the spec](../lessons/easy/lpe7-short-prompt.md) | Use a short task line that points to the spec instead of repeating the full roadmap in the prompt; compare with a replaced, short system prompt. | Persuasion/configuration | Mellum one-line prompt and 643-character worker prompt; measured prompt-size and prefill reduction. |
+| [LPE8 Scope fence and in-process checks](../lessons/easy/lpe8-scope-in-process.md) | State the current phase only; remove later-phase scope and test-writer notes; require in-process `TestClient` checks and `follow_redirects=False`; forbid live servers. | Persuasion/context | AI Dev Workshop and AgentClinic `AGENTS.md`; Phase 2 repair. |
+| [LPE9 No-bend project facts](../lessons/easy/lpe9-no-bend.md) | Add plain `Do not:` bullets: no new dependencies, no `__init__.py`, `conftest.py`, `pytest.ini`, or `setup.cfg`; keep existing tests. | Persuasion/context | Mellum `bent-project` pattern and facts section. |
+| [LPE10 Recent-context compaction](../lessons/easy/lpe10-recent-context.md) | Set `keepRecentTokens` to 8,000 and compare with the default. | Configuration | AI Dev Workshop and AgentClinic settings; Bonsai reserve notes. |
+| [LPE11 Model and sampling profile](../lessons/easy/lpe11-model-profile.md) | Pin context window, max tokens, thinking level, sampling, and model identity checks. | Configuration | AgentClinic decisions; AI Dev Workshop model settings; Mellum recipe. |
+| [LPE12 Completion follow-up prompts](../lessons/easy/lpe12-completion-followups.md) | Add a capped `Continue.` after an empty reply or refused finish. | Persuasion/harness | AgentClinic decisions. |
 
 ## Not Easy lessons
 

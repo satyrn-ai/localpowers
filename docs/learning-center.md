@@ -90,11 +90,11 @@ the failure and names its cause or its uncertainty.
 
 ## Lessons
 
-Lessons follow the Small AI Learning Center pattern: problem, reproduction,
-evidence, fix, and whether the fix worked. The Easy group uses persuasion and
-project configuration only; see the
-[Easy persuasion and configuration harvest](research/2026-12-27-easy-persuasion-configuration-harvest.md)
-for the proposed no-extension ladder.
+Lessons follow the Mellum Worker lesson shape: problem, eval case, evidence,
+change, validation, interpretation, and how to run it again. Each trial or
+experiment gets its own writeup. The Easy group uses persuasion and project
+configuration only. Start at the [lesson index](lessons/README.md); sources are
+in the [Easy persuasion and configuration harvest](research/2026-12-27-easy-persuasion-configuration-harvest.md).
 
 ## Scoreboard
 

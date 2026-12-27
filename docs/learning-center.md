@@ -101,6 +101,10 @@ valid trials, invalid trials, and duration. The first input is the
 [Satyrn Agent workshop screen](research/2026-12-27-satyrn-agent-workshop-overnight.md).
 It records no winner until a preregistered comparison exists.
 
+The scorecard source entries are stored in `scorecards/entries/<run-id>.json`.
+Each entry holds one sanitized trial record with failure, quality, and budget
+fields. Raw evidence stays in the local evidence store.
+
 ## Challenge
 
 The challenge cases and progress pages are planned for LP.8c. They wait for a

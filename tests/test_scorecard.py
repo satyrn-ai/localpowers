@@ -1,0 +1,132 @@
+"""Prove the scorecard exporter writes sanitized per-trial entries."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import cast
+
+import pytest
+
+from localpowers.scorecard import export_scorecard, main
+
+
+def _record(run_id: str) -> dict[str, object]:
+    return {
+        "schema_version": 5,
+        "run_id": run_id,
+        "case": "agentclinic-01-home-page",
+        "case_sha256": "a" * 64,
+        "agent": {
+            "name": "satyrn-agent",
+            "version": "0.1.0",
+            "model": "satyrn-local/ternary-bonsai-2-9b",
+            "reasoning": "off",
+        },
+        "model": "satyrn-local/ternary-bonsai-2-9b",
+        "model_sha256": "b" * 64,
+        "status": "failed",
+        "mechanical_status": "valid",
+        "agent_exit_code": 0,
+        "checks": {
+            "grader_tests/test_phase1_home.py::test_home_has_html5_doctype": {
+                "status": "passed",
+                "exit_code": 0,
+            },
+            "grader_tests/test_phase1_home.py::test_home_renders_the_shared_layout": {
+                "status": "failed",
+                "exit_code": 1,
+            },
+        },
+        "metrics": {
+            "turns": 12,
+            "tool_calls": 11,
+            "failed_tool_calls": 2,
+            "tokens": {"input": 300, "output": 40, "total": 340},
+            "compactions": {"count": 1},
+            "trace": "measured",
+        },
+        "timing": {"started_at": "2026-12-27T18:09:13Z", "duration_seconds": 67.4},
+        "layout": {
+            "out_of_layout": [
+                ".pydantic-ai-harness/tool-output/tool",
+                "conftest.py",
+            ]
+        },
+        "sandbox": {"hardware": {"qualified": True}},
+        "error": {"stage": "agent", "message": "hidden message"},
+        "artifacts": {"root": "/private/host/path"},
+    }
+
+
+def test_export_writes_one_sanitized_entry_per_record(tmp_path: Path) -> None:
+    run_dir = tmp_path / "runs" / "run-one"
+    run_dir.mkdir(parents=True)
+    (run_dir / "result.json").write_text(json.dumps(_record("run-one")) + "\n")
+    output = tmp_path / "entries"
+
+    written = export_scorecard(tmp_path, output)
+
+    assert written == (output / "run-one.json",)
+    raw = json.loads(written[0].read_text())
+    entry = cast("dict[str, object]", raw)
+    assert entry["schema_version"] == 1
+    assert entry["id"] == "run-one"
+    assert entry["date"] == "2026-12-27"
+    assert entry["case"] == "agentclinic-01-home-page"
+    assert entry["agent_name"] == "satyrn-agent"
+    assert entry["agent_version"] == "0.1.0"
+    assert entry["valid"] is True
+    assert entry["passed"] is False
+    assert entry["checks_passed"] == 1
+    assert entry["checks_total"] == 2
+    assert entry["failed_checks"] == [
+        "grader_tests/test_phase1_home.py::test_home_renders_the_shared_layout"
+    ]
+    assert entry["turns"] == 12
+    assert entry["tool_errors"] == 2
+    assert entry["wall_seconds"] == 67.4
+    assert entry["tokens_total"] == 340
+    assert entry["compactions"] == 1
+    assert entry["out_of_layout"] == [
+        ".pydantic-ai-harness/tool-output/tool",
+        "conftest.py",
+    ]
+    assert entry["out_of_layout_model"] == ["conftest.py"]
+    assert entry["hardware_qualified"] is True
+    assert entry["trace"] == "measured"
+    assert entry["error_stage"] == "agent"
+    assert "artifacts" not in entry
+    assert "hidden message" not in json.dumps(entry)
+
+
+def test_export_keeps_missing_metrics_as_null_and_cli_exits_zero(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    run_dir = tmp_path / "runs" / "run-two"
+    run_dir.mkdir(parents=True)
+    record = _record("run-two")
+    record["metrics"] = {}
+    record["timing"] = {}
+    record["status"] = "passed"
+    (run_dir / "result.json").write_text(json.dumps(record) + "\n")
+    output = tmp_path / "entries"
+
+    assert (
+        main(
+            [
+                "export",
+                "--run-root",
+                str(tmp_path),
+                "--output-dir",
+                str(output),
+            ]
+        )
+        == 0
+    )
+    entry = cast("dict[str, object]", json.loads((output / "run-two.json").read_text()))
+    assert entry["turns"] is None
+    assert entry["tokens_total"] is None
+    assert entry["wall_seconds"] is None
+    assert entry["passed"] is True
+    assert json.loads(capsys.readouterr().out)["entries"] == 1

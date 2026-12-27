@@ -91,8 +91,10 @@ the failure and names its cause or its uncertainty.
 ## Lessons
 
 Lessons follow the Small AI Learning Center pattern: problem, reproduction,
-evidence, fix, and whether the fix worked. The index stays small until a
-Satyrn Agent report gives a measured lesson.
+evidence, fix, and whether the fix worked. The Easy group uses persuasion and
+project configuration only; see the
+[Easy persuasion and configuration harvest](research/2026-12-27-easy-persuasion-configuration-harvest.md)
+for the proposed no-extension ladder.
 
 ## Scoreboard
 
@@ -105,10 +107,19 @@ passed 0/2 trials; each had one valid failure and one invalid trial. The
 no winner.
 
 The scorecard source entries are stored in `scorecards/entries/<run-id>.json`.
-Each entry holds one sanitized trial record with arm, case hash, agent version,
-host profile, failure, quality, and budget fields. Raw evidence stays in the
-local evidence store. Read the generated [scorecard](scorecard.md) for the
-current trials.
+Each entry holds one sanitized trial record with the arm, the effective
+configuration hash, the case hash, the agent version, the host profile, the
+failure, quality, and budget fields. The effective configuration hash covers
+the declared arm, agent and model settings, effective command and input
+digests, runtime settings, and registered capabilities. It does not depend on
+host paths. A record with no runtime event states that fact and does not claim
+the internal settings.
+
+The scorecard also shows capability registration and intervention counts. A
+measured trace with no event shows `0`. An absent or corrupt trace shows
+`missing`. Old records keep `null` or `n/a` for the new fields. Raw evidence
+stays in the local evidence store. Read the generated
+[scorecard](scorecard.md) for the current trials.
 
 ## Challenge
 

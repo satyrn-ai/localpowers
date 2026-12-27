@@ -28,3 +28,4 @@ uses the date and topic name in its file name.
 | 2026-12-27 | [Learning Center consolidated review and decisions](2026-12-27-learning-center-consolidated-review.md) | Merged reviews, configuration identities, roadmap and backlog actions. |
 | 2026-12-27 | [Phase 2 v2 n=2 exploratory preregistration](2026-12-27-phase2-v2-n2-preregistration.md) | Fresh counterbalanced A0 v2/A1 v2 preview on the repaired case; no winner. |
 | 2026-12-27 | [Phase 2 v2 n=2 exploratory results](2026-12-27-phase2-v2-n2-results.md) | Fresh counterbalanced preview: both arms 0/2 passed; machinery and grader verified. |
+| 2026-12-27 | [Easy persuasion and configuration harvest](2026-12-27-easy-persuasion-configuration-harvest.md) | Harvest of no-extension Easy lessons from Mellum Worker, AI Dev Workshop, and AgentClinic. |

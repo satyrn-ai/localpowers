@@ -20,3 +20,4 @@ uses the date and topic name in its file name.
 | 2026-12-25 | [LP.3 baseline PrismML result](2026-12-25-lp3-baseline-prism-results.md) | Baseline result: five valid trials, one invalid, zero case passes. |
 | 2026-12-26 | [Satyrn local integration fixes](2026-12-26-satyrn-local-integration-fixes.md) | Record of the fixes in the local Satyrn Evals, Satyrn Agent, and ds4-py integration branches. |
 | 2026-12-26 | [AgentClinic overnight exploratory screen](2026-12-26-agentclinic-overnight-screen.md) | Completed 8-hour exploratory screen of all six AgentClinic cases with Bonsai 2 9B, Pi, and PrismML; raw evidence removed after cleanup. |
+| 2026-12-27 | [Satyrn Agent workshop overnight screen](2026-12-27-satyrn-agent-workshop-overnight.md) | Prepared Satyrn Agent overnight screen starting with the easiest case and Phase 2.

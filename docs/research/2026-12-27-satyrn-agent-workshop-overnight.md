@@ -1,0 +1,60 @@
+# Satyrn Agent workshop overnight screen
+
+Date: 2026-12-27
+
+Status: prepared
+
+This is an exploratory screen of the AgentClinic cases with Satyrn Agent
+`0.1.0` and Ternary Bonsai 2 9B on Metal. It replaces the Pi plus llama.cpp
+screen for the next overnight run. It starts with the easiest case and runs
+the Phase 2 workshop case next. It makes no comparative claim and does not
+decide a product change.
+
+## Inputs
+
+- Harness: Satyrn Evals worktree
+  `satyrn-evals/.worktrees/integration-agentclinic`, branch
+  `integration/agentclinic-bonsai9b` at `f6d7121a2756dc5157f138bf0d3331d95d155aa0`
+- Agent: Satyrn Agent `0.1.0`
+- Agent worktree: `satyrn-agent/.worktrees/integration-agentclinic`, branch
+  `integration/agentclinic-bonsai9b` at `584a722`
+- Agent native library: `ternary-lib-21c1b17/libds4.dylib` from the local
+  integration helper
+- Model: `ternary-bonsai-2-9b`, weights digest
+  `7a89ab48f5038c704480f60781f9b8d4035351f5f6beb7d11fad80001fde23f9`
+- Host profile SHA-256:
+  `656b661bdcc38ecd35f992c421f525441600128b733ea1da933ebca4bde0345a`
+- Model profile SHA-256:
+  `dbd52e6e4bdad767caa4ed56f5ace629c3f12b6488c13b6ee352fc1ea93957c5`
+- Raw evidence root: `localpowers-evidence/satyrn-agent-workshop-overnight-2026-12-27`
+  from `~/projects/satyrn`
+
+Case order, starting with the easiest case:
+
+1. `agentclinic-01-home-page`
+2. `agentclinic-workshop-01-complaints-board` (Phase 2)
+3. `agentclinic-workshop-02-add-complaint` (Phase 3)
+4. `agentclinic-workshop-03-resolve-complaint` (Phase 4)
+5. `agentclinic-medium`
+6. `agentclinic-hard`
+
+## Preparation checks
+
+Two smoke trials already ran in the new raw evidence root with the hosted
+Satyrn Agent profile:
+
+- `agentclinic-01-home-page`: valid, 98.3 seconds, 12 of 14 checks passed.
+- `agentclinic-workshop-01-complaints-board`: valid, 540.4 seconds, 6 of 13
+  checks passed.
+
+The local runner is
+`localpowers-evidence/satyrn-agent-workshop-overnight-2026-12-27/run-agent-screen.sh`.
+It repeats the case order until the time budget ends. The supervisor script
+keeps the fixed deadline if the runner stops early. The previous Pi plus
+llama.cpp raw evidence root and its manifest were removed at the user request;
+only its aggregate report remains at
+`localpowers-evidence/agentclinic-overnight-2026-12-26.report.json`.
+
+## Result
+
+Pending the next overnight run.

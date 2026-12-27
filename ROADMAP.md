@@ -62,6 +62,7 @@ in its own Satyrn Evals issue and review cycle.
 | Raw evidence index and retention policy | Localpowers [evidence index](docs/research/2026-12-25-ai-dev-workshop-evidence-index.md); Satyrn Evals `#73` |
 | Inference model-load qualification and early server exit | `#77` (closed; the fail-fast is in PR #91, the `check-inference` command stays open) |
 | Prompt sequence execution in Satyrn Agent and repeated-prompt session keys in ds4-py | `satyrn-agent#112` and the ds4-py branch `fix/restore-repeated-message` (no issue) |
+| Case-declared Pi and Satyrn Agent extensions, skills, and context | proposed in [case agent inputs backlog](docs/research/2026-12-27-case-agent-inputs-backlog.md) (no issue yet) |
 
 ## Cycle rules
 

@@ -22,3 +22,4 @@ uses the date and topic name in its file name.
 | 2026-12-26 | [AgentClinic overnight exploratory screen](2026-12-26-agentclinic-overnight-screen.md) | Completed 8-hour exploratory screen of all six AgentClinic cases with Bonsai 2 9B, Pi, and PrismML; raw evidence removed after cleanup. |
 | 2026-12-27 | [Satyrn Agent workshop overnight screen](2026-12-27-satyrn-agent-workshop-overnight.md) | Prepared Satyrn Agent overnight screen starting with the easiest case and Phase 2.
 | 2026-12-27 | [Phase 2 minimum remediations comparison preregistration](2026-12-27-phase2-minimum-remediations-preregistration.md) | Preregistered A0 plain vs A1 minimum remediation fixed n=6 comparison. |
+| 2026-12-27 | [Phase 2 minimum remediations comparison results](2026-12-27-phase2-minimum-remediations-results.md) | A1 0/6 passed, A0 2/6 passed; no improvement. |

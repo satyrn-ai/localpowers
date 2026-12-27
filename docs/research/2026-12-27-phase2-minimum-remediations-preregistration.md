@@ -1,7 +1,7 @@
 # Phase 2 minimum remediations comparison preregistration
 
 - Date: 2026-12-27
-- Status: preregistered before the A1 run
+- Status: completed; see [results](2026-12-27-phase2-minimum-remediations-results.md)
 - Case: `agentclinic-workshop-01-complaints-board`
 - Case hash: `1ff76d938010242a52318f477384c1f66b332001b37fe1dcddcdd49290f438ed`
 

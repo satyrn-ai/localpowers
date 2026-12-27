@@ -27,3 +27,4 @@ uses the date and topic name in its file name.
 | 2026-12-27 | [Phase 2 case and remediation review](2026-12-27-phase2-case-review.md) | Kimi K3.2 deep review: Phase 2 case choice, Mellum match, case holes, starting-line limits, and unreported harness issues. |
 | 2026-12-27 | [Learning Center consolidated review and decisions](2026-12-27-learning-center-consolidated-review.md) | Merged reviews, configuration identities, roadmap and backlog actions. |
 | 2026-12-27 | [Phase 2 v2 n=2 exploratory preregistration](2026-12-27-phase2-v2-n2-preregistration.md) | Fresh counterbalanced A0 v2/A1 v2 preview on the repaired case; no winner. |
+| 2026-12-27 | [Phase 2 v2 n=2 exploratory results](2026-12-27-phase2-v2-n2-results.md) | Fresh counterbalanced preview: both arms 0/2 passed; machinery and grader verified. |

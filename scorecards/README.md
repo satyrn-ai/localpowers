@@ -17,7 +17,8 @@ uv run --frozen python -m localpowers.scorecard export \
   --run-root <run-root> \
   --output-dir scorecards/entries \
   --arm "<arm label>" \
-  --case <case-id>
+  --case <case-id> \
+  --host-profile-sha256 <hash>
 ```
 
 `--arm` is required. Each entry records the arm, case hash, agent version, and

@@ -129,6 +129,7 @@ def export_scorecard(
     *,
     arm: str,
     case: str | None = None,
+    host_profile_sha256: str | None = None,
 ) -> tuple[Path, ...]:
     """Write one JSON entry per selected trial record below a run root."""
     records = sorted(run_root.glob("runs/*/result.json"))
@@ -138,6 +139,10 @@ def export_scorecard(
         record = _load_record(path)
         if case is not None and _text(record.get("case")) != case:
             continue
+        if host_profile_sha256 is not None:
+            sandbox = _object(record.get("sandbox")) or {}
+            if _text(sandbox.get("host_profile_sha256")) != host_profile_sha256:
+                continue
         run_id = _text(record.get("run_id")) or path.parent.name
         entry = entry_from_record(record, run_id, arm=arm)
         destination = output_dir / f"{run_id}.json"
@@ -356,6 +361,10 @@ def _parser() -> argparse.ArgumentParser:
         help="Only export records for this case id.",
     )
     parser.add_argument(
+        "--host-profile-sha256",
+        help="Only export records with this host profile hash.",
+    )
+    parser.add_argument(
         "--entries-dir",
         type=Path,
         help="The scorecard entries directory to render.",
@@ -379,6 +388,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             args.output_dir,
             arm=args.arm,
             case=args.case,
+            host_profile_sha256=args.host_profile_sha256,
         )
         print(json.dumps({"entries": len(written), "output_dir": str(args.output_dir)}))
         return 0

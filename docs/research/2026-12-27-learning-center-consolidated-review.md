@@ -178,7 +178,12 @@ before this run.
   site builds passed.
 - Issues filed: Satyrn Evals `#100` to `#104`, Satyrn Agent `#114` to `#119`,
   ds4-py `#95`; scope comment added to `#98`.
-- The fresh n=2 v2 block has not run yet.
+- Scorecard schema v2 now records arm, case hash, agent version, and host
+  profile, and groups separate rows with valid-only and all-trial rates.
+- The fresh n=2 v2 block ran in the preregistered counterbalanced order. Both
+  arms had 0/2 passed, 1 valid failed, and 1 invalid at the 200-request limit.
+  No guard intervention fired. Results are in
+  [Phase 2 v2 n=2 exploratory results](2026-12-27-phase2-v2-n2-results.md).
 
 ## Execution order
 

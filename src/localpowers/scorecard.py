@@ -185,7 +185,7 @@ def _short_check(check_id: str) -> str:
 
 def _short_hash(value: object) -> str:
     text = _text(value)
-    return "n/a" if not text else text[:12]
+    return "n/a" if text is None or text == "" else text[:12]
 
 
 def _rate(group: list[dict[str, object]], *, all_trials: bool) -> str:

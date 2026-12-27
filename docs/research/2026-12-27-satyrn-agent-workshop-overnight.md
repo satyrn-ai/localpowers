@@ -18,12 +18,12 @@ decide a product change.
 - Agent: Satyrn Agent `0.1.0`
 - Agent worktree: `satyrn-agent/.worktrees/integration-agentclinic`, branch
   `integration/agentclinic-bonsai9b` at `584a722`
-- Agent native library: `ternary-lib-21c1b17/libds4.dylib` from the local
-  integration helper
+- Agent native library: `.ds4/ds4py/lib/libds4.dylib` and its Metal sources
+  from the Satyrn Agent integration worktree
 - Model: `ternary-bonsai-2-9b`, weights digest
   `7a89ab48f5038c704480f60781f9b8d4035351f5f6beb7d11fad80001fde23f9`
 - Host profile SHA-256:
-  `656b661bdcc38ecd35f992c421f525441600128b733ea1da933ebca4bde0345a`
+  `c12ef8a8e644a0c8ba6e3dbf297b40dc0b6a6669009f4a5af468385e6bfd3b7f`
 - Model profile SHA-256:
   `dbd52e6e4bdad767caa4ed56f5ace629c3f12b6488c13b6ee352fc1ea93957c5`
 - Raw evidence root: `localpowers-evidence/satyrn-agent-workshop-overnight-2026-12-27`

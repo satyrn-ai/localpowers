@@ -2,7 +2,7 @@
 
 Date: 2026-12-27
 
-Status: registered before the run
+Status: stopped after 13 of 36 trial records; partial run
 
 This is a single-arm, descriptive registered run. It measures Satyrn Agent
 `0.1.0` with Ternary Bonsai 2 9B on the six AgentClinic cases on macOS Metal.
@@ -57,6 +57,23 @@ The decision rule is descriptive only: report the observed values and their
 limits. Do not select an intervention and do not claim a comparison with the
 LP.3 Pi baseline or another model. Any later comparison must have its own
 preregistration with arms, run count, measurement, and decision rule.
+
+## Result
+
+The run stopped at the user request after 13 trial records. It is not a
+completed 36-trial registered sample.
+
+- `agentclinic-01-home-page`: 6/6 records completed (5 valid failed, 1 invalid
+  `agent_failed`).
+- `agentclinic-workshop-01-complaints-board`: 6/6 records completed (2 passed,
+  2 valid failed, 2 invalid `agent_failed`).
+- `agentclinic-workshop-02-add-complaint`: 1/6 records completed (1 invalid
+  `agent_failed`).
+- The remaining cases did not start.
+
+The Phase 2 six records were later exported to the Localpowers scorecard
+entries. The home-page case hash changed after a grader fix, so its old
+records stay historical and are not exported as current-compatible results.
 
 ## Retention
 

@@ -8,7 +8,7 @@ from typing import cast
 
 import pytest
 
-from localpowers.scorecard import export_scorecard, main
+from localpowers.scorecard import export_scorecard, load_entries, main, render_scorecard
 
 
 def _record(run_id: str) -> dict[str, object]:
@@ -130,3 +130,23 @@ def test_export_keeps_missing_metrics_as_null_and_cli_exits_zero(
     assert entry["wall_seconds"] is None
     assert entry["passed"] is True
     assert json.loads(capsys.readouterr().out)["entries"] == 1
+
+
+def test_render_scorecard_shows_summary_and_full_records(tmp_path: Path) -> None:
+    run_dir = tmp_path / "runs" / "run-one"
+    run_dir.mkdir(parents=True)
+    record = _record("run-one")
+    record["status"] = "passed"
+    (run_dir / "result.json").write_text(json.dumps(record) + "\n")
+    entries_dir = tmp_path / "entries"
+    export_scorecard(tmp_path, entries_dir)
+
+    page = render_scorecard(load_entries(entries_dir))
+
+    assert "# Scorecard" in page
+    assert "| `agentclinic-01-home-page` | satyrn-agent |" in page
+    assert "| 1/1 | 1 | 0 |" in page
+    assert "| `run-one` |" in page
+    assert "test_home_renders_the_shared_layout" in page
+    assert "67.4s" in page
+    assert "340" in page

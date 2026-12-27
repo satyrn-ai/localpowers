@@ -135,36 +135,188 @@ def export_scorecard(run_root: Path, output_dir: Path) -> tuple[Path, ...]:
     return tuple(written)
 
 
+def _entry_text(entry: dict[str, object], key: str, default: str = "n/a") -> str:
+    value = _text(entry.get(key))
+    return value if value not in (None, "") else default
+
+
+def _number(entry: dict[str, object], key: str) -> int | None:
+    return _int(entry.get(key))
+
+
+def _seconds(value: object) -> str:
+    number = _float(value)
+    return "n/a" if number is None else f"{number:.1f}s"
+
+
+def _count(value: object) -> str:
+    number = _int(value)
+    return "n/a" if number is None else f"{number:,}"
+
+
+def load_entries(entries_dir: Path) -> tuple[dict[str, object], ...]:
+    """Read all scorecard entry files from one directory in sorted order."""
+    entries: list[dict[str, object]] = []
+    for path in sorted(entries_dir.glob("*.json")):
+        entry = _object(json.loads(path.read_text(encoding="utf-8")))
+        if entry is None:
+            raise ValueError(f"Scorecard entry is not an object: {path}")
+        entries.append(entry)
+    return tuple(entries)
+
+
+def _short_check(check_id: str) -> str:
+    return check_id.rsplit("::", maxsplit=1)[-1]
+
+
+def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
+    """Render the public scorecard page from scorecard entries."""
+    lines = [
+        "# Scorecard",
+        "",
+        "One record per trial from the retained Satyrn Evals trials. The entries",
+        "are generated from public records and kept under `scorecards/entries/`.",
+        "Raw evidence stays in the local evidence store. Invalid trials stay in",
+        "the record. This page makes no comparative claim.",
+        "",
+        "## Summary",
+        "",
+    ]
+    groups: dict[tuple[str, str, str], list[dict[str, object]]] = {}
+    for entry in entries:
+        key = (
+            _entry_text(entry, "case"),
+            _entry_text(entry, "agent_name"),
+            _entry_text(entry, "model"),
+        )
+        groups.setdefault(key, []).append(entry)
+    lines += [
+        "| Case | Agent | Model | Passed / runs | Valid | Invalid | Check pass rate | Best pass turns | Best pass wall |",
+        "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for (case, agent, model), group in sorted(groups.items()):
+        runs = len(group)
+        valid = sum(1 for item in group if item.get("valid") is True)
+        passed = sum(1 for item in group if item.get("passed") is True)
+        checks_passed = sum(_number(item, "checks_passed") or 0 for item in group)
+        checks_total = sum(_number(item, "checks_total") or 0 for item in group)
+        rate = "n/a" if checks_total == 0 else f"{checks_passed / checks_total:.1%}"
+        passing = [item for item in group if item.get("passed") is True]
+        best = min(
+            passing,
+            key=lambda item: (
+                _number(item, "turns")
+                if _number(item, "turns") is not None
+                else 1 << 30,
+                _float(item.get("wall_seconds"))
+                if _float(item.get("wall_seconds")) is not None
+                else 1e18,
+            ),
+            default=None,
+        )
+        best_turns = "n/a" if best is None else _count(best.get("turns"))
+        best_wall = "n/a" if best is None else _seconds(best.get("wall_seconds"))
+        lines.append(
+            f"| `{case}` | {agent} | `{model}` | {passed}/{runs} | {valid} | {runs - valid} | {rate} | {best_turns} | {best_wall} |"
+        )
+    lines += [
+        "",
+        "## Full records",
+        "",
+        "Every trial, newest first. A failed result is distinct from an invalid",
+        "trial; the `Outcome` column and `Mechanical` column show both.",
+        "",
+        "| Date | Run | Case | Agent | Model | Outcome | Mechanical | Checks | Failed checks | Turns | Wall | Tokens | Compactions | Tool errors |",
+        "| --- | --- | --- | --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    ordered = sorted(
+        entries,
+        key=lambda item: (_entry_text(item, "date"), _entry_text(item, "id")),
+        reverse=True,
+    )
+    for entry in ordered:
+        failed = entry.get("failed_checks")
+        failed_names = (
+            ", ".join(_short_check(item) for item in failed if isinstance(item, str))
+            if isinstance(failed, list)
+            else ""
+        )
+        checks = (
+            f"{_count(entry.get('checks_passed'))}/{_count(entry.get('checks_total'))}"
+        )
+        lines.append(
+            "| "
+            + " | ".join(
+                [
+                    _entry_text(entry, "date"),
+                    f"`{_entry_text(entry, 'id')}`",
+                    f"`{_entry_text(entry, 'case')}`",
+                    _entry_text(entry, "agent_name"),
+                    f"`{_entry_text(entry, 'model')}`",
+                    _entry_text(entry, "status"),
+                    _entry_text(entry, "mechanical_status"),
+                    checks,
+                    failed_names or "-",
+                    _count(entry.get("turns")),
+                    _seconds(entry.get("wall_seconds")),
+                    _count(entry.get("tokens_total")),
+                    _count(entry.get("compactions")),
+                    _count(entry.get("tool_errors")),
+                ]
+            )
+            + " |"
+        )
+    return "\n".join(lines) + "\n"
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m localpowers.scorecard",
-        description="Export sanitized scorecard entries from one Satyrn Evals run root.",
+        description="Export and render Localpowers scorecard entries.",
     )
     parser.add_argument(
         "command",
-        choices=("export",),
-        help="Export one JSON entry per trial record.",
+        choices=("export", "render"),
+        help="Export trial records or render the public scorecard page.",
     )
     parser.add_argument(
         "--run-root",
-        required=True,
         type=Path,
         help="The Satyrn Evals run root that holds runs/*/result.json.",
     )
     parser.add_argument(
         "--output-dir",
-        required=True,
         type=Path,
         help="The scorecard entries directory.",
+    )
+    parser.add_argument(
+        "--entries-dir",
+        type=Path,
+        help="The scorecard entries directory to render.",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help="The generated scorecard Markdown page.",
     )
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Run the scorecard entry exporter and return an exit code."""
+    """Run the scorecard exporter or renderer and return an exit code."""
     args = _parser().parse_args(argv)
-    written = export_scorecard(args.run_root, args.output_dir)
-    print(json.dumps({"entries": len(written), "output_dir": str(args.output_dir)}))
+    if args.command == "export":
+        if args.run_root is None or args.output_dir is None:
+            raise SystemExit("export requires --run-root and --output-dir")
+        written = export_scorecard(args.run_root, args.output_dir)
+        print(json.dumps({"entries": len(written), "output_dir": str(args.output_dir)}))
+        return 0
+    if args.entries_dir is None or args.output is None:
+        raise SystemExit("render requires --entries-dir and --output")
+    entries = load_entries(args.entries_dir)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(render_scorecard(entries), encoding="utf-8")
+    print(json.dumps({"entries": len(entries), "page": str(args.output)}))
     return 0
 
 

@@ -1,6 +1,6 @@
 # LP.8a Learning center skeleton design
 
-- Status: proposed
+- Status: implemented
 - Date: 2026-12-27
 - Cycle: LP.8a Learning center skeleton
 - Source: `mellum-worker/learn/` at commit

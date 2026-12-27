@@ -18,6 +18,7 @@ nav = [
   { "Home" = "index.md" },
   { "What is Localpowers?" = "about.md" },
   { "Learning center" = "learning-center.md" },
+  { "Scorecard" = "scorecard.md" },
   { "Development process" = "sdd.md" },
   { "Raw evidence" = "evidence.md" },
   { "Glossary" = "glossary.md" },

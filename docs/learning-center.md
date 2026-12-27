@@ -103,7 +103,8 @@ It records no winner until a preregistered comparison exists.
 
 The scorecard source entries are stored in `scorecards/entries/<run-id>.json`.
 Each entry holds one sanitized trial record with failure, quality, and budget
-fields. Raw evidence stays in the local evidence store.
+fields. Raw evidence stays in the local evidence store. Read the generated
+[scorecard](scorecard.md) for the current trials.
 
 ## Challenge
 

@@ -31,3 +31,4 @@ uses the date and topic name in its file name.
 | 2026-12-27 | [Easy persuasion and configuration harvest](2026-12-27-easy-persuasion-configuration-harvest.md) | Harvest of no-extension Easy lessons from Mellum Worker, AI Dev Workshop, and AgentClinic. |
 | 2026-12-27 | [Effective configuration and intervention evidence](2026-12-27-effective-configuration-evidence.md) | LP.5b configuration identity, input digests, capability registration, intervention evidence, and scorecard schema v3. |
 | 2026-12-27 | [LPE1 project facts preregistration](2026-12-27-lpe1-project-facts-preregistration.md) | Preregistered single-factor screen with facts-removed control and facts treatment case revisions. |
+| 2026-12-27 | [LPE1 project facts results](2026-12-27-lpe1-project-facts-results.md) | Exploratory screen: facts arm 1/3 passed, control arm 0/3 passed; no winner. |

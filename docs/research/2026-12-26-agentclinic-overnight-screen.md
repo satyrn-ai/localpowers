@@ -61,6 +61,6 @@ as the first trial.
 
 ## Result
 
-Started at 2026-12-26 22:04 EST with a 28,800-second budget. Expected stop is about 2026-12-27 06:04 EST. Pending the overnight run. Record the number of valid and invalid trials,
+Started at 2026-12-26 22:04 EST with a 28,800-second budget. Expected stop is about 2026-12-27 06:04 EST. A local supervisor restarts the runner with the remaining time if it stops early. T3 check-ins are scheduled at 00:00, 02:00, 04:00, and 06:10 EST. Pending the overnight run. Record the number of valid and invalid trials,
 per-case pass counts, check rates, durations, and manifest SHA-256 after the
 runner stops. Keep raw evidence outside Git.

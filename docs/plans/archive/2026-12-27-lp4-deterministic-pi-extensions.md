@@ -17,7 +17,7 @@ holds the port and its tests.
 `docs/research/2026-12-25-tinypowers-harvest.md`,
 `docs/research/2026-12-25-lp3-baseline-results.md`
 
-- Status: active
+- Status: superseded
 - Date: 2026-12-27
 - Cycle: LP.4 Deterministic Pi extensions
 - Approval: The user picked LP.4 as the next cycle on 2026-12-27. The extension
@@ -88,3 +88,10 @@ larger ones are `plan-approval`, `frozen-pytest-plans`, `final-review`,
 - Does the first cycle use the FastAPI testing skill arm, or leave it to LP.5?
 - Which local model and host profile is the live check run against, and does
   the comparison use the LP.3 baseline host or a fresh baseline?
+
+## Result
+
+Superseded on 2026-12-27. The user redirected the next work to Satyrn Agent
+and the Small AI Learning Center recreation. LP.4 stays proposed with its
+open questions. No extension was ported in this cycle. The LP.8a learning
+center skeleton is the current cycle.

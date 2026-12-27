@@ -58,3 +58,21 @@ only its aggregate report remains at
 ## Result
 
 Pending the next overnight run.
+
+## macOS integration smoke test
+
+On 2026-12-27 the integration branches passed this smoke test on macOS:
+
+- Satyrn Agent integration branch: `satyrn-agent --version` reports `0.1.0`;
+  `satyrn-agent acp` with empty stdin exits `0`.
+- Satyrn Evals integration branch: `qualify` passes for all six AgentClinic
+  cases; `check-inference` passes for the Prism host and Bonsai 2 9B model
+  profile.
+- Satyrn Evals tests: 669 passed, 21 skipped, 34 subtests passed.
+- Satyrn Agent model-free tests: 651 passed.
+- `report` reads the two smoke trial records in the new raw evidence root and
+  reports both cases.
+- Live smoke runs through Satyrn Agent and Bonsai 2 9B on Metal produce valid
+  records with release offload evidence, measured traces, token usage, and
+  complete cleanup. The home page passed 12 of 14 checks; Phase 2 passed 6 of
+  13 checks.

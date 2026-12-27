@@ -25,6 +25,21 @@ judgment.
 
 Related: [escalation path](#escalation-path).
 
+## Effective configuration identity
+
+A digest of the configuration that ran: arm, agent and model settings,
+effective command and input digests, runtime settings, and registered
+capabilities. It excludes host paths and the host profile hash.
+
+Related: [arm](#arm), [trial](#trial).
+
+## Intervention
+
+A deterministic guard action that changes or refuses an agent action, such as
+a guard block or a timeout replacement.
+
+Related: [trial](#trial).
+
 ## Escalation path
 
 The ordered set of interventions from a bare model to stronger deterministic
@@ -62,6 +77,14 @@ A written record of the arms, run count, measurements, and decision rule saved
 before a decision-making eval run starts.
 
 Related: [research and evidence rules](sdd.md#research-and-eval-evidence).
+
+## Registered capability
+
+An agent runtime component that the agent installs for a trial, such as a
+skill loader, a guardrail, or an extension capability.
+
+Related: [effective configuration identity](#effective-configuration-identity),
+[intervention](#intervention).
 
 ## Raw evidence
 

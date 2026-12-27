@@ -18,3 +18,4 @@ plans live in `docs/plans/`. Completed plans move to `docs/plans/archive/`.
 | 2026-12-25 | [LP.3 trusted baseline](archive/2026-12-25-lp3-trusted-baseline.md) | Closed |
 | 2026-12-27 | [LP.4 Deterministic Pi extensions](archive/2026-12-27-lp4-deterministic-pi-extensions.md) | Superseded |
 | 2026-12-27 | [LP.8a Learning center skeleton](archive/2026-12-27-lp8a-learning-center-skeleton.md) | Closed |
+| 2026-12-27 | [LP.5b Effective configuration and intervention evidence](archive/2026-12-27-lp5b-effective-configuration-evidence.md) | Closed |

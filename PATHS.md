@@ -14,9 +14,9 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `b538f21` |
-| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `235efea` |
-| ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `fb813a8` |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `3021b39` |
+| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `69678b8` |
+| ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `45170e2` |
 | AgentClinic workshop prototype | `satyrn-evals/.worktrees/agentclinic-workshop-case` | `prototype/agentclinic-workshop-case` at `30d7436` |
 | Satyrn Agent harness spike | `satyrn-evals/.worktrees/agentclinic-satyrn-agent` | `experiment/agentclinic-satyrn-agent` at `fc89980` |
 | Integration helper assets | `satyrn-evals/.worktrees/agentclinic-satyrn-agent-aux` | local helper worktree |
@@ -45,7 +45,7 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `b538f21`. This worktree combines
+Branch `integration/agentclinic-bonsai9b` at `3021b39`. This worktree combines
 the macOS harness fixes, prompt sequences, workshop cases, imported
 AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
 [the local integration fixes record](docs/research/2026-12-26-satyrn-local-integration-fixes.md).
@@ -80,9 +80,14 @@ AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
   evidence indexing, step replay, Pax selection, trace updates, and the
   PrismML inference pin. The final branch has no unpushed review findings.
 
+- Added Phase 2 grader regression fixtures at `d92eb36` and the effective
+  configuration evidence at `3021b39`: `--arm`, the `configuration` record
+  block, input and command digests, capability and timeout metrics, and report
+  grouping by configuration.
+
 ### Satyrn Agent integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `235efea`. This worktree holds
+Branch `integration/agentclinic-bonsai9b` at `69678b8`. This worktree holds
 the current Satyrn Agent stack for the integration:
 
 - Latest main merged with Bonsai 2.5 Metal stack PRs #51, #52, and #90.
@@ -103,17 +108,24 @@ the current Satyrn Agent stack for the integration:
 - Added the explicit input policy (`--no-context-files`, `--no-skills`,
   `--skill`, `--extension`), the 60-second explicit shell timeout cap, and
   `guardrail_block`/`guardrail_replace` events.
+- Added `configuration_effective`, `capability_registered`, and marked
+  timeout replacements at `69678b8`. The composition seam uses the ds4-py
+  `CapabilityAgentExtension` hook when present and keeps the fallback for the
+  pinned ds4-py at `fb813a8`. The pin bump stays open until the ds4-py commit
+  is published.
 - Local worktree setup note: the repository root `.git/config` had `bare = true`.
   It was corrected to `false` so the worktree status worked. The worktree has a
   local `.venv` built offline.
 
 ### ds4-py integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `fb813a8`. This worktree matches
-the current ds4-py main commit used by the Satyrn Agent integration. It has no
-local changes. Recent content includes the Pax hosted runtime foundation, tool
-profiles, context paging, the experimental frontend, and cooperative hooks
-outside think regions in PR #73.
+Branch `integration/agentclinic-bonsai9b` at `45170e2`. This worktree adds the
+`CapabilityAgentExtension` protocol and the `compose_capabilities()` hook to
+the runtime composition contract. The hook reaches both the stock and Pax
+frontends. The Satyrn Agent pin still names public commit `fb813a8` until this
+commit is published. Earlier content includes the Pax hosted runtime
+foundation, tool profiles, context paging, the experimental frontend, and
+cooperative hooks outside think regions in PR #73.
 
 ### AgentClinic workshop prototype worktree
 

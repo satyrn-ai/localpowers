@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, cast
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-ENTRY_SCHEMA_VERSION: int = 2
+ENTRY_SCHEMA_VERSION: int = 3
 """The schema version of one Localpowers scorecard entry."""
 
 
@@ -40,6 +40,16 @@ def _list_of_text(value: object) -> list[str]:
     if not isinstance(value, list):
         return []
     return sorted(item for item in value if isinstance(item, str))
+
+
+def _optional_list_of_text(value: object) -> list[str] | None:
+    if not isinstance(value, list):
+        return None
+    return [item for item in value if isinstance(item, str)]
+
+
+def _bool(value: object) -> bool | None:
+    return value if isinstance(value, bool) else None
 
 
 def _load_record(path: Path) -> dict[str, object]:
@@ -74,6 +84,10 @@ def entry_from_record(
     sandbox = _object(record.get("sandbox")) or {}
     hardware = _object(sandbox.get("hardware")) or {}
     error = _object(record.get("error"))
+    configuration = _object(record.get("configuration")) or {}
+    runtime = _object(configuration.get("runtime")) or {}
+    record_arm = _text(configuration.get("arm"))
+    effective_arm = record_arm if record_arm not in (None, "") else arm
     started_at = _text(timing.get("started_at")) or ""
     out_of_layout = _list_of_text(layout.get("out_of_layout"))
     out_of_layout_model = [
@@ -85,9 +99,15 @@ def entry_from_record(
         "schema_version": ENTRY_SCHEMA_VERSION,
         "id": run_id,
         "date": started_at[:10],
-        "arm": arm,
+        "arm": effective_arm,
         "case": _text(record.get("case")) or "unknown",
         "case_sha256": _text(record.get("case_sha256")),
+        "effective_configuration_sha256": _text(configuration.get("effective_sha256")),
+        "command_sha256": _text(configuration.get("command_sha256")),
+        "inputs_sha256": _text(configuration.get("inputs_sha256")),
+        "runtime_remediations": _text(runtime.get("remediations")),
+        "runtime_context_files": _bool(runtime.get("context_files")),
+        "runtime_skills": _bool(runtime.get("skills")),
         "host_profile_sha256": _text(sandbox.get("host_profile_sha256")),
         "agent_name": _text(agent.get("name")),
         "agent_version": _text(agent.get("version")),
@@ -107,6 +127,9 @@ def entry_from_record(
         "tool_errors": _int(metrics.get("failed_tool_calls")),
         "guard_blocks": _int(metrics.get("guard_blocks")),
         "guard_replacements": _int(metrics.get("guard_replacements")),
+        "timeout_replacements": _int(metrics.get("timeout_replacements")),
+        "capability_registrations": _int(metrics.get("capability_registrations")),
+        "capability_ids": _optional_list_of_text(metrics.get("capability_ids")),
         "wall_seconds": _float(timing.get("duration_seconds")),
         "tokens_input": _int(tokens.get("input")),
         "tokens_output": _int(tokens.get("output")),
@@ -173,6 +196,13 @@ def _count(value: object) -> str:
     return "n/a" if number is None else f"{number:,}"
 
 
+def _sum_metric(group: list[dict[str, object]], key: str) -> str:
+    values = [number for item in group if (number := _int(item.get(key))) is not None]
+    if not values:
+        return "n/a"
+    return f"{sum(values):,}"
+
+
 def load_entries(entries_dir: Path) -> tuple[dict[str, object], ...]:
     """Read all scorecard entry files from one directory in sorted order."""
     entries: list[dict[str, object]] = []
@@ -216,9 +246,9 @@ def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
         "",
         "## Summary",
         "",
-        "Rows are separated by arm, case revision, agent version, model, and host",
-        "profile. Valid check rate includes valid trials only. All-trial check rate",
-        "includes invalid trials.",
+        "Rows are separated by arm, case revision, effective configuration, agent",
+        "version, model, and host profile. Valid check rate includes valid trials",
+        "only. All-trial check rate includes invalid trials.",
         "",
     ]
     groups: dict[tuple[str, ...], list[dict[str, object]]] = {}
@@ -227,6 +257,7 @@ def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
             _entry_text(entry, "arm", "unlabelled"),
             _entry_text(entry, "case"),
             _entry_text(entry, "case_sha256"),
+            _entry_text(entry, "effective_configuration_sha256"),
             _entry_text(entry, "agent_name"),
             _entry_text(entry, "agent_version"),
             _entry_text(entry, "model"),
@@ -234,11 +265,20 @@ def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
         )
         groups.setdefault(key, []).append(entry)
     lines += [
-        "| Arm | Case | Case hash | Agent | Version | Model | Host profile | Passed / runs | Valid | Invalid | Valid check rate | All-trial check rate | Best pass turns | Best pass wall |",
-        "| --- | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Arm | Case | Case hash | Effective config | Agent | Version | Model | Host profile | Passed / runs | Valid | Invalid | Valid check rate | All-trial check rate | Guard blocks | Guard replacements | Timeout replacements | Capabilities | Best pass turns | Best pass wall |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for key, group in sorted(groups.items()):
-        arm, case, case_hash, agent, version, model, host_hash = key
+        (
+            arm,
+            case,
+            case_hash,
+            effective_hash,
+            agent,
+            version,
+            model,
+            host_hash,
+        ) = key
         runs = len(group)
         valid = sum(1 for item in group if item.get("valid") is True)
         passed = sum(1 for item in group if item.get("passed") is True)
@@ -264,6 +304,7 @@ def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
                     arm,
                     f"`{case}`",
                     f"`{_short_hash(case_hash)}`",
+                    f"`{_short_hash(effective_hash)}`",
                     agent,
                     version,
                     f"`{model}`",
@@ -273,6 +314,10 @@ def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
                     str(runs - valid),
                     _rate(group, all_trials=False),
                     _rate(group, all_trials=True),
+                    _sum_metric(group, "guard_blocks"),
+                    _sum_metric(group, "guard_replacements"),
+                    _sum_metric(group, "timeout_replacements"),
+                    _sum_metric(group, "capability_registrations"),
                     best_turns,
                     best_wall,
                 ]
@@ -286,8 +331,8 @@ def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
         "Every trial, newest first. A failed result is distinct from an invalid",
         "trial; the `Outcome` column and `Mechanical` column show both.",
         "",
-        "| Date | Run | Arm | Case | Agent | Model | Outcome | Mechanical | Checks | Failed checks | Turns | Wall | Tokens | Compactions | Tool errors | Guard blocks | Guard replacements |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Date | Run | Arm | Effective config | Case | Agent | Model | Outcome | Mechanical | Checks | Failed checks | Turns | Wall | Tokens | Compactions | Tool errors | Guard blocks | Guard replacements | Timeout replacements | Capabilities |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     ordered = sorted(
         entries,
@@ -311,6 +356,7 @@ def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
                     _entry_text(entry, "date"),
                     f"`{_entry_text(entry, 'id')}`",
                     _entry_text(entry, "arm", "unlabelled"),
+                    f"`{_short_hash(entry.get('effective_configuration_sha256'))}`",
                     f"`{_entry_text(entry, 'case')}`",
                     _entry_text(entry, "agent_name"),
                     f"`{_entry_text(entry, 'model')}`",
@@ -325,6 +371,8 @@ def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
                     _count(entry.get("tool_errors")),
                     _count(entry.get("guard_blocks")),
                     _count(entry.get("guard_replacements")),
+                    _count(entry.get("timeout_replacements")),
+                    _count(entry.get("capability_registrations")),
                 ]
             )
             + " |"

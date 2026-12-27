@@ -76,11 +76,17 @@ def test_export_writes_one_sanitized_entry_per_record(tmp_path: Path) -> None:
     assert written == (output / "run-one.json",)
     raw = json.loads(written[0].read_text())
     entry = cast("dict[str, object]", raw)
-    assert entry["schema_version"] == 2
+    assert entry["schema_version"] == 3
     assert entry["id"] == "run-one"
     assert entry["date"] == "2026-12-27"
     assert entry["arm"] == "A0 v2"
     assert entry["case"] == "agentclinic-01-home-page"
+    assert entry["effective_configuration_sha256"] is None
+    assert entry["command_sha256"] is None
+    assert entry["inputs_sha256"] is None
+    assert entry["runtime_remediations"] is None
+    assert entry["runtime_context_files"] is None
+    assert entry["runtime_skills"] is None
     assert entry["host_profile_sha256"] is None
     assert entry["agent_name"] == "satyrn-agent"
     assert entry["agent_version"] == "0.1.0"
@@ -103,6 +109,9 @@ def test_export_writes_one_sanitized_entry_per_record(tmp_path: Path) -> None:
     assert entry["out_of_layout_model"] == ["conftest.py"]
     assert entry["hardware_qualified"] is True
     assert entry["trace"] == "measured"
+    assert entry["timeout_replacements"] is None
+    assert entry["capability_registrations"] is None
+    assert entry["capability_ids"] is None
     assert entry["error_stage"] == "agent"
     assert "artifacts" not in entry
     assert "hidden message" not in json.dumps(entry)
@@ -207,3 +216,80 @@ def test_render_keeps_arms_and_case_hashes_separate_and_labels_denominators(
     assert "1/1 (100.0%)" in page
     assert "| 1/1 |" in page
     assert "n/a" in page
+
+
+def test_export_reads_configuration_and_intervention_fields(tmp_path: Path) -> None:
+    record = _record("run-config")
+    record["configuration"] = {
+        "arm": "A1 v2",
+        "command_sha256": "d" * 64,
+        "inputs_sha256": "e" * 64,
+        "runtime": {
+            "remediations": "minimum",
+            "context_files": False,
+            "skills": False,
+            "skill_paths": [],
+            "extension_paths": [],
+        },
+        "effective_sha256": "f" * 64,
+    }
+    metrics = cast("dict[str, object]", record["metrics"])
+    metrics["timeout_replacements"] = 1
+    metrics["capability_registrations"] = 2
+    metrics["capability_ids"] = [
+        "minimum_remediations",
+        "minimum_remediations_guard",
+    ]
+    run_dir = tmp_path / "runs" / "run-config"
+    run_dir.mkdir(parents=True)
+    (run_dir / "result.json").write_text(json.dumps(record) + "\n")
+    output = tmp_path / "entries"
+
+    written = export_scorecard(tmp_path, output, arm="fallback label")
+    entry = cast("dict[str, object]", json.loads(written[0].read_text()))
+
+    assert entry["arm"] == "A1 v2"
+    assert entry["effective_configuration_sha256"] == "f" * 64
+    assert entry["command_sha256"] == "d" * 64
+    assert entry["inputs_sha256"] == "e" * 64
+    assert entry["runtime_remediations"] == "minimum"
+    assert entry["runtime_context_files"] is False
+    assert entry["runtime_skills"] is False
+    assert entry["timeout_replacements"] == 1
+    assert entry["capability_registrations"] == 2
+    assert entry["capability_ids"] == [
+        "minimum_remediations",
+        "minimum_remediations_guard",
+    ]
+
+
+def test_render_groups_by_effective_configuration_and_shows_interventions(
+    tmp_path: Path,
+) -> None:
+    entries = []
+    for name, arm, effective in (
+        ("plain", "A0 v2", None),
+        ("arm", "A1 v2", "f" * 64),
+    ):
+        record = _record(name)
+        metrics = cast("dict[str, object]", record["metrics"])
+        metrics["timeout_replacements"] = 1 if arm == "A1 v2" else 0
+        metrics["capability_registrations"] = 3 if arm == "A1 v2" else 0
+        if effective is not None:
+            record["configuration"] = {
+                "arm": arm,
+                "effective_sha256": effective,
+            }
+        run_dir = tmp_path / "runs" / name
+        run_dir.mkdir(parents=True)
+        (run_dir / "result.json").write_text(json.dumps(record) + "\n")
+        entries.append(entry_from_record(record, name, arm=arm))
+
+    page = render_scorecard(entries)
+
+    assert "Effective config" in page
+    assert "Timeout replacements" in page
+    assert "Capabilities" in page
+    assert "`ffffffffffff`" in page
+    assert "| A0 v2 |" in page
+    assert "| A1 v2 |" in page

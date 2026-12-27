@@ -180,10 +180,24 @@ before this run.
   ds4-py `#95`; scope comment added to `#98`.
 - Scorecard schema v2 now records arm, case hash, agent version, and host
   profile, and groups separate rows with valid-only and all-trial rates.
+- Phase 2 grader regression fixtures are at Satyrn Evals `d92eb36`.
+  `tests/cases/test_agentclinic_phase2_grader.py` covers the real known-good and
+  known-broken baselines, the A1 `d52c72` `__post_init__` timezone variant,
+  keyword seeds and list appends, module-qualified dataclasses, a plain class,
+  ISO card dates, `kw_only` rejection, a naive `__post_init__` timestamp, a
+  source-only timezone name, the A0 v2 `BaseModel` variant, a board that omits
+  the complaint list, and a two-seed list. The case hash and raw evidence stay
+  unchanged.
 - The fresh n=2 v2 block ran in the preregistered counterbalanced order. Both
   arms had 0/2 passed, 1 valid failed, and 1 invalid at the 200-request limit.
   No guard intervention fired. Results are in
   [Phase 2 v2 n=2 exploratory results](2026-12-27-phase2-v2-n2-results.md).
+- LP.5b is implemented in Satyrn Evals `3021b39`, Satyrn Agent `69678b8`, and
+  ds4-py `45170e2`; see
+  [Effective configuration and intervention evidence](2026-12-27-effective-configuration-evidence.md).
+  The Localpowers scorecard schema is version 3 and the retained entries keep
+  their arm labels with null values for fields that their raw records predate.
+  No new trial ran and no comparative claim is made.
 
 ## Execution order
 

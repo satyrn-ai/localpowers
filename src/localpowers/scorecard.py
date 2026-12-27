@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, cast
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-ENTRY_SCHEMA_VERSION: int = 1
+ENTRY_SCHEMA_VERSION: int = 2
 """The schema version of one Localpowers scorecard entry."""
 
 
@@ -50,7 +50,9 @@ def _load_record(path: Path) -> dict[str, object]:
     return record
 
 
-def entry_from_record(record: dict[str, object], run_id: str) -> dict[str, object]:
+def entry_from_record(
+    record: dict[str, object], run_id: str, *, arm: str
+) -> dict[str, object]:
     """Return one sanitized scorecard entry from a public trial record."""
     agent = _object(record.get("agent")) or {}
     checks = _object(record.get("checks")) or {}
@@ -83,8 +85,10 @@ def entry_from_record(record: dict[str, object], run_id: str) -> dict[str, objec
         "schema_version": ENTRY_SCHEMA_VERSION,
         "id": run_id,
         "date": started_at[:10],
+        "arm": arm,
         "case": _text(record.get("case")) or "unknown",
         "case_sha256": _text(record.get("case_sha256")),
+        "host_profile_sha256": _text(sandbox.get("host_profile_sha256")),
         "agent_name": _text(agent.get("name")),
         "agent_version": _text(agent.get("version")),
         "agent_model": _text(agent.get("model")),
@@ -101,6 +105,8 @@ def entry_from_record(record: dict[str, object], run_id: str) -> dict[str, objec
         "turns": _int(metrics.get("turns")),
         "tool_calls": _int(metrics.get("tool_calls")),
         "tool_errors": _int(metrics.get("failed_tool_calls")),
+        "guard_blocks": _int(metrics.get("guard_blocks")),
+        "guard_replacements": _int(metrics.get("guard_replacements")),
         "wall_seconds": _float(timing.get("duration_seconds")),
         "tokens_input": _int(tokens.get("input")),
         "tokens_output": _int(tokens.get("output")),
@@ -117,15 +123,23 @@ def entry_from_record(record: dict[str, object], run_id: str) -> dict[str, objec
     }
 
 
-def export_scorecard(run_root: Path, output_dir: Path) -> tuple[Path, ...]:
-    """Write one JSON entry per trial record below a Satyrn Evals run root."""
+def export_scorecard(
+    run_root: Path,
+    output_dir: Path,
+    *,
+    arm: str,
+    case: str | None = None,
+) -> tuple[Path, ...]:
+    """Write one JSON entry per selected trial record below a run root."""
     records = sorted(run_root.glob("runs/*/result.json"))
     output_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     for path in records:
         record = _load_record(path)
+        if case is not None and _text(record.get("case")) != case:
+            continue
         run_id = _text(record.get("run_id")) or path.parent.name
-        entry = entry_from_record(record, run_id)
+        entry = entry_from_record(record, run_id, arm=arm)
         destination = output_dir / f"{run_id}.json"
         destination.write_text(
             json.dumps(entry, indent=2, sort_keys=True) + "\n",
@@ -169,6 +183,22 @@ def _short_check(check_id: str) -> str:
     return check_id.rsplit("::", maxsplit=1)[-1]
 
 
+def _short_hash(value: object) -> str:
+    text = _text(value)
+    return "n/a" if not text else text[:12]
+
+
+def _rate(group: list[dict[str, object]], *, all_trials: bool) -> str:
+    selected = (
+        group if all_trials else [item for item in group if item.get("valid") is True]
+    )
+    total = sum(_number(item, "checks_total") or 0 for item in selected)
+    if total == 0:
+        return "n/a"
+    passed = sum(_number(item, "checks_passed") or 0 for item in selected)
+    return f"{passed}/{total} ({passed / total:.1%})"
+
+
 def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
     """Render the public scorecard page from scorecard entries."""
     lines = [
@@ -181,26 +211,32 @@ def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
         "",
         "## Summary",
         "",
+        "Rows are separated by arm, case revision, agent version, model, and host",
+        "profile. Valid check rate includes valid trials only. All-trial check rate",
+        "includes invalid trials.",
+        "",
     ]
-    groups: dict[tuple[str, str, str], list[dict[str, object]]] = {}
+    groups: dict[tuple[str, ...], list[dict[str, object]]] = {}
     for entry in entries:
         key = (
+            _entry_text(entry, "arm", "unlabelled"),
             _entry_text(entry, "case"),
+            _entry_text(entry, "case_sha256"),
             _entry_text(entry, "agent_name"),
+            _entry_text(entry, "agent_version"),
             _entry_text(entry, "model"),
+            _entry_text(entry, "host_profile_sha256"),
         )
         groups.setdefault(key, []).append(entry)
     lines += [
-        "| Case | Agent | Model | Passed / runs | Valid | Invalid | Check pass rate | Best pass turns | Best pass wall |",
-        "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Arm | Case | Case hash | Agent | Version | Model | Host profile | Passed / runs | Valid | Invalid | Valid check rate | All-trial check rate | Best pass turns | Best pass wall |",
+        "| --- | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
-    for (case, agent, model), group in sorted(groups.items()):
+    for key, group in sorted(groups.items()):
+        arm, case, case_hash, agent, version, model, host_hash = key
         runs = len(group)
         valid = sum(1 for item in group if item.get("valid") is True)
         passed = sum(1 for item in group if item.get("passed") is True)
-        checks_passed = sum(_number(item, "checks_passed") or 0 for item in group)
-        checks_total = sum(_number(item, "checks_total") or 0 for item in group)
-        rate = "n/a" if checks_total == 0 else f"{checks_passed / checks_total:.1%}"
         passing = [item for item in group if item.get("passed") is True]
         best = min(
             passing,
@@ -217,7 +253,26 @@ def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
         best_turns = "n/a" if best is None else _count(best.get("turns"))
         best_wall = "n/a" if best is None else _seconds(best.get("wall_seconds"))
         lines.append(
-            f"| `{case}` | {agent} | `{model}` | {passed}/{runs} | {valid} | {runs - valid} | {rate} | {best_turns} | {best_wall} |"
+            "| "
+            + " | ".join(
+                [
+                    arm,
+                    f"`{case}`",
+                    f"`{_short_hash(case_hash)}`",
+                    agent,
+                    version,
+                    f"`{model}`",
+                    f"`{_short_hash(host_hash)}`",
+                    f"{passed}/{runs}",
+                    str(valid),
+                    str(runs - valid),
+                    _rate(group, all_trials=False),
+                    _rate(group, all_trials=True),
+                    best_turns,
+                    best_wall,
+                ]
+            )
+            + " |"
         )
     lines += [
         "",
@@ -226,8 +281,8 @@ def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
         "Every trial, newest first. A failed result is distinct from an invalid",
         "trial; the `Outcome` column and `Mechanical` column show both.",
         "",
-        "| Date | Run | Case | Agent | Model | Outcome | Mechanical | Checks | Failed checks | Turns | Wall | Tokens | Compactions | Tool errors |",
-        "| --- | --- | --- | --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |",
+        "| Date | Run | Arm | Case | Agent | Model | Outcome | Mechanical | Checks | Failed checks | Turns | Wall | Tokens | Compactions | Tool errors | Guard blocks | Guard replacements |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     ordered = sorted(
         entries,
@@ -250,6 +305,7 @@ def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
                 [
                     _entry_text(entry, "date"),
                     f"`{_entry_text(entry, 'id')}`",
+                    _entry_text(entry, "arm", "unlabelled"),
                     f"`{_entry_text(entry, 'case')}`",
                     _entry_text(entry, "agent_name"),
                     f"`{_entry_text(entry, 'model')}`",
@@ -262,6 +318,8 @@ def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
                     _count(entry.get("tokens_total")),
                     _count(entry.get("compactions")),
                     _count(entry.get("tool_errors")),
+                    _count(entry.get("guard_blocks")),
+                    _count(entry.get("guard_replacements")),
                 ]
             )
             + " |"
@@ -290,6 +348,14 @@ def _parser() -> argparse.ArgumentParser:
         help="The scorecard entries directory.",
     )
     parser.add_argument(
+        "--arm",
+        help="The experimental arm label for exported entries.",
+    )
+    parser.add_argument(
+        "--case",
+        help="Only export records for this case id.",
+    )
+    parser.add_argument(
         "--entries-dir",
         type=Path,
         help="The scorecard entries directory to render.",
@@ -306,9 +372,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     """Run the scorecard exporter or renderer and return an exit code."""
     args = _parser().parse_args(argv)
     if args.command == "export":
-        if args.run_root is None or args.output_dir is None:
-            raise SystemExit("export requires --run-root and --output-dir")
-        written = export_scorecard(args.run_root, args.output_dir)
+        if args.run_root is None or args.output_dir is None or args.arm is None:
+            raise SystemExit("export requires --run-root, --output-dir, and --arm")
+        written = export_scorecard(
+            args.run_root,
+            args.output_dir,
+            arm=args.arm,
+            case=args.case,
+        )
         print(json.dumps({"entries": len(written), "output_dir": str(args.output_dir)}))
         return 0
     if args.entries_dir is None or args.output is None:

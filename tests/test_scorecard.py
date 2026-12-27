@@ -8,7 +8,13 @@ from typing import cast
 
 import pytest
 
-from localpowers.scorecard import export_scorecard, load_entries, main, render_scorecard
+from localpowers.scorecard import (
+    entry_from_record,
+    export_scorecard,
+    load_entries,
+    main,
+    render_scorecard,
+)
 
 
 def _record(run_id: str) -> dict[str, object]:
@@ -65,15 +71,17 @@ def test_export_writes_one_sanitized_entry_per_record(tmp_path: Path) -> None:
     (run_dir / "result.json").write_text(json.dumps(_record("run-one")) + "\n")
     output = tmp_path / "entries"
 
-    written = export_scorecard(tmp_path, output)
+    written = export_scorecard(tmp_path, output, arm="A0 v2")
 
     assert written == (output / "run-one.json",)
     raw = json.loads(written[0].read_text())
     entry = cast("dict[str, object]", raw)
-    assert entry["schema_version"] == 1
+    assert entry["schema_version"] == 2
     assert entry["id"] == "run-one"
     assert entry["date"] == "2026-12-27"
+    assert entry["arm"] == "A0 v2"
     assert entry["case"] == "agentclinic-01-home-page"
+    assert entry["host_profile_sha256"] is None
     assert entry["agent_name"] == "satyrn-agent"
     assert entry["agent_version"] == "0.1.0"
     assert entry["valid"] is True
@@ -109,6 +117,10 @@ def test_export_keeps_missing_metrics_as_null_and_cli_exits_zero(
     record["metrics"] = {}
     record["timing"] = {}
     record["status"] = "passed"
+    record["sandbox"] = {
+        "hardware": {"qualified": True},
+        "host_profile_sha256": "c" * 64,
+    }
     (run_dir / "result.json").write_text(json.dumps(record) + "\n")
     output = tmp_path / "entries"
 
@@ -120,6 +132,8 @@ def test_export_keeps_missing_metrics_as_null_and_cli_exits_zero(
                 str(tmp_path),
                 "--output-dir",
                 str(output),
+                "--arm",
+                "A1 v2",
             ]
         )
         == 0
@@ -129,6 +143,8 @@ def test_export_keeps_missing_metrics_as_null_and_cli_exits_zero(
     assert entry["tokens_total"] is None
     assert entry["wall_seconds"] is None
     assert entry["passed"] is True
+    assert entry["arm"] == "A1 v2"
+    assert entry["host_profile_sha256"] == "c" * 64
     assert json.loads(capsys.readouterr().out)["entries"] == 1
 
 
@@ -139,14 +155,55 @@ def test_render_scorecard_shows_summary_and_full_records(tmp_path: Path) -> None
     record["status"] = "passed"
     (run_dir / "result.json").write_text(json.dumps(record) + "\n")
     entries_dir = tmp_path / "entries"
-    export_scorecard(tmp_path, entries_dir)
+    export_scorecard(tmp_path, entries_dir, arm="A0 v2")
 
     page = render_scorecard(load_entries(entries_dir))
 
     assert "# Scorecard" in page
-    assert "| `agentclinic-01-home-page` | satyrn-agent |" in page
-    assert "| 1/1 | 1 | 0 |" in page
-    assert "| `run-one` |" in page
+    assert "| A0 v2 | `agentclinic-01-home-page` |" in page
+    assert "`aaaaaaaaaaaa`" in page
+    assert "| `n/a` | 1/1 | 1 | 0 | 1/2 (50.0%) | 1/2 (50.0%) |" in page
+    assert "| `run-one` | A0 v2 |" in page
+    assert "`11`" not in page
     assert "test_home_renders_the_shared_layout" in page
     assert "67.4s" in page
     assert "340" in page
+
+
+def test_render_keeps_arms_and_case_hashes_separate_and_labels_denominators(
+    tmp_path: Path,
+) -> None:
+    entries = []
+    for name, arm, case_hash, status, mechanical in (
+        ("a0-valid", "A0 v2", "a" * 64, "passed", "valid"),
+        ("a1-invalid", "A1 v2", "b" * 64, "agent_failed", "invalid"),
+    ):
+        record = _record(name)
+        record["status"] = status
+        record["mechanical_status"] = mechanical
+        record["case_sha256"] = case_hash
+        record["sandbox"] = {
+            "hardware": {"qualified": True},
+            "host_profile_sha256": ("c" if arm == "A0 v2" else "d") * 64,
+        }
+        if mechanical == "invalid":
+            record["checks"] = {
+                "grader_tests/test_phase1_home.py::test_home_has_html5_doctype": {
+                    "status": "passed",
+                    "exit_code": 0,
+                }
+            }
+        run_dir = tmp_path / "runs" / name
+        run_dir.mkdir(parents=True)
+        (run_dir / "result.json").write_text(json.dumps(record) + "\n")
+        entries.append(entry_from_record(record, name, arm=arm))
+
+    page = render_scorecard(entries)
+
+    assert (
+        page.count("| A0 v2 |") == 2
+    )  # header row plus one summary row, plus full record
+    assert "| A1 v2 |" in page
+    assert "1/1 (100.0%)" in page
+    assert "| 1/1 |" in page
+    assert "n/a" in page

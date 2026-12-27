@@ -15,8 +15,14 @@ Export entries from a Satyrn Evals run root with:
 ```bash
 uv run --frozen python -m localpowers.scorecard export \
   --run-root <run-root> \
-  --output-dir scorecards/entries
+  --output-dir scorecards/entries \
+  --arm "<arm label>" \
+  --case <case-id>
 ```
+
+`--arm` is required. Each entry records the arm, case hash, agent version, and
+host profile hash. The renderer groups summary rows by all of them and shows
+separate valid-only and all-trial check rates.
 
 Each entry keeps the failure, quality, and budget fields:
 

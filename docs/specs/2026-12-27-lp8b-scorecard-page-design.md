@@ -1,6 +1,6 @@
 # LP.8b Scorecard page design
 
-- Status: implemented
+- Status: implemented (schema v2 arm-aware)
 - Date: 2026-12-27
 - Cycle: LP.8b Evidence pages
 
@@ -20,6 +20,9 @@ with invalid trials kept visible.
   status, checks, failed checks, turns, wall, tokens, compactions, and tool
   errors.
 - Keep the page generated from entries; do not edit it by hand.
+- Record the arm label, case hash, agent version, and host profile hash in each
+  entry. Group summary rows by all of them. Show valid-only and all-trial check
+  rates with explicit labels.
 - Do not include raw telemetry, prompts, workspace files, or host paths.
 
 ## Acceptance

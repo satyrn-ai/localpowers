@@ -8,6 +8,7 @@ plans live in `docs/plans/`. Completed plans move to `docs/plans/archive/`.
 | Date | Plan | Status |
 | --- | --- | --- |
 | 2026-12-25 | [LP.2 Satyrn Evals gap closure](2026-12-25-lp2-gap-closure.md) | Active |
+| 2026-12-27 | [LP.4 Deterministic Pi extensions](2026-12-27-lp4-deterministic-pi-extensions.md) | Active |
 
 ## Archived plans
 

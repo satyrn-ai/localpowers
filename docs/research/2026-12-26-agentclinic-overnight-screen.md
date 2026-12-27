@@ -87,17 +87,18 @@ observed. Their total recorded duration was 1,737.7 seconds. Valid trials
 totaled 26,863.4 seconds (7.46 hours), with a mean of 174.4 seconds and a range
 of 52.9 to 408.7 seconds.
 
-The report is at `report.json` in the raw evidence root. The evidence manifest
-is `localpowers-evidence/agentclinic-overnight-2026-12-26.manifest.jsonl` from
+The report aggregate is kept at
+`localpowers-evidence/agentclinic-overnight-2026-12-26.report.json` from
 `~/projects/satyrn`, SHA-256
-`d9a1097c7515b634d555b7e317680f60f29707f0b52a4e0104835f7837f2f655`, with
-500,066 files at 105 MB.
+`d78ac079913c571f351378d6a5b33fc49d9d389f5ee843dabc0150706bf7b356`.
+The raw evidence root and its 500,066-file manifest were removed at the user
+request on 2026-12-27. The previous manifest SHA-256 was
+`d9a1097c7515b634d555b7e317680f60f29707f0b52a4e0104835f7837f2f655`.
 
 ## Disposition
 
-This is an exploratory screen and makes no comparative claim. Keep the raw
-evidence in the local evidence store under the shared retention policy. The
+This is an exploratory screen and makes no comparative claim. The raw evidence
+was removed at the user request, and the aggregate report stays local. The
 next work is to diagnose the intermittent `agent_exit_code: 125` invalid
 summary pattern and use the per-check failures to choose the next
-preregistered intervention. Do not delete the raw evidence while this record
-is active.
+preregistered intervention.

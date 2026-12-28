@@ -14,8 +14,8 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `155d27e` |
-| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `4abd1a7` |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `1c37de8` |
+| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `0fe5112` |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `45170e2` |
 | AgentClinic workshop prototype | `satyrn-evals/.worktrees/agentclinic-workshop-case` | `prototype/agentclinic-workshop-case` at `30d7436` |
 | Satyrn Agent harness spike | `satyrn-evals/.worktrees/agentclinic-satyrn-agent` | `experiment/agentclinic-satyrn-agent` at `fc89980` |
@@ -45,7 +45,7 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `155d27e`. This worktree combines
+Branch `integration/agentclinic-bonsai9b` at `1c37de8`. This worktree combines
 the macOS harness fixes, prompt sequences, workshop cases, imported
 AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
 [the local integration fixes record](docs/research/2026-12-26-satyrn-local-integration-fixes.md).
@@ -84,10 +84,13 @@ AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
   configuration evidence at `3021b39`: `--arm`, the `configuration` record
   block, input and command digests, capability and timeout metrics, and report
   grouping by configuration.
+- Added the explicit `satyrn-evals run --tool-allowlist` option for Satyrn Agent
+  at `1c37de8`, with Pi refusal, command and config identity, and record
+  runtime `tool_allowlist` evidence.
 
 ### Satyrn Agent integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `4abd1a7`. This worktree holds
+Branch `integration/agentclinic-bonsai9b` at `0fe5112`. This worktree holds
 the current Satyrn Agent stack for the integration:
 
 - Latest main merged with Bonsai 2.5 Metal stack PRs #51, #52, and #90.
@@ -108,6 +111,8 @@ the current Satyrn Agent stack for the integration:
 - Added the explicit input policy (`--no-context-files`, `--no-skills`,
   `--skill`, `--extension`), the 60-second explicit shell timeout cap, and
   `guardrail_block`/`guardrail_replace` events.
+- Added the explicit `--tool-allowlist NAMES` policy for Satyrn Agent eval
+  arms, default-off, with `ToolAllowlist` capability and runtime evidence.
 - Added `configuration_effective`, `capability_registered`, and marked
   timeout replacements at `69678b8`. The composition seam uses the ds4-py
   `CapabilityAgentExtension` hook when present and keeps the fallback for the

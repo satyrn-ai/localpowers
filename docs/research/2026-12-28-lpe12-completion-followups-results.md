@@ -140,6 +140,30 @@ No guard block, guard replacement, timeout replacement, truncation, or parse
 failure occurred. The trial 3 fault is a cleanup stage monitor failure. It
 made the trial mechanically invalid even though all 13 checks passed.
 
+### Cleanup monitor fault follow-up
+
+The trial 3 cleanup fault is a race in the Darwin process monitor. A process
+can exit between the process lookup and the task port lookup. In that exit
+window, `task_name_for_pid` can return `KERN_SUCCESS` with an empty port while
+`proc_pidinfo` still reports a live process. The kernel clears the process task
+before it sets the process state to zombie. The monitor treated this normal
+exit window as a harness fault.
+
+Satyrn Evals commit `5f2b059` retries the empty task port. If the port stays
+empty, the monitor treats the task as detached and exiting. The monitor still
+tracks and kills live processes that return a task port. The regression tests
+cover a detached child during a scan, a transient empty port for a live child,
+and a tracked process that detaches during cleanup. The fix is on the Satyrn
+Evals integration branch at `4b8d012`. The full Satyrn Evals suite had 758
+passed tests and 21 skipped tests. The quality gate and strict documentation
+build also passed.
+
+The LPE12 fixed sample stays as recorded. Trial 3 stays mechanically invalid,
+and the raw evidence does not change. No rerun is necessary for the recorded
+exploratory result because the follow-up rule sent zero prompts in both
+treatment trials. A new comparative claim or a rate estimate needs a new
+preregistered sample with the fixed harness.
+
 ## Limits
 
 The sample is two trials per arm on one case and one plain agent policy. The

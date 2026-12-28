@@ -47,3 +47,4 @@ uses the date and topic name in its file name.
 | 2026-12-28 | [LPE8 scope fence preregistration](2026-12-28-lpe8-scope-in-process-preregistration.md) | Preregistered n=4 per arm single-factor screen with fresh matched control, current-phase scope fence, and in-process check rule. |
 | 2026-12-28 | [LPE8 scope fence results](2026-12-28-lpe8-scope-in-process-results.md) | Exploratory screen: scope fence 2/4 and control 1/4 passed; 44/52 vs 37/52 checks; no live server start in scope fence; no winner. |
 | 2026-12-28 | [LPE9 no-bend project facts preregistration](2026-12-28-lpe9-no-bend-preregistration.md) | Preregistered n=4 per arm single-factor screen with fresh matched control and three plain `Do not:` project facts. |
+| 2026-12-28 | [LPE9 no-bend results](2026-12-28-lpe9-no-bend-results.md) | Exploratory screen: both arms 0/4 passed; control 35/52 and no-bend 32/52 checks; no bend events; no winner. |

@@ -104,6 +104,17 @@ The facts arm also cost more turns, tokens, and wall time. This screen does not
 support a claim that LPE1 improves pass rate or budget. A repeated fixed sample
 is necessary before any rate claim.
 
+## Harness finding
+
+The invalid facts trial `pydantic-evals-20261227T224812Z-5db9f7` ran the agent to
+exit 0 and completed grading. The Nono runner then recorded a cleanup error
+and returned exit 125. The attempt record dropped `CommandResult.cleanup_error`,
+so `result.json` showed `sandbox_failed` with `error: null`. The trial remains
+invalid in the fixed sample. Satyrn Evals `c6cd700` preserves the agent cleanup
+error in the public record as a `cleanup` error block. A re-run is not
+necessary: the conclusion and fixed-sample denominator do not change, and the
+result record explains the limit.
+
 ## Scorecard and retained records
 
 The six sanitized entries are in `scorecards/entries/` with the arm labels

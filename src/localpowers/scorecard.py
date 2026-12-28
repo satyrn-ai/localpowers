@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, cast
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-ENTRY_SCHEMA_VERSION: int = 3
+ENTRY_SCHEMA_VERSION: int = 4
 """The schema version of one Localpowers scorecard entry."""
 
 
@@ -88,6 +88,7 @@ def entry_from_record(
     runtime = _object(configuration.get("runtime")) or {}
     runtime_model_profile = _object(runtime.get("model_profile"))
     runtime_completion_followups = _object(runtime.get("completion_followups"))
+    runtime_acceptance_verification = _object(runtime.get("acceptance_verification"))
     record_arm = _text(configuration.get("arm"))
     effective_arm = record_arm if record_arm not in (None, "") else arm
     started_at = _text(timing.get("started_at")) or ""
@@ -112,6 +113,7 @@ def entry_from_record(
         "runtime_skills": _bool(runtime.get("skills")),
         "runtime_model_profile": runtime_model_profile,
         "runtime_completion_followups": runtime_completion_followups,
+        "runtime_acceptance_verification": runtime_acceptance_verification,
         "host_profile_sha256": _text(sandbox.get("host_profile_sha256")),
         "agent_name": _text(agent.get("name")),
         "agent_version": _text(agent.get("version")),
@@ -143,6 +145,14 @@ def entry_from_record(
         "empty_turns": _int(metrics.get("empty_turns")),
         "refused_finishes": _int(metrics.get("refused_finishes")),
         "question_turns": _int(metrics.get("question_turns")),
+        "verification_redirects": _int(metrics.get("verification_redirects")),
+        "completion_unverified": _int(metrics.get("completion_unverified")),
+        "acceptance_checks": _int(metrics.get("acceptance_checks")),
+        "acceptance_check_failures": _int(metrics.get("acceptance_check_failures")),
+        "acceptance_check_timeouts": _int(metrics.get("acceptance_check_timeouts")),
+        "goal_accepts": _int(metrics.get("goal_accepts")),
+        "goal_rejections": _int(metrics.get("goal_rejections")),
+        "goal_exhaustions": _int(metrics.get("goal_exhaustions")),
         "out_of_layout": out_of_layout,
         "out_of_layout_model": out_of_layout_model,
         "hardware_qualified": hardware.get("qualified")
@@ -273,8 +283,8 @@ def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
         )
         groups.setdefault(key, []).append(entry)
     lines += [
-        "| Arm | Case | Case hash | Effective config | Agent | Version | Model | Host profile | Passed / runs | Valid | Invalid | Valid check rate | All-trial check rate | Guard blocks | Guard replacements | Timeout replacements | Capabilities | Best pass turns | Best pass wall |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Arm | Case | Case hash | Effective config | Agent | Version | Model | Host profile | Passed / runs | Valid | Invalid | Valid check rate | All-trial check rate | Guard blocks | Guard replacements | Timeout replacements | Verification redirects | Goal accepts | Goal rejections | Goal exhaustions | Capabilities | Best pass turns | Best pass wall |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for key, group in sorted(groups.items()):
         (
@@ -325,6 +335,10 @@ def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
                     _sum_metric(group, "guard_blocks"),
                     _sum_metric(group, "guard_replacements"),
                     _sum_metric(group, "timeout_replacements"),
+                    _sum_metric(group, "verification_redirects"),
+                    _sum_metric(group, "goal_accepts"),
+                    _sum_metric(group, "goal_rejections"),
+                    _sum_metric(group, "goal_exhaustions"),
                     _sum_metric(group, "capability_registrations"),
                     best_turns,
                     best_wall,
@@ -339,8 +353,8 @@ def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
         "Every trial, newest first. A failed result is distinct from an invalid",
         "trial; the `Outcome` column and `Mechanical` column show both.",
         "",
-        "| Date | Run | Arm | Effective config | Case | Agent | Model | Outcome | Mechanical | Checks | Failed checks | Turns | Wall | Tokens | Compactions | Tool errors | Guard blocks | Guard replacements | Timeout replacements | Capabilities |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Date | Run | Arm | Effective config | Case | Agent | Model | Outcome | Mechanical | Checks | Failed checks | Turns | Wall | Tokens | Compactions | Tool errors | Guard blocks | Guard replacements | Timeout replacements | Verification redirects | Goal accepts | Goal rejections | Goal exhaustions | Capabilities |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     ordered = sorted(
         entries,
@@ -380,6 +394,10 @@ def render_scorecard(entries: Sequence[dict[str, object]]) -> str:
                     _count(entry.get("guard_blocks")),
                     _count(entry.get("guard_replacements")),
                     _count(entry.get("timeout_replacements")),
+                    _count(entry.get("verification_redirects")),
+                    _count(entry.get("goal_accepts")),
+                    _count(entry.get("goal_rejections")),
+                    _count(entry.get("goal_exhaustions")),
                     _count(entry.get("capability_registrations")),
                 ]
             )

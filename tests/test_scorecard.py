@@ -76,7 +76,7 @@ def test_export_writes_one_sanitized_entry_per_record(tmp_path: Path) -> None:
     assert written == (output / "run-one.json",)
     raw = json.loads(written[0].read_text())
     entry = cast("dict[str, object]", raw)
-    assert entry["schema_version"] == 3
+    assert entry["schema_version"] == 4
     assert entry["id"] == "run-one"
     assert entry["date"] == "2026-12-27"
     assert entry["arm"] == "A0 v2"
@@ -89,6 +89,11 @@ def test_export_writes_one_sanitized_entry_per_record(tmp_path: Path) -> None:
     assert entry["runtime_skills"] is None
     assert entry["runtime_model_profile"] is None
     assert entry["runtime_completion_followups"] is None
+    assert entry["runtime_acceptance_verification"] is None
+    assert entry["verification_redirects"] is None
+    assert entry["goal_accepts"] is None
+    assert entry["goal_rejections"] is None
+    assert entry["goal_exhaustions"] is None
     assert entry["host_profile_sha256"] is None
     assert entry["agent_name"] == "satyrn-agent"
     assert entry["agent_version"] == "0.1.0"
@@ -254,6 +259,16 @@ def test_export_reads_configuration_and_intervention_fields(tmp_path: Path) -> N
                 "continue_prompt": "Continue.",
                 "skip_questions_prompt": "Skip the questions.",
             },
+            "acceptance_verification": {
+                "require_verification": True,
+                "acceptance_goal": True,
+                "verification_max_attempts": 2,
+                "goal_output_retries": 2,
+                "acceptance_file": "acceptance/test_phase2_acceptance.py",
+                "acceptance_sha256": "a" * 64,
+                "acceptance_command_sha256": "b" * 64,
+                "acceptance_timeout_seconds": 60,
+            },
         },
         "effective_sha256": "f" * 64,
     }
@@ -268,6 +283,14 @@ def test_export_reads_configuration_and_intervention_fields(tmp_path: Path) -> N
         "minimum_remediations",
         "minimum_remediations_guard",
     ]
+    metrics["verification_redirects"] = 1
+    metrics["completion_unverified"] = 1
+    metrics["acceptance_checks"] = 2
+    metrics["acceptance_check_failures"] = 1
+    metrics["acceptance_check_timeouts"] = 0
+    metrics["goal_accepts"] = 1
+    metrics["goal_rejections"] = 1
+    metrics["goal_exhaustions"] = 1
     run_dir = tmp_path / "runs" / "run-config"
     run_dir.mkdir(parents=True)
     (run_dir / "result.json").write_text(json.dumps(record) + "\n")
@@ -311,6 +334,44 @@ def test_export_reads_configuration_and_intervention_fields(tmp_path: Path) -> N
         "minimum_remediations",
         "minimum_remediations_guard",
     ]
+    assert entry["runtime_acceptance_verification"] == {
+        "require_verification": True,
+        "acceptance_goal": True,
+        "verification_max_attempts": 2,
+        "goal_output_retries": 2,
+        "acceptance_file": "acceptance/test_phase2_acceptance.py",
+        "acceptance_sha256": "a" * 64,
+        "acceptance_command_sha256": "b" * 64,
+        "acceptance_timeout_seconds": 60,
+    }
+    assert entry["verification_redirects"] == 1
+    assert entry["completion_unverified"] == 1
+    assert entry["acceptance_checks"] == 2
+    assert entry["acceptance_check_failures"] == 1
+    assert entry["acceptance_check_timeouts"] == 0
+    assert entry["goal_accepts"] == 1
+    assert entry["goal_rejections"] == 1
+    assert entry["goal_exhaustions"] == 1
+
+
+def test_export_keeps_gate_events_null_for_an_old_record_without_them() -> None:
+    record = _record("old-record")
+    record["configuration"] = {
+        "arm": "Old arm",
+        "runtime": {
+            "remediations": "none",
+            "context_files": False,
+            "skills": False,
+        },
+    }
+    entry = entry_from_record(record, "old-record", arm="Old arm")
+    assert entry["schema_version"] == 4
+    assert entry["runtime_acceptance_verification"] is None
+    assert entry["verification_redirects"] is None
+    assert entry["acceptance_checks"] is None
+    assert entry["goal_accepts"] is None
+    assert entry["goal_rejections"] is None
+    assert entry["goal_exhaustions"] is None
 
 
 def test_render_groups_by_effective_configuration_and_shows_interventions(

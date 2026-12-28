@@ -34,4 +34,4 @@ uses the date and topic name in its file name.
 | 2026-12-27 | [LPE1 project facts results](2026-12-27-lpe1-project-facts-results.md) | Exploratory screen: facts arm 1/3 passed, control arm 0/3 passed; no winner. |
 | 2026-12-27 | [LPE5 quiet pytest preregistration](2026-12-27-lpe5-quiet-pytest-preregistration.md) | Preregistered n=2 single-factor screen with base control and quiet pytest case revision. |
 | 2026-12-27 | [LPE5 quiet pytest results](2026-12-27-lpe5-quiet-pytest-results.md) | Exploratory screen: both arms 0/2 passed; quiet arm had lower test output bytes, tokens, compactions, and wall time; no winner. |
-| 2026-12-28 | [LPE2 name layout preregistration](2026-12-28-lpe2-name-layout-preregistration.md) | Preregistered n=2 single-factor screen with base control and appended layout-line case revision. |
+| 2026-12-28 | [LPE2 name layout preregistration](2026-12-28-lpe2-name-layout-preregistration.md) | Preregistered n=2 single-factor screen with shared LPE5 control baseline and appended layout-line treatment. |

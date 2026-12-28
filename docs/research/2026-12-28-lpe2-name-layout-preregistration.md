@@ -3,26 +3,29 @@
 - Date: 2026-12-28
 - Lesson: [LPE2 Name the layout](../lessons/easy/lpe2-name-layout.md)
 - Status: preregistered before the first counted trial. Revised to n=2 per arm
-  before the first counted trial.
+  with a shared LPE5 control baseline before the first counted layout trial.
 - Purpose: exploratory single-factor screen. The result reports a measured
   delta and its limits. It does not declare a winner.
 
 ## Case and single-factor revision
 
-The control arm uses the repaired Phase 2 case
-`agentclinic-workshop-01-complaints-board` with case hash
-`b3d9f11260efe1b354a1a327a6a46ba4d38b3eacc02b96e77bdb93c12cd76372`. The case
-stays unchanged for the control arm.
+The control arm reuses the two retained LPE5 control records from
+`localpowers-evidence/lpe5-quiet-pytest-n2-2026-12-27`. Both records use the
+repaired Phase 2 case `agentclinic-workshop-01-complaints-board` with case
+hash
+`b3d9f11260efe1b354a1a327a6a46ba4d38b3eacc02b96e77bdb93c12cd76372`, the arm
+label `LPE5 control`, and the same model, host, agent, and Satyrn Evals runtime
+configuration. The baseline is reused. No fresh control trials run.
 
 The layout arm uses a new revision on the Satyrn Evals branch
 `experiment/lpe2-name-layout` at commit
 `cfb1a003b8335342ba209f87c67107de2481b276`. The branch starts at the
 integration commit `404b0bdde074337878b0f77ff10014a61623bc41`.
 
-| Arm | Case id | Case hash | Change to `instruction.md` |
-| --- | --- | --- | --- |
-| LPE2 control | `agentclinic-workshop-01-complaints-board` | `b3d9f11260efe1b354a1a327a6a46ba4d38b3eacc02b96e77bdb93c12cd76372` | No change. |
-| LPE2 layout | `agentclinic-workshop-01-complaints-board-lpe2-layout` | `c5fc15dc333a6bbbfffadaa088ab5813a8037269f87a22814cb1889c059b8860` | Append one layout guidance line. |
+| Arm | Source | Case id | Case hash | Change to `instruction.md` |
+| --- | --- | --- | --- | --- |
+| LPE5 control | Two retained LPE5 control records | `agentclinic-workshop-01-complaints-board` | `b3d9f11260efe1b354a1a327a6a46ba4d38b3eacc02b96e77bdb93c12cd76372` | No change. |
+| LPE2 layout | Two fresh trials | `agentclinic-workshop-01-complaints-board-lpe2-layout` | `c5fc15dc333a6bbbfffadaa088ab5813a8037269f87a22814cb1889c059b8860` | Append one layout guidance line. |
 
 The layout revision copies the base case files. The `case.yaml` id also
 changes to match the manifest entry. The agent-visible difference is only the
@@ -38,6 +41,17 @@ unchanged. The experiment does not stack LPE1, LPE5, or any other lesson. The
 two cases stay local-only in the manifest. Both cases passed
 `satyrn-evals qualify` with the host profile before this preregistration. No
 harness source changes are in this experiment.
+
+The shared control records use arm label `LPE5 control` and effective
+configuration hash
+`59b4f1a0d00a7ba4003a0edf1e902b4e641276844734ca0cd98c1a413d2e1f4e`. The
+command digest is
+`7b61b651efd7f1e6255429c731aa88c63f3cc89d8303c0a5589d7748b95d0c88` and the
+input digest is
+`a435333852720e1d3de3f2b07ac491fdf14e23b9c0e6fa0204e375a8723543dc`. A fresh
+LPE2 control would differ from the shared control only by the arm label in the
+effective configuration hash. The treatment arm uses arm label
+`LPE2 layout`.
 
 ## Model, agent, and configuration
 
@@ -61,30 +75,35 @@ loads no extension, guard, acceptance gate, or workflow hook. Automatic context
 discovery stays disabled for both arms. The case instruction names `AGENTS.md`,
 so the model can read the project notes from the workspace.
 
-The arm labels are `LPE2 control` and `LPE2 layout`. The effective
-configuration digests are recorded in each result record and in the trial
-record. The arm label is part of the effective configuration identity.
+The arm labels are `LPE5 control` for the shared baseline and `LPE2 layout`
+for the fresh treatment trials. The effective configuration digests are
+recorded in each result record and in the trial record. The arm label is part
+of the effective configuration identity.
 
 ## Fixed sample and order
 
-An initial n=4 design was interrupted during trial 1 before the public trial
-record existed. The partial run
-`pydantic-evals-20261228T081056Z-8d4aa5` has no `runs/<run>/result.json` file.
-The partial attempt and the root
-`localpowers-evidence/lpe2-name-layout-n4-2026-12-28` are discarded. They do
+Two partial LPE2 runs stopped during trial 1 before the public trial record
+existed. The partial runs `pydantic-evals-20261228T081056Z-8d4aa5` and
+`pydantic-evals-20261228T081203Z-449ab5` have no `runs/<run>/result.json` file.
+The partial attempts and the roots
+`localpowers-evidence/lpe2-name-layout-n4-2026-12-28` and
+`localpowers-evidence/lpe2-name-layout-n2-2026-12-28` are discarded. They do
 not count in the sample or the denominator.
 
-The counted trial has four fresh trials, two per arm. The order is fixed
-before the first counted trial:
+The counted sample has two shared control records and two fresh layout
+trials. The shared control records are the LPE5 control runs
+`pydantic-evals-20261228T025503Z-7db85d` and
+`pydantic-evals-20261228T030903Z-668080` from the retained LPE5 root. No fresh
+control trials run.
 
-1. LPE2 control
+The two fresh layout trials run in this fixed order:
+
+1. LPE2 layout
 2. LPE2 layout
-3. LPE2 layout
-4. LPE2 control
 
-Each trial starts from a fresh workspace and sandbox. A mechanically invalid
-trial stays in the sample. Do not replace an invalid trial. Do not stop early
-on a result.
+Each fresh trial starts from a fresh workspace and sandbox. A mechanically
+invalid trial stays in the sample. Do not replace an invalid trial. Do not
+stop early on a result.
 
 ## Measurements and decision rule
 
@@ -104,14 +123,15 @@ the limits.
 
 ## Raw evidence and retention
 
-The fresh raw evidence root is
-`localpowers-evidence/lpe2-name-layout-n2-2026-12-28` from
+The fresh raw evidence root for the two layout trials is
+`localpowers-evidence/lpe2-name-layout-n2-shared-control-2026-12-28` from
 `~/projects/satyrn`, outside Git. The root holds the host and model profiles,
-the trial records, and the session artifacts. After the run, write the evidence
-manifest to
-`localpowers-evidence/lpe2-name-layout-n2-2026-12-28.manifest.jsonl` with
-`satyrn-evals evidence-index`. Keep the raw root while the lesson record is
-open. Raw transcripts and workspaces do not go into Git.
+the trial records, and the session artifacts. The shared control records stay
+in `localpowers-evidence/lpe5-quiet-pytest-n2-2026-12-27`. After the run, write
+the evidence manifest for the fresh root to
+`localpowers-evidence/lpe2-name-layout-n2-shared-control-2026-12-28.manifest.jsonl`
+with `satyrn-evals evidence-index`. Keep both raw roots while the lesson
+record is open. Raw transcripts and workspaces do not go into Git.
 
 The local host supplies the model, so the cloud cost is zero. Record the
 duration of each trial and the total elapsed time.

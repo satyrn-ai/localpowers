@@ -36,7 +36,7 @@ Until then, this file is the single roadmap record.
 | LP.5c Acceptance verification and completion enforcement | Test authoritative verification and completion requirements, including Harness `RequireVerification` and `Goal`, with case and arm separation. | A preregistered acceptance experiment with failure, quality, and budget results. | next experiment |
 | LP.5d Loop recovery and budget management | Evaluate `DetectLoops`, `ToolBudgets`, `WrapUpAtLimits`, `ClearToolResults`, and compaction tuning for invalid runs and budget spread. | Reviewed experiments with a measured verdict for each mechanism. | candidate |
 | LP.5e Pax workflows, task decomposition, and repair ratchet | Evaluate Pax `coder`, sub-agents, task control, skills, repo context, session recall, and repair-ratchet workflows. | Reviewed workflow cycles with run records and a verdict for each experiment. | candidate |
-| LP.5f Easy persuasion and configuration lessons | Measure Easy lessons that use only persuasion and project configuration; no extensions, guards, or workflow hooks. | One lesson writeup per trial or experiment, with measured deltas for LP.8b and LP.8c. | current: Easy focus |
+| LP.5f Easy persuasion and configuration lessons | Measure Easy lessons that use only persuasion and project configuration; no extensions, guards, or workflow hooks. | One lesson writeup per trial or experiment, with measured deltas for LP.8b and LP.8c. | current: 12 Easy screens measured; combined collection proposed, trials not run |
 | LP.6 Low-level ds4 experiments | Evaluate the candidates in Tinypowers #43. Start with think-until-first-write and per-step decode policy. Decide if forced envelopes, rewind, and logit choices earn their cost. | A research verdict for each candidate, including a null result when the mechanism does not help. | deferred |
 | LP.7 Superpowers compatibility | Keep the artifact formats and workflow of Superpowers. Document the differences and test compatibility against the local Superpowers checkout. | A compatibility map, reference workflows, and checks that use Superpowers-shaped plans and records. | continuing objective |
 | LP.8a Learning center skeleton | Recreate the Small AI Learning Center structure in the Localpowers Zensical site: introduction, getting started with Satyrn Agent, glossary, pathologies, lessons, scoreboard, and evidence links. | Public navigation and the first Satyrn Agent getting-started page pass the strict site build. Published pages have no secrets, host paths, or private data. | complete |
@@ -68,7 +68,10 @@ Mellum Worker lesson shape. The index is
 | [LPE12 Completion follow-up prompts](docs/lessons/easy/lpe12-completion-followups.md) | Capped `Continue.` after an empty reply or refused finish, plus one question skip. | measured exploratory screen; no winner |
 
 Guards and gates stay in Medium and later. A guard is not credited unless its
-`guard_blocks` count shows that it fired.
+`guard_blocks` count shows that it fired. The synthesis of all 12 screens and
+the proposed combined Easy collection with its n=4 preregistration draft are in
+the [Easy deep analysis](docs/research/2026-12-28-lpe-easy-deep-analysis.md).
+The collection trials have not run.
 
 ## Satyrn Evals gap workstream
 

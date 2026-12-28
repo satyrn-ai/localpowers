@@ -13,7 +13,7 @@ extensions, guards, or workflow hooks.
 
 - [LPE1 Project facts and test command](easy/lpe1-project-facts.md) (measured exploratory screen; no winner)
 - [LPE2 Name the layout](easy/lpe2-name-layout.md) (measured exploratory screen; no winner)
-- [LPE3 Developer frame](easy/lpe3-developer-frame.md)
+- [LPE3 Developer frame](easy/lpe3-developer-frame.md) (measured exploratory screen; no winner)
 - [LPE4 Verify the whole spec](easy/lpe4-verify-spec.md)
 - [LPE5 Quiet pytest output](easy/lpe5-quiet-pytest.md) (measured exploratory screen; no winner)
 - [LPE6 Lean discovery and tools](easy/lpe6-lean-discovery-tools.md)

@@ -15,6 +15,7 @@ exists.
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
 | Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `4b8d012` |
+| Satyrn Evals Easy collection case branch | `satyrn-evals` (local branch, no worktree) | `experiment/lpe-easy-collection` at `79a6155` |
 | Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `d6a232c` |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `45170e2` |
 | AgentClinic workshop prototype | `satyrn-evals/.worktrees/agentclinic-workshop-case` | `prototype/agentclinic-workshop-case` at `30d7436` |
@@ -99,6 +100,13 @@ AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
   `dd1c6a3`, with Pi refusal, Satyrn Agent command flag, runtime
   `completion_followups` caps, trace events, and record metrics. The experiment
   branch `experiment/lpe12-completion-followups` points at `dd1c6a3`.
+- The local-only case branch `experiment/lpe-easy-collection` at `79a6155`
+  starts from `4b8d012` and adds only the
+  `agentclinic-workshop-01-complaints-board-lpe-collection` case and one
+  manifest entry. It changes no harness source. The n=4 comparison result is
+  in the [LPE Easy collection results](docs/research/2026-12-28-lpe-easy-collection-results.md).
+  Raw evidence is in `localpowers-evidence/lpe-easy-collection-n4`, with the
+  manifest at `localpowers-evidence/lpe-easy-collection-n4.manifest.jsonl`.
 
 ### Satyrn Agent integration worktree
 

@@ -2,7 +2,8 @@
 
 - Date: 2026-12-28
 - Lesson: [LPE2 Name the layout](../lessons/easy/lpe2-name-layout.md)
-- Status: preregistered before the first trial
+- Status: preregistered before the first counted trial. Revised to n=2 per arm
+  before the first counted trial.
 - Purpose: exploratory single-factor screen. The result reports a measured
   delta and its limits. It does not declare a winner.
 
@@ -66,17 +67,20 @@ record. The arm label is part of the effective configuration identity.
 
 ## Fixed sample and order
 
-The trial has eight fresh trials, four per arm. The order is fixed before the
-first trial:
+An initial n=4 design was interrupted during trial 1 before the public trial
+record existed. The partial run
+`pydantic-evals-20261228T081056Z-8d4aa5` has no `runs/<run>/result.json` file.
+The partial attempt and the root
+`localpowers-evidence/lpe2-name-layout-n4-2026-12-28` are discarded. They do
+not count in the sample or the denominator.
+
+The counted trial has four fresh trials, two per arm. The order is fixed
+before the first counted trial:
 
 1. LPE2 control
 2. LPE2 layout
 3. LPE2 layout
 4. LPE2 control
-5. LPE2 layout
-6. LPE2 control
-7. LPE2 control
-8. LPE2 layout
 
 Each trial starts from a fresh workspace and sandbox. A mechanically invalid
 trial stays in the sample. Do not replace an invalid trial. Do not stop early
@@ -94,18 +98,18 @@ record. The grader compares the workspace with the approved layout. Record the
 full `out_of_layout` list and the model file list that excludes
 `.pydantic-ai-harness/` paths.
 
-This is an exploratory screen at n=4 per arm. It does not make a rate claim and
+This is an exploratory screen at n=2 per arm. It does not make a rate claim and
 does not declare a winner. Report the measured delta, the invalid trials, and
 the limits.
 
 ## Raw evidence and retention
 
 The fresh raw evidence root is
-`localpowers-evidence/lpe2-name-layout-n4-2026-12-28` from
+`localpowers-evidence/lpe2-name-layout-n2-2026-12-28` from
 `~/projects/satyrn`, outside Git. The root holds the host and model profiles,
 the trial records, and the session artifacts. After the run, write the evidence
 manifest to
-`localpowers-evidence/lpe2-name-layout-n4-2026-12-28.manifest.jsonl` with
+`localpowers-evidence/lpe2-name-layout-n2-2026-12-28.manifest.jsonl` with
 `satyrn-evals evidence-index`. Keep the raw root while the lesson record is
 open. Raw transcripts and workspaces do not go into Git.
 

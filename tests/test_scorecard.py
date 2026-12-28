@@ -87,6 +87,7 @@ def test_export_writes_one_sanitized_entry_per_record(tmp_path: Path) -> None:
     assert entry["runtime_remediations"] is None
     assert entry["runtime_context_files"] is None
     assert entry["runtime_skills"] is None
+    assert entry["runtime_model_profile"] is None
     assert entry["host_profile_sha256"] is None
     assert entry["agent_name"] == "satyrn-agent"
     assert entry["agent_version"] == "0.1.0"
@@ -230,6 +231,17 @@ def test_export_reads_configuration_and_intervention_fields(tmp_path: Path) -> N
             "skills": False,
             "skill_paths": [],
             "extension_paths": [],
+            "model_profile": {
+                "context_window": 20480,
+                "max_output_tokens": 4096,
+                "seed": 1,
+                "temperature": 0.7,
+                "top_p": 0.8,
+                "top_k": 20,
+                "min_p": 0.0,
+                "presence_penalty": 1.5,
+                "thinking": "off",
+            },
         },
         "effective_sha256": "f" * 64,
     }
@@ -255,6 +267,17 @@ def test_export_reads_configuration_and_intervention_fields(tmp_path: Path) -> N
     assert entry["runtime_remediations"] == "minimum"
     assert entry["runtime_context_files"] is False
     assert entry["runtime_skills"] is False
+    assert entry["runtime_model_profile"] == {
+        "context_window": 20480,
+        "max_output_tokens": 4096,
+        "seed": 1,
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 1.5,
+        "thinking": "off",
+    }
     assert entry["timeout_replacements"] == 1
     assert entry["capability_registrations"] == 2
     assert entry["capability_ids"] == [

@@ -14,8 +14,8 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `4a9f507` |
-| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `e9f2017` |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `04f1b01` |
+| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `0cd25b0` |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `45170e2` |
 | AgentClinic workshop prototype | `satyrn-evals/.worktrees/agentclinic-workshop-case` | `prototype/agentclinic-workshop-case` at `30d7436` |
 | Satyrn Agent harness spike | `satyrn-evals/.worktrees/agentclinic-satyrn-agent` | `experiment/agentclinic-satyrn-agent` at `fc89980` |
@@ -45,7 +45,7 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `4a9f507`. This worktree combines
+Branch `integration/agentclinic-bonsai9b` at `04f1b01`. This worktree combines
 the macOS harness fixes, prompt sequences, workshop cases, imported
 AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
 [the local integration fixes record](docs/research/2026-12-26-satyrn-local-integration-fixes.md).
@@ -91,10 +91,14 @@ AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
   for Satyrn Agent at `4a9f507`, with Pi refusal, context-window validation,
   command and config identity, and record runtime
   `compaction_keep_recent_tokens` evidence.
+- Added the explicit `satyrn-evals run --apply-model-profile` option and
+  optional model profile `top_k` and `thinking` fields at `04f1b01`, with Pi
+  refusal, Satyrn Agent command flags, runtime effective model profile
+  evidence, and record runtime `model_profile`.
 
 ### Satyrn Agent integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `e9f2017`. This worktree holds
+Branch `integration/agentclinic-bonsai9b` at `0cd25b0`. This worktree holds
 the current Satyrn Agent stack for the integration:
 
 - Latest main merged with Bonsai 2.5 Metal stack PRs #51, #52, and #90.
@@ -121,6 +125,10 @@ the current Satyrn Agent stack for the integration:
   Agent eval arms, default-off, with a `RecentContextCompaction` owner and
   runtime evidence. It keeps the ds4-py trigger, summary, and commit behavior
   and changes only the retained compaction tail budget.
+- Added the explicit default-off `--record-model-profile` flag at `0cd25b0`.
+  When set, `configuration_effective` includes the effective context window,
+  output limit, seed, sampling values, presence penalty, min-p, and thinking
+  level. The default payload is unchanged.
 - Added `configuration_effective`, `capability_registered`, and marked
   timeout replacements at `69678b8`. The composition seam uses the ds4-py
   `CapabilityAgentExtension` hook when present and keeps the fallback for the
@@ -244,7 +252,10 @@ because of its size and because transcripts can contain private data.
   with SHA-256
   `7a89ab48f5038c704480f60781f9b8d4035351f5f6beb7d11fad80001fde23f9`.
 - The model profile uses context window `20480`, maximum output tokens `4096`,
-  seed `1`, temperature `0`, and top_p `1`.
+  seed `1`, temperature `0`, top_p `1`, top_k `0`, and thinking `off` by
+  default. The LPE11 profiles vary only the sampling values: model-card
+  (`temperature 0.7`, `top_p 0.8`, `top_k 20`) and greedy (`temperature 0.0`,
+  `top_p 1.0`, `top_k 0`).
 - The host profile and model profile files are local run inputs. Do not commit
   them. Generate or select them with the Satyrn Evals integration worktree.
 - The integration stack includes the Satyrn Agent `acp` entrypoint. The entry

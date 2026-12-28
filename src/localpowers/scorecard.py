@@ -86,6 +86,7 @@ def entry_from_record(
     error = _object(record.get("error"))
     configuration = _object(record.get("configuration")) or {}
     runtime = _object(configuration.get("runtime")) or {}
+    runtime_model_profile = _object(runtime.get("model_profile"))
     record_arm = _text(configuration.get("arm"))
     effective_arm = record_arm if record_arm not in (None, "") else arm
     started_at = _text(timing.get("started_at")) or ""
@@ -108,6 +109,7 @@ def entry_from_record(
         "runtime_remediations": _text(runtime.get("remediations")),
         "runtime_context_files": _bool(runtime.get("context_files")),
         "runtime_skills": _bool(runtime.get("skills")),
+        "runtime_model_profile": runtime_model_profile,
         "host_profile_sha256": _text(sandbox.get("host_profile_sha256")),
         "agent_name": _text(agent.get("name")),
         "agent_version": _text(agent.get("version")),

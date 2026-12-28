@@ -64,7 +64,7 @@ Mellum Worker lesson shape. The index is
 | [LPE8 Scope fence and in-process checks](docs/lessons/easy/lpe8-scope-in-process.md) | Current phase only; `TestClient`, `follow_redirects=False`, no live server. | measured exploratory screen; no winner |
 | [LPE9 No-bend project facts](docs/lessons/easy/lpe9-no-bend.md) | Plain `Do not:` facts for dependencies, test config files, and weakened tests. | measured exploratory screen; no winner |
 | [LPE10 Recent-context compaction](docs/lessons/easy/lpe10-recent-context.md) | Set the recent-context compaction window to 8,000 tokens and compare with the default. | measured exploratory screen; no winner |
-| [LPE11 Model and sampling profile](docs/lessons/easy/lpe11-model-profile.md) | Pin context, max tokens, thinking level, sampling, and model identity checks. | planned |
+| [LPE11 Model and sampling profile](docs/lessons/easy/lpe11-model-profile.md) | Declare and apply the model profile; compare model-card and greedy sampling with the same context, output limit, seed, and thinking level. | measured exploratory screen; no winner |
 | [LPE12 Completion follow-up prompts](docs/lessons/easy/lpe12-completion-followups.md) | Capped `Continue.` after an empty reply or refused finish. | planned |
 
 Guards and gates stay in Medium and later. A guard is not credited unless its

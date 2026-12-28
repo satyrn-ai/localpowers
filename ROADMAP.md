@@ -55,7 +55,7 @@ Mellum Worker lesson shape. The index is
 | Writeup | Change | Status |
 | --- | --- | --- |
 | [LPE1 Project facts and test command](docs/lessons/easy/lpe1-project-facts.md) | Short `AGENTS.md` facts block for test command, uv, no server, and no dependency changes. | measured exploratory screen; no winner |
-| [LPE2 Name the layout](docs/lessons/easy/lpe2-name-layout.md) | Point the model to the spec layout and exact paths. | planned |
+| [LPE2 Name the layout](docs/lessons/easy/lpe2-name-layout.md) | Point the model to the spec layout and exact paths. | measured exploratory screen; no winner |
 | [LPE3 Developer frame](docs/lessons/easy/lpe3-developer-frame.md) | Prepend the meticulous Python developer role. | planned |
 | [LPE4 Verify the whole spec](docs/lessons/easy/lpe4-verify-spec.md) | Require every spec requirement and a real test run before completion. | planned |
 | [LPE5 Quiet pytest output](docs/lessons/easy/lpe5-quiet-pytest.md) | Configure pytest `testpaths`, `addopts = "-q --tb=short"`, `verbosity_assertions = 0`, and warning filters in `pyproject.toml`. | measured exploratory screen; no winner |

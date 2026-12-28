@@ -4,7 +4,8 @@ Combine the supported Easy prompt and project configuration changes and compare
 them with a fresh matched plain control at n=4 per arm.
 
 - **Lesson:** LPE Easy collection
-- **Status:** measured exploratory fixed-sample block. No winner.
+- **Status:** measured exploratory n=4 fixed-sample block and n=8 confirmation
+  block. No general winner.
 - **Mechanism:** persuasion and project configuration
 - **Easy rule:** no extensions, guards, acceptance gates, or workflow hooks
 - **Case:** `agentclinic-workshop-01-complaints-board` (`b3d9f11260ef`) and
@@ -57,15 +58,28 @@ The fixed sample, measures, and halt rules are in the
 [LPE Easy collection preregistration](../../research/2026-12-28-lpe-easy-collection-preregistration.md).
 The full results and measures are in the
 [LPE Easy collection results](../../research/2026-12-28-lpe-easy-collection-results.md).
+The n=8 confirmation is in the
+[n=8 preregistration](../../research/2026-12-28-lpe-easy-collection-n8-preregistration.md)
+and
+[n=8 results](../../research/2026-12-28-lpe-easy-collection-n8-results.md). The
+n=4 block remains a separate exploratory record.
 
-- Fresh raw root: `localpowers-evidence/lpe-easy-collection-n4` from
+- n=4 raw root: `localpowers-evidence/lpe-easy-collection-n4` from
   `~/projects/satyrn`, outside Git
-- Manifest SHA-256:
+- n=4 manifest SHA-256:
   `9c17c464343a149a17477f87fa96160ed2702c0b47492d8de6fec25c0f3edbbc`
   for 24,604 files
-- Preflight logs and analysis script:
+- n=4 preflight logs and analysis script:
   `localpowers-evidence/lpe-easy-collection-preflight/`, outside Git
-- Localpowers preregistration commit: `dedc299`
+- n=8 raw root: `localpowers-evidence/lpe-easy-collection-n8` from
+  `~/projects/satyrn`, outside Git
+- n=8 manifest SHA-256:
+  `50bbc67997daf1ab04f51167faef1e13d4a62cbb832030c343f06af6011016cc`
+  for 50,092 files
+- n=8 preflight logs and analysis script:
+  `localpowers-evidence/lpe-easy-collection-n8-preflight/`, outside Git
+- Localpowers n=4 preregistration commit: `dedc299`
+- Localpowers n=8 preregistration commit: `f6dfcf4`
 - Satyrn Evals case branch commit: `79a6155`
 - Satyrn Agent commit: `d6a232c`
 - ds4-py worktree commit: `45170e2` (installed package pin `fb813a8`)
@@ -119,7 +133,7 @@ LPE10, LPE11 as a treatment, LPE12, and the 114-byte LPE7 pointer. The
 [deep analysis](../../research/2026-12-28-lpe-easy-deep-analysis.md) gives the
 reason for each exclusion.
 
-## Validation
+## Validation (n=4 exploratory block)
 
 The sample has eight fresh trials in the fixed order `C K K C C K K C`, one at
 a time with `--runs 1`. All eight slots wrote `result.json`. All eight slots
@@ -170,30 +184,76 @@ All eight trials record zero `guard_blocks`, `guard_replacements`,
 `timeout_replacements`, and `followups`. No completion check or follow-up event
 appears. These values are mechanism-absence checks only.
 
+## Confirmation (n=8 block)
+
+The confirmation sample has 16 fresh trials in the fixed counterbalanced order
+`C K K C K C C K C K K C C K K C`, one at a time with `--runs 1` into the new
+n=8 raw root. All 16 slots wrote `result.json`. No slot is `missing_record`.
+Three slots are mechanically invalid: one control trial and two collection
+trials, all `agent_failed` at the 200-request limit. All three stay in the
+fixed denominator of 8. All 25 configuration checks pass in every slot, and all
+16 cleanup fields report complete with no error. The block uses the exact n=4
+case hashes, prompts, flags, model, harness, and configuration identity.
+
+| Measure | LPE collection control | LPE easy collection |
+| --- | ---: | ---: |
+| Fixed-sample valid passes | 2/8 | 6/8 |
+| All-record 13/13 scores | 2/8 | 8/8 |
+| Valid-only passes | 2/7, `n_valid=7`, `n_invalid=1` | 6/6, `n_valid=6`, `n_invalid=2` |
+| Valid-only checks | 73/91 (80.2%) | 78/78 (100.0%) |
+| All-record checks | 82/104 (78.8%) | 104/104 (100.0%) |
+| Turns median | 63.5 | 37.5 |
+| Tool calls median | 62.5 | 36.5 |
+| Tokens input median | 13,590.5 | 6,846.0 |
+| Tokens output median | 8,867.0 | 4,494.5 |
+| Total tokens median | 22,188.0 | 10,999.0 |
+| Wall median | 244.6s | 112.7s |
+| Tool errors total | 78 | 7 |
+| Compactions total | 9 | 7 |
+| Out-of-layout files | 13 | 1 |
+| Read `AGENTS.md` trials | 5/8 | 8/8 |
+| In-process `TestClient` `/complaints` trials | 7/8 | 7/8 |
+| `follow_redirects=False` trials | 0/8 | 7/8 |
+| Pytest commands total | 33 | 20 |
+| Pytest output bytes, full session | 57,300 | 6,693 |
+| Pytest output bytes, latest snapshot | 21,727 | 5,576 |
+| Guard, timeout, and follow-up counters | 0 | 0 |
+
+The block elapsed time is 4,339.0 s. The sum of trial wall seconds is 4,301.7 s.
+Local cloud cost is zero. The collection arm had two request-limit invalid
+trials that still passed all 13 checks. The control arm had one request-limit
+invalid trial with 9/13 checks. Control failed both card checks and both list
+and seed checks in four slots, and failed construction and timestamp checks in
+three slots. Collection failed no check in any slot. Control created 11
+root-level test files in one trial and a `models/` package in another.
+Collection created one root test file (`test_http.py`) in one trial. The
+scorecard summary groups the n=4 and n=8 trials because they share the arm,
+case hash, and effective configuration hash. The two blocks remain separate
+records and their counts are not pooled.
+
 ## Interpretation
 
-In this fixed n=4 block, collection had 4 valid passes and 4 all-record 13/13
-scores out of 4 slots against control 0 and 0, this is descriptive evidence at
-n=4. The fixed-sample and valid-only measures agree because no slot was invalid
-or missing. The block meets the preregistered condition for a higher-n
-confirmation proposal: a fixed-sample pass difference of two or more slots for
-collection with clean configuration checks. It declares no winner and makes no
-rate or significance claim. It does not use `satyrn-evals report` for a winner
-decision and does not pool these trials with historical controls.
+The n=8 confirmation meets the preregistered pass-rate rule: collection has 6
+fixed-sample valid passes against control 2 out of 8, a difference of four
+slots over the threshold of two. It also meets the cost rule: collection has
+lower median total tokens and lower median wall time. The n=4 pass-rate and
+cost directions both repeat. The fixed-sample and valid-only measures differ
+because two collection trials and one control trial hit the 200-request limit.
+Report both pairs: 6/8 and 2/8 fixed-sample, 6/6 and 2/7 valid-only.
 
 The result shows that public-contract precision plus verification guidance can
 move the concrete failure modes measured on this case. It does not show that
 generic Easy persuasion transfers to harder cases. The bundle mixes prompt,
-project note, roadmap, and pytest configuration changes, so the block does not
-separate the contribution of each factor. The seven out-of-layout root files in
-two collection trials remain a layout-discipline caveat even with perfect check
-scores.
+project note, roadmap, and pytest configuration changes, so the blocks do not
+separate the contribution of each factor. Out-of-layout root files remain a
+caveat: seven in two collection trials at n=4 and one in one collection trial
+at n=8. Control also created out-of-layout files in this block.
 
 The sample is one case, one model, one Mac Metal host, and one harness stack. It
 does not apply to Pi, extensions, guards, or workflow hooks. The combined
-collection is a credible Easy starting line for a higher-n confirmation run on
-this case and stack. It is not yet a permanent starting line or a general Easy
-result. No follow-up run starts without parent-thread or user approval.
+collection is a confirmed Easy starting line for LP.5c and later work on this
+case and stack. It is not a general Easy result or a permanent starting line.
+No follow-up run starts automatically.
 
 ### Run it yourself
 

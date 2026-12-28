@@ -103,10 +103,17 @@ AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
 - The local-only case branch `experiment/lpe-easy-collection` at `79a6155`
   starts from `4b8d012` and adds only the
   `agentclinic-workshop-01-complaints-board-lpe-collection` case and one
-  manifest entry. It changes no harness source. The n=4 comparison result is
-  in the [LPE Easy collection results](docs/research/2026-12-28-lpe-easy-collection-results.md).
+  manifest entry. It changes no harness source. The `integration/agentclinic-bonsai9b`
+  worktree is at the same commit. The n=4 comparison result is in the
+  [LPE Easy collection results](docs/research/2026-12-28-lpe-easy-collection-results.md).
   Raw evidence is in `localpowers-evidence/lpe-easy-collection-n4`, with the
   manifest at `localpowers-evidence/lpe-easy-collection-n4.manifest.jsonl`.
+  The n=8 confirmation result is in the
+  [LPE Easy collection n=8 results](docs/research/2026-12-28-lpe-easy-collection-n8-results.md).
+  Raw evidence is in `localpowers-evidence/lpe-easy-collection-n8`, with the
+  manifest at `localpowers-evidence/lpe-easy-collection-n8.manifest.jsonl`.
+  Preflight logs, analysis scripts, and stack snapshots for both blocks stay
+  outside Git in their `-preflight` directories.
 
 ### Satyrn Agent integration worktree
 

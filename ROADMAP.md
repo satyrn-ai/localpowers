@@ -36,7 +36,7 @@ Until then, this file is the single roadmap record.
 | LP.5c Acceptance verification and completion enforcement | Test authoritative verification and completion requirements, including Harness `RequireVerification` and `Goal`, with case and arm separation. | A preregistered acceptance experiment with failure, quality, and budget results. | next experiment |
 | LP.5d Loop recovery and budget management | Evaluate `DetectLoops`, `ToolBudgets`, `WrapUpAtLimits`, `ClearToolResults`, and compaction tuning for invalid runs and budget spread. | Reviewed experiments with a measured verdict for each mechanism. | candidate |
 | LP.5e Pax workflows, task decomposition, and repair ratchet | Evaluate Pax `coder`, sub-agents, task control, skills, repo context, session recall, and repair-ratchet workflows. | Reviewed workflow cycles with run records and a verdict for each experiment. | candidate |
-| LP.5f Easy persuasion and configuration lessons | Measure Easy lessons that use only persuasion and project configuration; no extensions, guards, or workflow hooks. | One lesson writeup per trial or experiment, with measured deltas for LP.8b and LP.8c. | current: 12 Easy screens measured; combined collection block completed |
+| LP.5f Easy persuasion and configuration lessons | Measure Easy lessons that use only persuasion and project configuration; no extensions, guards, or workflow hooks. | One lesson writeup per trial or experiment, with measured deltas for LP.8b and LP.8c. | complete: 12 Easy screens and collection n=4 and n=8 blocks measured |
 | LP.6 Low-level ds4 experiments | Evaluate the candidates in Tinypowers #43. Start with think-until-first-write and per-step decode policy. Decide if forced envelopes, rewind, and logit choices earn their cost. | A research verdict for each candidate, including a null result when the mechanism does not help. | deferred |
 | LP.7 Superpowers compatibility | Keep the artifact formats and workflow of Superpowers. Document the differences and test compatibility against the local Superpowers checkout. | A compatibility map, reference workflows, and checks that use Superpowers-shaped plans and records. | continuing objective |
 | LP.8a Learning center skeleton | Recreate the Small AI Learning Center structure in the Localpowers Zensical site: introduction, getting started with Satyrn Agent, glossary, pathologies, lessons, scoreboard, and evidence links. | Public navigation and the first Satyrn Agent getting-started page pass the strict site build. Published pages have no secrets, host paths, or private data. | complete |
@@ -66,7 +66,7 @@ Mellum Worker lesson shape. The index is
 | [LPE10 Recent-context compaction](docs/lessons/easy/lpe10-recent-context.md) | Set the recent-context compaction window to 8,000 tokens and compare with the default. | measured exploratory screen; no winner |
 | [LPE11 Model and sampling profile](docs/lessons/easy/lpe11-model-profile.md) | Declare and apply the model profile; compare model-card and greedy sampling with the same context, output limit, seed, and thinking level. | measured exploratory screen; no winner |
 | [LPE12 Completion follow-up prompts](docs/lessons/easy/lpe12-completion-followups.md) | Capped `Continue.` after an empty reply or refused finish, plus one question skip. | measured exploratory screen; no winner |
-| [LPE Easy collection](docs/lessons/easy/lpe-easy-collection.md) | Combined supported Easy prompt and project configuration changes against a fresh matched control at n=4 per arm. | measured exploratory fixed-sample block; no winner |
+| [LPE Easy collection](docs/lessons/easy/lpe-easy-collection.md) | Combined supported Easy prompt and project configuration changes against a fresh matched control at n=4 per arm, then an independent n=8 confirmation per arm. | measured n=4 exploratory block and n=8 confirmation; directions repeated |
 
 Guards and gates stay in Medium and later. A guard is not credited unless its
 `guard_blocks` count shows that it fired. The synthesis of all 12 screens and
@@ -75,8 +75,14 @@ the proposed combined Easy collection are in the
 collection n=4 comparison is in the
 [LPE Easy collection preregistration](docs/research/2026-12-28-lpe-easy-collection-preregistration.md)
 and [results](docs/research/2026-12-28-lpe-easy-collection-results.md). The
-block completed with collection 4/4 valid passes against control 0/4. The
-result is descriptive evidence at n=4 and declares no winner.
+n=8 confirmation is in the
+[n=8 preregistration](docs/research/2026-12-28-lpe-easy-collection-n8-preregistration.md)
+and [results](docs/research/2026-12-28-lpe-easy-collection-n8-results.md). The
+n=4 block completed with collection 4/4 valid passes against control 0/4. The
+n=8 block completed with collection 6/8 fixed-sample valid passes against
+control 2/8 and repeated the pass-rate and cost directions. The collection is
+a confirmed Easy starting line for this case and stack. It is not a general
+Easy result.
 
 ## Satyrn Evals gap workstream
 

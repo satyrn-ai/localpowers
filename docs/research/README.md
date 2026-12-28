@@ -44,3 +44,5 @@ uses the date and topic name in its file name.
 | 2026-12-28 | [LPE4 verify the spec results](2026-12-28-lpe4-verify-spec-results.md) | Exploratory screen: verification arm 1/2 passed with 20/26 checks and no out-of-layout files; shared control 0/2 passed; no winner. |
 | 2026-12-28 | [LPE7 short prompt preregistration](2026-12-28-lpe7-short-prompt-preregistration.md) | Preregistered n=4 per arm single-factor screen with fresh matched control and short spec-pointing instruction. |
 | 2026-12-28 | [LPE7 short prompt results](2026-12-28-lpe7-short-prompt-results.md) | Exploratory screen: both arms 0/4 passed; short prompt cut instruction bytes by 95.7% and passed more checks; no winner. |
+| 2026-12-28 | [LPE8 scope fence preregistration](2026-12-28-lpe8-scope-in-process-preregistration.md) | Preregistered n=4 per arm single-factor screen with fresh matched control, current-phase scope fence, and in-process check rule. |
+| 2026-12-28 | [LPE8 scope fence results](2026-12-28-lpe8-scope-in-process-results.md) | Exploratory screen: scope fence 2/4 and control 1/4 passed; 44/52 vs 37/52 checks; no live server start in scope fence; no winner. |

@@ -234,8 +234,8 @@ is `localpowers-evidence/lp5c-acceptance-n8` from `~/projects/satyrn`.
    manifest entry has `id`, `sha256`, `approved_by` `pauleveritt`,
    `publication` `local-only`, and `suite` `lp5c-acceptance`, with no
    `requires`. The instruction artifact SHA-256 is
-   `3161711af33163fda00b538c727ef26be15bd47f69d602611b1fc8465500273f` in
-   all arms.
+   `61fe49eb593b4698560601e41459b71c40b08cf471f76deb620da31ae008f41f` in
+   all arms (corrected by the post-registration erratum below).
 3. Qualification and proof: `satyrn-evals qualify` exits 0 for both the base
    case and the new acceptance case. The acceptance command passes on a copy of
    the known-good baseline (5 passed) and fails on a copy of the known-broken
@@ -272,3 +272,22 @@ is `localpowers-evidence/lp5c-acceptance-n8` from `~/projects/satyrn`.
    files before slot N+1. After slot 24 the operator runs
    `satyrn-evals evidence-index`, records the manifest SHA-256 and file count,
    and keeps raw evidence outside Git.
+
+
+## Post-registration erratum (recorded before slot 2)
+
+Slot 1 ran and wrote a complete record. The per-slot configuration checker
+then halted the block because it compared the instruction artifact against a
+mistranscribed expected digest (`3161711a...`) in the preflight identity file
+and in the pre-run checklist above. The committed case instructions in both
+cases and the slot 1 artifact all hash to
+`61fe49eb593b4698560601e41459b71c40b08cf471f76deb620da31ae008f41f`. That value
+matches the [LPE Easy collection n=8 results](2026-12-28-lpe-easy-collection-n8-results.md).
+
+No halt field in the halt section mismatched: the case hash, command digest,
+input digest, arm label, and policy settings matched. The instruction artifact
+digest is a pre-run checklist item, and its expected value was wrong. The
+checker expected value was corrected before slot 2. Slot 1 stays in the fixed
+sample at slot 1 and is not replaced or repeated. The sample size, fixed order,
+arms, measures, decision rule, and halt rule did not change. The original halt
+log files remain in the preflight directory under their false-halt names.

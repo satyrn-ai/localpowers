@@ -2,7 +2,8 @@
 
 - Date: 2026-12-27
 - Lesson: [LPE5 Quiet pytest output](../lessons/easy/lpe5-quiet-pytest.md)
-- Status: preregistered before the first trial
+- Status: preregistered before the first trial. Revised to n=2 per arm before
+  the first counted trial.
 - Purpose: exploratory single-factor screen. The result reports a measured
   delta and its limits. It does not declare a winner.
 
@@ -58,15 +59,20 @@ record. The arm label is part of the effective configuration identity.
 
 ## Fixed sample and order
 
-The trial has six fresh trials, three per arm. The order is fixed before the
-first trial:
+An initial n=3 design was interrupted during trial 1 before the public trial
+record existed. The partial run
+`pydantic-evals-20261228T024746Z-4686ec` has no `runs/<run>/result.json` file.
+The partial attempt and the root
+`localpowers-evidence/lpe5-quiet-pytest-2026-12-27` are discarded. They do not
+count in the sample or the denominator.
+
+The counted trial has four fresh trials, two per arm. The order is fixed
+before the first counted trial:
 
 1. LPE5 control
 2. LPE5 quiet
 3. LPE5 quiet
 4. LPE5 control
-5. LPE5 quiet
-6. LPE5 control
 
 Each trial starts from a fresh workspace and sandbox. A mechanically invalid
 trial stays in the sample. Do not replace an invalid trial. Do not stop early
@@ -92,17 +98,17 @@ of `content` in the `tool-return` parts whose `run_command` command contains
 truncation markers. If no complete snapshot exists, use the latest snapshot
 and record that limit.
 
-This is an exploratory screen at n=3 per arm. It does not make a rate claim and
+This is an exploratory screen at n=2 per arm. It does not make a rate claim and
 does not declare a winner. Report the measured delta, the invalid trials, and
 the limits.
 
 ## Raw evidence and retention
 
-The raw evidence root is
-`localpowers-evidence/lpe5-quiet-pytest-2026-12-27` from `~/projects/satyrn`,
+The fresh raw evidence root is
+`localpowers-evidence/lpe5-quiet-pytest-n2-2026-12-27` from `~/projects/satyrn`,
 outside Git. The root holds the host and model profiles, the trial records, and
 the session artifacts. After the run, write the evidence manifest to
-`localpowers-evidence/lpe5-quiet-pytest-2026-12-27.manifest.jsonl` with
+`localpowers-evidence/lpe5-quiet-pytest-n2-2026-12-27.manifest.jsonl` with
 `satyrn-evals evidence-index`. Keep the raw root while the lesson record is
 open. Raw transcripts and workspaces do not go into Git.
 

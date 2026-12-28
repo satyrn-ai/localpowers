@@ -32,4 +32,4 @@ uses the date and topic name in its file name.
 | 2026-12-27 | [Effective configuration and intervention evidence](2026-12-27-effective-configuration-evidence.md) | LP.5b configuration identity, input digests, capability registration, intervention evidence, and scorecard schema v3. |
 | 2026-12-27 | [LPE1 project facts preregistration](2026-12-27-lpe1-project-facts-preregistration.md) | Preregistered single-factor screen with facts-removed control and facts treatment case revisions. |
 | 2026-12-27 | [LPE1 project facts results](2026-12-27-lpe1-project-facts-results.md) | Exploratory screen: facts arm 1/3 passed, control arm 0/3 passed; no winner. |
-| 2026-12-27 | [LPE5 quiet pytest preregistration](2026-12-27-lpe5-quiet-pytest-preregistration.md) | Preregistered single-factor screen with base control and quiet pytest case revision. |
+| 2026-12-27 | [LPE5 quiet pytest preregistration](2026-12-27-lpe5-quiet-pytest-preregistration.md) | Preregistered n=2 single-factor screen with base control and quiet pytest case revision. |

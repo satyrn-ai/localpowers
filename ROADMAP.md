@@ -33,7 +33,7 @@ Until then, this file is the single roadmap record.
 | LP.4 Deterministic Pi extensions | Port and clean up the AI Dev Workshop extension behavior from `phase-4-run`. Recreate the tests with scripted and live checks. Compare against the baseline. | One or more reviewed extension cycles with scripted-model tests and a measured comparison. | held: Satyrn Agent work comes first |
 | LP.5a Declared agent inputs and capability loading | Let cases declare explicit extensions and skills; make Satyrn Agent context and skill policy explicit; add project capability loading. | Satyrn Evals and Satyrn Agent branches with model-free tests, ADR, guide, and strict site build. | complete |
 | LP.5b Effective configuration and intervention evidence | Record explicit arm/configuration identity, effective agent arguments, input hashes, guard blocks, timeout replacements, and capability registration. | Records separate configurations and show which interventions fired; scorecard groups by arm and case hash. | complete |
-| LP.5c Acceptance verification and completion enforcement | Test authoritative verification and completion requirements, including Harness `RequireVerification` and `Goal`, with case and arm separation. | A preregistered acceptance experiment with failure, quality, and budget results. | design and approval: [spec](docs/specs/2026-12-28-lp5c-acceptance-verification-design.md), [plan](docs/plans/2026-12-28-lp5c-acceptance-verification.md), [preregistration draft](docs/research/2026-12-28-lp5c-acceptance-verification-preregistration.md), [user draft](docs/acceptance-verification.md) |
+| LP.5c Acceptance verification and completion enforcement | Test authoritative verification and completion requirements, including Harness `RequireVerification` and `Goal`, with case and arm separation. | A preregistered acceptance experiment with failure, quality, and budget results. | complete: [spec](docs/specs/2026-12-28-lp5c-acceptance-verification-design.md), [plan](docs/plans/archive/2026-12-28-lp5c-acceptance-verification.md), [preregistration](docs/research/2026-12-28-lp5c-acceptance-verification-preregistration.md), [results](docs/research/2026-12-28-lp5c-acceptance-verification-results.md), [user guide](docs/acceptance-verification.md) |
 | LP.5d Loop recovery and budget management | Evaluate `DetectLoops`, `ToolBudgets`, `WrapUpAtLimits`, `ClearToolResults`, and compaction tuning for invalid runs and budget spread. | Reviewed experiments with a measured verdict for each mechanism. | candidate |
 | LP.5e Pax workflows, task decomposition, and repair ratchet | Evaluate Pax `coder`, sub-agents, task control, skills, repo context, session recall, and repair-ratchet workflows. | Reviewed workflow cycles with run records and a verdict for each experiment. | candidate |
 | LP.5f Easy persuasion and configuration lessons | Measure Easy lessons that use only persuasion and project configuration; no extensions, guards, or workflow hooks. | One lesson writeup per trial or experiment, with measured deltas for LP.8b and LP.8c. | complete: 12 Easy screens and collection n=4 and n=8 blocks measured |
@@ -82,16 +82,26 @@ n=4 block completed with collection 4/4 valid passes against control 0/4. The
 n=8 block completed with collection 6/8 fixed-sample valid passes against
 control 2/8 and repeated the pass-rate and cost directions. The collection is
 a confirmed Easy starting line for this case and stack. It is not a general
-Easy result.
+Easy result. LP.5c kept the collection case unchanged and tested the gate on
+the plain base case with a new acceptance variant.
 
-LP.5c is in design and approval. No gate code exists and no acceptance trial
-ran. The design recommends the plain base case with a shared public acceptance
-case variant, three arms, and n=8 per arm because the Easy collection case has
-no observed false completion headroom. Read the
+LP.5c is complete. The default-off acceptance gate uses Harness
+`RequireVerification` and `Goal`. The preregistered n=8 block on the plain base
+case and the shared public acceptance case variant completed with all 24
+records and all 24 configuration checks. Arm C had 5/8 fixed-sample valid
+passes against arm B 2/8 and arm A 2/8, with 1 false completion against 3 and
+5. The preregistered decision rule returns a positive result, with one
+`verification_redirect` and no Goal rejections or exhaustions; one trial is a
+gate false accept. Read the
 [LP.5c spec](docs/specs/2026-12-28-lp5c-acceptance-verification-design.md), the
-[LP.5c plan](docs/plans/2026-12-28-lp5c-acceptance-verification.md), the
-[preregistration draft](docs/research/2026-12-28-lp5c-acceptance-verification-preregistration.md),
-and the [acceptance verification user draft](docs/acceptance-verification.md).
+[LP.5c plan](docs/plans/archive/2026-12-28-lp5c-acceptance-verification.md), the
+[preregistration](docs/research/2026-12-28-lp5c-acceptance-verification-preregistration.md),
+the [results](docs/research/2026-12-28-lp5c-acceptance-verification-results.md),
+and the [acceptance verification user guide](docs/acceptance-verification.md).
+LP.5d is the next roadmap cycle. A later gate follow-up should exercise the
+Goal rejection and exhaustion path and repair the public check module-path
+gap. Future preflight identity files must be generated from qualified case
+manifests and loaded case data, not hand-entered.
 
 ## Satyrn Evals gap workstream
 

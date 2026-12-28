@@ -1,6 +1,6 @@
 # LP.5c Acceptance verification and completion enforcement implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans or superpowers:subagent-driven-development to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans or superpowers:subagent-driven-development to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Add a default-off deterministic acceptance policy to Satyrn Agent eval arms, declare one public acceptance check in a new Satyrn Evals case variant, record gate events and outcomes, and run one preregistered comparison.
 
@@ -8,9 +8,9 @@
 
 **Tech Stack:** Python 3.14, Satyrn Agent, Satyrn Evals, ds4-py, Pydantic AI Harness `RequireVerification` and `Goal`, Nono, pytest, Ruff, ty, prek, Zensical.
 
-**Spec:** [LP.5c Acceptance verification and completion enforcement design](../specs/2026-12-28-lp5c-acceptance-verification-design.md)
+**Spec:** [LP.5c Acceptance verification and completion enforcement design](../../specs/2026-12-28-lp5c-acceptance-verification-design.md)
 
-- Status: active
+- Status: closed
 - Date: 2026-12-28
 - Cycle: LP.5c Acceptance verification and completion enforcement
 - Approval: No implementation starts before human approval of the spec, the user documentation draft, and this plan.
@@ -18,7 +18,7 @@
 ## User documentation
 
 The cycle changes user-facing evaluation behavior. The draft page is
-[Acceptance verification](../acceptance-verification.md). It is in the
+[Acceptance verification](../../acceptance-verification.md). It is in the
 `zensical.toml` navigation.
 
 After implementation, update the page to match the exact flags, record fields,
@@ -63,25 +63,25 @@ preregistered block completes. Do not add a placeholder page.
 - Produces session events: `verification_redirect`, `completion_unverified`, `acceptance_check`, `goal_accepted`, `goal_rejected`, and `goal_exhausted`.
 - Produces constants: `ACCEPTANCE_CHECK_TIMEOUT_SECONDS = 60`, `VERIFICATION_MAX_ATTEMPTS = 2`, and `GOAL_OUTPUT_RETRIES = 2`.
 
-- [ ] **Step 1: Write model-free tests for flag validation and capability registration.**
+- [x] **Step 1: Write model-free tests for flag validation and capability registration.**
   Tests cover a missing acceptance file, an outside-project path, an invalid digest, an empty command, and a command without `{python}`. Tests also cover the default-off path, the two capability ids, and the runtime configuration block only when a flag is on.
   Apply the Testing Value Gate: these tests cover validation, configuration identity, and registration behavior.
 
-- [ ] **Step 2: Write scripted-model tests for completion behavior.**
+- [x] **Step 2: Write scripted-model tests for completion behavior.**
   Tests cover a passing acceptance command, a failing command, a timeout, a changed acceptance file, a Goal rejection followed by a pass, Goal exhaustion, and a `RequireVerification` redirect. Assert the event kinds and counts, the Agent output retry value of 2, and the default retry value when the goal is off.
   Use a small scripted agent and temporary workspace. Do not start live model inference.
 
-- [ ] **Step 3: Implement the acceptance capability.**
+- [x] **Step 3: Implement the acceptance capability.**
   Put the digest check, bounded command start, gap message, event emit helpers, and `acceptance_capabilities` in `acceptance.py`. Compose `RequireVerification` with the default verification command patterns and `max_attempts=2`. Compose `Goal(goal=..., verify=..., id="acceptance_goal")` when `acceptance_goal` is on. Resolve `{python}` with `sys.executable`. Cap captured output. Emit `verification_redirect` from a thin wrapper and `completion_unverified` through a `Hooks` listener for `CompletionUnverifiedEvent`.
 
-- [ ] **Step 4: Wire the policy into RuntimeInputs, apply_runtime_inputs, and CLI.**
+- [x] **Step 4: Wire the policy into RuntimeInputs, apply_runtime_inputs, and CLI.**
   Append the capabilities in `apply_runtime_inputs`. Rebuild `components.agent` with `retries={"output": 2}` only when the goal is on. Add the policy block to `configuration_effective` only when a flag is on. Add the flags in `configure_parser` and `resolve_extension_config`. Reject a policy flag without an acceptance declaration.
 
-- [ ] **Step 5: Run the Satyrn Agent tests and quality gate.**
+- [x] **Step 5: Run the Satyrn Agent tests and quality gate.**
   Run the new test file and the full Satyrn Agent test suite in the integration worktree. Run the Satyrn Agent prek gate.
   Expected: all tests pass and the gate passes.
 
-- [ ] **Step 6: Commit in the Satyrn Agent integration worktree.**
+- [x] **Step 6: Commit in the Satyrn Agent integration worktree.**
   Commit only the capability, CLI, and test files with a focused message.
 
 ### Task 2: Add the Satyrn Evals case acceptance declaration and case variant
@@ -101,25 +101,25 @@ preregistered block completes. Do not add a placeholder page.
 - Produces: `AcceptanceInputs` with `file: RelativePosixPath` and `command: tuple[AcceptanceToken, ...]`. `LoadedCase` fields `acceptance_file`, `acceptance_command`, and `acceptance_sha256`.
 - Produces Satyrn Agent flags from the case declaration: `--acceptance-file`, `--acceptance-sha256`, and repeated `--acceptance-command`.
 
-- [ ] **Step 1: Write loader and digest tests.**
+- [x] **Step 1: Write loader and digest tests.**
   Tests cover a valid declaration, a missing file, a file outside the workspace, an empty command, a command without `{python}`, a case hash change when the acceptance file changes, and the acceptance digest entry in `inputs_sha256`.
   Apply the Testing Value Gate: the tests cover validation, hashing, and command construction.
 
-- [ ] **Step 2: Add the acceptance model and loader fields.**
+- [x] **Step 2: Add the acceptance model and loader fields.**
   Extend `Inputs` with optional `acceptance`. Extend both input models. Validate the file and command in the loader. Read the file bytes and compute the SHA-256 digest. Add the digest under `inputs_sha256` in `attempt.py`. Add the flags in `sandbox/agent.py` command builders for single prompts and prompt sequences.
 
-- [ ] **Step 3: Add the case variant and public acceptance check.**
+- [x] **Step 3: Add the case variant and public acceptance check.**
   Copy the base case directory. Keep every existing file byte-identical except `case.yaml`, which adds the acceptance declaration. Add `workspace/acceptance/test_phase2_acceptance.py`. The check tests the public Phase 2 contract: `GET /complaints` returns 200, the heading and shared layout, one card per seeded complaint with name, text, and date, positional `Complaint`, a timezone-aware timestamp, the module-level `complaints` list with three to five items, and the exact seed text. Keep private grader helpers and internal check detail out of the file. Do not change `instruction.md`, the grader, or the baselines. Add one local-only manifest entry with suite `lp5c-acceptance`.
 
-- [ ] **Step 4: Qualify the case and prove the acceptance check.**
+- [x] **Step 4: Qualify the case and prove the acceptance check.**
   Run `satyrn-evals qualify` for the new case and the base case. Run the acceptance command against the known-good baseline copy and the known-broken baseline copy in a temporary workspace. Expected: the known-good copy passes and the known-broken copy fails.
   Apply the Testing Value Gate: use the qualification command and a focused scripted check of the case declaration and digest, not a new test of static YAML text.
 
-- [ ] **Step 5: Run the Satyrn Evals tests and quality gate.**
+- [x] **Step 5: Run the Satyrn Evals tests and quality gate.**
   Run the new test file, the relevant case and attempt tests, and the full Satyrn Evals prek gate.
   Expected: all tests pass and the gate passes.
 
-- [ ] **Step 6: Commit in the Satyrn Evals integration worktree.**
+- [x] **Step 6: Commit in the Satyrn Evals integration worktree.**
   Commit the declaration, the case variant, the manifest entry, and tests with a focused message.
 
 ### Task 3: Add Satyrn Evals arm settings, trace events, metrics, and outcome handling
@@ -144,28 +144,28 @@ preregistered block completes. Do not add a placeholder page.
 - Produces metrics fields `verification_redirects`, `completion_unverified`, `acceptance_checks`, `acceptance_check_failures`, `acceptance_check_timeouts`, `goal_accepts`, `goal_rejections`, and `goal_exhaustions`.
 - Produces status rule: a trial with a `goal_exhausted` event and agent exit code 1 records `status: "failed"` and `mechanical_status: "valid"`.
 
-- [ ] **Step 1: Write CLI and refusal tests.**
+- [x] **Step 1: Write CLI and refusal tests.**
   Tests cover Pi refusal for both flags, refusal for a case without an acceptance declaration, default-off command shape unchanged, and the command and input digest changes when the flags are on.
   Apply the Testing Value Gate: these tests cover public CLI behavior and configuration identity.
 
-- [ ] **Step 2: Write trace, metrics, and outcome tests.**
+- [x] **Step 2: Write trace, metrics, and outcome tests.**
   Tests cover each new session event mapped to the public trace, metric counts, corrupt and missing trace states, the runtime block in `effective_sha256`, and a Goal exhaustion record that stays valid and failed. Also test that request-limit and cleanup faults keep invalid status.
   Apply the Testing Value Gate: these tests cover reusable parsing, classification, and failure handling.
 
-- [ ] **Step 3: Wire arm flags and configuration evidence.**
+- [x] **Step 3: Wire arm flags and configuration evidence.**
   Add the CLI flags in `cli.py` with Pi refusal. Pass them through `EngineConfig`, `Engine`, `AttemptSandbox`, `AgentInputs`, and `attempt.py`. Add the runtime block to `record.py` and write it only when a flag is on. Add the acceptance digest and command digest evidence. Regenerate `record.schema.json` with the repository command.
 
-- [ ] **Step 4: Map events and metrics.**
+- [x] **Step 4: Map events and metrics.**
   Map the six new Satyrn Agent session events in `satyrn_agent_trace.py`. Add trajectory event classes in `trajectory.py`. Add counters and defaults in `metrics.py`, with `missing` for an absent trace and `0` for a measured trace with no event. Add the metrics fields to the public record schema.
 
-- [ ] **Step 5: Classify Goal exhaustion.**
+- [x] **Step 5: Classify Goal exhaustion.**
   Read the new event state in the attempt outcome logic. Map `goal_exhausted` with agent exit code 1 to a valid failed completion with a completion reason. Keep request-limit, wall-limit, parser, cleanup, verifier, and engine faults separate.
 
-- [ ] **Step 6: Run tests and quality gate.**
+- [x] **Step 6: Run tests and quality gate.**
   Run the new test file, the record schema check, and the full Satyrn Evals test suite and prek gate.
   Expected: all tests pass and the gate passes.
 
-- [ ] **Step 7: Commit in the Satyrn Evals integration worktree.**
+- [x] **Step 7: Commit in the Satyrn Evals integration worktree.**
   Commit the arm settings, trace, metrics, outcome handling, schema, and tests with a focused message.
 
 ### Task 4: Add Localpowers scorecard fields for acceptance evidence
@@ -179,18 +179,18 @@ preregistered block completes. Do not add a placeholder page.
 - Consumes: Public record `metrics` and `configuration.runtime.acceptance_verification`.
 - Produces: Scorecard entry schema version 4 with the gate event and policy fields. Old entries keep null values.
 
-- [ ] **Step 1: Write scorecard mapping tests.**
+- [x] **Step 1: Write scorecard mapping tests.**
   Cover a record with gate events, a record with a measured zero count, a record with no trace, and an old record without the block.
   Apply the Testing Value Gate: the test covers conversion and backward compatibility of the public evidence feed.
 
-- [ ] **Step 2: Update the entry schema and render path.**
+- [x] **Step 2: Update the entry schema and render path.**
   Add the new fields, keep old entries valid with null values, and render the new columns in the generated scorecard page. Render `docs/scorecard.md` with the documented command.
 
-- [ ] **Step 3: Run the Localpowers tests and quality gate.**
+- [x] **Step 3: Run the Localpowers tests and quality gate.**
   Run `uv run --frozen pytest` and the read-only Localpowers files.
   Expected: tests and the gate pass.
 
-- [ ] **Step 4: Commit the Localpowers source and generated scorecard change.**
+- [x] **Step 4: Commit the Localpowers source and generated scorecard change.**
   Commit the scorecard source, tests, and regenerated page separately from the design records.
 
 ### Task 5: Finalize documentation and preregistration
@@ -204,17 +204,17 @@ preregistered block completes. Do not add a placeholder page.
 
 **Interfaces:** None.
 
-- [ ] **Step 1: Update the user page to match the implementation.**
+- [x] **Step 1: Update the user page to match the implementation.**
   Replace draft labels with the exact flags, record fields, metrics, and outcome behavior. State that no measured result exists before the run.
 
-- [ ] **Step 2: Fill the preregistration before slot 1.**
+- [x] **Step 2: Fill the preregistration before slot 1.**
   Add the new case hash, Satyrn Evals commit, Satyrn Agent commit, ds4-py commit, host profile, model profile, command digests, input digests, and acceptance file digest. Commit the final preregistration before the first counted trial.
 
-- [ ] **Step 3: Make sure that the docs pass.**
+- [x] **Step 3: Make sure that the docs pass.**
   Run the complete Localpowers quality gate, `uv run --frozen pytest`, and `uv run --frozen zensical build --strict --clean`.
   Expected: all pass. Use direct verification for static documentation under the Testing Value Gate.
 
-- [ ] **Step 4: Commit the docs and preregistration.**
+- [x] **Step 4: Commit the docs and preregistration.**
   Commit the documentation update and final preregistration locally.
 
 ### Task 6: Run the preregistered experiment
@@ -226,21 +226,21 @@ preregistered block completes. Do not add a placeholder page.
 
 **Interfaces:** None.
 
-- [ ] **Step 1: Complete the pre-run checklist.**
+- [x] **Step 1: Complete the pre-run checklist.**
   Record repository pins, case hashes, manifest entry, acceptance file digest, command digests, input digests, profiles, weights digest, and clean worktree state.
   Run `satyrn-evals qualify` for the base case and the new case. Run the acceptance command against known-good and known-broken baselines.
 
-- [ ] **Step 2: Run all 24 slots in the fixed preregistered order.**
+- [x] **Step 2: Run all 24 slots in the fixed preregistered order.**
   Use one slot at a time with `--runs 1`. Write per-slot logs before the next slot. Do not stop for an interim outcome. Stop only on a configured halt rule.
   This step needs explicit user approval after the design step.
 
-- [ ] **Step 3: Compute the preregistered measures and write the results record.**
+- [x] **Step 3: Compute the preregistered measures and write the results record.**
   Report fixed-sample and valid-only pass counts, false completion, gate false accept, check rates, gate events, acceptance check results, cost, invalids, and missing records. Apply the preregistered decision rule. Do not pool with earlier blocks.
 
-- [ ] **Step 4: Run the evidence index.**
+- [x] **Step 4: Run the evidence index.**
   Run `satyrn-evals evidence-index` on the raw root after the last slot. Record the manifest path and SHA-256 in the results record. Keep raw evidence outside Git.
 
-- [ ] **Step 5: Commit the results record and sanitized evidence.**
+- [x] **Step 5: Commit the results record and sanitized evidence.**
   Commit only the results record and selected sanitized excerpts. Do not commit raw telemetry or full prompts.
 
 ### Task 7: Close the cycle
@@ -255,14 +255,43 @@ preregistered block completes. Do not add a placeholder page.
 
 **Interfaces:** None.
 
-- [ ] **Step 1: Update user documentation with the measured result and limits.**
+- [x] **Step 1: Update user documentation with the measured result and limits.**
   Keep the page in ASD-STE100 Strict. State the sample size, case, model, host, and limits.
 
-- [ ] **Step 2: Update the roadmap and plan result.**
+- [x] **Step 2: Update the roadmap and plan result.**
   Record the cycle result, the remaining follow-ups, and any proposed split of the combined gate arm.
 
-- [ ] **Step 3: Run the complete quality gate, tests, and strict site build.**
+- [x] **Step 3: Run the complete quality gate, tests, and strict site build.**
   Expected: all pass.
 
-- [ ] **Step 4: Commit the closure records locally.**
+- [x] **Step 4: Commit the closure records locally.**
   Do not push and do not file GitHub issues.
+
+
+## Result
+
+LP.5c is implemented and the preregistered n=8 block is complete. Satyrn Agent
+`63427f7` adds the default-off acceptance verification gate with Harness
+`RequireVerification` and `Goal`, bounded time and retries, digest checks, and
+the six gate events. Satyrn Evals `82db4d9` adds the case acceptance
+declaration, arm flags, runtime policy block, trace mapping, metrics, and valid
+failed Goal-exhaustion outcome. The local-only acceptance case is Satyrn Evals
+`599f145`. Both worktrees stay at the integration branch, with the support and
+case commits separate. The base case and confirmed Easy collection case are
+unchanged.
+
+The 24 fixed-order slots all wrote `result.json`; no record is missing; all 24
+configuration checks pass. Arm C had 5/8 fixed-sample valid passes against arm
+B 2/8 and arm A 2/8, and 1 false completion against B 3 and A 5. Arm C has one
+`verification_redirect`, seven accepted acceptance checks, no Goal rejections
+or exhaustions, and one gate false accept. The preregistered decision rule
+returns a positive result because the gate event condition is met by that one
+redirect. The result keeps the limits: Goal never rejected an output, the gate
+false accept came from a `models/` package that shadowed `models.py`, and the
+cost medians are mixed. The full record is in
+[the LP.5c results](../../research/2026-12-28-lp5c-acceptance-verification-results.md).
+
+A preflight identity transcription error caused a false halt after slot 1.
+Slot 1 stayed in the sample. The erratum is in the preregistration and results
+record. Future preflight identity files must be generated automatically from
+qualified case manifests and loaded case data, not hand-entered.

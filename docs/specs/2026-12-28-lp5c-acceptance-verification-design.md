@@ -1,9 +1,9 @@
 # LP.5c Acceptance verification and completion enforcement design
 
-- Status: draft for human approval
+- Status: implemented
 - Date: 2026-12-28
 - Cycle: LP.5c Acceptance verification and completion enforcement
-- Related records: `ROADMAP.md`, [LP.5c plan](../plans/2026-12-28-lp5c-acceptance-verification.md), [preregistration draft](../research/2026-12-28-lp5c-acceptance-verification-preregistration.md), [LPE Easy collection lesson](../lessons/easy/lpe-easy-collection.md), [Easy deep analysis](../research/2026-12-28-lpe-easy-deep-analysis.md), [case agent inputs backlog](../research/2026-12-27-case-agent-inputs-backlog.md), and [effective configuration design](2026-12-27-lp5b-effective-configuration-evidence-design.md).
+- Related records: `ROADMAP.md`, [LP.5c plan](../plans/archive/2026-12-28-lp5c-acceptance-verification.md), [preregistration](../research/2026-12-28-lp5c-acceptance-verification-preregistration.md), [LP.5c results](../research/2026-12-28-lp5c-acceptance-verification-results.md), [LPE Easy collection lesson](../lessons/easy/lpe-easy-collection.md), [Easy deep analysis](../research/2026-12-28-lpe-easy-deep-analysis.md), [case agent inputs backlog](../research/2026-12-27-case-agent-inputs-backlog.md), and [effective configuration design](2026-12-27-lp5b-effective-configuration-evidence-design.md).
 
 ## Purpose
 

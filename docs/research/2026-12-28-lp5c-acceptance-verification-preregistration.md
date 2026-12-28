@@ -2,8 +2,8 @@
 
 - Date: 2026-12-28
 - Status: preregistered before the first counted trial. No slot ran at the time
-  of this commit.
-- Related records: [LP.5c spec](../specs/2026-12-28-lp5c-acceptance-verification-design.md), [LP.5c plan](../plans/2026-12-28-lp5c-acceptance-verification.md), [LPE Easy collection lesson](../lessons/easy/lpe-easy-collection.md), [LPE Easy collection n=8 results](2026-12-28-lpe-easy-collection-n8-results.md), and [Scorecard](../scorecard.md).
+  of this commit. The result is in [the LP.5c results](2026-12-28-lp5c-acceptance-verification-results.md).
+- Related records: [LP.5c spec](../specs/2026-12-28-lp5c-acceptance-verification-design.md), [LP.5c plan](../plans/archive/2026-12-28-lp5c-acceptance-verification.md), [LPE Easy collection lesson](../lessons/easy/lpe-easy-collection.md), [LPE Easy collection n=8 results](2026-12-28-lpe-easy-collection-n8-results.md), and [Scorecard](../scorecard.md).
 - Purpose: compare a bounded deterministic acceptance gate with a matched control on AgentClinic Phase 2. The block measures false completion, pass and check quality, gate events, and budget cost.
 
 ## Claims boundary and arms

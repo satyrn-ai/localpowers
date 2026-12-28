@@ -9,7 +9,6 @@ plans live in `docs/plans/`. Completed plans move to `docs/plans/archive/`.
 | --- | --- | --- |
 | 2026-12-25 | [LP.2 Satyrn Evals gap closure](2026-12-25-lp2-gap-closure.md) | Active |
 | 2026-12-27 | [LP.8b Scorecard page](2026-12-27-lp8b-scorecard-page.md) | Active |
-| 2026-12-28 | [LP.5c Acceptance verification and completion enforcement](2026-12-28-lp5c-acceptance-verification.md) | Active |
 
 ## Archived plans
 
@@ -20,3 +19,4 @@ plans live in `docs/plans/`. Completed plans move to `docs/plans/archive/`.
 | 2026-12-27 | [LP.4 Deterministic Pi extensions](archive/2026-12-27-lp4-deterministic-pi-extensions.md) | Superseded |
 | 2026-12-27 | [LP.8a Learning center skeleton](archive/2026-12-27-lp8a-learning-center-skeleton.md) | Closed |
 | 2026-12-27 | [LP.5b Effective configuration and intervention evidence](archive/2026-12-27-lp5b-effective-configuration-evidence.md) | Closed |
+| 2026-12-28 | [LP.5c Acceptance verification and completion enforcement](archive/2026-12-28-lp5c-acceptance-verification.md) | Closed |

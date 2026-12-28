@@ -118,6 +118,18 @@ AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
   manifest at `localpowers-evidence/lpe-easy-collection-n8.manifest.jsonl`.
   Preflight logs, analysis scripts, and stack snapshots for both blocks stay
   outside Git in their `-preflight` directories.
+- The LP.5c acceptance n=8 result is in the
+  [LP.5c results](docs/research/2026-12-28-lp5c-acceptance-verification-results.md).
+  Raw evidence is in `localpowers-evidence/lp5c-acceptance-n8`, with the
+  manifest at `localpowers-evidence/lp5c-acceptance-n8.manifest.jsonl` (76,440
+  files, SHA-256 `5a850e44130420c7f83856bb04b60820319e2863f1baffd4ad29f0cd6529d576`).
+  Preflight logs, the identity file, the analysis script, the false-halt record,
+  and stack snapshots stay outside Git in
+  `localpowers-evidence/lp5c-acceptance-n8-preflight`. The LP.5c support
+  commits are Satyrn Evals `82db4d9` and Satyrn Agent `63427f7`, and the case
+  commit is Satyrn Evals `599f145`. Future preflight identity files must be
+  generated from qualified case manifests and loaded case data, not
+  hand-entered.
 
 ### Satyrn Agent integration worktree
 

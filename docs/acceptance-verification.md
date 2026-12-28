@@ -7,7 +7,7 @@ bounded completion gate in Satyrn Agent.
 The policy is off by default. An evaluation arm selects it with explicit
 flags. The hidden grader remains the final authority for a trial.
 
-No measured result exists for this cycle before the preregistered block runs.
+The preregistered n=8 comparison is complete. See [Measured result](#measured-result).
 
 ## Terms
 
@@ -177,3 +177,38 @@ shows more.
 The installed ds4-py pin rejects capability instruction parts. Satyrn Agent
 maps the `RequireVerification` redirect to a conversation-scope system prompt
 part so the pinned ds4-py renders it.
+
+
+## Measured result
+
+The preregistered 24-slot block ran on the plain base case and the shared
+public acceptance case variant. All 24 slots wrote a record, no record is
+missing, and all 24 configuration checks pass.
+
+| Measure | Base control | Acceptance control | Acceptance gate |
+| --- | ---: | ---: | ---: |
+| Fixed-sample valid passes | 2/8 | 2/8 | 5/8 |
+| Valid-only passes | 2/7 (`n_valid=7`) | 2/5 (`n_valid=5`) | 5/6 (`n_valid=6`) |
+| False completions | 5 | 3 | 1 |
+| Gate false accepts | 0 | 0 | 1 |
+| Invalid records | 1 | 3 | 2 |
+| Total tokens median (all / valid) | 28,024 / 27,401 | 40,178 / 20,865 | 39,909 / 32,650 |
+| Wall median (all / valid) | 250.8s / 213.5s | 371.8s / 179.0s | 307.1s / 237.2s |
+
+The gate arm has one `verification_redirect`, seven accepted acceptance
+checks, no check failures, timeouts, digest failures, Goal rejections, or
+Goal exhaustions. The preregistered decision rule is positive: all
+configuration checks pass, the gate arm has three more fixed-sample valid
+passes than the matched acceptance control, it has fewer false completions,
+and a gate event exists.
+
+The result has these limits. The only gate event is one verification redirect;
+Goal never rejected an output. The gate arm has one gate false accept where a
+`models/` package shadowed `models.py` for the public check. Cost medians are
+mixed between all records and valid records. The block gives descriptive
+deltas only for this case, model, and host. The full record is in the
+[LP.5c results](research/2026-12-28-lp5c-acceptance-verification-results.md).
+
+A preflight identity transcription error caused a false halt after slot 1.
+Slot 1 stayed in the sample. Future preflight identity files must be generated
+from qualified case manifests and loaded case data, not hand-entered.

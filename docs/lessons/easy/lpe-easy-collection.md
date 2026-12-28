@@ -275,3 +275,14 @@ uv run --frozen satyrn-evals run \
   --host-profile <host-profile.json> --model-profile <model-profile.json> \
   --run-root <fresh-run-root> --runs 1
 ```
+
+
+## Related gate result
+
+LP.5c kept the confirmed collection case unchanged and tested a default-off
+acceptance gate on the plain base case with a new public acceptance case
+variant. The [LP.5c results](../../research/2026-12-28-lp5c-acceptance-verification-results.md)
+are separate from this Easy collection. They do not change the collection
+case, its hash, or its n=8 confirmation, and they do not add a gate to Easy
+work. For this case and stack, the next roadmap cycle is LP.5d loop recovery
+and budget management.

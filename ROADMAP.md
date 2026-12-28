@@ -58,7 +58,7 @@ Mellum Worker lesson shape. The index is
 | [LPE2 Name the layout](docs/lessons/easy/lpe2-name-layout.md) | Point the model to the spec layout and exact paths. | planned |
 | [LPE3 Developer frame](docs/lessons/easy/lpe3-developer-frame.md) | Prepend the meticulous Python developer role. | planned |
 | [LPE4 Verify the whole spec](docs/lessons/easy/lpe4-verify-spec.md) | Require every spec requirement and a real test run before completion. | planned |
-| [LPE5 Quiet pytest output](docs/lessons/easy/lpe5-quiet-pytest.md) | Configure pytest `testpaths`, `addopts = "-q --tb=short"`, `verbosity_assertions = 0`, and warning filters in `pyproject.toml`. | planned |
+| [LPE5 Quiet pytest output](docs/lessons/easy/lpe5-quiet-pytest.md) | Configure pytest `testpaths`, `addopts = "-q --tb=short"`, `verbosity_assertions = 0`, and warning filters in `pyproject.toml`. | measured exploratory screen; no winner |
 | [LPE6 Lean discovery and tools](docs/lessons/easy/lpe6-lean-discovery-tools.md) | Disable skills, context discovery, MCP, code mode, and tool search; expose simple file and shell tools. | planned |
 | [LPE7 Short prompt from the spec](docs/lessons/easy/lpe7-short-prompt.md) | Use a short task line and spec pointer instead of repeating the roadmap; compare short system prompt. | planned |
 | [LPE8 Scope fence and in-process checks](docs/lessons/easy/lpe8-scope-in-process.md) | Current phase only; `TestClient`, `follow_redirects=False`, no live server. | planned |

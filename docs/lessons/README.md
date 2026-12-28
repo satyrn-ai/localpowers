@@ -15,7 +15,7 @@ extensions, guards, or workflow hooks.
 - [LPE2 Name the layout](easy/lpe2-name-layout.md)
 - [LPE3 Developer frame](easy/lpe3-developer-frame.md)
 - [LPE4 Verify the whole spec](easy/lpe4-verify-spec.md)
-- [LPE5 Quiet pytest output](easy/lpe5-quiet-pytest.md)
+- [LPE5 Quiet pytest output](easy/lpe5-quiet-pytest.md) (measured exploratory screen; no winner)
 - [LPE6 Lean discovery and tools](easy/lpe6-lean-discovery-tools.md)
 - [LPE7 Short prompt from the spec](easy/lpe7-short-prompt.md)
 - [LPE8 Scope fence and in-process checks](easy/lpe8-scope-in-process.md)

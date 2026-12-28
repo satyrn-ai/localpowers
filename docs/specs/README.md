@@ -9,3 +9,4 @@ behavior, public contracts, or bounded research runs.
 | 2026-12-27 | [LP.8a learning center skeleton design](2026-12-27-lp8a-learning-center-skeleton-design.md) | First learning center structure and Satyrn Agent getting-started path. |
 | 2026-12-27 | [LP.8b scorecard page design](2026-12-27-lp8b-scorecard-page-design.md) | Generated public scorecard page from sanitized trial entries. |
 | 2026-12-27 | [LP.5b effective configuration and intervention evidence design](2026-12-27-lp5b-effective-configuration-evidence-design.md) | Arm, configuration identity, input digests, capability registration, and intervention evidence. |
+| 2026-12-28 | [LP.5c acceptance verification and completion enforcement design](2026-12-28-lp5c-acceptance-verification-design.md) | Case-owned public acceptance check, bounded Harness RequireVerification and Goal policy, and preregistered experiment design. |

@@ -1,0 +1,128 @@
+# Acceptance verification
+
+Acceptance verification decides when an evaluation agent can declare a task
+complete. It uses one authoritative acceptance check from the case and a
+bounded completion gate in Satyrn Agent.
+
+The policy is off by default. An evaluation arm selects it with explicit
+flags. The hidden grader remains the final authority for a trial.
+
+## Terms
+
+An acceptance check is a public test that the case declares. It examines the
+public contract of the task workspace.
+
+A completion gate is the Satyrn Agent policy that rejects a final answer until
+the acceptance check passes.
+
+False completion is a trial where the agent ends with exit code 0 while the
+hidden grader finds one or more failed checks.
+
+## Case and arm separation
+
+The case owns the acceptance check. The case declaration names the check file
+and the command. The case hash covers the check file bytes and the command.
+
+The arm owns the enforcement mode. The arm flags select `RequireVerification`,
+`Goal`, or both. The arm does not change the case hash.
+
+The base Phase 2 case and the confirmed Easy collection case stay unchanged.
+A new case variant adds the public acceptance check. The variant keeps the base
+instruction and the base hidden grader.
+
+## What decides completion
+
+Only the declared acceptance command decides completion acceptance. The
+command must exit 0 after the last code edit. The check file must match the
+approved digest. The command has a 60-second limit.
+
+The model can write its own tests. Those tests do not satisfy the completion
+gate as acceptance. The Phase 1-only `pytest tests` command can satisfy
+`RequireVerification` as a general test command. `Goal` starts the declared
+acceptance command itself, so a weak self-written test cannot make the final
+answer accepted.
+
+The hidden grader stays outside the agent sandbox. A `goal_accepted` event
+does not make a trial pass. The grader still decides the result.
+
+## Rejection and acceptance
+
+The policy has two parts.
+
+1. `RequireVerification` sends the agent back when an edit has no passing
+   verification command after it. The policy allows two redirects. An unverified
+   ending emits `completion_unverified`.
+2. `Goal` examines the final output with a verifier. The verifier starts the
+   acceptance command and examines the digest. It accepts the output when the
+   command passes and the digest matches. It rejects the output with a short
+   gap when the command fails, times out, cannot start, or the digest differs.
+   The policy allows two output retries.
+
+A rejection after the retry limit records `goal_exhausted`. Satyrn Evals records
+that trial as a valid failed completion. A request limit, wall limit, cleanup
+fault, or grader fault keeps its current classification.
+
+## Trust boundary
+
+The acceptance check is public by design. The agent can read it and start it.
+The agent can also change it in its workspace. The gate recomputes the approval
+digest before it starts the check and before it accepts the output. A changed
+check file fails the gate.
+
+The hidden grader is not visible to the agent. The gate cannot change grader
+files or the trial result. The public check can make the task easier because
+the model can read the contract. An evaluation comparison therefore uses the
+same case in the control arm and the gate arm.
+
+## Run an evaluation with the gate
+
+1. Use a case that declares an acceptance check under `inputs.acceptance`.
+2. Start Satyrn Agent through Satyrn Evals with one or both gate flags:
+
+   ```bash
+   uv run --frozen satyrn-evals run \
+     --case agentclinic-workshop-01-complaints-board-lp5c-acceptance \
+     --provider nono --agent satyrn-agent \
+     --arm "LP5c acceptance gate" \
+     --require-verification --acceptance-goal \
+     --host-profile <host-profile.json> \
+     --model-profile <model-profile.json> \
+     --run-root <fresh-run-root> --runs 1
+   ```
+
+3. Use the same case with no gate flags for the matched control arm.
+4. Pi refuses `--require-verification` and `--acceptance-goal`.
+
+The Satyrn Agent process also accepts `--require-verification` and
+`--acceptance-goal`. Satyrn Evals supplies the acceptance file path, digest,
+and command from the case declaration.
+
+## Evidence
+
+The public record adds the policy to `configuration.runtime` and to
+`effective_sha256`. The record adds capability ids for the verification and
+completion capabilities.
+
+The trace and metrics record these event counts:
+
+- `verification_redirects` and `completion_unverified`.
+- `acceptance_checks`, `acceptance_check_failures`, and
+  `acceptance_check_timeouts`.
+- `goal_accepts`, `goal_rejections`, and `goal_exhaustions`.
+
+A gate earns no credit when its event count is zero or its capability is not
+registered. A trial with no gate event is mechanism absence.
+
+Report fixed-sample and valid-only rates side by side. Invalid trials stay in
+the fixed denominator.
+
+## Limits
+
+The gate runs inside the agent sandbox. It cannot examine hidden grader files.
+
+Pi support is not in this cycle.
+
+Loop recovery and tool budgets are separate work in LP.5d.
+
+Results apply to one case, one model, and one host until a preregistered run
+shows more.

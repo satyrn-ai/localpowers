@@ -3,6 +3,13 @@
 This file defines project-specific or potentially ambiguous terms used across
 Localpowers documentation.
 
+## Acceptance check
+
+A public test that a case declares to decide if a task workspace satisfies its
+public contract. The hidden grader remains the final authority for a trial.
+
+Related: [completion gate](#completion-gate), [false completion](#false-completion).
+
 ## Arm
 
 A variant of an evaluation run that changes one factor, such as a skill, an
@@ -17,6 +24,14 @@ comparison point for every later intervention.
 
 Related: [evidence rules](sdd.md#research-and-eval-evidence).
 
+## Completion gate
+
+The Satyrn Agent policy that rejects a final answer until the declared
+acceptance check passes. It uses bounded retries and records accept, reject,
+and exhaustion events.
+
+Related: [acceptance check](#acceptance-check), [intervention](#intervention).
+
 ## Deterministic side
 
 The part of a workflow that is code rather than model text. It performs
@@ -24,6 +39,13 @@ commands, stage changes, file checks, and other steps that do not need
 judgment.
 
 Related: [escalation path](#escalation-path).
+
+## False completion
+
+A trial where the agent ends with exit code 0 while the hidden grader finds
+one or more failed checks.
+
+Related: [acceptance check](#acceptance-check), [trial](#trial).
 
 ## Effective configuration identity
 

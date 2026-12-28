@@ -23,6 +23,7 @@ nav = [
     "lessons/template.md",
   ] },
   { "Scorecard" = "scorecard.md" },
+  { "Acceptance verification" = "acceptance-verification.md" },
   { "Development process" = "sdd.md" },
   { "Raw evidence" = "evidence.md" },
   { "Glossary" = "glossary.md" },

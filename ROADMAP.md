@@ -60,7 +60,7 @@ Mellum Worker lesson shape. The index is
 | [LPE4 Verify the whole spec](docs/lessons/easy/lpe4-verify-spec.md) | Require every spec requirement and a real test run before completion. | measured exploratory screen; no winner |
 | [LPE5 Quiet pytest output](docs/lessons/easy/lpe5-quiet-pytest.md) | Configure pytest `testpaths`, `addopts = "-q --tb=short"`, `verbosity_assertions = 0`, and warning filters in `pyproject.toml`. | measured exploratory screen; no winner |
 | [LPE6 Lean discovery and tools](docs/lessons/easy/lpe6-lean-discovery-tools.md) | Disable skills, context discovery, MCP, code mode, and tool search; expose simple file and shell tools. | planned |
-| [LPE7 Short prompt from the spec](docs/lessons/easy/lpe7-short-prompt.md) | Use a short task line and spec pointer instead of repeating the roadmap; compare short system prompt. | planned |
+| [LPE7 Short prompt from the spec](docs/lessons/easy/lpe7-short-prompt.md) | Use a short task line and spec pointer instead of repeating the roadmap in the instruction. | measured exploratory screen; no winner |
 | [LPE8 Scope fence and in-process checks](docs/lessons/easy/lpe8-scope-in-process.md) | Current phase only; `TestClient`, `follow_redirects=False`, no live server. | planned |
 | [LPE9 No-bend project facts](docs/lessons/easy/lpe9-no-bend.md) | Plain `Do not:` facts for dependencies, test config files, and weakened tests. | planned |
 | [LPE10 Recent-context compaction](docs/lessons/easy/lpe10-recent-context.md) | Set `keepRecentTokens` to 8,000 and compare with the default. | planned |

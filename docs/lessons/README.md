@@ -17,7 +17,7 @@ extensions, guards, or workflow hooks.
 - [LPE4 Verify the whole spec](easy/lpe4-verify-spec.md) (measured exploratory screen; no winner)
 - [LPE5 Quiet pytest output](easy/lpe5-quiet-pytest.md) (measured exploratory screen; no winner)
 - [LPE6 Lean discovery and tools](easy/lpe6-lean-discovery-tools.md)
-- [LPE7 Short prompt from the spec](easy/lpe7-short-prompt.md)
+- [LPE7 Short prompt from the spec](easy/lpe7-short-prompt.md) (measured exploratory screen; no winner)
 - [LPE8 Scope fence and in-process checks](easy/lpe8-scope-in-process.md)
 - [LPE9 No-bend project facts](easy/lpe9-no-bend.md)
 - [LPE10 Recent-context compaction](easy/lpe10-recent-context.md)

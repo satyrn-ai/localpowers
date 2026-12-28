@@ -14,8 +14,8 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `04f1b01` |
-| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `0cd25b0` |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `dd1c6a3` |
+| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `d6a232c` |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `45170e2` |
 | AgentClinic workshop prototype | `satyrn-evals/.worktrees/agentclinic-workshop-case` | `prototype/agentclinic-workshop-case` at `30d7436` |
 | Satyrn Agent harness spike | `satyrn-evals/.worktrees/agentclinic-satyrn-agent` | `experiment/agentclinic-satyrn-agent` at `fc89980` |
@@ -45,7 +45,7 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `04f1b01`. This worktree combines
+Branch `integration/agentclinic-bonsai9b` at `dd1c6a3`. This worktree combines
 the macOS harness fixes, prompt sequences, workshop cases, imported
 AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
 [the local integration fixes record](docs/research/2026-12-26-satyrn-local-integration-fixes.md).
@@ -95,10 +95,14 @@ AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
   optional model profile `top_k` and `thinking` fields at `04f1b01`, with Pi
   refusal, Satyrn Agent command flags, runtime effective model profile
   evidence, and record runtime `model_profile`.
+- Added the explicit `satyrn-evals run --completion-followups` option at
+  `dd1c6a3`, with Pi refusal, Satyrn Agent command flag, runtime
+  `completion_followups` caps, trace events, and record metrics. The experiment
+  branch `experiment/lpe12-completion-followups` points at `dd1c6a3`.
 
 ### Satyrn Agent integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `0cd25b0`. This worktree holds
+Branch `integration/agentclinic-bonsai9b` at `d6a232c`. This worktree holds
 the current Satyrn Agent stack for the integration:
 
 - Latest main merged with Bonsai 2.5 Metal stack PRs #51, #52, and #90.
@@ -129,6 +133,10 @@ the current Satyrn Agent stack for the integration:
   When set, `configuration_effective` includes the effective context window,
   output limit, seed, sampling values, presence penalty, min-p, and thinking
   level. The default payload is unchanged.
+- Added the explicit default-off `--completion-followups` rule at `d6a232c`.
+  It sends capped `Continue.` prompts after an empty reply or refused finish
+  and one skip-questions prompt after a question. It records the caps and
+  completion events, and the default reply behavior is unchanged.
 - Added `configuration_effective`, `capability_registered`, and marked
   timeout replacements at `69678b8`. The composition seam uses the ds4-py
   `CapabilityAgentExtension` hook when present and keeps the fallback for the

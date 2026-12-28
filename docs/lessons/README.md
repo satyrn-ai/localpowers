@@ -22,7 +22,7 @@ extensions, guards, or workflow hooks.
 - [LPE9 No-bend project facts](easy/lpe9-no-bend.md) (measured exploratory screen; no winner)
 - [LPE10 Recent-context compaction](easy/lpe10-recent-context.md) (measured exploratory screen; no winner)
 - [LPE11 Model and sampling profile](easy/lpe11-model-profile.md) (measured exploratory screen; no winner)
-- [LPE12 Completion follow-up prompts](easy/lpe12-completion-followups.md)
+- [LPE12 Completion follow-up prompts](easy/lpe12-completion-followups.md) (measured exploratory screen; no winner)
 
 ## Template
 

@@ -88,6 +88,7 @@ def test_export_writes_one_sanitized_entry_per_record(tmp_path: Path) -> None:
     assert entry["runtime_context_files"] is None
     assert entry["runtime_skills"] is None
     assert entry["runtime_model_profile"] is None
+    assert entry["runtime_completion_followups"] is None
     assert entry["host_profile_sha256"] is None
     assert entry["agent_name"] == "satyrn-agent"
     assert entry["agent_version"] == "0.1.0"
@@ -103,6 +104,10 @@ def test_export_writes_one_sanitized_entry_per_record(tmp_path: Path) -> None:
     assert entry["wall_seconds"] == 67.4
     assert entry["tokens_total"] == 340
     assert entry["compactions"] == 1
+    assert entry["followups"] is None
+    assert entry["empty_turns"] is None
+    assert entry["refused_finishes"] is None
+    assert entry["question_turns"] is None
     assert entry["out_of_layout"] == [
         ".pydantic-ai-harness/tool-output/tool",
         "conftest.py",
@@ -242,11 +247,22 @@ def test_export_reads_configuration_and_intervention_fields(tmp_path: Path) -> N
                 "presence_penalty": 1.5,
                 "thinking": "off",
             },
+            "completion_followups": {
+                "empty_reply_continues": 3,
+                "refused_finish_continues": 1,
+                "question_skips": 1,
+                "continue_prompt": "Continue.",
+                "skip_questions_prompt": "Skip the questions.",
+            },
         },
         "effective_sha256": "f" * 64,
     }
     metrics = cast("dict[str, object]", record["metrics"])
     metrics["timeout_replacements"] = 1
+    metrics["followups"] = 2
+    metrics["empty_turns"] = 1
+    metrics["refused_finishes"] = 1
+    metrics["question_turns"] = 1
     metrics["capability_registrations"] = 2
     metrics["capability_ids"] = [
         "minimum_remediations",
@@ -278,6 +294,17 @@ def test_export_reads_configuration_and_intervention_fields(tmp_path: Path) -> N
         "presence_penalty": 1.5,
         "thinking": "off",
     }
+    assert entry["runtime_completion_followups"] == {
+        "empty_reply_continues": 3,
+        "refused_finish_continues": 1,
+        "question_skips": 1,
+        "continue_prompt": "Continue.",
+        "skip_questions_prompt": "Skip the questions.",
+    }
+    assert entry["followups"] == 2
+    assert entry["empty_turns"] == 1
+    assert entry["refused_finishes"] == 1
+    assert entry["question_turns"] == 1
     assert entry["timeout_replacements"] == 1
     assert entry["capability_registrations"] == 2
     assert entry["capability_ids"] == [

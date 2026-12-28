@@ -126,13 +126,13 @@ and out-of-layout files. Record the configuration identity for each trial.
 
 Also record these LPE12 measures for each trial:
 
-- the `agent-config.json` completion follow-up field;
+- the `agent-config.json` completion follow-up field.
 - the `configuration.runtime.completion_followups` object from the public
-  record and the matching `configuration_effective` session event;
-- the `completion_check` events and their reasons;
-- the `completion_followup` events, their reasons, prompts, and counts;
+  record and the matching `configuration_effective` session event.
+- the `completion_check` events and their reasons.
+- the `completion_followup` events, their reasons, prompts, and counts.
 - the public record `metrics.followups`, `metrics.empty_turns`,
-  `metrics.refused_finishes`, and `metrics.question_turns`;
+  `metrics.refused_finishes`, and `metrics.question_turns`.
 - whether each follow-up mechanism fired where claimed, and whether any cap
   was exceeded.
 

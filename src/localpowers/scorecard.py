@@ -87,6 +87,7 @@ def entry_from_record(
     configuration = _object(record.get("configuration")) or {}
     runtime = _object(configuration.get("runtime")) or {}
     runtime_model_profile = _object(runtime.get("model_profile"))
+    runtime_completion_followups = _object(runtime.get("completion_followups"))
     record_arm = _text(configuration.get("arm"))
     effective_arm = record_arm if record_arm not in (None, "") else arm
     started_at = _text(timing.get("started_at")) or ""
@@ -110,6 +111,7 @@ def entry_from_record(
         "runtime_context_files": _bool(runtime.get("context_files")),
         "runtime_skills": _bool(runtime.get("skills")),
         "runtime_model_profile": runtime_model_profile,
+        "runtime_completion_followups": runtime_completion_followups,
         "host_profile_sha256": _text(sandbox.get("host_profile_sha256")),
         "agent_name": _text(agent.get("name")),
         "agent_version": _text(agent.get("version")),
@@ -137,6 +139,10 @@ def entry_from_record(
         "tokens_output": _int(tokens.get("output")),
         "tokens_total": _int(tokens.get("total")),
         "compactions": _int(compactions.get("count")),
+        "followups": _int(metrics.get("followups")),
+        "empty_turns": _int(metrics.get("empty_turns")),
+        "refused_finishes": _int(metrics.get("refused_finishes")),
+        "question_turns": _int(metrics.get("question_turns")),
         "out_of_layout": out_of_layout,
         "out_of_layout_model": out_of_layout_model,
         "hardware_qualified": hardware.get("qualified")

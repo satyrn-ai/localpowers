@@ -49,3 +49,5 @@ uses the date and topic name in its file name.
 | 2026-12-28 | [LPE9 no-bend project facts preregistration](2026-12-28-lpe9-no-bend-preregistration.md) | Preregistered n=4 per arm single-factor screen with fresh matched control and three plain `Do not:` project facts. |
 | 2026-12-28 | [LPE9 no-bend results](2026-12-28-lpe9-no-bend-results.md) | Exploratory screen: both arms 0/4 passed; control 35/52 and no-bend 32/52 checks; no bend events; no winner. |
 | 2026-12-28 | [Ryjin and conjured targets: a 30 percent skeptical take](2026-12-28-ryjin-conjured-targets.md) | Research note on ryjin, plan-authored expected-diff oracles, Pydantic Harness and Pax, the first path, and bigger risks. |
+| 2026-12-28 | [LPE12 completion follow-up prompts preregistration](2026-12-28-lpe12-completion-followups-preregistration.md) | Preregistered n=2 per arm single-factor screen with plain control and fixed capped completion follow-up rule. |
+| 2026-12-28 | [LPE12 completion follow-up prompts results](2026-12-28-lpe12-completion-followups-results.md) | Exploratory screen: both arms 0/2 passed; follow-up rule sent zero prompts; one invalid cleanup trial; no winner. |

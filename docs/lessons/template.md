@@ -1,4 +1,8 @@
-# Lesson Title
+---
+title: Lesson template
+---
+
+# Lesson template
 
 The problem in one sentence. The change in one sentence.
 

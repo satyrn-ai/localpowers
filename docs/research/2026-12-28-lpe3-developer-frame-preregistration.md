@@ -2,9 +2,20 @@
 
 - Date: 2026-12-28
 - Lesson: [LPE3 Developer frame](../lessons/easy/lpe3-developer-frame.md)
-- Status: preregistered before the first counted trial.
+- Status: superseded and invalid. Kept as the historical preregistration of
+  the first screen. The corrected run uses the
+  [system-prefix preregistration](2026-12-28-lpe3-developer-frame-system-prefix-preregistration.md).
 - Purpose: exploratory single-factor screen. The result reports a measured
   delta and its limits. It does not declare a winner.
+
+## Superseded record
+
+The first screen is invalid. Both treatment trials were mechanically invalid
+because of harness problems: one timeout and one request limit with a cleanup
+monitor race. It had no valid treatment trials. The raw evidence root stays as
+historical evidence. See the
+[first LPE3 results](2026-12-28-lpe3-developer-frame-results.md) and the
+[corrected system-prefix preregistration](2026-12-28-lpe3-developer-frame-system-prefix-preregistration.md).
 
 ## Case and single-factor revision
 

@@ -4,7 +4,18 @@
 - Lesson: [LPE3 Developer frame](../lessons/easy/lpe3-developer-frame.md)
 - Preregistration:
   [LPE3 developer frame preregistration](2026-12-28-lpe3-developer-frame-preregistration.md)
-- Status: exploratory screen completed. No winner declaration.
+- Status: superseded and invalid. Kept as historical evidence. The corrected
+  run uses the
+  [system-prefix preregistration](2026-12-28-lpe3-developer-frame-system-prefix-preregistration.md).
+
+## Superseded record
+
+This first screen is invalid. Both treatment trials were mechanically invalid
+because of harness problems: trial 1 hit the 1,200-second timeout, and trial 2
+hit the 200-request limit and had a cleanup monitor race. The screen had no
+valid treatment trials. The raw evidence root and its manifest stay as
+historical evidence. Do not delete them. The corrected LPE3 screen applies the
+role sentence to the system prompt prefix with the merged harness fixes.
 - Shared control case: `agentclinic-workshop-01-complaints-board`, hash
   `b3d9f11260efe1b354a1a327a6a46ba4d38b3eacc02b96e77bdb93c12cd76372`
 - Developer frame case:

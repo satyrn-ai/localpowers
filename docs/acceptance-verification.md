@@ -1,11 +1,13 @@
 # Acceptance verification
 
 Acceptance verification decides when an evaluation agent can declare a task
-complete. It uses one authoritative acceptance check from the case and a
+complete. It uses one authoritative public acceptance check from the case and a
 bounded completion gate in Satyrn Agent.
 
 The policy is off by default. An evaluation arm selects it with explicit
 flags. The hidden grader remains the final authority for a trial.
+
+No measured result exists for this cycle before the preregistered block runs.
 
 ## Terms
 
@@ -30,11 +32,35 @@ The base Phase 2 case and the confirmed Easy collection case stay unchanged.
 A new case variant adds the public acceptance check. The variant keeps the base
 instruction and the base hidden grader.
 
+### Case declaration
+
+A case can declare one acceptance check under `inputs.acceptance`:
+
+```yaml
+inputs:
+  instruction: instruction.md
+  workspace: workspace
+  acceptance:
+    file: acceptance/test_phase2_acceptance.py
+    command:
+      - "{python}"
+      - "-m"
+      - "pytest"
+      - "-q"
+      - "acceptance/test_phase2_acceptance.py"
+```
+
+The `file` path is relative to the case workspace. The loader refuses a missing
+file, a path outside the case, an empty command, and a command without the
+`{python}` placeholder. The case hash includes the acceptance file bytes and
+the declaration. The record input digest includes the acceptance file digest.
+
 ## What decides completion
 
 Only the declared acceptance command decides completion acceptance. The
 command must exit 0 after the last code edit. The check file must match the
-approved digest. The command has a 60-second limit.
+approved digest before the command starts and after it finishes. The command
+has a 60-second limit.
 
 The model can write its own tests. Those tests do not satisfy the completion
 gate as acceptance. The Phase 1-only `pytest tests` command can satisfy
@@ -50,17 +76,24 @@ does not make a trial pass. The grader still decides the result.
 The policy has two parts.
 
 1. `RequireVerification` sends the agent back when an edit has no passing
-   verification command after it. The policy allows two redirects. An unverified
-   ending emits `completion_unverified`.
+   verification command after it. The policy allows `max_attempts=2` redirects
+   and uses the default verification command patterns. A redirect emits
+   `verification_redirect`. An unverified ending emits
+   `completion_unverified`.
 2. `Goal` examines the final output with a verifier. The verifier starts the
    acceptance command and examines the digest. It accepts the output when the
    command passes and the digest matches. It rejects the output with a short
    gap when the command fails, times out, cannot start, or the digest differs.
-   The policy allows two output retries.
+   The policy sets the Agent output retry budget to 2. Each check emits
+   `acceptance_check`, each rejection emits `goal_rejected`, and each accepted
+   final output emits `goal_accepted`.
 
-A rejection after the retry limit records `goal_exhausted`. Satyrn Evals records
-that trial as a valid failed completion. A request limit, wall limit, cleanup
-fault, or grader fault keeps its current classification.
+A rejection after the retry limit emits `goal_exhausted`. Satyrn Agent exits
+with code 1. Satyrn Evals records that trial as `status: "failed"` and
+`mechanical_status: "valid"`, with a completion rejection in its trace. A
+request limit, wall limit, parser fault, cleanup fault, proxy fault, or grader
+fault keeps its current classification and remains invalid when it is a
+mechanical fault.
 
 ## Trust boundary
 
@@ -92,16 +125,27 @@ same case in the control arm and the gate arm.
 
 3. Use the same case with no gate flags for the matched control arm.
 4. Pi refuses `--require-verification` and `--acceptance-goal`.
+5. A case without an acceptance declaration is refused when a gate flag is on.
 
-The Satyrn Agent process also accepts `--require-verification` and
-`--acceptance-goal`. Satyrn Evals supplies the acceptance file path, digest,
-and command from the case declaration.
+Satyrn Evals supplies the case acceptance declaration to Satyrn Agent as
+`--acceptance-file PATH`, `--acceptance-sha256 HEX`, and repeated
+`--acceptance-command=TOKEN` flags. The Satyrn Agent process also accepts
+`--require-verification` and `--acceptance-goal` directly. An acceptance
+control arm receives the declaration flags and no gate flags.
 
 ## Evidence
 
 The public record adds the policy to `configuration.runtime` and to
-`effective_sha256`. The record adds capability ids for the verification and
-completion capabilities.
+`effective_sha256` when a gate flag is on. The runtime block is
+`acceptance_verification` and holds `require_verification`, `acceptance_goal`,
+`verification_max_attempts`, `goal_output_retries`, `acceptance_file`,
+`acceptance_sha256`, `acceptance_command_sha256`, and
+`acceptance_timeout_seconds`.
+
+The record adds capability ids for the gate. The arm registers
+`acceptance_verification_hooks`, `require_verification`, and `acceptance_goal`
+when the matching policy flag is on. The default-off path keeps its existing
+configuration hash and capability list.
 
 The trace and metrics record these event counts:
 
@@ -112,6 +156,9 @@ The trace and metrics record these event counts:
 
 A gate earns no credit when its event count is zero or its capability is not
 registered. A trial with no gate event is mechanism absence.
+
+The Localpowers scorecard entry schema version 4 adds the runtime acceptance
+policy and these event counts. Old entries keep null values.
 
 Report fixed-sample and valid-only rates side by side. Invalid trials stay in
 the fixed denominator.
@@ -126,3 +173,7 @@ Loop recovery and tool budgets are separate work in LP.5d.
 
 Results apply to one case, one model, and one host until a preregistered run
 shows more.
+
+The installed ds4-py pin rejects capability instruction parts. Satyrn Agent
+maps the `RequireVerification` redirect to a conversation-scope system prompt
+part so the pinned ds4-py renders it.

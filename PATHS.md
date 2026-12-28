@@ -14,9 +14,9 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `79a6155` |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `599f145` |
 | Satyrn Evals Easy collection case branch | `satyrn-evals` (local branch, no worktree) | `experiment/lpe-easy-collection` at `79a6155` |
-| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `d6a232c` |
+| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `63427f7` |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `45170e2` |
 | AgentClinic workshop prototype | `satyrn-evals/.worktrees/agentclinic-workshop-case` | `prototype/agentclinic-workshop-case` at `30d7436` |
 | Satyrn Agent harness spike | `satyrn-evals/.worktrees/agentclinic-satyrn-agent` | `experiment/agentclinic-satyrn-agent` at `fc89980` |
@@ -46,7 +46,7 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `79a6155`. This worktree combines
+Branch `integration/agentclinic-bonsai9b` at `599f145`. This worktree combines
 the macOS harness fixes, prompt sequences, workshop cases, imported
 AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
 [the local integration fixes record](docs/research/2026-12-26-satyrn-local-integration-fixes.md).
@@ -100,11 +100,15 @@ AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
   `dd1c6a3`, with Pi refusal, Satyrn Agent command flag, runtime
   `completion_followups` caps, trace events, and record metrics. The experiment
   branch `experiment/lpe12-completion-followups` points at `dd1c6a3`.
+- Added the LP.5c acceptance declaration, arm flags, runtime block, trace
+  metrics, and valid-failed Goal exhaustion handling at `82db4d9`, and the
+  local-only `agentclinic-workshop-01-complaints-board-lp5c-acceptance` case on
+  branch `experiment/lp5c-acceptance-case` at `599f145`. Both are merged into
+  `integration/agentclinic-bonsai9b` at `599f145`.
 - The local-only case branch `experiment/lpe-easy-collection` at `79a6155`
   starts from `4b8d012` and adds only the
   `agentclinic-workshop-01-complaints-board-lpe-collection` case and one
-  manifest entry. It changes no harness source. The `integration/agentclinic-bonsai9b`
-  worktree is at the same commit. The n=4 comparison result is in the
+  manifest entry. It changes no harness source. The n=4 comparison result is in the
   [LPE Easy collection results](docs/research/2026-12-28-lpe-easy-collection-results.md).
   Raw evidence is in `localpowers-evidence/lpe-easy-collection-n4`, with the
   manifest at `localpowers-evidence/lpe-easy-collection-n4.manifest.jsonl`.
@@ -117,7 +121,7 @@ AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
 
 ### Satyrn Agent integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `d6a232c`. This worktree holds
+Branch `integration/agentclinic-bonsai9b` at `63427f7`. This worktree holds
 the current Satyrn Agent stack for the integration:
 
 - Latest main merged with Bonsai 2.5 Metal stack PRs #51, #52, and #90.
@@ -152,6 +156,14 @@ the current Satyrn Agent stack for the integration:
   It sends capped `Continue.` prompts after an empty reply or refused finish
   and one skip-questions prompt after a question. It records the caps and
   completion events, and the default reply behavior is unchanged.
+- Added the default-off acceptance verification gate at `63427f7`. The
+  `--require-verification`, `--acceptance-goal`, `--acceptance-file`,
+  `--acceptance-sha256`, and repeatable `--acceptance-command` flags compose
+  Harness `RequireVerification` and `Goal` from a case acceptance declaration.
+  It emits configuration, capability, redirect, unverified, acceptance-check,
+  Goal accept, Goal reject, and Goal exhaustion events. The pinned ds4-py
+  binding maps the redirect to a conversation-scope system prompt part because
+  it rejects capability instruction parts.
 - Added `configuration_effective`, `capability_registered`, and marked
   timeout replacements at `69678b8`. The composition seam uses the ds4-py
   `CapabilityAgentExtension` hook when present and keeps the fallback for the

@@ -32,6 +32,13 @@ and exhaustion events.
 
 Related: [acceptance check](#acceptance-check), [intervention](#intervention).
 
+## Cycle
+
+One bounded research or development result. A cycle can change product
+behavior, record a research verdict, or deliver an infrastructure outcome.
+
+Related: [feature](#feature), [stage](#stage), [trial](#trial).
+
 ## Deterministic side
 
 The part of a workflow that is code rather than model text. It performs
@@ -67,6 +74,13 @@ Related: [trial](#trial).
 The ordered set of interventions from a bare model to stronger deterministic
 controls. It starts with prompt and skill changes and ends with low-level
 engine controls.
+
+## Feature
+
+A product increment, such as Add Complaint. New case editions use Feature in
+place of Phase. Do not rename historical records.
+
+Related: [cycle](#cycle), [stage](#stage).
 
 ## Harvest
 
@@ -120,10 +134,23 @@ Related: [research and evidence rules](sdd.md#research-and-eval-evidence).
 The records, notes, and artifacts kept with an eval run so that another person
 can inspect and trust the result.
 
+## Skill
+
+Instructions from a pinned skill set that an agent can load. A custom prompt
+is not a skill execution.
+
+Related: [arm](#arm), [stage](#stage).
+
 ## Small model
 
 A local model that fits on a developer workstation. Its limited context and
 reasoning budget make workflow reliability a design problem.
+
+## Stage
+
+A workflow action, such as planning, implementation, verification, or review.
+
+Related: [cycle](#cycle), [feature](#feature).
 
 ## Suite
 

@@ -1,112 +1,668 @@
 # Localpowers roadmap
 
-This file is the proposed development plan for Localpowers. It groups related
-work into candidate feature cycles. A cycle needs its own issue, design record,
-plan when needed, and review before implementation. The order below is a
-proposal. Change it when evidence requires a change.
+## Product direction
+
+> Localpowers is a Superpowers-compatible Pax plugin that moves workflow
+> responsibilities into deterministic Python capabilities, developed through
+> measured experiments with small models.
+
+The owner approved this statement. The product commitments map as follows.
+
+| Product commitment | Cycle | Responsible package or project | Roadmap action | Evidence for completion |
+| --- | --- | --- | --- | --- |
+| Superpowers compatibility | M-05 and M-06 | `localpowers-core` | Require the two-way handoff and record every exception. | Both executors resume the same task with the same remaining checks. |
+| Pax plugin | M-05 | `localpowers-pax` | Make the plugin the primary installation and user interface. | A clean Pax session loads the plugin. Interactive and headless runs use the same controller. |
+| Deterministic Python capabilities | M-04 and M-05 | `localpowers-core` and `localpowers-harness` | Name the workflow decision that moves from the model to Python in each experiment. | A scripted run proves the transition, refusal, and recovery paths without Pax. |
+| Measured small-model experiments | E-04, E-05, M-01 through M-06, and H-01 | Satyrn Evals and Localpowers | Link each proposed capability to a baseline failure and a matched comparison. | Publish the observed effect, cost, limitations, and any null result. |
+
+This file is the proposed development plan for Localpowers. It groups work by
+difficulty: Easy, Medium, and Hard. Shared infrastructure and Learning Center
+work stay outside the difficulty bands. Each cycle needs a human decision
+before implementation, its own design record, a plan when needed, and a
+review. The order is a proposal. Change it when evidence requires a change.
 
 The roadmap becomes a GitHub Milestones plan after the repository has a remote.
-Until then, this file is the single roadmap record.
+Until then, this file is the single roadmap record. The working rule is:
+measure the failure before selecting the remedy. Publish the outcome when a
+remedy fails. Keep every measured lesson.
+
+Technical rationale and detailed findings are in the
+[roadmap revision research record](docs/research/2026-12-28-roadmap-easy-medium-hard-revision.md).
 
 ## Goals
 
-- Capture the prior art from Mellum Worker, AI Dev Workshop, AgentClinic, and
-  the Tinypowers tickets.
+- Preserve and use the prior art from Mellum Worker, AI Dev Workshop,
+  AgentClinic, and the Tinypowers tickets.
 - Build a trusted baseline for small models with no help.
-- Follow the Mellum escalation path.
-- Test or disprove the persuasion thesis.
-- Test deterministic Pi extensions, Pax extensions, Pydantic AI Harness
-  workflows, and ds4 low-level controls.
-- Keep Superpowers artifact formats and workflow so Localpowers can replace
-  Superpowers later.
-- Drive Satyrn Evals development from the gaps found in this work.
+- Deliver Localpowers as a Pax plugin with reusable Python packages, while
+  Satyrn Agent supplies the first inference integration.
+- Keep Superpowers artifact formats and workflow compatibility as a release
+  condition.
+- Follow the escalation path from Easy persuasion and configuration, through
+  Medium deterministic controls and workflows, to a measured Hard transfer.
+- Test or disprove deterministic Pi extensions, Pax workflows, Pydantic AI
+  Harness capabilities, and ds4 low-level controls.
+- Make RunPod the routine execution platform for Easy transfer and Medium.
+  Measure efficiency, speed, cost, and trustworthiness as first-class outcomes.
+- Drive Satyrn Evals development from gaps found in this work.
+- Build reusable workflows from measured failures, not assumptions about which
+  remedy comes next.
 
-## Proposed cycles
+## Sequence
 
-| Cycle | Proposed work | Exit evidence | Status |
+Independent work can run in parallel. Divide large rows into bounded cycles
+before implementation.
+
+| Reference and name | Dependency and purpose | Exit evidence | Status |
 | --- | --- | --- | --- |
-| LP.0 Bootstrap and kickoff | Create the repository, Satyrn development setup, Zensical site and theme, SDD records, `KICKOFF.md`, `PATHS.md`, and this roadmap. | Strict site build and the quality gate pass. The initial commit exists. | complete |
-| LP.1 Harvest inventory | Build a source inventory and port map for `mellum-worker`, AI Dev Workshop, AgentClinic, Superpowers, Pydantic AI, and the Tinypowers tickets. Record license, permission, paths, and raw-evidence handling. | Harvest records in `docs/research/` with source hashes and a port map. No raw evidence in Git. | complete |
-| LP.2 Satyrn Evals gap closure | Turn the kickoff gap analysis into small Satyrn Evals issues and plans. Cover trusted isolation, Pax agent support, arm selection, extension and skill configuration, trace metadata, JSONL conversion, suite metadata, and host gates. | Satyrn Evals issues link to a Localpowers gap record. The first gap cycle has a reviewed pull request. | complete; follow-ups tracked |
-| LP.3 Trusted baseline | Run a preregistered baseline of the selected small model with no help on the selected suites. Record failures, costs, and timing. Define the escalation arms before the deciding run. | A preregistered research record and retained trial evidence. The baseline is reproducible from a clean checkout. | complete |
-| LP.3b Phase 2 benchmark qualification and starting line | Repair and qualify the Phase 2 Complaints Board case, define configuration identities, and establish the starting line for remediation experiments. | A qualified Phase 2 case hash, fixed grader regression fixtures, explicit A0 v2/A1 v2 identities, and a fresh n=2 exploratory preregistration and block. | complete |
-| LP.4 Deterministic Pi extensions | Port and clean up the AI Dev Workshop extension behavior from `phase-4-run`. Recreate the tests with scripted and live checks. Compare against the baseline. | One or more reviewed extension cycles with scripted-model tests and a measured comparison. | held: Satyrn Agent work comes first |
-| LP.5a Declared agent inputs and capability loading | Let cases declare explicit extensions and skills; make Satyrn Agent context and skill policy explicit; add project capability loading. | Satyrn Evals and Satyrn Agent branches with model-free tests, ADR, guide, and strict site build. | complete |
-| LP.5b Effective configuration and intervention evidence | Record explicit arm/configuration identity, effective agent arguments, input hashes, guard blocks, timeout replacements, and capability registration. | Records separate configurations and show which interventions fired; scorecard groups by arm and case hash. | complete |
-| LP.5c Acceptance verification and completion enforcement | Test authoritative verification and completion requirements, including Harness `RequireVerification` and `Goal`, with case and arm separation. | A preregistered acceptance experiment with failure, quality, and budget results. | complete: [spec](docs/specs/2026-12-28-lp5c-acceptance-verification-design.md), [plan](docs/plans/archive/2026-12-28-lp5c-acceptance-verification.md), [preregistration](docs/research/2026-12-28-lp5c-acceptance-verification-preregistration.md), [results](docs/research/2026-12-28-lp5c-acceptance-verification-results.md), [user guide](docs/acceptance-verification.md) |
-| LP.5d Loop recovery and budget management | Evaluate `DetectLoops`, `ToolBudgets`, `WrapUpAtLimits`, `ClearToolResults`, and compaction tuning for invalid runs and budget spread. | Reviewed experiments with a measured verdict for each mechanism. | candidate |
-| LP.5e Pax workflows, task decomposition, and repair ratchet | Evaluate Pax `coder`, sub-agents, task control, skills, repo context, session recall, and repair-ratchet workflows. | Reviewed workflow cycles with run records and a verdict for each experiment. | candidate |
-| LP.5f Easy persuasion and configuration lessons | Measure Easy lessons that use only persuasion and project configuration; no extensions, guards, or workflow hooks. | One lesson writeup per trial or experiment, with measured deltas for LP.8b and LP.8c. | complete: 12 Easy screens and collection n=4 and n=8 blocks measured |
-| LP.6 Low-level ds4 experiments | Evaluate the candidates in Tinypowers #43. Start with think-until-first-write and per-step decode policy. Decide if forced envelopes, rewind, and logit choices earn their cost. | A research verdict for each candidate, including a null result when the mechanism does not help. | deferred |
-| LP.7 Superpowers compatibility | Keep the artifact formats and workflow of Superpowers. Document the differences and test compatibility against the local Superpowers checkout. | A compatibility map, reference workflows, and checks that use Superpowers-shaped plans and records. | continuing objective |
-| LP.8a Learning center skeleton | Recreate the Small AI Learning Center structure in the Localpowers Zensical site: introduction, getting started with Satyrn Agent, glossary, pathologies, lessons, scoreboard, and evidence links. | Public navigation and the first Satyrn Agent getting-started page pass the strict site build. Published pages have no secrets, host paths, or private data. | complete |
-| LP.8b Versioned scorecards and measured lessons | Generate sanitized, arm-aware scorecard and lesson pages from retained reports and research records; publish the Phase 2 case review and measured lessons. | Scorecard entries and grouping include arm, case hash, agent version, and host profile; lessons cite retained evidence. | current |
-| LP.8c Challenge pages and progression | Add challenge cases and progress pages after the Satyrn Agent evidence format is stable. | Challenge pages and checks pass. Comparative claims use preregistered runs only. | next |
+| Foundations and historical controls | LP.0 through LP.3. Preserve harvest, gaps, Pi baseline, and original records. | Retained baseline and quality records. | complete |
+| Shared agent inputs and evidence | LP.5a and LP.5b. Keep explicit discovery, configuration identity, and intervention records. | Satyrn Evals and Satyrn Agent records with model-free tests. | complete |
+| Shared host and gap work | Start with the gap report and existing Pax frontend. Qualify the host and close integration blockers. | Qualified CUDA artifact, runtime profile, hardware identity, cost estimate, and one headless trial per frontend. | next, in parallel |
+| E-01 Complaints board | Preserve LP.3b. | Qualified workshop case and baseline. | complete |
+| E-02 Easy lessons | Preserve LP.5f and all LPE references. | 12 screens and both Mac collection blocks. | complete |
+| E-03 Acceptance verification and corrections | Preserve LP.5c results. Close the review corrections. | Cause-specific outcome tests, corrected narrative, contract correction, and review evidence. | experiment complete, corrections next |
+| E-04 Establish CUDA controls | Qualify one-prompt stock and Pax operation. Transfer the Easy collection to RunPod. | Matched host comparison and fresh Easy collection result on RunPod. | next, subject to cost approval |
+| E-05 Repeat the Easy lessons | Freeze the E-04 Pax configuration. Define lesson pairs. | Register of all 12 lessons, fixed samples for approved comparisons, recorded omissions, and costs. | planned, wave approvals |
+| M-01 Qualify Medium | Start with host preparation. Qualify four turns on both frontends. | Exact identities, isolated grading, continuity, event order, evidence retrieval, and spend estimate. | next, in parallel |
+| M-02 Measure plain Medium | After M-01, collect matched stock and Pax controls. | Final grades, observed stops, frontend differences, invalids, and earliest supported failure diagnosis. | planned |
+| M-03 Establish the Feature edition | Use a new identity after M-02. | Qualified wording and a fresh plain Pax control on that edition. | planned |
+| M-03a Establish the Superpowers reference | Use M-03 and actual pinned skills. | Reproducible reference run, artifact review, stage omissions, and cost per feature. | planned |
+| M-04 Address one observed failure | Use M-02, M-03, and M-03a to select a failure that recurs on the target edition. | One intervention, fresh matched control, activation record, and verdict. If evidence cannot identify a failure, record the limit and defer the intervention. | candidate |
+| M-05 Deliver the first Localpowers workflow | Build a small Pax plugin from M-04 evidence. Covers the LP.5e direction. | One bounded repair, independent Harness test, and two-way Superpowers handoff. | candidate |
+| M-06 Compare Localpowers and Superpowers | Freeze both implementations on one Pax host. | Interleaved fresh trials with the same inputs, decision rules, budgets, and grading. | planned |
+| H-01 Measure transfer | Freeze the M-06 candidate before Hard. | Fresh control and candidate across 11 prompts and 34 checks. Keep tuning in a later block. | planned |
+| Learning Center | Publish measured lessons, scorecards, challenges, and reproduction steps. Covers LP.8a to LP.8c. | Public pages that pass the strict site build and cite retained evidence. | LP.8a complete. LP.8b current. LP.8c next |
 
-## Easy lesson writeups (no extensions)
+## Historical crosswalk
 
-The Easy group changes prompts, project notes, specs, project files, tool
-policy, or model settings only. It does not load an extension, guard, or
-acceptance gate. Each trial or experiment gets its own lesson writeup, in the
-Mellum Worker lesson shape. The index is
-[Lessons](docs/lessons/README.md); sources and measurements are in
-[Easy persuasion and configuration harvest](docs/research/2026-12-27-easy-persuasion-configuration-harvest.md).
+Keep old file paths, case IDs, grader identifiers, evidence roots, and issue
+references unchanged. Use this crosswalk for navigation only.
 
-| Writeup | Change | Status |
+| Historical ID | New reference | Note |
 | --- | --- | --- |
-| [LPE1 Project facts and test command](docs/lessons/easy/lpe1-project-facts.md) | Short `AGENTS.md` facts block for test command, uv, no server, and no dependency changes. | measured exploratory screen; no winner |
-| [LPE2 Name the layout](docs/lessons/easy/lpe2-name-layout.md) | Point the model to the spec layout and exact paths. | measured exploratory screen; no winner |
-| [LPE3 Developer frame](docs/lessons/easy/lpe3-developer-frame.md) | Prepend the meticulous Python developer role to the system prompt prefix. | measured corrected system-prefix exploratory screen; no winner |
-| [LPE4 Verify the whole spec](docs/lessons/easy/lpe4-verify-spec.md) | Require every spec requirement and a real test run before completion. | measured exploratory screen; no winner |
-| [LPE5 Quiet pytest output](docs/lessons/easy/lpe5-quiet-pytest.md) | Configure pytest `testpaths`, `addopts = "-q --tb=short"`, `verbosity_assertions = 0`, and warning filters in `pyproject.toml`. | measured exploratory screen; no winner |
-| [LPE6 Lean discovery and tools](docs/lessons/easy/lpe6-lean-discovery-tools.md) | Disable skills, context discovery, MCP, code mode, and tool search; expose simple file and shell tools. | measured exploratory screen; no winner |
-| [LPE7 Short prompt from the spec](docs/lessons/easy/lpe7-short-prompt.md) | Use a short task line and spec pointer instead of repeating the roadmap in the instruction. | measured exploratory screen; no winner |
-| [LPE8 Scope fence and in-process checks](docs/lessons/easy/lpe8-scope-in-process.md) | Current phase only; `TestClient`, `follow_redirects=False`, no live server. | measured exploratory screen; no winner |
-| [LPE9 No-bend project facts](docs/lessons/easy/lpe9-no-bend.md) | Plain `Do not:` facts for dependencies, test config files, and weakened tests. | measured exploratory screen; no winner |
-| [LPE10 Recent-context compaction](docs/lessons/easy/lpe10-recent-context.md) | Set the recent-context compaction window to 8,000 tokens and compare with the default. | measured exploratory screen; no winner |
-| [LPE11 Model and sampling profile](docs/lessons/easy/lpe11-model-profile.md) | Declare and apply the model profile; compare model-card and greedy sampling with the same context, output limit, seed, and thinking level. | measured exploratory screen; no winner |
-| [LPE12 Completion follow-up prompts](docs/lessons/easy/lpe12-completion-followups.md) | Capped `Continue.` after an empty reply or refused finish, plus one question skip. | measured exploratory screen; no winner |
-| [LPE Easy collection](docs/lessons/easy/lpe-easy-collection.md) | Combined supported Easy prompt and project configuration changes against a fresh matched control at n=4 per arm, then an independent n=8 confirmation per arm. | measured n=4 exploratory block and n=8 confirmation; directions repeated |
+| LP.0 to LP.2 | Foundations and shared infrastructure | Bootstrap, harvest, Satyrn Evals gaps, and evidence rules. |
+| LP.3 | Foundations and historical controls | Trusted Pi baseline. |
+| LP.3b | E-01 Complaints board | Qualified starting line. |
+| LP.5a and LP.5b | Shared agent inputs and evidence | Case inputs and capability records. |
+| LP.5c | E-03 Acceptance verification and corrections | Experiment complete. Review corrections are next. |
+| LP.5d | M-04 possible loop experiment or separate Easy follow-up | Do not schedule it ahead of the Medium baseline by default. |
+| LP.5e | M-05 Deliver the first Localpowers workflow | Workflow direction. |
+| LP.5f | E-02 Easy persuasion and configuration lessons | 12 screens and collection confirmation complete. |
+| LP.6 | Deferred engine stream | Low-level ds4 experiments stay deferred. |
+| LP.7 | Shared compatibility stream | Superpowers compatibility continues across cycles. |
+| LP.8a | Learning Center skeleton | Complete. |
+| LP.8b | Learning Center measured lessons and scorecards | Current. |
+| LP.8c | Learning Center challenges and progression | Next. |
+| LP.4 | Held Pi extension stream | Satyrn Agent and Pax host work come first. |
 
-Guards and gates stay in Medium and later. A guard is not credited unless its
-`guard_blocks` count shows that it fired. The synthesis of all 12 screens and
-the proposed combined Easy collection are in the
-[Easy deep analysis](docs/research/2026-12-28-lpe-easy-deep-analysis.md). The
-collection n=4 comparison is in the
-[LPE Easy collection preregistration](docs/research/2026-12-28-lpe-easy-collection-preregistration.md)
-and [results](docs/research/2026-12-28-lpe-easy-collection-results.md). The
-n=8 confirmation is in the
-[n=8 preregistration](docs/research/2026-12-28-lpe-easy-collection-n8-preregistration.md)
-and [results](docs/research/2026-12-28-lpe-easy-collection-n8-results.md). The
-n=4 block completed with collection 4/4 valid passes against control 0/4. The
-n=8 block completed with collection 6/8 fixed-sample valid passes against
-control 2/8 and repeated the pass-rate and cost directions. The collection is
-a confirmed Easy starting line for this case and stack. It is not a general
-Easy result. LP.5c kept the collection case unchanged and tested the gate on
-the plain base case with a new acceptance variant.
+Use `H-01` for the Hard transfer cycle to avoid confusion with the old H1
+home-page finding.
 
-LP.5c is complete. The default-off acceptance gate uses Harness
-`RequireVerification` and `Goal`. The preregistered n=8 block on the plain base
-case and the shared public acceptance case variant completed with all 24
-records and all 24 configuration checks. Arm C had 5/8 fixed-sample valid
-passes against arm B 2/8 and arm A 2/8, with 1 false completion against 3 and
-5. The preregistered decision rule returns a positive result, with one
-`verification_redirect` and no Goal rejections or exhaustions; one trial is a
-gate false accept. Read the
-[LP.5c spec](docs/specs/2026-12-28-lp5c-acceptance-verification-design.md), the
-[LP.5c plan](docs/plans/archive/2026-12-28-lp5c-acceptance-verification.md), the
+## Difficulty bands and terms
+
+| Band | What changes | Current evidence |
+| --- | --- | --- |
+| Easy | Prompts, project notes, specs, project files, tool policy, or model settings only. No extensions, guards, acceptance gates, or workflow hooks. | The Easy collection is a confirmed starting line for the Complaints Board case on the Mac stack. The n=8 block had 6/8 fixed-sample passes against 2/8 for control. Transfer to CUDA is an open question. |
+| Medium | Deterministic controls and workflows: guards, gates, acceptance contracts, loop and budget controls, verification, and reusable workflows. | LP.5c tested an acceptance gate on one case and host. Medium needs its own qualified baseline on RunPod. |
+| Hard | Transfer of a frozen Medium candidate to a larger task set. | No fresh Hard control yet. |
+
+Easy here means the Localpowers workshop learning path. Mellum Easy builds a
+home page. Localpowers used an existing home page and added a board. The Mac
+result is a starting line for its case and stack, not a general Easy result.
+LP.5c used a plain case and a separate public acceptance variant. It did not
+add the gate to the Easy collection.
+
+Standard Medium is four sequential prompts for Home Page, Complaints Board,
+Add Complaint, and Resolve and Reopen. It uses one continuing session and no
+enforced review workflow. The separate Mellum flow runner joins the prompts
+and gives custom planning, examination, code, review, and test tools. It is
+not standard Medium, and it does not run the upstream Superpowers skills. Keep
+those experiments in separate arms.
+
+Use these terms in new records:
+
+- Feature: a product increment, such as Add Complaint. New case editions use
+  Feature in place of Phase. Do not rename old files or historical records.
+- Stage: a workflow action, such as planning, implementation, verification,
+  or review.
+- Cycle: one bounded research or development result.
+- Trial: one execution of one evaluation case.
+- Skill: instructions from a pinned skill set. A custom prompt is not a skill
+  execution.
+
+The imported Medium prompts still use Phase wording. Preserve that wording for
+the first reference baseline unless the owner selects the Feature edition
+first. A new edition needs its own hash and provenance. Do not combine a
+wording change, a grader repair, and a workflow intervention in one claimed
+effect.
+
+## Product decision and research order
+
+Make Localpowers a Pax plugin for small models. Give it a reusable Python
+implementation that can run without the Pax UI. Satyrn Agent supplies the
+first inference integration. Satyrn Evals owns the experiment. Keep stock
+Satyrn Agent as a reference. Keep Pi as a later portability comparison.
+
+Start two questions in parallel:
+
+1. Does the Easy collection transfer to CUDA?
+2. Where does a small model first fail during a four-feature Medium job?
+
+Run E-03 repairs, host preparation, and Pax integration work in parallel where
+independent. Start Medium qualification as soon as the host is ready. Do not
+wait for 12 lesson reports. Freeze the measured stack for each block. A change
+to a shared dependency needs a new identity and a new block.
+
+Use the Medium baseline to select one failure before selecting a remedy. Later
+compare Localpowers with Superpowers on application correctness, workflow
+compatibility, and cost. Use the original Medium prompts first, subject to
+grader qualification. If the grader fails qualification, keep the original for
+diagnostic runs only, repair it, and establish a fresh control.
+
+## Easy transfer to RunPod
+
+Preserve the Mac Easy results. LPE1 used three trials per arm. LPE2 to LPE5
+and LPE10 to LPE12 used two in their main screens. Some used earlier controls.
+LPE6 to LPE9 used four. The collection had separate n=4 and n=8 blocks. The
+n=8 block recorded 6/8 against 2/8 on the Mac. A CUDA campaign measures
+transfer. It cannot increase the Mac sample. The Mac used Metal and `PQ2_0`.
+RunPod changes hardware, backend, and model format.
+
+Use the qualified Localpowers Complaints Board case for Easy. Mellum Easy used
+a different home page case. Keep historical wording for direct repeats.
+
+### E-04 four cells
+
+E-04 proposes 8 slots per cell, for 32 counted trials:
+
+| Frontend on one pinned CUDA stack | Plain workshop | Exact Easy collection |
+| --- | --- | --- |
+| Stock Satyrn Agent | 8 | 8 |
+| Satyrn Agent through Pax | 8 | 8 |
+
+A slot is one independent trial, including any invalid outcome. Keep
+qualification runs separate. Obtain a cost decision before launch. Compare
+collection with plain inside each row. Compare frontends within each column.
+Use stock for a connection to historical work. Use Pax to select settings for
+transfer research.
+
+Preserve the five case file differences and all 13 checks. Keep automatic
+context and skill discovery off in both arms. Distinguish the supplied prompt,
+files available to the agent, files it reads, and the pytest configuration it
+uses. Do not inject `AGENTS.md` to force a read. The Mac runs used Bonsai
+sampling defaults and process seeds. They did not apply the recorded profile.
+Compare actual runtime values before counting a slot. Give each adaptation a
+separate identity.
+
+If cost permits only 16 slots, label the Pax row a partial transfer study and
+keep E-04 open. For a full frontend comparison, preregister a fresh matched
+block with all four cells. Do not combine separate campaigns to close E-04.
+
+### E-05 lesson repeats
+
+Keep a register of all 12 lesson questions. E-05 proposes eight slots per arm
+for each of 12 two-arm comparisons, for 192 slots. The direct campaign uses 224
+counted slots: 32 for E-04 and 192 for E-05. A separate Pax block first
+increases the total to 240: 16, 32, and 192. These estimates exclude smoke and
+qualification runs. Eight slots give a descriptive sample. No power
+calculation supports that number.
+
+Collect fresh controls for every pair. Do not stack lessons. LPE1 needs its own
+ablation control. LPE2 to LPE4 need concurrent controls. Use the corrected
+LPE3 system prefix and make sure that the model received it. LPE5 to LPE9 need
+the original treatment definitions. Prove the actual tool difference for
+LPE6. Record when the control never exhibits the LPE9 behavior. LPE10 needs
+evidence of context pressure. Preserve both applied sampling profiles for
+LPE11. LPE12 needs proof that completion follow-ups can execute through Pax.
+Record an unsupported combination as a gap.
+
+Keep each lesson independent of the previous winner. Do not add the
+Localpowers plugin, automatic recovery, or an acceptance gate to plain Easy. A
+treatment that requires a changed mechanism gets a new experiment name. Define
+outcomes, minimum benefit, allowable cost, and inactive mechanisms before
+running. Publish the whole register. Make sure that any selected bundle gets
+fresh controls. Keep campaign and block IDs in scorecard grouping even when
+effective settings match.
+
+If funds are limited, approve whole pairs in waves. Prioritize lessons that
+previously shared controls and interventions relevant to the first Medium
+failure. Reuse only the control configuration. Collect fresh matched control
+slots for each approved pair. Mark deferred pairs explicitly. Do not stop an
+active pair on an interim result. A separate Easy collection transfer to
+Medium requires a matched Medium control. Never assume the Easy winner is the
+Medium default.
+
+## Close the LP.5c corrections
+
+The LP.5c preregistered decision stands: arm C had 5/8 fixed-sample passes
+against 2/8 for arm B, and it had fewer false completions. Keep all 24 slots
+and the original finding record. Do not repeat the historical experiment.
+
+Finish these corrections before another gate study:
+
+1. Correct Goal exhaustion classification. An unrelated model fault after one
+   rejection must not count as exhausted Goal retries. Exercise genuine
+   exhaustion, rejection followed by success, and rejection followed by an
+   unrelated fault. Prove that parser, request, wall, cleanup, and grader
+   failures keep correct classifications. Keep both flags off by default.
+2. Correct the results narrative. In slot 18, the public test passed before the
+   only redirect. The record must not claim that the redirect repaired a
+   defect.
+3. Separate the launch digest, each gate-execution digest, and the final
+   workspace digest. Preserve the slot 1 erratum and original result.
+   Generate the next preflight identity file from the qualified manifest and
+   loaded case data, not by hand. Exercise the comparison code before slot 1.
+4. Resolve the public-check contract difference from slot 5. The public test
+   imported a `models` package while the hidden grader read `models.py` by
+   path. Align the intended file identity. Keep the hidden grader independent.
+   Include both files in a regression fixture and qualify a new case revision.
+5. Remove the account identifier from the public preregistration. Keep
+   approval evidence in the manifest. Find the original review and build
+   evidence or record the missing items. Retain fresh verification evidence at
+   repair time.
+
+Keep the false accept visible. One gate trial passed the public check and the
+Goal accept, then failed the hidden grader. Goal never rejected an output. The
+LP.5c experiment is evidence for a gate direction, not proof that every
+completion path is safe.
+
+Read the [LP.5c spec](docs/specs/2026-12-28-lp5c-acceptance-verification-design.md),
+[plan](docs/plans/archive/2026-12-28-lp5c-acceptance-verification.md),
 [preregistration](docs/research/2026-12-28-lp5c-acceptance-verification-preregistration.md),
-the [results](docs/research/2026-12-28-lp5c-acceptance-verification-results.md),
-and the [acceptance verification user guide](docs/acceptance-verification.md).
-LP.5d is the next roadmap cycle. A later gate follow-up should exercise the
-Goal rejection and exhaustion path and repair the public check module-path
-gap. Future preflight identity files must be generated from qualified case
-manifests and loaded case data, not hand-entered.
+[results](docs/research/2026-12-28-lp5c-acceptance-verification-results.md), and
+[user guide](docs/acceptance-verification.md).
+
+## Measure Medium before choosing a remedy
+
+The next research question is where the first failure happens across the four
+Medium features. It is not which loop remedy comes next. LP.5d remains a
+candidate mechanism study. The Medium baseline must show which pathology
+dominates before a mechanism becomes the next cycle.
+
+There are three starting options:
+
+1. Preserve the imported Medium prompts for the reference run. This gives the
+   closest comparison with Mellum Worker. Use this option unless the owner
+   selects another.
+2. Start with the Feature edition. This records a new case identity and avoids
+   a second wording experiment later. Make claims only about that edition.
+3. Start with a workflow and a plain control at the same time. This gives an
+   earlier product demonstration. It costs more and selects a remedy before
+   diagnosis.
+
+If the grader fails qualification, keep the original case for historical
+comparison only. Repair it and establish a fresh control before a deciding
+run. Keep the original prompt wording where possible.
+
+### Grader qualification findings
+
+Qualify the Medium grader with correct, broken, and equivalent
+implementations. Include a later change that removes an earlier route. Keep
+hidden execution isolated.
+
+- Feature 2 tests parse the syntax tree for dataclass fields, seeds, and
+  timestamp factories. Separate the syntax that prompt 02 requires from
+  incidental restrictions. Make sure that tests override the HTTP redirect
+  default where required.
+- Feature 4 permits `field(default_factory=allocate_id)` when the function
+  supplies stable unique integers without reuse. At Satyrn Evals `599f145`,
+  `_factory_allocates_id` in `cases/agentclinic-medium/grader/_contract.py`
+  requires `next(` or `count(` in the expression. It rejects the named factory.
+  Qualify a corrected grader before M-02.
+
+### Sequence and limit proof
+
+Evals `docs/run-evals.md` gives the stock command 1,200 seconds for all four
+prompts. Satyrn Agent `cli.py` reuses one runtime and stops at the first
+nonzero return. Evals passes `--request-limit 200`. The installed
+`ds4py/runtime.py` constructs `UsageLimits` for each run. Measure the effective
+limit on each frontend. Record request counts per prompt and in total. Prove
+that files and relevant history survive. Use a scripted duplicate prompt to
+detect session identity problems.
+
+If the adapter permits it, capture a read-only workspace snapshot after each
+completed prompt. Run only applicable hidden checks on isolated copies after
+the trial. Keep results from the agent. Make sure that capture preserves the
+time budget and final grading stays unchanged. Without snapshots, M-02 can
+close with final grades and observed execution stops. Mark earlier correctness
+as unknown. Defer regression diagnosis and any remedy that depends on it until
+comparable boundary evidence exists.
+
+### M-02 starting sample
+
+M-02 proposes 16 independent slots: eight stock and eight Pax through Satyrn
+Agent. Balance both frontends across GPU workers. Obtain cost approval and fix
+the count before the first counted slot. Keep all four prompts in one trial.
+Keep all outcomes, including missing records, budget exits, and invalid runs.
+Do not make a significance claim.
+
+Report valid passes per scheduled slot and per valid slot. Give all-record and
+valid-only check fractions, false completions, and failure causes. State how
+the rule handles missing records. Show how many trials entered and completed
+each feature. Separate skipped features from attempted failures. Count a
+regression only when the same check passed earlier and failed later. Include
+per-feature and total tokens, wall time, tool failures, compactions, and cost.
+
+Use the M-02 observations to select one candidate:
+
+| Observation from M-02 | First candidate | Evidence needed |
+| --- | --- | --- |
+| Missing or duplicated turns, incomplete traces | Repair the integration | A scripted four-turn run accounts for every boundary. |
+| Most runs stop before Feature 3 | Separate host timeout from model budget and repeated actions | A budget study holds the task fixed and records the stop point. |
+| Repeated identical calls consume the request budget | One LP.5d loop intervention | Count actual interventions, later progress, and false interruptions. |
+| An earlier check passes and later fails on comparable snapshots | One cumulative public regression test at the feature boundary | An earlier pass survives later edits more often under the registered rule. |
+| The agent declares completion with unmet requirements | A corrected per-feature acceptance contract | A recorded rejection precedes a repair and an independent hidden pass. |
+| Requirements disappear during planning | One typed plan or task-list experiment | Trace each criterion to a test or a recorded omission. |
+| Few failures recur | Publish the uncertainty | Do not invent a pathology to justify a planned capability. |
+
+## Superpowers compatibility and comparison arms
+
+Compatibility is a release condition. Default to a compatible workflow and
+compatible Markdown. A deviation needs a short reason and a test. Do not
+require identical prose or internal prompts.
+
+| Contract | Minimum proof |
+| --- | --- |
+| Workflow | Show requirements, design decision, approval state, plan, task execution, verification, review, and finish in order. Preserve the upstream small-change path when applicable. Mark each omitted stage and reason. |
+| Spec | Preserve purpose, design, constraints, decisions, and acceptance criteria. Keep links to the plan and evidence. |
+| Plan | Keep the upstream header and its spec link, goal, architecture, and technical stack. Preserve `Global Constraints`, `Review Focus`, and each task's `Interfaces`. Keep task order, file paths, checkbox state, verification commands, expected results, and review instructions. |
+| Handoff | Start Localpowers from a real upstream plan and task ledger. Resume an unfinished Localpowers plan with the pinned upstream execution skill. Both executors must identify the same next task and required checks without manual conversion. |
+| Review and finish | Preserve unresolved findings, test evidence, and the branch decision. Never invent approval, commits, test passes, or a merge. |
+
+Use upstream `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` and
+`docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md` as reference paths. Honor
+local `docs/specs` and `docs/plans` conventions through explicit path settings.
+Keep closed plans in the project archive. Make the Markdown readable without
+Localpowers.
+
+For execution, follow the pinned resume rules. Resolve the plan workspace with
+`sdd-workspace PLAN_FILE`. Preserve the plan identity on the first line of
+`progress.md`. Read and write upstream `Task N: complete` entries with the
+actual commit range and test evidence. Use this ledger as the handoff record.
+Match each entry to the plan and Git history. Preserve rulings and open
+findings. Transfer the ignored ledger separately from tracked files. Plan
+checkboxes alone cannot establish completion.
+
+M-05 uses an approved Add Complaint fixture with at least two tasks. Run two
+independent trials with opposite handoff directions. Complete Task 1 with real
+commits and a passing test. Use the pinned `task-done` script for inline
+execution. Make sure that the recipient starts Task 2 without repeating Task 1.
+Compare remaining criteria, review state, and verification commands. Refuse
+automatic resume on a plan mismatch, missing approval, conflicting history, or
+stale test evidence. Record each exception with the affected version,
+difference, reason, user impact, and fallback.
+
+Keep the control separate from the reference implementation:
+
+| Arm | Same four-feature workload | Question |
+| --- | --- | --- |
+| Stock | Native Satyrn Agent without experiment additions | What can the existing agent do? |
+| Plain Pax | Satyrn Agent through Pax with the minimum qualified coding profile | What changes when the host and tool composition change? |
+| Superpowers on Pax | Plain Pax with pinned upstream skills and the explicit benchmark interaction protocol | How often does the real reference workflow complete the job? |
+| Localpowers on Pax | Same coding profile with the Localpowers plugin and declared capabilities | Can deterministic transitions improve completion and preserve handoff? |
+
+M-03a records pinned skill files, activation, stage artifacts, and review
+path. Use a frozen response policy for clarification and approval. Give both
+workflows the same information at equivalent stages. Record unanswered
+requests. A simulated reviewer is a distinct condition.
+
+At Evals `599f145`, `runtime/attempt.py` copies the case workspace without Git
+history. Qualify a disposable repository with a base commit and working branch
+inside the sandbox. Keep the parent repository, credentials, and remotes out
+of reach. Prove that the executor can commit tasks and pinned scripts can
+record test results. Keep application inputs and hidden checks unchanged.
+Record the fixture separately and use it for every arm of the product
+comparison. If actual skills cannot run, report an adaptation and keep the
+reference comparison open.
+
+M-06 uses fresh plain Pax, actual Superpowers, and Localpowers trials on the
+same Feature edition. The primary contrast is Localpowers against Superpowers.
+Plain Pax measures the value of either workflow. Hold model, tool access,
+approvals, case, hidden grader, and total resource ceilings constant. Account
+for all child runs. If tools must differ, identify the comparison as a bundle.
+Report application correctness and process compliance separately.
+
+## Localpowers Pax plugin
+
+The package names and commands below are proposals. No distribution name or
+release is reserved.
+
+| Proposed distribution | Start under src/localpowers | Responsibility and allowed dependencies |
+| --- | --- | --- |
+| `localpowers-core` | `core` | Typed feature state, transition rules, artifact reader and writer, compatibility data. Python and Pydantic only. No agent runtime imports. |
+| `localpowers-harness` | `harness` | Reusable capability factories, hooks, verifier protocols, and typed events. Uses core, Pydantic AI, and Harness. No Pax, Satyrn, Evals, or cloud imports. |
+| `localpowers-pax` | `pax` | Primary plugin, settings, commands, session binding, progress display, and capability selection. Depends on core, harness, and Pax. Keep only Pax adapters here. |
+| Existing Localpowers research tools | Current scorecard module | Consume exported evidence. Keep reporting, cloud scheduling, and grading out of the installed plugin. |
+
+Begin with modules in the existing project and one locked environment. Use
+optional dependencies so a reporting import does not start Pax. Keep the Evals
+adapter in Evals and the ds4 launcher in Satyrn Agent. Pass workspace, process
+runner, event sink, budget, and storage through explicit interfaces. Do not
+require Satyrn to read a plan or use a Harness capability.
+
+Split modules into workspace members when a second consumer needs an
+independent install or release. Build wheels under one uv workspace with the
+locked interpreter. Prove a standalone Harness consumer can run a scripted
+feature transition without Pax. Prove a Pax session can load the plugin
+without Satyrn or RunPod. Prove the same wheels work with Satyrn Agent. Publish
+only after separate approval.
+
+Connect to the installed Pax host after reading its plugin guide and
+`builtin_plugins/coder.py`. Pin the runtime that loads the plugin. Resolve one
+immutable profile and refuse missing required components. Record plugin
+version, settings digest, and component IDs. Keep feature state outside a
+short-lived run. Allocate new counters for each attempt. Inventory final
+capabilities and tools, assign one owner to each, and do not install duplicate
+shell, context, skill, or verification providers. Route interactive commands
+and explicit headless input to the same typed controller. Use display callbacks
+for display only. No UI callback decides whether a feature passed. Test the
+plugin loader and event dispatch, then exercise the CLI with a scripted model.
+
+Three candidate capabilities start from M-02 evidence:
+
+| Capability | Connection | Evidence that can disprove value |
+| --- | --- | --- |
+| Artifact handoff | Read current plan and revision in core. Add a narrow status tool through Harness. Emit a proposed `HandoffResolved` event with task ID and revision. | A second host chooses a different task or loses a required test. |
+| Verification state | Observe file writes with `Hooks` and `FileWrittenEvent` where supported. Invalidate stale evidence. Use a revision digest to detect edits outside that event stream. Emit a proposed `VerificationInvalidated` event. | An old passing result permits completion after a change, or a harmless edit causes repeated work. |
+| Feature review | Pass approved criteria and revision to an independent read-only reviewer. Return typed findings to a bounded repair transition. Emit a proposed `ReviewResolved` event. | Review misses a regression, spends the budget, or repeats a resolved finding. |
+
+Map typed Harness events to the public Evals schema through the adapter. Do not
+infer intervention from a status message. Keep event payloads small and exclude
+prompts, source text, private paths, and raw command output.
+
+## Integration gaps
+
+Use the [local integration fixes report](docs/research/2026-12-26-satyrn-local-integration-fixes.md)
+as the index. Preserve historical snapshots. Link a dated continuation there
+when needed. Link the [input backlog](docs/research/2026-12-27-case-agent-inputs-backlog.md)
+and [effective configuration record](docs/research/2026-12-27-effective-configuration-evidence.md).
+Keep only the dependency and exit criterion here.
+
+For each gap, record the owner, affected revision, reproduction, expected
+behavior, observed behavior, blocked arm, and upstream reference. Prepare the
+approved fix in an isolated local branch of the owning repository. Run focused
+execution tests, quality gates, and review. Record the disposition. Integrate
+the reviewed commit locally under project approval rules. Prove the real
+cross-repository path again. Record implementation commit, integration tip,
+installed dependency, smoke evidence, and remaining limits. Update `PATHS.md`
+when qualified pins change. Keep local integration and upstream delivery as
+separate states.
+
+| Gap or proof | Owner | Required demonstration |
+| --- | --- | --- |
+| Pax launch and sequence | Satyrn Agent, Evals, and ds4-py where needed | Prove explicit Pax selection for one prompt in Evals. Prove four ordered prompts in one conversation, history continuity, and a fresh next trial. Test duplicate prompt and first-error stop separately. |
+| Explicit plugin selection | Satyrn Agent and Evals | A clean profile selects only declared plugins, rules, and skills. A missing component fails preflight. |
+| Command and trace parity | Evals and Agent | Both hosts record actual tools, plugin versions, capability IDs, effective arguments, usage, errors, child cost, and cleanup. |
+| Completion follow-ups | Satyrn Agent | Exercise a real follow-up and a no-op case before LPE12. Do not silently drop an unsupported flag. |
+| GPU placement and isolation | Evals and RunPod operator | Resolve the physical device granted to Nono. Inspect Evals #86 and #87. Prove native CUDA separately from llama.cpp. |
+| Preregistered runner and scorecards | Evals and Localpowers | Generate preflight identities. Resume only unstarted slots. Distinguish block IDs and audit all missing and invalid records. |
+
+Agent PR 75 and quickstart PR 97 provide the Pax frontend and single headless
+prompt. Agent PR 112 describes the stock sequence. At Evals `599f145`,
+`sandbox/agent.py` selects stock for both command forms. At Agent `63427f7`,
+`cli.py` dispatches Pax before the stock sequence handler. The installed
+`ds4py/pax_launcher.py` passes one prompt or prompt file. Do not assume that
+`--ui pax` processes a sequence file or rejects it. The normal launcher selects
+`--minimal -x ds4`. A case extension alone does not select a Pax plugin.
+Reproduce these limits after each integration update.
+
+## RunPod standard for Easy repeats and Medium
+
+Use RunPod for the proposed Easy repeats and Medium. Keep smoke, qualification,
+and counted samples separate. A cloud plan gives no authority to spend money.
+Before provisioning, present the GPU, image, region, storage class, expected
+hours, price, maximum spend, and shutdown owner. Obtain approval for local code
+and data transfer.
+
+### CUDA artifact and runtime
+
+Use the artifact in Satyrn Agent `63427f7` for E-04, E-05, and Medium. The
+native CUDA backend accepts only `PTQ1_0` for this model. Keep the Metal
+`PQ2_0` profile with the Mac evidence.
+
+- Source: `prism-ml/Ternary-Bonsai-2-9B-gguf` at
+  `82265ccc78ddaac4700286a35e9badcc32376dd9`
+- File: `Ternary-Bonsai-2-9B-PTQ1_0.gguf`
+- Size: 1,997,486,976 bytes
+- SHA-256:
+  `3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b`
+
+Obtain approval for a separate CUDA profile before preload. Match file digest,
+context limit, and native `libds4.so` to the qualified configuration. Prove
+CUDA execution inside the Evals sandbox on both frontends. At Agent `63427f7`,
+`eval_events.py` can report the first visible GPU name or a generic name. Match
+the trial process to the assigned GPU UUID independently. Stop before
+collection if any identity differs.
+
+### Efficiency
+
+- Keep one warm pod for the pilot and start a fresh agent process for each
+  trial. Never carry model session state across trials.
+- Store approved weights on persistent storage by digest. Use local disk for
+  permission-sensitive caches and execution.
+- Measure Nix substitution, native build, weight transfer, model load,
+  generation, grading, evidence fetch, and idle time separately.
+- Give each slot an isolated writable directory. Share only immutable inputs.
+  Keep the four feature prompts sequential. Balance GPU placement across arms.
+- Consider a prebuilt image only when measured startup cost justifies its
+  maintenance. Consider parallel pods only after deterministic slot assignment
+  and recovery work exist.
+
+### Speed
+
+- Report elapsed time to first valid result, valid trials per hour, and startup
+  time separate from inference time. Make no speed claim without comparable
+  timings.
+- Keep long trials independent of the control connection. A short exec API
+  limit must not stop or corrupt a counted slot.
+- Use one GPU SKU and one driver target. Disable automatic substitution for
+  counted trials.
+
+### Cost and parallel workers
+
+- Estimate cost from separate smoke trials. Fix the counted sample size before
+  the first counted slot. Keep all outcomes, including missing records, budget
+  exits, and invalid runs.
+- Include storage, transfer, failed provisioning, idle time, and teardown in
+  cost. Report cost per valid trial. If no trial is valid, report total cost
+  and the failure.
+- Make sure that the pod terminates and no residual volume charges remain.
+  Never delete a shared volume as routine cleanup.
+- Qualify one worker first. Pilot two to four identical on-demand pods with one
+  GPU each. Pin exact GPU model, compute capability, driver policy, image
+  digest, and native build. Record each GPU UUID privately. Requalify on
+  resume. Do not substitute another GPU type silently.
+- Use a different evidence root and lease for each worker. At `c1f62b5`,
+  `find_pod` in `pod.py` selects the first matching pod. Use a unique
+  `RP_POD_PREFIX` per worker for commands that use this function. On a shared
+  volume, `rps fetch` can copy all workers. Isolate each campaign and use an
+  approved local destination outside Git.
+- For E-04, assign A and B to stock plain and stock collection. Assign C and D
+  to Pax plain and Pax collection. An example four-worker schedule uses ABCD,
+  BCDA, CDAB, DABC, DCBA, ADCB, BADC, CBAD. Each string is one round. Each
+  worker sees each cell twice. Freeze the allocation before the run. For
+  two-arm lessons, balance treatment order within each GPU. Let independent
+  lessons overlap. Keep all prompts of one trial in one process and one private
+  workspace. Do not assign a lesson permanently to one GPU.
+- Estimate GPU cost as the sum of billable hours times the hourly rate for each
+  worker. Add storage and transfer. Compare pilot median and slow-case budgets.
+  Show the cap, stop rule, and maximum simultaneous pods. If the cap stops a
+  block, report it incomplete. Never count an unstarted slot as a replacement.
+- Compare two processes on a large GPU only in a separate throughput pilot.
+  Measure contention, memory, timeout rate, grade distribution, and cost per
+  valid result. Keep one trial per GPU for deciding comparisons until isolation
+  and comparable timing are demonstrated. Parallelism can reduce elapsed time
+  while increasing total cost.
+
+### Trustworthiness
+
+- Make sure that grading, prompt continuity, session identity, time budget,
+  and measurement work before collecting counted results. Use a scripted
+  duplicate prompt to detect session identity problems. Measure request limits
+  per prompt and in total.
+- Capture a read-only workspace snapshot after each completed prompt when the
+  adapter permits it. Run applicable hidden checks offline against isolated
+  copies after the trial. Do not return hidden results to the agent. Prove that
+  snapshots preserve the time budget and keep final grading unchanged. If
+  snapshots are unavailable, mark earlier correctness as unknown.
+- Keep the reviewed integration revision and pinned trial tree separate. A
+  public Evals clone can lack the local Medium case, Satyrn Agent branch,
+  native binaries, or ds4 dependency. Make sure setup warnings, checkouts, and
+  locked dependencies match the approved identity. Do not let a restart update
+  the trial tree.
+- Record wheel, native library, model, case, host profile, and source digests.
+  Prove which code runs before selecting a hook. The LP.5c reference used a
+  Harness wheel that differs from the newer Pydantic AI checkout, and a ds4-py
+  wheel that lacks later integration work.
+- Read the Satyrn Evals cache guide. PR #106 merged as `6ec5e851` and populates
+  the public `satyrn-evals` Cachix cache from trusted Linux CI. The cache covers
+  the pinned llama.cpp build. Satyrn Agent native CUDA needs separate proof.
+  Record substitutions and local builds. Keep private source, tokens, and raw
+  evidence out of public outputs.
+- Treat the Hixi companion at `c1f62b5` as an operations reference. Establish
+  permission before copying or distributing its code because the repository
+  states no license. Satyrn Evals still owns trial execution. Find where
+  `fetch.py` places the run root, compare remote and local hashes, and prove
+  local report generation.
+- Stage the complete Evals run root under `<volume>/runs/<campaign>/<worker>/`.
+  Include `runs/`, `workspaces/`, slot logs, preflight records, and manifests.
+  Compare hashes after retrieval. Run the local report against the retrieved
+  worker root.
+- Use `rps doctor` only after spend approval because it creates billable
+  resources. Make sure device nodes, driver libraries, writable delegated cgroup
+  v2, disk, and toolchain exist. Prove Nono and native offload on the exact
+  GPU.
+- Keep a durable slot record. Keep a crashed counted slot under the registered
+  rule. Separate a diagnostic replay from a new counted trial.
+- Measure a cold provision, a restart with the same weights, and a second fresh
+  trial on a warm pod. Record queue, provisioning, substitution, native build,
+  weight transfer, model load, generation, grading, fetch, and idle time.
+
+M-01 is complete only when the Medium case, grader, prompt sequence, host
+profile, native runtime, evidence retrieval, and shutdown path are qualified
+and the operations report has measured startup time and cost.
+
+## Shared records and streams
+
+- LP.4 Deterministic Pi extensions stays held until Satyrn Agent and Pax host
+  work is ready.
+- LP.6 Low-level ds4 experiments stays deferred.
+- LP.7 Superpowers compatibility continues across cycles. Keep artifact formats
+  compatible and test against the local Superpowers checkout.
+- Learning Center work publishes each measured lesson with its case,
+  configuration, evidence, limits, and reproduction steps.
+- Easy lesson records remain in the [Lessons index](docs/lessons/README.md).
+  The [Easy deep analysis](docs/research/2026-12-28-lpe-easy-deep-analysis.md),
+  collection [n=4 preregistration](docs/research/2026-12-28-lpe-easy-collection-preregistration.md),
+  [n=4 results](docs/research/2026-12-28-lpe-easy-collection-results.md),
+  [n=8 preregistration](docs/research/2026-12-28-lpe-easy-collection-n8-preregistration.md),
+  and [n=8 results](docs/research/2026-12-28-lpe-easy-collection-n8-results.md)
+  are the supporting records.
 
 ## Satyrn Evals gap workstream
 
-The Localpowers work must drive these Satyrn Evals changes. Each item belongs
-in its own Satyrn Evals issue and review cycle.
+Localpowers work must drive these Satyrn Evals changes. Each item belongs in
+its own Satyrn Evals issue and review cycle.
 
 | Gap | Satyrn Evals issue or source |
 | --- | --- |
@@ -116,7 +672,7 @@ in its own Satyrn Evals issue and review cycle.
 | Container host guide | `#69` |
 | Satyrn Agent support and headless metadata | `#59`, `satyrn-agent#101` |
 | Pax agent support, host profile, trace adapter, and ACP path | `#75` (open, held), related `satyrn-agent#54` |
-| Prompt sequences and extension, skill, and approval policy | `#60`; case inputs ADR 0012 |
+| Prompt sequences and extension, skill, and approval policy | `#60`, case inputs ADR 0012 |
 | Pi JSONL session converter and sanitizer | `#61` |
 | Manifest license and permission state | `#63` |
 | Suite grouping and dependency metadata | `#65` |
@@ -125,11 +681,11 @@ in its own Satyrn Evals issue and review cycle.
 | Trace throughput and budget metrics | `#68` |
 | Arm matrix, repeat comparison, and decision report | `#72` |
 | Step success, scripted-model workflow test, and snapshot replay | `#74` |
-| Raw evidence index and retention policy | Localpowers [evidence index](docs/research/2026-12-25-ai-dev-workshop-evidence-index.md); Satyrn Evals `#73` |
-| Inference model-load qualification and early server exit | `#77` (closed; the fail-fast is in PR #91, the `check-inference` command stays open) |
+| Raw evidence index and retention policy | Localpowers [evidence index](docs/research/2026-12-25-ai-dev-workshop-evidence-index.md), Satyrn Evals `#73` |
+| Inference model-load qualification and early server exit | `#77` (closed, the fail-fast is in PR #91, the `check-inference` command stays open) |
 | Prompt sequence execution in Satyrn Agent and repeated-prompt session keys in ds4-py | `satyrn-agent#112` and the ds4-py branch `fix/restore-repeated-message` (no issue) |
-| Case-declared Pi and Satyrn Agent extensions, skills, and context | [Case agent inputs backlog](docs/research/2026-12-27-case-agent-inputs-backlog.md); implementation on feature branches |
-| Phase 2 grader correctness and starting-line evidence | [Consolidated review](docs/research/2026-12-27-learning-center-consolidated-review.md); LP.3b |
+| Case-declared Pi and Satyrn Agent extensions, skills, and context | [Case agent inputs backlog](docs/research/2026-12-27-case-agent-inputs-backlog.md), implementation on feature branches |
+| Phase 2 grader correctness and starting-line evidence | [Consolidated review](docs/research/2026-12-27-learning-center-consolidated-review.md), LP.3b |
 
 ## Cycle rules
 
@@ -140,8 +696,46 @@ in its own Satyrn Evals issue and review cycle.
   follow-ups in the report or research record, then file them later.
 - Do not make a comparative claim without preregistration.
 - Do not put raw telemetry, full prompts, or large trial output into Git.
-- Keep the Superpowers artifact formats and workflow as a compatibility target.
+- Keep Superpowers artifact formats and workflow as a compatibility target and
+  release condition. Record each exception with a reason and a test.
 - Use the Testing Value Gate before adding a test.
 - Record model roles and pin changes in `PATHS.md`.
 - Do not reuse a historical baseline under a changed agent policy or case hash.
   Give each configuration an explicit identity.
+- Do not use a RunPod result as a baseline until the case, host, runtime,
+  grader, and evidence identities match the comparison.
+- Use two reviews before cycle closure with a fresh reviewer under the project
+  model policy:
+  1. Use `pr-review-loop` on the open pull request before human review. Record
+     the reviewed revision, findings, corrections, and dispositions. Repeat
+     after changes to a reviewed pull request. For local work without a pull
+     request, record the limitation and use the review criteria locally. For
+     uncommitted work, give both reviewers the base commit, each file path, and
+     the SHA-256 digest of its contents. Record these identifiers with each
+     verdict. Leave formal pull request review pending.
+  2. Use `superpowers:requesting-code-review` for an independent closing review
+     of the revised work. Give the reviewer the requirements, exact revision,
+     spec, plan, guide, and evidence locations. Do not supply the first verdict
+     as a premise. For research cycles, supply the preregistration and
+     recompute the decision from raw records. Compare fixed and valid
+     denominators, intervention order, configuration identities, and cost.
+     Examine public claims and closure evidence.
+- Record each finding and disposition. Resolve blocking findings before closure.
+  If a correction changes a reviewed result, repeat the affected reviews.
+
+## Decisions for the owner
+
+1. Approve the E-04 pilot and set the maximum cost of the first wave. Price the
+   direct 224-slot campaign and the staged 240-slot campaign separately. Add
+   smoke and qualification costs to each estimate.
+2. Select the counted E-05 pairs and their funding waves. Record deferred pairs
+   explicitly.
+3. Decide whether E-03 corrections, host preparation, and M-01 preparation run
+   in parallel under separate approvals.
+4. Use the imported Medium prompts first, or start with the Feature edition
+   first? The recommendation is the imported prompts, subject to grader
+   qualification.
+5. After M-01 provides smoke trials and a cost estimate, approve the M-02
+   sample size, GPU, maximum spend, and shutdown owner.
+6. Decide whether LP.5d stays a candidate for M-04 or a separate Easy
+   follow-up, and does not run ahead of the Medium baseline by default.

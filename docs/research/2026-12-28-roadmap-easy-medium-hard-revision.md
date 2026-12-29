@@ -508,9 +508,23 @@ One hour with four Secure workers costs $3.56. Storage, transfer, failed
 provisioning, and counted-slot duration are not quoted here. The pilot smoke
 trials must supply the duration and cost estimate before a counted cap is set.
 
+Satyrn Evals `f23e590` adds Linux GPU device selection and CUDA target 89.
+`run` selects one `/dev/nvidia[0-9]+` node, accepts `--gpu-device <index>`,
+prompts once on a terminal when several nodes exist, and fails before
+inference when there is no node or no selection. Both inference and
+hardware-enabled agent sandboxes grant the selected device node. The trial
+record names the selected path in `sandbox.gpu_device`. This addresses the
+local part of Evals #86. The real RunPod device proof remains for the pilot.
+
+The same commit adds CUDA architecture 89 beside 86 in the pinned llama.cpp
+build. The docs and specs name both targets. This addresses the local part of
+Evals #87. A real Ada device trial remains for the paid pilot and must record
+the architecture target. Satyrn Evals checks pass with 789 tests, 21 skipped
+tests, 34 subtests, the quality gate, and the strict site build.
+
 Local readiness is not complete. The four-prompt Pax sequence belongs to
-M-01. Runtime proof of plugin selection, command and trace parity, GPU
-placement and isolation, and the preregistered runner still need work. No
+M-01. Runtime proof of plugin selection, command and trace parity, and the
+preregistered runner with automatic preflight identities still need work. No
 RunPod resource was provisioned and no spend occurred.
 
 ## Open decisions

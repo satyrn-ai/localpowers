@@ -14,13 +14,11 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `7e90951` |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `1d495ad` (code merge `411220b`) |
 | Satyrn Evals Easy collection case branch | `satyrn-evals` (local branch, no worktree) | `experiment/lpe-easy-collection` at `79a6155` |
 | Satyrn Evals Medium qualification branch | `satyrn-evals` (local branch, no worktree) | `feat/m01-medium-qualification` at `0edb9f0` (historical; corrected r2 integrated at `a515d85`) |
-| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `be15c7b` |
-| ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `caa0efa` |
-| AgentClinic workshop prototype | `satyrn-evals/.worktrees/agentclinic-workshop-case` | `prototype/agentclinic-workshop-case` at `30d7436` |
-| Satyrn Agent harness spike | `satyrn-evals/.worktrees/agentclinic-satyrn-agent` | `experiment/agentclinic-satyrn-agent` at `fc89980` |
+| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `1972abc` |
+| ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `03849bb` |
 | Integration helper assets | `satyrn-evals/.worktrees/agentclinic-satyrn-agent-aux` | local helper worktree |
 | Mellum prior work | `../pauleveritt/mellum-worker` | local checkout |
 | Other Mellum snapshot | `mellum-source` | local snapshot |
@@ -51,9 +49,14 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `7e90951`. This worktree combines
-the macOS harness fixes, prompt sequences, workshop cases, imported
-AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
+Branch `integration/agentclinic-bonsai9b` at `1d495ad` (code merge `411220b`).
+This worktree combines the macOS harness fixes, prompt sequences, workshop
+cases, imported AgentClinic suites, and the LP.2 and LP.3 gap work. The
+2026-12-29 sync merged `origin/main` `d41d763` (PRs #66-#68, #79-#81, #83, #85,
+#89-#95, #106, and #108) into `411220b`, adopted the Nono supervisor and
+`nono-py==0.16.0+satyrn.1`, and kept the local contract, case, evidence, and
+launcher deltas. Full suite: 887 passed, 28 skipped, 95 subtests; static gate
+and strict site build passed. The full fix record is in
 [the local integration fixes record](docs/research/2026-12-26-satyrn-local-integration-fixes.md).
 
 - Merged PR #57 multi-model runs, PR #66 Darwin shell grants, PR #67 seeded agent
@@ -76,7 +79,8 @@ AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
   workspace is read-only and offline.
 - Added `integration/agentclinic-bonsai9b.lock.json` and
   `integration/agentclinic-bonsai9b.md`. They record the exact stack, model
-  choices, prompt-sequence contract, ACP state, and trial results.
+  choices, prompt-sequence contract, ACP state, and trial results. Both were
+  refreshed at `1d495ad` for the 2026-12-29 sync.
 - Adapted the Satyrn Agent harness spike to the model profile design.
 - Recorded the initial Bonsai workshop trial, the second trial, and the Phase 2
   and Phase 3 trial results. All branches and commits remain local.
@@ -144,24 +148,27 @@ AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
 
 ### Satyrn Agent integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `be15c7b`. This worktree holds
-the current Satyrn Agent stack for the integration:
+Branch `integration/agentclinic-bonsai9b` at `1972abc`. This worktree holds
+the current Satyrn Agent stack for the integration. The 2026-12-29 sync merged
+upstream `526070f` at `040b65a`, adopted PR #112 stock prompt sequence routing
+through `ds4py.agent_cli`, kept local Pax sequence support, and removed the
+duplicate local patch `0122` after upstream patch `0075`. Model-free and
+abnormal suites: 813 passed; `prek run --all-files` passed.
 
 - Latest main merged with Bonsai 2.5 Metal stack PRs #51, #52, and #90.
 - Merged Bonsai 2 9B Metal and CUDA PRs #106 and #107.
-- Merged PR #108 TMPDIR session payload staging and renumbered its patch to
-  `patches/qwen35/0122-...` after the Bonsai patch stack.
-- Keeps the ds4-py pin at commit `fb813a8`. Multi-prompt Pax sequences need
-  the reviewed local ds4-py at `caa0efa`; a locked `fb813a8` launcher is
-  refused until that ds4-py commit is published and the pin moves.
+- Merged PR #108 TMPDIR session payload staging. Upstream patch `0075` carries
+  the change; the duplicate local patch `0122` was removed at `1972abc`.
+- The Agent lock pins public ds4-py `8b382dc`. Local Pax sequence support uses
+  the reviewed overlay `03849bb` installed by
+  `scripts/install-local-ds4py.sh`; a locked launcher without sequence support
+  is refused.
 - Added the `satyrn-agent acp` entrypoint through the Pax launcher and
   entrypoint. It strips the `acp` token, launches Pax in ACP mode with the
   Satyrn extension, and removes the incompatible `--minimal` flag.
-- Added ordered prompt sequence support with `--prompt-sequence-file`. The
-  stock command validates a JSON list of non-empty strings, runs the prompts in
-  order through `ds4py.noninteractive.run_noninteractive`, and stops on the
-  first non-zero result. It needs `--non-interactive`. The Pax command keeps
-  its parent process for a sequence, requires a ds4-py launcher with sequence
+- Stock ordered prompt sequences use upstream `ds4py.agent_cli` through
+  `--prompt-sequence-file` after the #112 merge. The local Pax command keeps its
+  parent process for a sequence, requires a ds4-py launcher with sequence
   support, and stops on the first non-zero child result. Tests cover the prompt
   file, the sequence controller, the old-launcher refusal, and banner behavior.
 - Added the eval telemetry contract: `--version`, `model_usage` events, and
@@ -205,30 +212,20 @@ the current Satyrn Agent stack for the integration:
 
 ### ds4-py integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `caa0efa`. This worktree adds the
-`CapabilityAgentExtension` protocol and the `compose_capabilities()` hook to
-the runtime composition contract. The hook reaches both the stock and Pax
-frontends. The Satyrn Agent pin still names public commit `fb813a8` until this
-commit is published. Earlier content includes the Pax hosted runtime
-foundation, tool profiles, context paging, the experimental frontend, and
-cooperative hooks outside think regions in PR #73.
+Branch `integration/agentclinic-bonsai9b` at `03849bb`. This worktree merges
+upstream `main` `8b382dc` (PRs #94 and #97) at `05137c3` and keeps the local
+`CapabilityAgentExtension` protocol, `compose_capabilities()` hook, capability
+instruction rendering, and Pax prompt sequence support. The upstream parser
+owns stock prompt-sequence validation; the local Pax launcher accepts sequences
+when its sequence support is present. Full non-live suite: 3,353 passed, 4
+skipped, 19 deselected with a temporary HOME; `prek run --all-files` passed.
+The Satyrn Agent lock pins public `8b382dc`; local runs overlay this worktree.
 
-### AgentClinic workshop prototype worktree
-
-Branch `prototype/agentclinic-workshop-case` at `30d7436`. This is the early
-Phase 1 prototype for the AgentClinic workshop case. It contains
-`agentclinic-workshop-01-complaints-board`, its design, plan, and research
-records, and the follow-up issue links. It was rebased onto current main and
-became the source for the integration worktree. It does not contain the later
-workshop phases or the imported medium and hard suites.
-
-### Satyrn Agent harness spike worktree
-
-Branch `experiment/agentclinic-satyrn-agent` at `fc89980`. This prototype adds
-Satyrn Agent support to the eval harness. It adds `--agent satyrn-agent`, an
-`AgentSpec`, agent-phase GPU and model grants, no harness inference server, an
-event trace adapter, and tests. It is a spike and did not merge directly. The
-integration worktree adapts it to model profiles.
+Historical prototype and spike branches were removed or detached during the
+2026-12-29 fork cleanup. Their integrated content lives in the Satyrn Evals
+integration worktree. The unregistered helper directory
+`satyrn-evals/.worktrees/agentclinic-satyrn-agent-aux` remains local helper
+evidence.
 
 ### Integration helper assets worktree
 
@@ -300,7 +297,7 @@ because of its size and because transcripts can contain private data.
   Bonsai PQ2_0 checkpoint. The integration also accepts the pinned PrismML
   server `prism-b12335-2a9effa` at commit `2a9effa08`, selected with
   `host-profile --inference-executable`.
-- Nono is pinned at `0.16.0`.
+- Nono is pinned at `0.16.0+satyrn.1` for the integration stack.
 - Do not install a second Python environment or a second hook runner.
 - Enter `devenv shell` before project commands. Use `uv sync --frozen` and
   `uv run --frozen prek install` once.

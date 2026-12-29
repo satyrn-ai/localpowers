@@ -11,12 +11,12 @@
 
 | Repository | Branch or worktree | Commit | State |
 | --- | --- | --- | --- |
-| Localpowers | `main` | `f1ea75c` | `f855434` records corrected E-04/E-05 measures and 224 scorecards. Merge `1bec288` integrates the retrospective event search and planning rules. `f1ea75c` updates the roadmap and continuation. This record adds the completed regrade state. Local only. |
-| Satyrn Evals integration | `integration-agentclinic` worktree | `7e90951` | Integration tip. `06f38fd` adds Goal attribution tests, `a515d85` adds grader isolation and corrected Medium r2, `168c304` and `7e90951` repair the Easy static contract checks. |
-| Satyrn Evals Medium branch | local branch `feat/m01-medium-qualification` | `0edb9f0` | Historical local r2 revision. The corrected r2 case is integrated through `ba7e284`. Paid Medium grading still needs approval. |
-| Satyrn Agent integration | `integration-agentclinic` worktree | `be15c7b` | `cf16f29` fixes the Pax sequence launcher. `be15c7b` fixes Goal exhaustion attribution. Not upstream. |
-| ds4-py integration | `integration-agentclinic` worktree | `caa0efa` | Adds `CapabilityAgentExtension`, `compose_capabilities()`, and Pax prompt sequence support. |
-| Satyrn Agent lock | `satyrn-agent` integration worktree | `fb813a8` | The lock still names `fb813a8eef1d5f2c444bedc84b5bc289e81eb7be`. This locked launcher lacks sequence support. |
+| Localpowers | `main` | `4b24f48` | Records the E-04 n=16 CUDA repeat and earlier corrected E-04/E-05 measures and scorecards. Local only. |
+| Satyrn Evals integration | `integration-agentclinic` worktree | `1d495ad` (code merge `411220b`) | `origin/main` `d41d763` merged at `411220b`; local contract repairs, cases, and evidence CLI kept. Nono supervisor and `nono-py==0.16.0+satyrn.1` adopted. |
+| Satyrn Evals Medium branch | local branch `feat/m01-medium-qualification` | `0edb9f0` | Historical local r2 revision (worktree removed). The corrected r2 case is integrated through `ba7e284`. Paid Medium grading still needs approval. |
+| Satyrn Agent integration | `integration-agentclinic` worktree | `1972abc` | `origin/main` `526070f` merged at `040b65a`; #112 stock prompt sequence routing adopted, local Pax sequence support kept, duplicate patch `0122` removed. |
+| ds4-py integration | `integration-agentclinic` worktree | `03849bb` | `origin/main` `8b382dc` merged at `05137c3`; upstream #94/#97 plus local capability composition and Pax sequence support. |
+| Satyrn Agent lock | `satyrn-agent` integration worktree | `8b382dc` | Agent `pyproject.toml` and `uv.lock` pin public ds4-py `8b382dc`. Local runs overlay the reviewed worktree `03849bb` through `scripts/install-local-ds4py.sh`. |
 
 The retrospective event-search branch is merged into Localpowers `main` at `1bec288`. Branch `feat/model-free-runtime-checks` at `782b8ab` adds the model-free runtime checks. It is implemented locally and not integrated. Satyrn Evals contract repairs `168c304` and `7e90951` are integrated, and the paired offline regrade is complete.
 
@@ -1187,6 +1187,40 @@ Evidence and regrade checks:
   and wrap-up capture, existing loop-detector and tool-availability
   qualification, Easy follow-up studies, LPE3 efficiency study, and CUDA
   pre-baseline qualification. No paid trial is authorized.
+
+## Dated integration sync and fork cleanup (2026-12-29)
+
+The fork sync and cleanup completed after the E-04 n=16 repeat. Local
+integration worktrees were merged with upstream `origin/main`; the local main
+checkouts were fast-forwarded; merged worktrees and branches were removed.
+
+- Satyrn Evals: merged `origin/main` `d41d763` (PRs #66, #67, #68, #79, #80,
+  #81, #83, #85, #89, #90, #91, #92, #93, #94, #95, #106, #108) at `411220b`,
+  then recorded the sync at `1d495ad`. Adopted the Nono macOS supervisor and
+  `nono-py==0.16.0+satyrn.1`, while keeping local Easy/Medium contracts,
+  workshop/local cases, evidence-index/Pi-session commands, and the Linux
+  `/proc`/launcher exec-in-place fix through the upstream worker/supervisor
+  path. Full suite: 887 passed, 28 skipped, 95 subtests; `prek` and strict
+  site build passed.
+- Satyrn Agent: merged `origin/main` `526070f` at `040b65a`; #112 now routes
+  stock prompt sequences through `ds4py.agent_cli`, and local Pax sequence
+  support is kept in `pax_launcher.py`. Upstream patch `0075` superseded local
+  duplicate `0122`, removed at `1972abc`. Model-free and abnormal suites: 813
+  passed; `prek` passed. Agent lock pins public `8b382dc`; local overlay is
+  `03849bb`.
+- ds4-py: merged `origin/main` `8b382dc` at `05137c3`; local reconciliation
+  keeps Pax prompt sequence support and reuses upstream sequence validation at
+  `fda1c82` and `03849bb`. Full non-live suite: 3,353 passed, 4 skipped, 19
+  deselected with a temporary HOME; `prek` passed.
+- Worktree cleanup: removed merged and stale project worktrees; `satyrn-evals`
+  main is `d41d763`, `satyrn-agent` main is `526070f`, and `ds4-py` main is
+  `8b382dc`; `localpowers` keeps the helper directory
+  `satyrn-evals/.worktrees/agentclinic-satyrn-agent-aux`. Local historical
+  branches without merged ancestry remain as branch refs without worktrees.
+- Remaining upstream item: `satyrn-agent#111` stays open; the local behavior is
+  already carried. Evals issue #33 stays open for its narrowed test-only row.
+  No push or merge to a remote was performed.
+
 
 Related records: [Satyrn local integration fixes](2026-12-26-satyrn-local-integration-fixes.md),
 [Easy pathology retrospective event search](2026-12-29-easy-pathology-event-search.md),

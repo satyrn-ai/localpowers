@@ -33,6 +33,10 @@ exists.
 
 Other local paths:
 
+- Install the reviewed local ds4-py worktree into the Satyrn Agent
+  environment from Localpowers inside `devenv shell`:
+  `./scripts/install-local-ds4py.sh`. The script requires the pins above and
+  verifies the installed source files against the reviewed worktree.
 - `satyrn-evals` main checkout: `satyrn-evals`
 - `satyrn-agent` main checkout: `satyrn-agent`
 - `ds4-py` main checkout: `ds4-py`

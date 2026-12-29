@@ -1,0 +1,165 @@
+# E-04 CUDA controls preregistration draft
+
+- Status: draft, no counted slot has run, no cost cap is approved, and no
+  RunPod resource exists.
+- Cycle: E-04 Establish CUDA controls.
+- Related records: `ROADMAP.md`,
+  [roadmap revision research](2026-12-28-roadmap-easy-medium-hard-revision.md),
+  [Easy collection n=8 results](2026-12-28-lpe-easy-collection-n8-results.md),
+  and [LP.5c acceptance verification results](2026-12-28-lp5c-acceptance-verification-results.md).
+
+This draft fixes the E-04 design before any counted slot. The owner must
+approve the RunPod GPU, lease, and maximum spend after the separate
+qualification and smoke trials. Fill the host profile digest, model profile
+digest, cost cap, and date fields before slot 1. Do not edit the design after
+slot 1 except for a dated erratum recorded before the next affected slot.
+
+## Question
+
+Does the combined Easy collection transfer from the Mac Metal stack to one
+pinned CUDA stack, and does the Satyrn Agent frontend through Pax host the
+same Easy task as stock Satyrn Agent?
+
+E-04 is a descriptive transfer study. It does not claim statistical
+significance and does not select a general Medium default.
+
+## Design
+
+Four cells use the same pinned CUDA stack:
+
+| Frontend | Plain workshop | Exact Easy collection |
+| --- | --- | --- |
+| Stock Satyrn Agent | 8 slots | 8 slots |
+| Satyrn Agent through Pax | 8 slots | 8 slots |
+
+Use 32 fixed slots in this worker schedule. Each string is one round. Its four
+positions are workers A, B, C, and D. A is stock plain, B is stock collection,
+C is Pax plain, and D is Pax collection. Each worker sees each cell twice.
+
+```text
+ABCD
+BCDA
+CDAB
+DABC
+DCBA
+ADCB
+BADC
+CBAD
+```
+
+The counted slot order is the eight rounds in that order. The runner keeps
+this order and records every started slot. A started slot is never rerun.
+
+## Inputs and configuration
+
+- Plain case: `agentclinic-workshop-01-complaints-board`, approved hash
+  `b3d9f11260efe1b354a1a327a6a46ba4d38b3eacc02b96e77bdb93c12cd76372`.
+- Collection case: `agentclinic-workshop-01-complaints-board-lpe-collection`,
+  approved hash
+  `4ea3d37a724319a927794a8db995d89fd3293738f165a5e12c84ac3c44bd6595`.
+- Keep the five Easy collection file differences and all 13 checks.
+- Keep automatic context discovery and skill discovery off in both arms. Do
+  not inject `AGENTS.md` to force a read.
+- Do not load a Localpowers plugin, extension, acceptance gate, loop recovery,
+  completion follow-up, or remediation in either arm.
+- Stock arm: `--agent satyrn-agent --tool-allowlist
+  read_file,write_file,edit_file,run_command`.
+- Pax arm: `--agent satyrn-agent-pax --tool-allowlist
+  read_file,write_file,edit_file,shell`. `shell` is the Pax coding profile
+  name for the stock `run_command` shell tool.
+- Do not pass `--apply-model-profile`. Record the actual sampling values and
+  seed policy that the runtime reports. Compare them with the Mac defaults
+  before slot 1.
+- Model: `Ternary-Bonsai-2-9B-PTQ1_0.gguf` from
+  `prism-ml/Ternary-Bonsai-2-9B-gguf` at
+  `82265ccc78ddaac4700286a35e9badcc32376dd9`, 1,997,486,976 bytes, SHA-256
+  `3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b`.
+  Use context window 20,480. Keep the Metal `PQ2_0` profile with the Mac
+  records.
+- CUDA profile fields to fill from the qualified RunPod smoke: host profile
+  digest, model profile digest, image digest, driver version, GPU SKU and
+  UUID, native `libds4.so` digest, and Satyrn Evals, Satyrn Agent, and ds4-py
+  revision digests.
+- Use the reviewed local integration pins: Satyrn Evals `3c26aa3`, Satyrn
+  Agent `63427f7`, and ds4-py `b3c86ed`. Install local ds4-py with
+  `scripts/install-local-ds4py.sh` inside `devenv shell` before the pilot.
+- Preserve the two frontend profiles separately. Do not treat the stock
+  `run_command` name and the Pax `shell` name as the same literal flag.
+
+## Preflight and configuration checks
+
+Generate each slot identity with:
+
+```bash
+uv run --frozen satyrn-evals preflight-identity \
+  --case <case-id> --model-profile <model-profile.json> \
+  --agent <frontend> --arm <arm-label> \
+  --tool-allowlist <frontend-tool-list>
+```
+
+The runner compares each result record with its generated identity and
+checks the case, case digest, agent metadata, model, arm, command digest,
+input digest, and the `instruction.md` digest in the run directory. Any
+mismatch halts the block and leaves the started slot recorded. A halted block
+does not replace or rerun that slot.
+
+Run the runner from Localpowers with:
+
+```bash
+uv run --frozen python -m localpowers.runner <plan.json> \
+  --state-dir <local-state-directory>
+```
+
+The plan is stored outside Git with the raw evidence. It states a safe
+`block_id`, the fixed working directory, and one preflight and run command
+per slot. Keep the block ID in the scorecard grouping and evidence index.
+
+## Approval, cost, and stop rules
+
+- Run separate qualification and smoke trials first. Do not count them.
+- Fill the maximum spend cap, GPU SKU, region, lease duration, and shutdown
+  owner before slot 1. No slot runs without that approval.
+- Use one GPU per worker and one trial per GPU. Pin the driver image and
+  hardware identity. Do not substitute another GPU type silently.
+- Keep one counted slot in the fixed sample when it is invalid, missing, or
+  stopped. Do not replace it. Record the cause and keep it in the denominator.
+- Stop the block on a configuration mismatch, a host or evidence identity
+  mismatch, or when the approved spend cap would be exceeded. Report a
+  partial block as incomplete; never count an unstarted slot as a run.
+- Continue past a mechanical invalid if the result record exists and the
+  configuration identity matches, unless the preregistered halt condition
+  applies.
+- Store raw evidence outside Git with a manifest SHA-256 and file count.
+  Keep local paths, GPU UUIDs, and host details out of public metrics.
+
+## Measures and reporting
+
+Report every slot and each cell separately:
+
+- Fixed-sample passes per 8 scheduled slots and valid-only passes per valid
+  slots.
+- Pass and check fractions using all records and valid records.
+- False completions, check failures, invalid causes, and missing records.
+- Tokens, wall time, tool calls, failed tool calls, compactions, and cost.
+- Whether the conversation reached completion and whether tools or workspace
+  boundaries produced retries.
+- The runtime sampling values, host identity, image and source digests, and
+  evidence manifest.
+
+Compare the collection with the plain case inside each frontend row and
+compare the two frontends inside each case column. Publish the observed
+direction and limitations even when a cell has no passes. Do not pool Mac
+Metal results with CUDA results. Report actual elapsed time and cost per
+valid trial; report a null or incomplete result when the sample cannot
+support a comparison.
+
+## Status fields to fill before slot 1
+
+- Owner cost approval: pending
+- GPU SKU, region, and lease: pending
+- Host profile digest: pending
+- Model profile digest: pending
+- Native library digest: pending
+- Satyrn Agent, Satyrn Evals, and ds4-py digests: pending
+- Runner block ID and local plan path: pending
+- Raw evidence root and manifest digest: pending

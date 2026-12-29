@@ -564,17 +564,31 @@ tokens, one compaction, a measured trace, qualified Metal offload evidence,
 and 162.2 seconds of wall time. Its raw evidence stays in the local evidence
 store outside Git. It is not an E-04 counted slot.
 
-The Satyrn Agent lock still pins public ds4-py `fb813a8`. The local smoke used
-copied patched ds4-py files in the Agent environment. The integration recipe
-must install reviewed ds4-py `b3c86ed` before counted runs.
+The Satyrn Agent lock still pins public ds4-py `fb813a8`.
+`scripts/install-local-ds4py.sh` installs reviewed local ds4-py `b3c86ed` into
+the Satyrn Agent environment and checks the installed source files against the
+reviewed worktree. Run it inside `devenv shell` before the pilot.
 
-Local readiness is not complete. Four-prompt Pax sequence support remains for
-M-01. The preregistered runner that resumes only unstarted slots remains. The
-E-04 counted campaign still needs its preregistration and cost approval. No
-RunPod resource was provisioned and no spend occurred. A macOS prompt for
-Command Line Tools appeared during local git tooling. No installation was
-approved; use the `devenv shell` tooling and cancel the prompt unless the
-owner chooses to install Apple tools.
+The E-04 local package is complete:
+
+- The runner in `src/localpowers/runner.py` accepts a fixed-order plan,
+  generates each slot identity with `satyrn-evals preflight-identity`, checks
+  the result record and instruction digest, writes durable per-slot state
+  under the block ID, skips every started slot on resume, preserves invalid
+  results, and halts on a configuration mismatch or runner fault.
+- The [E-04 CUDA controls preregistration draft](2026-12-28-e04-cuda-controls-preregistration.md)
+  fixes the four cells, 32 slots, worker schedule, frontend tool profiles,
+  inputs, stop rules, and reporting. Host, model, digest, and cost-cap fields
+  remain pending owner approval and the smoke trials.
+- Localpowers tests cover the runner, and the quality gate and strict site
+  build pass.
+
+Four-prompt Pax sequence support remains for M-01. The E-04 counted campaign
+still needs owner cost and host approval and the separate RunPod qualification
+and smoke trials. No RunPod resource was provisioned and no spend occurred. A
+macOS prompt for Command Line Tools appeared during local git tooling. No
+installation was approved; use the `devenv shell` tooling and cancel the
+prompt unless the owner chooses to install Apple tools.
 
 ## Open decisions
 

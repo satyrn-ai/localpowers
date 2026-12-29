@@ -237,3 +237,12 @@ All values come from the 32 original public records. Validity and costs stay ori
 | E-04 D pax collection | 293 / 37.5 / 57 | 293 / 37.5 / 57 | 285 / 285 | 5 / 5 | 5 / 5 | 1,101.4s / 143.1s / 172.6s | 1,101.4s / 143.1s / 172.6s | 157.3s | 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 | slot 22: 23,029 (valid, failed) | slot 22: 163.8s (valid, failed) | slot 22: 41 (valid, failed) |
 
 All 32 attempts used 796,125 tokens, 1,983 turns, 1,949 tool calls, 55 failed tool calls, 36 compactions, and 5,684.0s of summed trial time. The all-trial medians are 17,375 tokens and 121.5s. The 30 valid trials used 702,234 tokens, 1,583 turns, and 4,698.3 seconds. Their medians are 16,707.5 tokens and 117.2s. Across all attempts, 61,240.4 tokens, 152.5 turns, and 437.2s are spent per valid pass. All completion and retry counters except failed tool calls are measured zero. These counters are `followups`, `empty_turns`, `refused_finishes`, `question_turns`, `completion_unverified`, guard blocks, guard replacements, timeout replacements, verification redirects, Goal events, and acceptance events. `tokens_per_second`, `budget`, per-trial monetary cost, sampling values, and seed evidence are missing. Slot 29 (Pax plain, valid failed) is the largest token failure with 116,797 tokens and 724.6s. Slot 16 (Pax plain, valid failed) reached 200 turns. Slot 11 (stock plain, invalid) is the largest invalid wall failure with 504.7s. Slot 15 (stock collection, invalid) used 56,521 tokens. The campaign GPU estimate stays about $3.8 and the final billing record is missing.
+
+## Dated note (2026-12-29): completed paired regrade
+
+The paired offline regrade completed at Satyrn Evals `7e90951`. All 32 E-04
+submissions completed. The 13 valid original passes stay 13 valid all-check
+regrade passes. No valid original status changed. Original validity, costs,
+case IDs, and hashes stay unchanged. Read the
+[E-04 and E-05 paired regrade assessment](2026-12-29-e04-e05-regrade-assessment.md).
+No inference ran for the regrade.

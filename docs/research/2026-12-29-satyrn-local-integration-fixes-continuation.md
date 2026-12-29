@@ -11,14 +11,14 @@
 
 | Repository | Branch or worktree | Commit | State |
 | --- | --- | --- | --- |
-| Localpowers | `main` | `1bec288` | `a29582c` records Goal, public-record reporting, grader isolation, and Medium contract integration. `f855434` records the regrade review, corrected E-04/E-05 measures, and 224 scorecards. Merge `1bec288` integrates the retrospective event search and planning rules. This record adds the regrade and runtime-check state. Local only. |
-| Satyrn Evals integration | `integration-agentclinic` worktree | `a515d85` | Integration tip. `06f38fd` adds Goal attribution public-record tests. `ba7e284` adds grader isolation and the corrected Medium r2 contract; `a2bb345` and `a515d85` integrate it. |
+| Localpowers | `main` | `f1ea75c` | `f855434` records corrected E-04/E-05 measures and 224 scorecards. Merge `1bec288` integrates the retrospective event search and planning rules. `f1ea75c` updates the roadmap and continuation. This record adds the completed regrade state. Local only. |
+| Satyrn Evals integration | `integration-agentclinic` worktree | `7e90951` | Integration tip. `06f38fd` adds Goal attribution tests, `a515d85` adds grader isolation and corrected Medium r2, `168c304` and `7e90951` repair the Easy static contract checks. |
 | Satyrn Evals Medium branch | local branch `feat/m01-medium-qualification` | `0edb9f0` | Historical local r2 revision. The corrected r2 case is integrated through `ba7e284`. Paid Medium grading still needs approval. |
 | Satyrn Agent integration | `integration-agentclinic` worktree | `be15c7b` | `cf16f29` fixes the Pax sequence launcher. `be15c7b` fixes Goal exhaustion attribution. Not upstream. |
 | ds4-py integration | `integration-agentclinic` worktree | `caa0efa` | Adds `CapabilityAgentExtension`, `compose_capabilities()`, and Pax prompt sequence support. |
 | Satyrn Agent lock | `satyrn-agent` integration worktree | `fb813a8` | The lock still names `fb813a8eef1d5f2c444bedc84b5bc289e81eb7be`. This locked launcher lacks sequence support. |
 
-The retrospective event-search branch is merged into Localpowers `main` at `1bec288`. Branch `feat/model-free-runtime-checks` at `782b8ab` adds the model-free runtime checks. It is implemented locally and not integrated. Satyrn Evals branch `fix/easy-contract-retained-forms` is repairing the Easy static contract checks. Regrade waits for that repair and requalification.
+The retrospective event-search branch is merged into Localpowers `main` at `1bec288`. Branch `feat/model-free-runtime-checks` at `782b8ab` adds the model-free runtime checks. It is implemented locally and not integrated. Satyrn Evals contract repairs `168c304` and `7e90951` are integrated, and the paired offline regrade is complete.
 
 ## Status terms
 
@@ -35,9 +35,9 @@ None of the post-E-05 items in this record is delivered upstream.
 | Work item | Proposed owner | Local implementation | Local integration | Upstream delivery |
 | --- | --- | --- | --- | --- |
 | Terms and reporting rules | Satyrn Evals | Localpowers glossary and SDD | Localpowers `main` at `a29582c` | None |
-| Grader isolation and Medium contract | Satyrn Evals | `Satyrn Evals ba7e284` | Satyrn Evals integration worktree at `a515d85` | None |
-| Easy static contract repair | Satyrn Evals | In progress on branch `fix/easy-contract-retained-forms` | None | None |
-| E-04 and E-05 paired regrade | Localpowers and Satyrn Evals | `Localpowers f855434` corrected measures and 224 scorecards. Regrade stopped at 0/224 and awaits the Easy contract repair. | Localpowers `main` at `1bec288` | None |
+| Grader isolation and Medium contract | Satyrn Evals | `Satyrn Evals 7e90951` | Satyrn Evals integration worktree at `7e90951` | None |
+| Easy static contract repair | Satyrn Evals | `Satyrn Evals 168c304 and 7e90951` | Satyrn Evals integration worktree at `7e90951` | None |
+| E-04 and E-05 paired regrade | Localpowers and Satyrn Evals | `Localpowers f855434` corrected measures and 224 scorecards. `Satyrn Evals 7e90951` regraded 271 of 272 retained submissions. | Localpowers `main` at this record update | None |
 | Goal exhaustion attribution | Satyrn Agent and Satyrn Evals | `Satyrn Agent be15c7b; Satyrn Evals 06f38fd` | Agent and Evals integration worktrees at `be15c7b` and `a515d85` | None |
 | Public-record reporting CLI and runner identity | Satyrn Evals and Localpowers | `Localpowers 010ee59` | Localpowers `main` at `a29582c` (through `b59eee8`) | None |
 | Permanent evaluation and budget-index rules | Satyrn Evals and Localpowers | Localpowers SDD, glossary, and public-record CLI support | Localpowers `main` at `a29582c` (through `b59eee8`) | None |
@@ -89,13 +89,11 @@ Leave it off for Easy.
 ## Grader isolation and Medium contract fixes
 
 Status: implemented locally and integrated locally in Satyrn Evals at
-`a515d85`. Branch `fix/grader-isolation-contract` at `ba7e284` adds the
-isolation and contract fixes. Merge `a2bb345` and style commit `a515d85`
-integrate it into `integration/agentclinic-bonsai9b`. Formal review and
-upstream delivery remain open. The paired regrade stopped before execution
-because the Easy static contract checks reject retained valid forms. Read the
-[regrade assessment](2026-12-29-e04-e05-regrade-assessment.md). The contract
-repair is in progress on branch `fix/easy-contract-retained-forms`.
+`7e90951`. Branch `fix/grader-isolation-contract` at `ba7e284` adds the
+isolation and contract fixes at `a515d85`. Contract repairs `168c304` and
+`7e90951` accept retained valid forms and fix the paired regrade findings.
+Formal review and upstream delivery remain open. Read the
+[regrade assessment](2026-12-29-e04-e05-regrade-assessment.md).
 
 At Satyrn Evals `400066d`, the complaints-board `_contract.py` and its derived
 cases imported `models.py` in trusted pytest. The Medium r2 contract also had
@@ -130,7 +128,9 @@ both areas:
 
 Case hashes:
 
-- Base `agentclinic-workshop-01-complaints-board`:
+- Base `agentclinic-workshop-01-complaints-board`: current manifest hash
+  `53802b56d877ab9556cba9165625df37ff06b156a1a517546c631b9616370bfc` after
+  the contract repair. The original hash was
   `fd87aff3efd15af714e324af44ba81f9c7c54eb333c5dc6a4b3ebca4f0d19faf`.
 - Corrected `agentclinic-medium-r2`:
   `78db1fa4efcde1e72665c0a8ca11d036d0426b24176c5abfc6de49fb6f842a0a`.
@@ -138,13 +138,13 @@ Case hashes:
   `8613af08c40a267343eebd85bd40322131f4dcc337668c0b4b17550660deaa31`.
 - All 14 derived complaints-board case hashes changed in `cases/manifest.json`.
 
-Verification: `satyrn-evals qualify` passed for all 15 affected cases. The full
-Satyrn Evals suite passed 836 tests with 22 skipped and 34 subtests. Static
-gate and strict site build passed after `a515d85`. Open risks: static source
-checks may reject unusual equivalent syntax outside the tested matrix, such as
-dynamic seed construction or unsupported timezone aliases. Review retained
-submissions during regrade. No regrade ran, and full regrade coverage remains
-unverified.
+Verification: `satyrn-evals qualify` passed for all 14 complaints-board cases
+and Medium r2 before the contract repair, and for all 14 complaints-board cases
+after the repair at `7e90951`. The full Satyrn Evals suite passed 865 tests
+with 22 skipped and 34 subtests. Static gate and strict site build passed.
+Open risks: the static contract remains conservative. A runtime import error
+can pass a static check, and unusual dynamic expressions can still be rejected
+or accepted incorrectly. The completed regrade records these limits.
 
 Regrade inventory facts:
 
@@ -426,14 +426,16 @@ block-aware scorecards, and both reviews. Record evidence that cannot be
 recovered. Formal PR review stays pending until a pull request exists. No Easy
 result automatically enters M-02.
 
-Regrade review update: commit `f855434` adds corrected E-04/E-05 measures and
-224 sanitized scorecard entries. The review extracted and hashed 272 retained
-submissions. E-05 slot 111 has a partial verifier workspace, a digest mismatch,
-and no check observations. The review found 29 flagged retained submissions,
-including 22 counted E-04/E-05 submissions, and four isolated false negatives
-in the Easy static contract checks. Completed regrade coverage is 0 of 224.
-Rerun the paired regrade after the contract repair is integrated and
-requalified. Block-aware scorecard grouping remains open.
+Regrade completion: commit `f855434` adds corrected E-04/E-05 measures and 224
+sanitized scorecard entries. The completed regrade at Satyrn Evals `7e90951`
+covers 271 of 272 retained submissions and 223 of 224 counted E-04/E-05
+submissions. E-05 slot 111 stays missing. One valid original pass changes to
+failed: `pydantic-evals-20261229T054519Z-f03679`, because it uses a fixed epoch
+timestamp. The other valid original pass counts stay unchanged. Original
+validity, costs, and denominators stay unchanged. Two invalid Mac n=8 trials
+pass all 13 checks on regrade but earn no valid pass. Of 29 static flags, 25
+resolve and four stay genuine failures. Block-aware scorecard grouping remains
+open.
 
 ## Automated acceptance checks
 
@@ -990,24 +992,29 @@ Localpowers:
 
 Satyrn Evals:
 
-- Integration is at `a515d85`.
+- Integration is at `7e90951`.
 - `06f38fd` adds Goal exhaustion public-record tests. It changes no production
   source.
-- `ba7e284` adds grader isolation and the corrected Medium r2 contract; merge
-  `a2bb345` and style commit `a515d85` integrate it.
-- The full suite passed 836 tests, 22 skipped, and 34 subtests. Static gate and
+- `ba7e284` and merge `a2bb345` add grader isolation and the corrected Medium
+  r2 contract; `168c304` and `7e90951` repair the Easy static contract checks.
+- The full suite passed 865 tests, 22 skipped, and 34 subtests. Static gate and
   strict site build passed.
-- `satyrn-evals qualify` passed for all 15 affected cases.
+- `satyrn-evals qualify` passed for all 14 affected complaints-board cases and
+  the Medium r2 case before the contract repair. The 14 complaints-board cases
+  passed qualification after the repair.
+- The paired offline regrade completed at `7e90951`: 271 of 272 retained
+  submissions and 223 of 224 counted E-04/E-05 submissions.
 - The historical Medium branch `0edb9f0` is superseded by the integrated
   corrected r2 case. Paid Medium grading still needs approval.
 - The review reconciled the outcomes, validity, check counts, and selected
   measurements in 224 archived public records with the worker summaries. The
   assigned order matched both designs. The listed files matched the three
   evidence manifests.
-- The paired regrade stopped before execution. The review found four isolated
+- The first regrade stopped before execution. The review found four isolated
   false negatives in the Easy static contract checks and flagged 29 retained
-  submissions, including 22 counted E-04/E-05 submissions. Branch
-  `fix/easy-contract-retained-forms` is repairing the checks.
+  submissions, including 22 counted E-04/E-05 submissions. The repairs at
+  `168c304` and `7e90951` resolve 25 flags. Four flags stay genuine failures:
+  `9842f0`, `f7b04c`, `b9efec`, and `f03679`.
 - The review did not repeat inference, prove the final bills, or independently
   establish pod termination. The reported GPU costs of about $3.80 and $12 are
   estimates.
@@ -1040,11 +1047,11 @@ Evidence and regrade checks:
   and no check observations.
 - The review extracted and hashed 272 retained submissions. E-04, Mac n=4, Mac
   n=8, and LP.5c have no launch or final digest files.
-- Regrade coverage is 0 of 224 counted E-04/E-05 submissions. Grader isolation
-  and the corrected Medium r2 contract are integrated in Satyrn Evals at
-  `a515d85`. The Easy contract repair is in progress on
-  `fix/easy-contract-retained-forms`. The Goal attribution fix is integrated in
-  the Agent and Evals worktrees. No regrade grade changed.
+- Regrade completed for 223 of 224 counted E-04/E-05 submissions. E-05 slot
+  111 is missing. One valid original pass changes to failed: `f03679`. Original
+  validity, costs, and denominators stay unchanged. The paired assessment is
+  [E-04 and E-05 paired regrade assessment](2026-12-29-e04-e05-regrade-assessment.md).
+  Evidence manifest SHA-256 is `80ce265e...`, 15,053 files.
 
 ## What is still missing from this report
 
@@ -1060,10 +1067,8 @@ Evidence and regrade checks:
 - Full completion, retry, resource, and cost measures for E-04 and E-05. E-04
   has no follow-up measure in its summaries. E-05 slot 111 has no check
   observations.
-- Repair the Easy static contract checks for retained valid forms, requalify
-  the affected cases, and rerun the paired regrades for E-04, E-05, LP.5c, and
-  the Mac collection blocks. The grader isolation repair is integrated. The
-  paired regrades are not done.
+- Keep the static contract limits visible: a runtime import error can pass a
+  static check, and check-level regrades do not replace original validity.
 - Integrate branch `feat/model-free-runtime-checks` at `782b8ab` and run its
   environment and runtime checks in a clean CUDA sandbox after spend approval.
 - Satyrn Evals `compare` and `audit` commands and the shared validity and

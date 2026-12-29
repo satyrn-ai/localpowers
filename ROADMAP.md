@@ -61,20 +61,20 @@ before implementation.
 | E-01 Complaints board | Preserve LP.3b. | Qualified workshop case and baseline. | complete |
 | E-02 Easy lessons | Preserve LP.5f and all LPE references. | 12 screens and both Mac collection blocks. | complete |
 | E-03 Acceptance verification and corrections | Preserve LP.5c results. Close the review corrections. | Cause-specific outcome tests, corrected narrative, contract correction, and review evidence. | counted experiment complete, five original corrections closed, Goal attribution implemented locally and integrated locally in the integration worktrees and review open: [corrections](docs/research/2026-12-29-e03-lp5c-corrections.md) |
-| E-04 Establish CUDA controls | Qualify one-prompt stock and Pax operation. Transfer the Easy collection to RunPod. | Matched host comparison and fresh Easy collection result on RunPod. | counted block complete, corrections and paired regrade open: [results](docs/research/2026-12-29-e04-cuda-controls-results.md) |
-| E-05 Repeat the Easy lessons | E-05 used stock Satyrn Agent only and excluded Pax. Freeze the stock configuration. Define lesson pairs. | Register of all 12 lessons, fixed samples for approved comparisons, recorded omissions, and costs. | counted block complete, corrections and paired regrade open: [results](docs/research/2026-12-29-e05-easy-lesson-repeats-results.md) |
+| E-04 Establish CUDA controls | Qualify one-prompt stock and Pax operation. Transfer the Easy collection to RunPod. | Matched host comparison and fresh Easy collection result on RunPod. | counted block complete, paired regrade complete: [results](docs/research/2026-12-29-e04-cuda-controls-results.md) |
+| E-05 Repeat the Easy lessons | E-05 used stock Satyrn Agent only and excluded Pax. Freeze the stock configuration. Define lesson pairs. | Register of all 12 lessons, fixed samples for approved comparisons, recorded omissions, and costs. | counted block complete, paired regrade complete: [results](docs/research/2026-12-29-e05-easy-lesson-repeats-results.md) |
 | Retrospective Easy event search | Extend the pathology event search to all 192 E-05 trials. Reconcile E-04 and Mac n=8. Update the planning rules. | Sanitized event-search record with counts by worker and condition, opportunities, false positives, and missing limits. | implemented locally and integrated locally at `1bec288`: [record](docs/research/2026-12-29-easy-pathology-event-search.md) |
 | Terminology and reporting rules | Start in Localpowers. Propose the common terms to Satyrn Evals. | Both projects use the same example. A reader can identify the scheduled count, public records, and valid trials. | implemented locally and integrated locally in Localpowers at `a29582c`; Satyrn Evals proposal open |
-| Grader isolation and contract | Satyrn Evals. Do this before the next model trial with these cases. | Trusted tests read data only. Correct, broken, and equivalent submissions give the expected grades in the real sandbox. | isolation integrated at `a515d85`; Easy static contract repair in progress on `fix/easy-contract-retained-forms`; regrade blocked |
+| Grader isolation and contract | Satyrn Evals. Do this before the next model trial with these cases. | Trusted tests read data only. Correct, broken, and equivalent submissions give the expected grades in the real sandbox. | implemented locally and integrated locally at `7e90951`; paired regrade complete; review open |
 | E-03 Goal attribution | Satyrn Agent and Satyrn Evals. This work can proceed independently. | Scripted mixed retries keep their cause through the public record. | implemented locally and integrated locally in the integration worktrees: Agent `be15c7b`, Evals `a515d85` (tests `06f38fd`); review open |
 | Public-record reporting and case composition | Prototype reporting in Localpowers. Design the reusable parts for Satyrn Evals. | Reproduce E-04 and E-05 from retained evidence. Prove the acceptance checks. Produce a case composition decision. | reporting CLI implemented locally and integrated locally at `a29582c` (through `b59eee8`); Evals contract, regrade, and case composition open |
-| E-04 and E-05 corrections | Localpowers with the corrected grader and reporting CLI. | Publish paired regrades, limits, corrected measures, scorecards, and both reviews. Record evidence that cannot be recovered. | corrected measures and 224 scorecards at `f855434`; paired regrade stopped at 0/224; 223 coverable and slot 111 missing; blocked on Easy contract repair: [assessment](docs/research/2026-12-29-e04-e05-regrade-assessment.md) |
+| E-04 and E-05 corrections | Localpowers with the corrected grader and reporting CLI. | Publish paired regrades, limits, corrected measures, scorecards, and both reviews. Record evidence that cannot be recovered. | corrected measures and 224 scorecards at `f855434`; paired regrade completed at `7e90951`: 271/272 retained, 223/224 counted, slot 111 missing, one valid change `f03679`: [assessment](docs/research/2026-12-29-e04-e05-regrade-assessment.md) |
 | CUDA and Pax investigation | Satyrn Agent, ds4-py, and Satyrn Evals. Prepare locally in parallel. | Capture effective settings and worker identities. Explain or bound variation. Prove the one-prompt path before a new comparison. | active, parallel; model-free runtime checks prepared at `782b8ab`; not integrated or run on CUDA |
 | Single-feature Easy confirmation | After the corrections and the CUDA pre-baseline qualification, with separate cost approval. | A fresh matched comparison on the complaints board answers the Pax suitability question. | planned |
 | E-06 Identify contributions | After single-feature readiness. | A registered interaction study, targeted removals, and a fresh confirmation identify what merits transfer. | planned |
 | E-07 Easy-All | After a reproducible single-feature path and a frozen treatment. | One new three-prompt case measures retention, compaction, and cumulative correctness. | planned |
 | Easy follow-up studies | After the corrections and CUDA pre-baseline qualification. Keep the LPE3 efficiency study. | Registered separate comparisons for repetition, specification wording, shell instruction, tool discovery, and conditional environment instruction. No Easy result enters M-02. | planned; no new trial or spend authorized |
-| M-01 Qualify Medium | Prepare in parallel. Require grader and runtime evidence before counting M-02. | Exact identities, isolated grading, continuity, event order, evidence retrieval, and spend estimate. | grader revision integrated at `a515d85`; live smoke and spend approval pending |
+| M-01 Qualify Medium | Prepare in parallel. Require grader and runtime evidence before counting M-02. | Exact identities, isolated grading, continuity, event order, evidence retrieval, and spend estimate. | grader revision integrated at `7e90951`; live smoke and spend approval pending |
 | M-02 Measure plain Medium | After M-01 and the gate order. A fresh no-help model baseline precedes any selected remedy. No Easy result automatically enters M-02. | Final grades, observed stops, frontend differences, invalids, and earliest supported failure diagnosis. | planned |
 | M-03 Establish the Feature edition | Use a new identity after M-02. | Qualified wording and a fresh plain Pax control on that edition. | planned |
 | M-03a Establish the Superpowers reference | Use M-03 and actual pinned skills. | Reproducible reference run, artifact review, stage omissions, and cost per feature. | planned |
@@ -113,8 +113,8 @@ home-page finding.
 
 | Band | What changes | Current evidence |
 | --- | --- | --- |
-| Easy | Prompts, project notes, specs, project files, tool policy, or model settings only. No extensions, guards, acceptance gates, or workflow hooks. | The Mac n=8 block had 6/8 fixed-sample passes against 2/8 for control. E-04 found a descriptive CUDA transfer. E-05 repeated 12 lesson pairs with stock Satyrn Agent only and excluded Pax. E-04 and E-05 need corrections and paired regrades. |
-| Medium | Deterministic controls and workflows: guards, gates, acceptance contracts, loop and budget controls, verification, and reusable workflows. | LP.5c tested an acceptance gate on one case and host. M-01 preparation is complete locally. Corrected `agentclinic-medium-r2` is integrated at `a515d85`; live smoke and spending approval remain open. |
+| Easy | Prompts, project notes, specs, project files, tool policy, or model settings only. No extensions, guards, acceptance gates, or workflow hooks. | The Mac n=8 block had 6/8 fixed-sample passes against 2/8 for control. E-04 found a descriptive CUDA transfer. E-05 repeated 12 lesson pairs with stock Satyrn Agent only and excluded Pax. E-04 and E-05 corrections and paired regrades are complete; open gaps stay visible. |
+| Medium | Deterministic controls and workflows: guards, gates, acceptance contracts, loop and budget controls, verification, and reusable workflows. | LP.5c tested an acceptance gate on one case and host. M-01 preparation is complete locally. Corrected `agentclinic-medium-r2` is integrated at `7e90951`; live smoke and spending approval remain open. |
 | Hard | Transfer of a frozen Medium candidate to a larger task set. | No fresh Hard control yet. |
 
 Easy here means the Localpowers workshop learning path. Mellum Easy builds a
@@ -342,10 +342,8 @@ separate from original scores. A regrade keeps original validity and costs.
    in the [glossary](docs/glossary.md). Complete locally at `a29582c`.
 2. Repair grader isolation and the Medium contract. Make sure that trusted
    tests read data only. Qualify correct, broken, and equivalent fixtures in
-   the real sandbox. The isolation repair is integrated at `a515d85`. The
-   Easy static contract checks reject retained valid forms. Repair them on
-   `fix/easy-contract-retained-forms` and requalify the affected cases before
-   regrade.
+   the real sandbox. The isolation repair is integrated at `a515d85`, and the
+   Easy static contract repair is integrated at `7e90951`.
 3. Repair Goal attribution. Reopen only the Goal classification part of E-03.
    Complete locally in Agent `be15c7b` and Evals `a515d85`.
 4. Add public-record reporting. Read `result.json` and runner state directly.
@@ -354,7 +352,8 @@ separate from original scores. A regrade keeps original validity and costs.
 5. Publish E-04 and E-05 corrections and paired regrades. Keep regrades
    separate from original scores. Keep original validity and costs. Corrected
    measures and 224 scorecards are published at `f855434`. The paired regrade
-   stopped before execution. Complete the Easy contract repair and rerun it.
+   completed at `7e90951`: 271 of 272 retained submissions, 223 of 224 counted,
+   with one valid original pass change (`f03679`).
 6. Complete the CUDA pre-baseline qualification order before a new Easy
    baseline. Model-free runtime checks are prepared at `782b8ab`. Integration,
    CUDA execution, and separate spend approval are still required.
@@ -414,7 +413,7 @@ Post-E-05 update (2026-12-29): M-01 preparation is in
 [M-01 Medium qualification preparation](docs/research/2026-12-29-m01-medium-qualification-prep.md).
 The local branch `feat/m01-medium-qualification` at `0edb9f0` is the
 historical r2 revision. The corrected `agentclinic-medium-r2` is integrated at
-`a515d85` after grader isolation and contract checks passed. No Easy result
+`7e90951` after grader isolation and contract checks passed. No Easy result
 automatically enters M-02. M-02 waits for
 the [gate order](#post-e-05-gate-order) and a fresh no-help model baseline.
 
@@ -652,15 +651,15 @@ separate states.
 | Minimal-launch loop detector and tool availability | Pax, Satyrn Agent, ds4-py, and Satyrn Evals | Examine the existing loop nudge before a new controller. Compare tool names and schemas. Test the `list_files` and `grep` allowlist change with fixed instructions. |
 | CUDA pre-baseline qualification | Evals, Satyrn Agent, ds4-py, and Localpowers | Examine a clean sandbox per worker, interpreter and package origins, runtime identity, and one clean launch per frontend before a new Easy baseline. Model-free runtime checks are prepared at `782b8ab` and await integration and CUDA execution. |
 
-Current local state: Localpowers `main` is at `1bec288` plus the documentation
+Current local state: Localpowers `main` is at `f1ea75c` plus the documentation
 updates. It includes the terms, evidence rules, reporting CLI, runner identity
 checks, acceptance checks through `b59eee8`, regrade review `f855434`, and the
 retrospective event-search merge `1bec288`. Branch
 `feat/model-free-runtime-checks` at `782b8ab` is prepared locally and not
-integrated. Satyrn Evals integration is at `a515d85` with Goal attribution
-tests, grader isolation, and corrected Medium r2. The Easy contract repair is
-in progress on `fix/easy-contract-retained-forms`. Satyrn Agent integration is
-at `be15c7b` with the Goal attribution fix after `cf16f29` for the Pax sequence
+integrated. Satyrn Evals integration is at `7e90951` with Goal attribution
+tests, grader isolation, corrected Medium r2, and the Easy static contract
+repair. The paired regrade is complete. Satyrn Agent integration is at
+`be15c7b` with the Goal attribution fix after `cf16f29` for the Pax sequence
 launcher. ds4-py integration is at `caa0efa`. The Satyrn Agent lock still names
 ds4-py `fb813a8`. The historical Medium branch `feat/m01-medium-qualification`
 at `0edb9f0` is superseded by the integrated corrected r2 case. A locked
@@ -905,10 +904,9 @@ The open decisions are:
 1. Terminology and reporting rules are implemented locally and integrated
    locally in Localpowers at `a29582c`. The proposal remains open for Satyrn
    Evals.
-2. Grader isolation and the corrected `agentclinic-medium-r2` contract are
-   implemented locally and integrated locally in Satyrn Evals at `a515d85`.
-   The Easy static contract repair is in progress on
-   `fix/easy-contract-retained-forms`.
+2. Grader isolation, the corrected `agentclinic-medium-r2` contract, and the
+   Easy static contract repair are implemented locally and integrated locally
+   in Satyrn Evals at `7e90951`.
 3. The E-03 Goal attribution repair is implemented locally and integrated
    locally in the Satyrn Agent and Satyrn Evals integration worktrees at
    `be15c7b` and `a515d85`.
@@ -916,9 +914,9 @@ The open decisions are:
    implemented locally and integrated locally in Localpowers at `a29582c`
    (through `b59eee8`).
 5. The corrected E-04 and E-05 measures and scorecards are published at
-   `f855434`. The paired regrade stopped at 0/224 due to Easy contract false
-   negatives. Complete the contract repair and rerun the regrade. Decide which
-   evidence is unavailable and record it.
+   `f855434`. The paired regrade completed at `7e90951`: 271 of 272 retained
+   submissions and 223 of 224 counted, with one valid original pass change
+   (`f03679`) and slot 111 missing. Keep original validity and costs visible.
 6. Approve separate cost for the single-feature Easy confirmation after the
    corrections. Fix its sample size and cap before the first counted trial.
 7. Approve separate cost and sample sizes for E-06 and E-07 after

@@ -1,9 +1,10 @@
 # E-04 and E-05 paired regrade assessment
 
 - Date: 2026-12-29
-- Status: stopped before the paired regrade. The grader isolation review found a
-  correctness gap in the Easy complaints-board contract checks. No paired
-  regrade ran. No original public record, validity label, or cost changed.
+- Status: completed paired offline regrade. The first review stopped before
+  execution at `a515d85` because of contract false negatives. The repair is
+  integrated at `7e90951`, and the paired regrade completed over 271 retained
+  submissions. No original public record, validity label, or cost changed.
 - Related records: [E-04 CUDA controls results](2026-12-29-e04-cuda-controls-results.md),
   [E-05 Easy lesson repeats results](2026-12-29-e05-easy-lesson-repeats-results.md),
   [E-04 preregistration](2026-12-28-e04-cuda-controls-preregistration.md),
@@ -11,10 +12,41 @@
   [reporting CLI](../reporting-cli.md), and the
   [local integration fixes continuation](2026-12-29-satyrn-local-integration-fixes-continuation.md).
 - Satyrn Evals review target: integration worktree at `a515d85`.
+- Satyrn Evals completed regrade target: integration worktree at `7e90951`.
 - Local evidence root: `localpowers-evidence/regrade-2026-12-29`
 - Evidence manifest: `localpowers-evidence/regrade-2026-12-29.manifest.jsonl`,
-  SHA-256 `0a71716e5b52969a75c517250b3c921ebd648ce1882da89c483783795a47ab99`,
-  13,802 files.
+  SHA-256 `80ce265ef0983e8656e0014e69ad9e72c5823652731bb7c19bf8ef83f99d95bc`,
+  15,053 files.
+
+## Completed paired regrade
+
+After the Easy contract repair integrated at `168c304` and `7e90951`, the
+regrade ran offline over the retained workspaces in
+`localpowers-evidence/regrade-2026-12-29/regrade/`.
+
+- Completed: 271 of 272 retained submissions.
+- Missing: E-05 slot 111 (`pydantic-evals-20261229T063251Z-cbb73d`) has a
+  partial verifier workspace.
+- Counted E-04/E-05 coverage: 223 of 224 submissions. E-04 completed 32, and
+  E-05 completed 191.
+- Original validity labels, costs, denominators, case IDs, and hashes stay
+  unchanged. Regrades remain separate.
+- Valid original pass counts: E-04 13 unchanged, E-05 33 changes to 32, Mac n=4
+  4 unchanged, Mac n=8 8 unchanged, and LP.5c 9 unchanged.
+- One valid original pass changes to failed:
+  `pydantic-evals-20261229T054519Z-f03679` (E-05 LPE8 control). It uses a fixed
+  epoch timestamp, so the timezone check now fails.
+- Original invalid submissions stay invalid. Two Mac n=8 invalid trials
+  (`pydantic-evals-20261228T165408Z-746a28` and
+  `pydantic-evals-20261228T170740Z-4dcd3b`) have all 13 checks passed on
+  regrade, but they earn no valid pass.
+- Of the 29 static-review flags, 25 resolve. Four remain genuine failures:
+  `9842f0` seed count, `f7b04c` timestamp, `b9efec` seed count, and `f03679`
+  timestamp. All 5 LP.5c flags and both Mac n=4 flags resolve.
+- 48 retained submissions have changed check statuses. The static AST checks
+  can pass checks when a runtime import error originally failed them, and some
+  invalid or failed trials gain passing seed or scope checks while still failing
+  overall.
 
 ## Grader isolation review
 
@@ -111,11 +143,11 @@ the new local evidence root. The root stays outside Git.
 
 | Block | Public records | Extracted workspaces | Workspace digest evidence | Completed regrades |
 | --- | ---: | ---: | --- | ---: |
-| E-04 CUDA counted | 32 | 32 | No launch or final digest files. Identity uses the archive run path and summary link. | 0 of 32 |
-| E-05 Easy repeats | 192 | 192 | 191 final workspace digests match. Slot 111 has a partial verifier snapshot and a digest mismatch. | 0 of 192 |
-| Mac `lpe-easy-collection-n4` | 8 | 8 | No launch or final digest files. | 0 of 8 |
-| Mac `lpe-easy-collection-n8` | 16 | 16 | No launch or final digest files. | 0 of 16 |
-| LP.5c `lp5c-acceptance-n8` | 24 | 24 | No launch or final digest files. | 0 of 24 |
+| E-04 CUDA counted | 32 | 32 | No launch or final digest files. Identity uses the archive run path and summary link. | 32 of 32 |
+| E-05 Easy repeats | 192 | 192 | 191 final workspace digests match. Slot 111 has a partial verifier snapshot and a digest mismatch. | 191 of 192 |
+| Mac `lpe-easy-collection-n4` | 8 | 8 | No launch or final digest files. | 8 of 8 |
+| Mac `lpe-easy-collection-n8` | 16 | 16 | No launch or final digest files. | 16 of 16 |
+| LP.5c `lp5c-acceptance-n8` | 24 | 24 | No launch or final digest files. | 24 of 24 |
 
 The review inventoried 272 retained submissions. The extracted set holds 224
 counted E-04 and E-05 submissions. It also holds 48 Mac collection and LP.5c
@@ -131,7 +163,7 @@ no check observations. It cannot enter a full regrade without a complete
 workspace. All other counted E-04 and E-05 submissions have a public record and
 a retained workspace.
 
-The blocked regrade does not change the original validity labels or costs.
+The completed regrade does not change the original validity labels or costs.
 E-04 still has 30 valid and 2 invalid trials. E-05 still has 160 valid and 32
 invalid trials. E-04 sampling and seed evidence stays missing. The E-04
 approval timing gap stays disclosed. E-05 slot 111 keeps no check observations.
@@ -158,21 +190,21 @@ original entries.
   reproductions that show the false negatives.
 - `review/e04-corrected-report.json` and `review/e05-corrected-report.json`:
   corrected measures from the original public records.
-- `README.md`: local procedure and stop record.
+- `regrade/results/<run-id>.json`: isolated regrade result for each submission.
+- `regrade/results-all.json`, `regrade/summary.json`, and
+  `regrade/summary-assessment.json`: regrade outputs and summary.
+- `regrade/logs/`: failed check logs from the regrade.
+- `regrade_full.py`: local offline regrade script.
+- `README.md`: local procedure and review record.
 - `continuation-notes.md`: exact notes for the continuation record.
 
 ## Remaining work
 
-1. Repair the Easy complaints-board contract checks in Satyrn Evals. Accept
-   the retained valid forms without executing workspace code in trusted pytest.
-   Add regressions for every confirmed false negative and the other retained
-   static forms.
-2. Run the paired offline regrade across the 224 counted submissions after the
-   repair. Keep original records, validity, costs, case IDs, denominators, and
-   hashes unchanged. Keep regrades separate.
-3. Classify the exploratory roots and the `satyrn-agent-workshop-n6` shortfall
+1. Classify the exploratory roots and the `satyrn-agent-workshop-n6` shortfall
    before any broader historical coverage claim.
-4. Add block-aware scorecard support in a separate Localpowers cycle if the
+2. Add block-aware scorecard support in a separate Localpowers cycle if the
    project needs it.
-5. Keep the E-04 sampling, seed, approval timing, and billing gaps and the
+3. Keep the E-04 sampling, seed, approval timing, and billing gaps and the
    E-05 slot 111 gap visible.
+4. Keep the static contract limits visible: a runtime import error can pass a
+   static check, and check-level regrades do not replace original validity.

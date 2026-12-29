@@ -206,3 +206,14 @@ All values come from the 192 original public records. Validity and costs stay or
 | LPE12 | E-05 LPE12 follow-ups | 414 / 37 / 121 | 377 / 37 / 121 | 406 / 370 | 13 / 11 | 10 / 7 | 1,172.3s / 112.1s / 289.6s | 939.0s / 111.7s / 289.6s | 390.8s | 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 | slot 46: 43,171 (valid, failed) | slot 46: 289.6s (valid, failed) | slot 46: 121 (valid, failed) |
 
 All 192 attempts used 5,025,831 tokens, 13,533 turns, 13,395 tool calls, 363 failed tool calls, 258 compactions, and 33,356.3s of summed trial time. Input tokens total 3,103,078. Output tokens total 1,922,753. The all-trial medians are 19,038.5 tokens and 124.8s. The 160 valid trials used 3,379,209 tokens, 7,766 turns, and 20,027.1 seconds. Their medians are 18,226 tokens and 112.6s. Across all attempts, 152,297.9 tokens, 410.1 turns, and 1,010.8s are spent per valid pass. All completion and retry counters except failed tool calls are measured zero. These counters are `followups`, `empty_turns`, `refused_finishes`, `question_turns`, `completion_unverified`, guard blocks, guard replacements, timeout replacements, verification redirects, Goal events, and acceptance events. `tokens_per_second`, `budget`, per-trial monetary cost, and the final billing record are missing. The campaign GPU estimate stays about $12. Slot 138 (LPE11 model-card control, invalid) is the largest token failure with 101,234 tokens. It reached the request limit. Slot 3 (LPE1 control, invalid) reached 200 turns. Slot 11 (LPE3 control, invalid) is the largest wall failure with 702.8 seconds. Slot 179 (LPE9 treatment, invalid) has 84 failed tool calls. Slot 36 (LPE9 treatment, valid failed) is the largest valid failed trial by tokens with 45,872 tokens. Slot 64 (LPE4 control, valid failed) used 38,930 tokens. Slot 111 has no check observations.
+
+## Dated note (2026-12-29): completed paired regrade
+
+The paired offline regrade completed at Satyrn Evals `7e90951`. 191 of 192
+submissions completed. Slot 111 stays missing because its verifier workspace is
+partial. One valid original pass changes to failed:
+`pydantic-evals-20261229T054519Z-f03679` uses a fixed epoch timestamp. The
+other 32 valid original passes stay 32 valid all-check regrade passes. Original
+validity, costs, case IDs, and hashes stay unchanged. Read the
+[E-04 and E-05 paired regrade assessment](2026-12-29-e04-e05-regrade-assessment.md).
+No inference ran for the regrade.

@@ -57,9 +57,21 @@ Other upstream delivery facts:
   `8b382dc` at the next integration sync and update
   `integration/agentclinic-bonsai9b.lock.json`,
   `integration/agentclinic-bonsai9b.md`, and `PATHS.md`.
-- `satyrn-agent#108` and `satyrn-agent#111` remain open. `satyrn-agent#112` is
-  unblocked after upstream `8b382dc` but stays held until Paul directs the
-  cut-down work. Align or avoid racing the Agent pin update with that work.
+- `satyrn-agent#112` merged upstream on 2026-12-29 at 16:49:46Z as
+  `ca943bb8cf28986fa4080a277233036e35dfe2d0`, after `rochecompaan` approved head
+  `15dd41b6f9bf9af1060d8f10f8bc6969f6090cf7` with all 6 CI checks green. The
+  merge tree hash matched the head tree hash. No issue auto-closed. The remote
+  `upstream/prompt-sequences` branch and local branch and worktree were removed,
+  and the `blocker` label was removed.
+- Upstream Satyrn Agent `main` now pins ds4-py
+  `8b382dc33370b1a0b582d4684527a50b3fd7ab19` in `pyproject.toml`, `uv.lock`,
+  and the CI ds4-tools checkout ref, and routes prompt sequences through
+  upstream `ds4py.agent_cli.command()`.
+- Local integration branches still carry separate local sequence and Pax
+  launcher commits (`ds4-py caa0efa`, `Agent cf16f29`) and an older Agent lock
+  pin. Reconcile them on the next `integration/agentclinic-bonsai9b` sync with
+  `origin/main` (`ca943bb`) and update lock JSON, markdown, and `PATHS.md`.
+- `satyrn-agent#108` and `satyrn-agent#111` remain open.
 - The Satyrn Evals integration branch has not yet merged the new `origin/main`
   tip. The next integration sync must also update its lock and markdown
   records.
@@ -91,7 +103,10 @@ None of the post-E-05 items in this record is delivered upstream.
 | Permanent evaluation and budget-index rules | Satyrn Evals and Localpowers | Localpowers SDD, glossary, and public-record CLI support | Localpowers `main` at `a29582c` (through `b59eee8`) | None |
 | Automated acceptance checks | Localpowers and Satyrn Evals | `Localpowers 010ee59` | Localpowers `main` at `a29582c` (through `b59eee8`) | None |
 | Case composition study | Satyrn Evals | None | None | None |
-| Pax sequence launcher and ds4-py pin | Satyrn Agent, ds4-py, and Satyrn Evals | Agent `cf16f29` and ds4-py `caa0efa` | Local integration worktrees | Stock `ds4py` prompt-sequence CLI merged upstream at `8b382dc` (PR #97, issue #96). Local Pax sequence launcher `caa0efa` is not upstream. Agent #112 is held. Agent lock still names `fb813a8`. |
+| Pax sequence launcher and ds4-py pin | Satyrn Agent, ds4-py, and Satyrn Evals | Agent `cf16f29` and ds4-py `caa0efa` | Local integration worktrees | Stock `ds4py` prompt-sequence CLI merged upstream at `8b382dc` (PR #97, issue #96). `satyrn-agent#112` merged upstream at `ca943bb` with pin `8b382dc`. Local Pax sequence launcher `caa0efa` and `cf16f29` remain local. Agent #108 and #111 remain open. |
+
+The upstream Satyrn Agent merge `ca943bb` is at
+`ca943bb8cf28986fa4080a277233036e35dfe2d0`.
 | CUDA worker variation and seed controls | Satyrn Evals, Satyrn Agent, and ds4-py | None | None | None |
 | Retrospective Easy event search | Localpowers | Markdown record: [event search](2026-12-29-easy-pathology-event-search.md) | Localpowers `main` at `1bec288` | None |
 | Evidence admission threshold | Localpowers and Satyrn Evals | Localpowers SDD, glossary, and roadmap | Localpowers `main` at `1bec288` | None |
@@ -538,12 +553,14 @@ plus immutable resolved artifacts. Do not replace the registry silently.
 ## Pax sequence launcher and ds4-py pin requirement
 
 Status: implemented locally and integrated locally in the working trees. The
-Satyrn Agent integration contains the sequence fix at `cf16f29` and the Goal
-fix at `be15c7b`. The local Pax sequence implementation is at `caa0efa`. The
-Satyrn Agent lock still names `fb813a8`. Upstream stock `ds4py` prompt-sequence
-CLI merged at `8b382dc` (PR #97 closes issue #96). Local Pax sequence launcher
-`caa0efa` is not upstream. The held Satyrn Agent PR #112 is now unblocked but
-still needs Paul's direction and a pin update to `8b382dc`.
+Satyrn Agent integration contains the local sequence fix at `cf16f29` and the
+Goal fix at `be15c7b`. The local Pax sequence implementation is at `caa0efa`.
+The Satyrn Agent lock still names `fb813a8`. Upstream stock `ds4py`
+prompt-sequence CLI merged at `8b382dc` (PR #97 closes issue #96), and
+`satyrn-agent#112` merged upstream at `ca943bb` with the `8b382dc` pin and
+stock sequence routing. Local Pax sequence launcher `caa0efa` and Agent
+`cf16f29` are not upstream. Reconcile the local integration branches with
+`origin/main` at `ca943bb` on the next sync.
 
 Evals integration `a515d85` in `sandbox/agent.py:549-668,712-724` supports Pax with one
 prompt or a sequence. Agent `30171e0` in `cli.py:440-443` dispatches Pax before

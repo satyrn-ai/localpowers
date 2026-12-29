@@ -14,9 +14,9 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `1d495ad` (code merge `411220b`) |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `1908675` (code merge `411220b`) |
 | Satyrn Evals Medium qualification branch | `satyrn-evals` (local branch, no worktree) | `feat/m01-medium-qualification` at `0edb9f0` (historical; corrected r2 integrated at `a515d85`) |
-| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `1972abc` |
+| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `f6edbd6` |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `03849bb` |
 | Integration helper assets | `satyrn-evals/.worktrees/agentclinic-satyrn-agent-aux` | local helper worktree |
 | Mellum prior work | `../pauleveritt/mellum-worker` | local checkout |
@@ -48,7 +48,7 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `1d495ad` (code merge `411220b`).
+Branch `integration/agentclinic-bonsai9b` at `1908675` (code merge `411220b`).
 This worktree combines the macOS harness fixes, prompt sequences, workshop
 cases, imported AgentClinic suites, and the LP.2 and LP.3 gap work. The
 2026-12-29 sync merged `origin/main` `d41d763` (PRs #66-#68, #79-#81, #83, #85,
@@ -147,17 +147,18 @@ and strict site build passed. The full fix record is in
 
 ### Satyrn Agent integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `1972abc`. This worktree holds
+Branch `integration/agentclinic-bonsai9b` at `f6edbd6`. This worktree holds
 the current Satyrn Agent stack for the integration. The 2026-12-29 sync merged
 upstream `526070f` at `040b65a`, adopted PR #112 stock prompt sequence routing
 through `ds4py.agent_cli`, kept local Pax sequence support, and removed the
-duplicate local patch `0122` after upstream patch `0075`. Model-free and
+canonical qwen35 series at `f6edbd6` after upstream patch `0075`. Model-free and
 abnormal suites: 813 passed; `prek run --all-files` passed.
 
 - Latest main merged with Bonsai 2.5 Metal stack PRs #51, #52, and #90.
 - Merged Bonsai 2 9B Metal and CUDA PRs #106 and #107.
 - Merged PR #108 TMPDIR session payload staging. Upstream patch `0075` carries
-  the change; the duplicate local patch `0122` was removed at `1972abc`.
+  the change; the series was canonically re-exported at `f6edbd6` after the
+  merge.
 - The Agent lock pins public ds4-py `8b382dc`. Local Pax sequence support uses
   the reviewed overlay `03849bb` installed by
   `scripts/install-local-ds4py.sh`; a locked launcher without sequence support

@@ -142,6 +142,11 @@ sequence, exit status, and resulting Satyrn Evals public record. Keep both
 flags off by default. LP.5c had zero Goal rejections. This classifier defect
 did not determine the historical verdict.
 
+Implementation note: Satyrn Agent `be15c7b` and Satyrn Evals `06f38fd`
+implement this classification repair in the local integration worktrees.
+Formal review and upstream delivery remain open. The sample, public records,
+validity, costs, decision rule, and positive verdict remain unchanged.
+
 Regrades stay separate from original scores. A regrade keeps the original
 public record, original validity, and original costs. Do not count a regrade
 as a new trial. Report missing submissions explicitly.

@@ -14,10 +14,10 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `400066d` |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `06f38fd` |
 | Satyrn Evals Easy collection case branch | `satyrn-evals` (local branch, no worktree) | `experiment/lpe-easy-collection` at `79a6155` |
 | Satyrn Evals Medium qualification branch | `satyrn-evals` (local branch, no worktree) | `feat/m01-medium-qualification` at `0edb9f0` (held) |
-| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `cf16f29` |
+| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `be15c7b` |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `caa0efa` |
 | AgentClinic workshop prototype | `satyrn-evals/.worktrees/agentclinic-workshop-case` | `prototype/agentclinic-workshop-case` at `30d7436` |
 | Satyrn Agent harness spike | `satyrn-evals/.worktrees/agentclinic-satyrn-agent` | `experiment/agentclinic-satyrn-agent` at `fc89980` |
@@ -51,7 +51,7 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `400066d`. This worktree combines
+Branch `integration/agentclinic-bonsai9b` at `06f38fd`. This worktree combines
 the macOS harness fixes, prompt sequences, workshop cases, imported
 AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
 [the local integration fixes record](docs/research/2026-12-26-satyrn-local-integration-fixes.md).
@@ -105,6 +105,8 @@ AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
   `dd1c6a3`, with Pi refusal, Satyrn Agent command flag, runtime
   `completion_followups` caps, trace events, and record metrics. The experiment
   branch `experiment/lpe12-completion-followups` points at `dd1c6a3`.
+- Added scripted mixed-retry public-record tests at `06f38fd` for the Goal
+  exhaustion attribution repair.
 - Added the LP.5c acceptance declaration, arm flags, runtime block, trace
   metrics, and valid-failed Goal exhaustion handling at `82db4d9`, and the
   local-only `agentclinic-workshop-01-complaints-board-lp5c-acceptance` case on
@@ -138,7 +140,7 @@ AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
 
 ### Satyrn Agent integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `cf16f29`. This worktree holds
+Branch `integration/agentclinic-bonsai9b` at `be15c7b`. This worktree holds
 the current Satyrn Agent stack for the integration:
 
 - Latest main merged with Bonsai 2.5 Metal stack PRs #51, #52, and #90.
@@ -190,6 +192,9 @@ the current Satyrn Agent stack for the integration:
   `CapabilityAgentExtension` hook when present and keeps the fallback for the
   pinned ds4-py at `fb813a8`. The pin bump stays open until the ds4-py commit
   is published.
+- Fixed Goal exhaustion attribution at `be15c7b`. Every consumed output retry
+  is attributed to its source. `goal_exhausted` is emitted only when Goal
+  accounts for every retry. Mixed and non-Goal causes stay agent failures.
 - Local worktree setup note: the repository root `.git/config` had `bare = true`.
   It was corrected to `false` so the worktree status worked. The worktree has a
   local `.venv` built offline.

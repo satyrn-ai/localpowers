@@ -11,10 +11,10 @@
 
 | Repository | Branch or worktree | Commit | State |
 | --- | --- | --- | --- |
-| Localpowers | `main` | `857bacd` | `73659f8` adds the summary-based audit and reporting CLI. `857bacd` updates `PATHS.md` for the Pax sequence launcher fix. Local only. |
-| Satyrn Evals integration | `integration-agentclinic` worktree | `400066d` | Integration tip. The post-E-05 reporting work changes no Satyrn Evals source. |
+| Localpowers | `main` | `b59eee8` | `9b44a35` records the post-E-05 roadmap and corrections. `73659f8` adds the summary-based audit and reporting CLI. `010ee59` adds public-record reconciliation and runner identity checks through merge `b59eee8`. Local only. |
+| Satyrn Evals integration | `integration-agentclinic` worktree | `06f38fd` | Integration tip. `06f38fd` adds Goal attribution public-record tests. The grader isolation branch `fix/grader-isolation-contract` is local work in progress. |
 | Satyrn Evals Medium branch | local branch `feat/m01-medium-qualification` | `0edb9f0` | Holds the `agentclinic-medium-r2` grader revision. Held. Not integrated. |
-| Satyrn Agent integration | `integration-agentclinic` worktree | `cf16f29` | Local Pax sequence launcher fix. The parent process stays for a sequence. Unsupported builds fail explicitly. Not upstream. |
+| Satyrn Agent integration | `integration-agentclinic` worktree | `be15c7b` | `cf16f29` fixes the Pax sequence launcher. `be15c7b` fixes Goal exhaustion attribution. Not upstream. |
 | ds4-py integration | `integration-agentclinic` worktree | `caa0efa` | Adds `CapabilityAgentExtension`, `compose_capabilities()`, and Pax prompt sequence support. |
 | Satyrn Agent lock | `satyrn-agent` integration worktree | `fb813a8` | The lock still names `fb813a8eef1d5f2c444bedc84b5bc289e81eb7be`. This locked launcher lacks sequence support. |
 
@@ -33,11 +33,11 @@ None of the post-E-05 items in this record is delivered upstream.
 | Work item | Proposed owner | Local implementation | Local integration | Upstream delivery |
 | --- | --- | --- | --- | --- |
 | Terms and reporting rules | Satyrn Evals | Localpowers glossary and SDD in this change | Localpowers `main` after this commit | None |
-| Grader isolation and Medium contract | Satyrn Evals | Medium r2 on held branch `0edb9f0`. Isolation repair has no implementation. | None | None |
-| Goal exhaustion attribution | Satyrn Agent and Satyrn Evals | None | None | None |
-| Public-record reporting CLI and runner identity | Satyrn Evals and Localpowers | Localpowers summary CLI at `73659f8`. Public-record slice has no implementation. | Localpowers `main` at `73659f8` | None |
-| Permanent evaluation and budget-index rules | Satyrn Evals and Localpowers | Localpowers SDD, glossary, and partial summary CLI support | Localpowers `main` after this commit | None |
-| Automated acceptance checks | Localpowers and Satyrn Evals | None | None | None |
+| Grader isolation and Medium contract | Satyrn Evals | Medium r2 on held branch `0edb9f0`. Isolation repair is local work in progress on `fix/grader-isolation-contract`. | None | None |
+| Goal exhaustion attribution | Satyrn Agent and Satyrn Evals | `Satyrn Agent be15c7b; Satyrn Evals 06f38fd` | Agent and Evals integration worktrees | None |
+| Public-record reporting CLI and runner identity | Satyrn Evals and Localpowers | `Localpowers 010ee59` | Localpowers `main` at `b59eee8` | None |
+| Permanent evaluation and budget-index rules | Satyrn Evals and Localpowers | Localpowers SDD, glossary, and public-record CLI support | Localpowers `main` at `b59eee8` | None |
+| Automated acceptance checks | Localpowers and Satyrn Evals | `Localpowers 010ee59` | Localpowers `main` at `b59eee8` | None |
 | Case composition study | Satyrn Evals | None | None | None |
 | Pax sequence launcher and ds4-py pin | Satyrn Agent, ds4-py, and Satyrn Evals | Agent `cf16f29` and ds4-py `caa0efa` | Local integration worktrees | None. The Agent lock still names `fb813a8`. |
 | CUDA worker variation and seed controls | Satyrn Evals, Satyrn Agent, and ds4-py | None | None | None |
@@ -77,7 +77,7 @@ Leave it off for Easy.
 
 Status: proposed for Satyrn Evals. The Medium branch `0edb9f0` implements the
 r2 contract revision locally. It is held and not integrated. The isolation
-repair has no local implementation.
+repair is local work in progress on branch `fix/grader-isolation-contract`.
 
 At Satyrn Evals `400066d`, examine
 `cases/agentclinic-workshop-01-complaints-board/grader/_contract.py:93-106`
@@ -149,66 +149,105 @@ fresh evidence. A changed task input needs a fresh comparison.
 
 ## Goal exhaustion attribution
 
-Status: proposed for Satyrn Agent and Satyrn Evals. The Goal classification
-part of E-03 is reopened. No fix for the mixed-cause defect exists locally.
-Read the dated correction in
+Status: implemented locally and integrated locally in the Satyrn Agent and
+Satyrn Evals integration worktrees. Formal review and upstream delivery stay
+open. Read the dated correction in
 [E-03 LP5c corrections](2026-12-29-e03-lp5c-corrections.md#dated-correction-2026-12-29).
 
-At Satyrn Agent `30171e0`,
-`src/satyrn_agent/capabilities/acceptance.py:391-403` examines the shared
-output limit, last cause, and any prior rejection. Pydantic AI shares the limit
-across output failures. Satyrn Evals `runtime/attempt.py:454-457,485-488` can
-treat exit 1 with this event as a mechanically valid failure.
+Satyrn Agent `be15c7b` attributes every consumed output retry and terminal
+refusal to its source within the current run. A retry counts as `goal` only
+when the Goal verifier rejected the immediately preceding output attempt.
+`goal_exhausted` is emitted only for `OutputRetriesExceeded` with no output
+tool, `last_cause == "model_retry"`, the fixed Goal retry budget, no prior
+acceptance, and source history containing exactly `retries + 1` entries all
+attributed to `goal`. The state resets between prompts and runs. Mixed causes,
+other output validators, empty responses, parser failures, request limits, and
+unknown or non-Goal causes remain agent failures with no `goal_exhausted`
+event. Both flags remain off by default.
 
-A scripted review used the installed Agent capabilities, a streaming Pydantic
-AI FunctionModel, a failing public command, and two permitted output retries.
-No live model ran. Three rejected answers emitted `goal_exhausted` after three
-rejections. Two empty responses then one rejected answer emitted
-`goal_exhausted` after one rejection. One rejected answer, one empty response,
-then one rejected answer emitted `goal_exhausted` after two rejections. One
-rejected answer then two empty responses emitted no `goal_exhausted` event.
+Satyrn Evals `06f38fd` adds public-record tests. Genuine Goal exhaustion records
+`status: failed` and `mechanical_status: valid`. Mixed and non-Goal causes
+record `status: agent_failed` and `mechanical_status: invalid`. No Satyrn Evals
+production change was needed.
 
-The fix must attribute each consumed output retry and terminal refusal to its
-source within the current run. Emit `goal_exhausted` only when Goal accounts for
-the complete exhaustion. Preserve unknown and mixed causes as agent failures.
-Test another output validator, rejection followed by success, parser and request
-failures, and state reset between prompts. Assert the event sequence, exit
-status, and resulting Satyrn Evals public record. Keep both flags off by
-default. LP.5c had zero Goal rejections. This defect did not determine the
-historical LP.5c verdict.
+The observed cases follow.
+
+| Scripted responses | Goal rejections | Emitted `goal_exhausted` | Disposition |
+| --- | ---: | --- | --- |
+| Three rejected answers | 3 | Yes | Genuine Goal exhaustion |
+| Two empty responses, then one rejected answer | 1 | No | Mixed causes, invalid |
+| Rejected answer, empty response, rejected answer | 2 | No | Mixed causes, invalid |
+| Rejected answer, then two empty responses | 1 | No | Preserve the non-Goal failure |
+
+Verification:
+
+- Satyrn Agent focused acceptance tests: 27 passed.
+- Satyrn Agent model-free tests: 779 passed.
+- Satyrn Agent portable shell suite: 53 passed.
+- Satyrn Agent abnormal tests: 33 passed.
+- Satyrn Agent static gate: passed.
+- Satyrn Agent coverage gate: tests passed, but the coverage gate remains open
+  at 97.86% against the required 100%. The missing lines and branches are
+  existing gaps outside this change.
+- Satyrn Evals focused acceptance verification tests: 20 passed.
+- Satyrn Evals full suite: 813 passed, 22 skipped, 34 subtests passed.
+- Satyrn Evals static gate and strict site build: passed.
+
+LP.5c had zero Goal rejections. This defect did not determine the historical
+LP.5c verdict. The sample, records, validity, costs, decision rule, and positive
+verdict remain unchanged.
 
 ## Public-record reporting CLI and runner identity checks
 
-Status: implemented locally and integrated locally in Localpowers at `73659f8`.
-The interface is an intermediate summary-based CLI. Direct public-record
-reads, the runner identity checks, and the Satyrn Evals commands are proposed.
-No Satyrn Evals source change exists.
+Status: implemented locally and integrated locally in Localpowers at `b59eee8`.
+`73659f8` adds the summary-based audit and reporting CLI. `010ee59` adds direct
+public-record reads, runner identity checks, design freeze checks, and the 12
+automated acceptance checks. The Satyrn Evals commands remain proposed. No
+Satyrn Evals source change exists. Keep the formal review open.
 
 The local CLI is in `src/localpowers/audit.py` with the entry point
-`python -m localpowers`. The design is
+`python -m localpowers`. It also uses `public_record.py`, `identity.py`,
+`runner.py`, and `scorecard.py`. The design is
 [evaluation reporting CLI design](../specs/2026-12-29-reporting-cli-design.md),
-the active plan is [reporting CLI plan](../plans/2026-12-29-reporting-cli.md),
+the active public-record plan is
+[reporting public records plan](../plans/2026-12-30-reporting-public-records.md),
 and the user guide is [evaluation reporting CLI](../reporting-cli.md).
 
-The current CLI reads one design plan directory and one evidence root. It
-reconciles scheduled positions with worker summaries. It reports quality,
-resource use, and expensive failures together. It writes no file. The 35 local
-tests passed. Static checks and the strict site build passed. Independent
-checks on the 224 E-04 and E-05 summaries matched all 28 groups, the pass and
-check counts, the resource totals and medians, and all 12 equal-weight budget
-indices. The full CLI review did not return a usable verdict within provider
-limits. Keep the formal review open.
+The public-record slice distinguishes `recorded`, `invalid`, `incomplete`,
+`started_without_record`, and `unstarted` planned trials. Public record
+validation is standard-library only and follows the Satyrn Evals v4 and v5
+schema. The same validity, check, and measurement layer feeds the report and
+scorecard. Identity matching covers case ID and hash, grading contract,
+configuration, worker, seed, weights, host and model profiles, native library,
+installed sources, instruction, inputs, effective tools, sampling, command, and
+model or agent. Contradictions, duplicates, unexpected records, unapproved
+cross-case comparisons, and grader changes fail the audit. The runner requires
+preflight identity evidence, freezes the design digest before the first counted
+trial, refuses a changed digest, and records a dated proof exception when proof
+is absent. JSON schema version 2 is emitted first. The 71 local tests passed.
+Static checks and the strict site build passed. The full CLI review did not
+return a usable verdict within provider limits. Keep the formal review open.
 
-The current CLI reads summaries. The public records remain authoritative. An
-audit of summaries cannot prove that the corresponding public records exist.
+Known limits:
+
+- Native library and installed source observations use the local
+  `identity-evidence.json` sidecar until Satyrn Evals records them.
+- The current Satyrn Evals `preflight-identity` command does not supply the new
+  required evidence fields. New counted runner slots fail preflight until
+  Satyrn Evals adopts the extended contract. This is the intended safety
+  failure.
+- Historical E-04 and E-05 archives need extracted public records and artifacts
+  for public-record mode. Otherwise they stay in legacy summary mode with the
+  stated limitation.
+- Historical plans that compare more than one case ID in one lesson need an
+  approved comparison declaration with one qualified task and one grading
+  contract.
+- The CLI does not authenticate artifacts with a cryptographic signature. It
+  gives no tail percentile, cross-block ranking, causal claim, or significance
+  claim.
+
 E-04 lacks the follow-up measure in all 32 summaries. E-05 includes a verifier
 failure with no check observations. Preserve these gaps.
-
-The next slice must read public records and runner state directly. Use the
-current runner schedule and Satyrn Evals public records. Keep lesson
-interpretation separate. Propose the generic calculation, schedule
-reconciliation, and audit contract to Satyrn Evals. Reuse Evals record
-validation. Avoid two permanent implementations of the arithmetic.
 
 Satyrn Evals `runtime/report.py:104-149,181-222` discovers existing records,
 uses valid-only rates, and ranks arms per case. Directory enumeration cannot
@@ -228,27 +267,29 @@ distinct. Allow comparison across case IDs only through a declared comparison
 with the same qualified task and grading contract. Preserve each case identity.
 Never silently join blocks by arm label.
 
-The runner at `src/localpowers/runner.py:99-141` examines the model name but
-omits the supplied weights digest. Compare the actual weights, host and model
+The Localpowers runner now checks the observed weights digest, host and model
 profiles, native library, installed sources, case, instruction, inputs,
-effective tools, sampling, and command against frozen expectations. Make
-missing required evidence a preflight failure. Freeze the approved schedule and
-design digest before the first counted trial. Record a dated exception if proof
-is unavailable. Never silently substitute declared values for observed
-settings.
+effective tools, sampling, and command against frozen expectations. The
+Satyrn Evals side remains proposed. Extend `preflight-identity` with weights
+digest, host profile, model profile, native library, installed sources,
+effective tools, and sampling. Move the shared validity, arithmetic,
+measurement, and status rules into one Satyrn Evals contract. Otherwise
+Localpowers and Satyrn Evals will have two permanent implementations.
 
-Emit versioned JSON first. Generate all tables and directional statements from
-that JSON. Use the same data for the scorecard. Include numerator, denominator,
-population, unit, missing count, aggregation, and metric direction. Return a
-failing audit for contradictory claims. Keep an incomplete comparison out of
-automatic rankings. Never publish host paths, GPU UUIDs, prompts, or raw logs.
+Propose the schedule freeze and dated exception contract as
+`<state-dir>/<block_id>/design-freeze.json` with canonical `design_sha256`,
+freeze time, and optional dated `proof_exception`. Add observed fields or
+artifacts to Satyrn Evals public records for `native_library_sha256`,
+`installed_sources_sha256`, `effective_tools`, and runtime sampling and seed.
+Never publish host paths, GPU UUIDs, prompts, or raw logs.
 
 ## Permanent evaluation and budget-index rules
 
 Status: implemented locally and integrated locally in the
 [glossary](../glossary.md) and [SDD](../sdd.md) in this change. The Localpowers
-summary CLI implements part of these rules. Automation and enforcement in
-Satyrn Evals remain proposed. Delivered upstream: no.
+public-record CLI implements these rules for its report and scorecard output.
+Automation and enforcement in Satyrn Evals remain proposed. Delivered
+upstream: no.
 
 Always report typical behavior and expensive failures together. A table with
 only medians is incomplete. A faster failed attempt cannot earn an efficiency
@@ -357,10 +398,11 @@ result automatically enters M-02.
 
 ## Automated acceptance checks
 
-Status: proposed for the reporting CLI slice. No implementation exists. Use
-small public-record fixtures
-and a real end-to-end CLI invocation. Prove that these errors cannot reach a
-published verdict:
+Status: implemented locally and integrated locally in Localpowers at
+`010ee59`, through merge `b59eee8`. The checks use small public-record fixtures
+and a real end-to-end CLI invocation in `tests/test_reporting_acceptance.py`.
+The Satyrn Evals side remains proposed. The checks prove that these errors
+cannot reach a published verdict:
 
 1. More passed checks with a lower valid check rate. Use LPE7 as a regression.
 2. Lower median resource use with higher total cost. Use LPE5.
@@ -407,12 +449,13 @@ plus immutable resolved artifacts. Do not replace the registry silently.
 ## Pax sequence launcher and ds4-py pin requirement
 
 Status: implemented locally and integrated locally in the working trees. The
-Satyrn Agent fix is at `cf16f29`. The ds4-py sequence implementation is at
-`caa0efa`. The Satyrn Agent lock still names `fb813a8`. Upstream delivery
+Satyrn Agent integration contains the sequence fix at `cf16f29` and the Goal
+fix at `be15c7b`. The ds4-py sequence implementation is at `caa0efa`. The
+Satyrn Agent lock still names `fb813a8`. Upstream delivery
 requires publication of the ds4-py commit and an Agent lock update. Neither
 item is upstream.
 
-Evals `400066d` in `sandbox/agent.py:549-668,712-724` supports Pax with one
+Evals integration `06f38fd` in `sandbox/agent.py:549-668,712-724` supports Pax with one
 prompt or a sequence. Agent `30171e0` in `cli.py:440-443` dispatches Pax before
 the stock sequence handler. In ds4-py `caa0efa`,
 `src/ds4py/pax_launcher.py:230-267` starts a child for each prompt. The first
@@ -544,11 +587,15 @@ Superpowers under the same Pax conditions.
 
 Localpowers:
 
+- `9b44a35` records the post-E-05 roadmap, glossary, evidence rules, dated
+  corrections, and this continuation.
 - `73659f8` adds the summary-based schedule audit and reporting CLI.
-- `857bacd` updates `PATHS.md` for the Pax sequence integration fix.
-- The CLI passed 35 tests, static checks, and the strict site build.
-- Independent checks on the 224 summaries matched all 28 groups and 12 budget
-  indices.
+- `010ee59` adds public-record reconciliation, runner identity checks, design
+  freeze checks, JSON schema version 2, and 12 automated acceptance checks.
+  Merge `b59eee8` integrates it into `main`.
+- The merged CLI passed 71 tests, static checks, and the strict site build.
+- Independent checks on the 224 E-04 and E-05 summaries matched all 28 groups
+  and 12 budget indices.
 - Kimi K3.1 confirmed that the launcher change keeps the sequence parent alive.
 - The full CLI review did not return a usable verdict within provider limits.
   Keep the formal review open.
@@ -556,9 +603,15 @@ Localpowers:
 
 Satyrn Evals:
 
-- Integration is at `400066d`.
-- No Satyrn Evals source change is part of the post-E-05 reporting delivery.
+- Integration is at `06f38fd`.
+- `06f38fd` adds Goal exhaustion public-record tests. It changes no production
+  source.
+- The Goal attribution tests passed: 20 focused tests and 813 tests, 22
+  skipped, 34 subtests in the full suite. Static gate and strict site build
+  passed.
 - The Medium branch `0edb9f0` is held.
+- Grader isolation and Medium contract work is local work in progress on branch
+  `fix/grader-isolation-contract`. It is not integrated.
 - The review reconciled the outcomes, validity, check counts, and selected
   measurements in 224 archived public records with the worker summaries. The
   assigned order matched both designs. The listed files matched the three
@@ -569,18 +622,20 @@ Satyrn Evals:
 
 Satyrn Agent and ds4-py:
 
-- Satyrn Agent integration is at `cf16f29`.
+- Satyrn Agent integration is at `be15c7b`.
+- `be15c7b` fixes Goal exhaustion attribution. `cf16f29` fixes the Pax sequence
+  launcher.
 - ds4-py integration is at `caa0efa`.
 - The Satyrn Agent lock still names ds4-py `fb813a8`.
-- The full Agent coverage gate is at 97.39%. It does not meet the required
-  100%. Gaps include code outside `pax_launcher`. Do not lower the threshold.
-- The shell suite timed out at
+- The Agent Goal tests passed: 27 focused acceptance tests, 779 model-free
+  tests, 53 portable shell tests, 33 abnormal tests, and the static gate.
+- The full Agent coverage gate is at 97.86%. It does not meet the required
+  100%. Gaps include code outside `pax_launcher` and the Goal change. Do not
+  lower the threshold.
+- Earlier parent runs timed out in the portable shell suite at
   `test_export_ref_update_interruption_rolls_back_ref_and_directory` after 34
-  passes. An earlier handoff reported 53 portable shell tests passed. Keep the
-  shell suite result open.
-- Earlier checks reported static checks passed. Five banner tests failed with
-  default terminal settings. With `NO_COLOR` unset and `TERM=xterm-256color`,
-  all 767 model-free tests passed. Keep these conditions with the result.
+  passes. The Goal repair thread ran all 53 portable shell tests with no
+  timeout. Record both observations.
 
 Evidence and regrade checks:
 
@@ -592,9 +647,10 @@ Evidence and regrade checks:
   final digest pairs.
 - The Mac n=4 and n=8 collection blocks and LP.5c have public records and
   workspaces, with no launch or final digest files.
-- Regrades have not completed. The grader isolation fix has no implementation.
-  The Goal attribution fix has no implementation. The Medium branch stays
-  held.
+- Regrades have not completed. The grader isolation fix is local work in
+  progress on `fix/grader-isolation-contract` and is not integrated. The Goal
+  attribution fix is implemented locally and integrated locally in the Agent
+  and Evals worktrees. The Medium branch stays held.
 
 ## What is still missing from this report
 
@@ -612,9 +668,11 @@ Evidence and regrade checks:
   observations.
 - Paired regrades for E-04, E-05, LP.5c, and the Mac collection blocks. The
   grader isolation repair must pass first.
-- The implemented Goal attribution repair for mixed output-retry causes.
-- The public-record reporting CLI slice, runner identity checks, Evals
-  `compare` and `audit` commands, and all 12 automated acceptance checks.
+- Satyrn Evals `compare` and `audit` commands and the shared validity and
+  arithmetic contract. The Localpowers public-record CLI and its 12 acceptance
+  checks are implemented locally and integrated locally.
+- The extended Satyrn Evals `preflight-identity` evidence fields, public record
+  observed fields, and design-freeze contract required by the Localpowers CLI.
 - The case composition decision and command.
 - The CUDA worker crossover, first-divergence analysis, and seed controls.
 - Live proof of Pax sequence history retention, sandbox compatibility, request
@@ -624,7 +682,8 @@ Evidence and regrade checks:
   estimates.
 - Formal PR review for the reporting CLI and the local integration changes.
   No pull request exists.
-- Resolution of the Agent coverage gap at 97.39% and the shell suite timeout.
+- Resolution of the Agent coverage gap at 97.86%. The portable shell suite
+  passed in the Goal repair thread after earlier parent runs timed out.
 - Evidence that Medium r2 passes isolation and contract checks before its
   integration and before M-02.
 

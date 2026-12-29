@@ -60,13 +60,13 @@ before implementation.
 | Shared host and gap work | Continue the post-E-05 gaps in the [continuation](docs/research/2026-12-29-satyrn-local-integration-fixes-continuation.md). Qualify the host and close integration blockers. | Qualified CUDA artifact, runtime profile, hardware identity, cost estimate, local reporting evidence, and one headless trial per frontend. | in progress, in parallel |
 | E-01 Complaints board | Preserve LP.3b. | Qualified workshop case and baseline. | complete |
 | E-02 Easy lessons | Preserve LP.5f and all LPE references. | 12 screens and both Mac collection blocks. | complete |
-| E-03 Acceptance verification and corrections | Preserve LP.5c results. Close the review corrections. | Cause-specific outcome tests, corrected narrative, contract correction, and review evidence. | counted experiment complete, five original corrections closed, Goal attribution reopened: [corrections](docs/research/2026-12-29-e03-lp5c-corrections.md) |
+| E-03 Acceptance verification and corrections | Preserve LP.5c results. Close the review corrections. | Cause-specific outcome tests, corrected narrative, contract correction, and review evidence. | counted experiment complete, five original corrections closed, Goal attribution implemented locally and review open: [corrections](docs/research/2026-12-29-e03-lp5c-corrections.md) |
 | E-04 Establish CUDA controls | Qualify one-prompt stock and Pax operation. Transfer the Easy collection to RunPod. | Matched host comparison and fresh Easy collection result on RunPod. | counted block complete, corrections and paired regrade open: [results](docs/research/2026-12-29-e04-cuda-controls-results.md) |
 | E-05 Repeat the Easy lessons | E-05 used stock Satyrn Agent only and excluded Pax. Freeze the stock configuration. Define lesson pairs. | Register of all 12 lessons, fixed samples for approved comparisons, recorded omissions, and costs. | counted block complete, corrections and paired regrade open: [results](docs/research/2026-12-29-e05-easy-lesson-repeats-results.md) |
 | Terminology and reporting rules | Start in Localpowers. Propose the common terms to Satyrn Evals. | Both projects use the same example. A reader can identify the scheduled count, public records, and valid trials. | active |
 | Grader isolation and contract | Satyrn Evals. Do this before the next model trial with these cases. | Trusted tests read data only. Correct, broken, and equivalent submissions give the expected grades in the real sandbox. | required before new inference |
-| E-03 Goal attribution | Satyrn Agent and Satyrn Evals. This work can proceed independently. | Scripted mixed retries keep their cause through the public record. | reopened |
-| Public-record reporting and case composition | Prototype reporting in Localpowers. Design the reusable parts for Satyrn Evals. | Reproduce E-04 and E-05 from retained evidence. Prove the acceptance checks. Produce a case composition decision. | active |
+| E-03 Goal attribution | Satyrn Agent and Satyrn Evals. This work can proceed independently. | Scripted mixed retries keep their cause through the public record. | implemented locally: Agent `be15c7b`, Evals `06f38fd`; review open |
+| Public-record reporting and case composition | Prototype reporting in Localpowers. Design the reusable parts for Satyrn Evals. | Reproduce E-04 and E-05 from retained evidence. Prove the acceptance checks. Produce a case composition decision. | reporting CLI implemented locally at `b59eee8`; Evals contract, regrade, and case composition open |
 | E-04 and E-05 corrections | Localpowers with the corrected grader and reporting CLI. | Publish paired regrades, limits, corrected measures, scorecards, and both reviews. Record evidence that cannot be recovered. | required before new inference |
 | CUDA and Pax investigation | Satyrn Agent, ds4-py, and Satyrn Evals. Prepare locally in parallel. | Capture effective settings and worker identities. Explain or bound variation. Prove the one-prompt path before a new comparison. | active, parallel |
 | Single-feature Easy confirmation | After the corrections, with separate cost approval. | A fresh matched comparison on the complaints board answers the Pax suitability question. | planned |
@@ -568,12 +568,14 @@ separate states.
 | Case composition | Satyrn Evals | Resolve a pinned source case plus declared changes. Reproduce published cases byte for byte. |
 | CUDA worker variation and seed controls | Evals, Satyrn Agent, and ds4-py | Explain or bound worker variation. Record requested and effective seed and sampling evidence for every trial. |
 
-Current local state: Satyrn Evals integration is at `400066d`. Satyrn Agent
-integration is at `cf16f29` for the Pax sequence launcher fix. ds4-py
-integration is at `caa0efa`. The Satyrn Agent lock still names ds4-py
+Current local state: Satyrn Evals integration is at `06f38fd` with Goal
+attribution public-record tests. Satyrn Agent integration is at `be15c7b`
+with the Goal attribution fix after `cf16f29` for the Pax sequence launcher.
+ds4-py integration is at `caa0efa`. The Satyrn Agent lock still names ds4-py
 `fb813a8`. The Medium branch `feat/m01-medium-qualification` at `0edb9f0` is
-held. A locked `fb813a8` launcher is refused until the ds4-py commit is
-published and the pin moves. Read the
+held. Grader isolation work is local work in progress on
+`fix/grader-isolation-contract`. A locked `fb813a8` launcher is refused until
+the ds4-py commit is published and the pin moves. Read the
 [continuation](docs/research/2026-12-29-satyrn-local-integration-fixes-continuation.md)
 for verification facts and missing report items.
 

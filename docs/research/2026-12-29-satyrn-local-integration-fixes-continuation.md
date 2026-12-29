@@ -12,8 +12,8 @@
 | Repository | Branch or worktree | Commit | State |
 | --- | --- | --- | --- |
 | Localpowers | `main` | `b59eee8` | `9b44a35` records the post-E-05 roadmap and corrections. `73659f8` adds the summary-based audit and reporting CLI. `010ee59` adds public-record reconciliation and runner identity checks through merge `b59eee8`. Local only. |
-| Satyrn Evals integration | `integration-agentclinic` worktree | `06f38fd` | Integration tip. `06f38fd` adds Goal attribution public-record tests. The grader isolation branch `fix/grader-isolation-contract` is local work in progress. |
-| Satyrn Evals Medium branch | local branch `feat/m01-medium-qualification` | `0edb9f0` | Holds the `agentclinic-medium-r2` grader revision. Held. Not integrated. |
+| Satyrn Evals integration | `integration-agentclinic` worktree | `a515d85` | Integration tip. `06f38fd` adds Goal attribution public-record tests. `ba7e284` adds grader isolation and the corrected Medium r2 contract; `a2bb345` and `a515d85` integrate it. |
+| Satyrn Evals Medium branch | local branch `feat/m01-medium-qualification` | `0edb9f0` | Historical local r2 revision. The corrected r2 case is integrated through `ba7e284`. Paid Medium grading still needs approval. |
 | Satyrn Agent integration | `integration-agentclinic` worktree | `be15c7b` | `cf16f29` fixes the Pax sequence launcher. `be15c7b` fixes Goal exhaustion attribution. Not upstream. |
 | ds4-py integration | `integration-agentclinic` worktree | `caa0efa` | Adds `CapabilityAgentExtension`, `compose_capabilities()`, and Pax prompt sequence support. |
 | Satyrn Agent lock | `satyrn-agent` integration worktree | `fb813a8` | The lock still names `fb813a8eef1d5f2c444bedc84b5bc289e81eb7be`. This locked launcher lacks sequence support. |
@@ -33,7 +33,7 @@ None of the post-E-05 items in this record is delivered upstream.
 | Work item | Proposed owner | Local implementation | Local integration | Upstream delivery |
 | --- | --- | --- | --- | --- |
 | Terms and reporting rules | Satyrn Evals | Localpowers glossary and SDD in this change | Localpowers `main` after this commit | None |
-| Grader isolation and Medium contract | Satyrn Evals | Medium r2 on held branch `0edb9f0`. Isolation repair is local work in progress on `fix/grader-isolation-contract`. | None | None |
+| Grader isolation and Medium contract | Satyrn Evals | `Satyrn Evals ba7e284` | Satyrn Evals integration worktree at `a515d85` | None |
 | Goal exhaustion attribution | Satyrn Agent and Satyrn Evals | `Satyrn Agent be15c7b; Satyrn Evals 06f38fd` | Agent and Evals integration worktrees | None |
 | Public-record reporting CLI and runner identity | Satyrn Evals and Localpowers | `Localpowers 010ee59` | Localpowers `main` at `b59eee8` | None |
 | Permanent evaluation and budget-index rules | Satyrn Evals and Localpowers | Localpowers SDD, glossary, and public-record CLI support | Localpowers `main` at `b59eee8` | None |
@@ -75,49 +75,60 @@ Leave it off for Easy.
 
 ## Grader isolation and Medium contract fixes
 
-Status: proposed for Satyrn Evals. The Medium branch `0edb9f0` implements the
-r2 contract revision locally. It is held and not integrated. The isolation
-repair is local work in progress on branch `fix/grader-isolation-contract`.
+Status: implemented locally and integrated locally in Satyrn Evals at
+`a515d85`. Branch `fix/grader-isolation-contract` at `ba7e284` adds the
+isolation and contract fixes. Merge `a2bb345` and style commit `a515d85`
+integrate it into `integration/agentclinic-bonsai9b`. Formal review and
+upstream delivery remain open. No regrade ran.
 
-At Satyrn Evals `400066d`, examine
-`cases/agentclinic-workshop-01-complaints-board/grader/_contract.py:93-106`
-and all derived cases. At `0edb9f0`, examine
-`cases/agentclinic-medium-r2/grader/_contract.py:287-301`. Both execute
-evaluated Python in trusted pytest. A distinct module name changes import
-resolution only. Follow `docs/run-evals.md:234-242` and
-`docs/specs/2026-12-25-verifier-isolation-design.md:37-48`.
+At Satyrn Evals `400066d`, the complaints-board `_contract.py` and its derived
+cases imported `models.py` in trusted pytest. The Medium r2 contract also had
+source-syntax checks that disagreed with the prompt contract. The fix changes
+both areas:
 
-Keep application code in the application sandbox. Use the HTTP interface and
-read workspace files as data. If a runtime model check needs another probe,
-qualify a separate restricted execution path. Keep the grader and its decisions
-outside that path. Prove isolation through the same fixture and trial
-machinery. Hold integration of the Medium branch and paid grading until this
-proof passes.
+- The affected graders no longer import `models.py`. They read workspace files
+  with `ast` and `Path.read_text`, and use the HTTP interface for pages, forms,
+  redirects, status changes, and IDs. No runtime probe path was added. Fixture
+  proof and trials continue to use the shared application and verifier tree
+  and request builders. Regressions prove that hostile workspace code cannot
+  write a verifier marker or stop pytest with exit code 0, and that an early
+  application exit fails HTTP checks instead of passing them.
+- The Easy complaints-board contract follows its instruction: positional
+  `Complaint(agent_name, text)` and a fresh timezone-aware timestamp. Dataclass
+  and plain class forms are accepted when the structure supports both. Keyword
+  and appended seeds are accepted.
+- Medium r2 requires dataclass syntax: `@dataclass` or
+  `@dataclasses.dataclass`, with `field` or `dataclasses.field`. Plain classes
+  and keyword-only dataclass construction fail. It accepts `__post_init__`
+  only when the timestamp field defaults to `None` and the method assigns a
+  fresh UTC `datetime.now` value. Fixed values, naive calls, and non-UTC
+  timezones fail.
+- Medium r2 requires `id` after `agent_name`, `text`, and `timestamp`, with an
+  automatic unique ID factory, not a value recomputed from list position.
+  `status` defaults to `open`. Seed parsing accepts positional, keyword, and
+  appended seeds.
+- The ISO date matcher accepts a date with a time suffix and rejects wrong
+  dates. Redirect following is disabled by default.
+- The broader Medium r2 contract matrix stays separate from the known-good and
+  known-broken fixture proof.
 
-Correct these contract items before counting Medium:
+Case hashes:
 
-- Prompt 02 specifies a dataclass and fresh UTC timestamps. The isolated
-  contract check accepted an ordinary class with separate, fixed, non-UTC
-  timestamp objects. Decide which syntax the contract requires. Document the
-  decision about `__post_init__`. Preserve the original prompts for the first
-  comparison.
-- A displayed ISO timestamp with a time suffix failed the date matcher. Include
-  correct and incorrect dates. Disable redirect following when the test
-  examines the original response status.
-- Keep named ID factories, keyword seeds, appended seeds, unique stable IDs,
-  and loss of an earlier route in the fixture matrix. Include a later
-  regression and negative fixtures. Keep the known-good and known-broken
-  fixture proof separate from this broader evidence.
+- Base `agentclinic-workshop-01-complaints-board`:
+  `fd87aff3efd15af714e324af44ba81f9c7c54eb333c5dc6a4b3ebca4f0d19faf`.
+- Corrected `agentclinic-medium-r2`:
+  `78db1fa4efcde1e72665c0a8ca11d036d0426b24176c5abfc6de49fb6f842a0a`.
+  The old `0edb9f0` hash was
+  `8613af08c40a267343eebd85bd40322131f4dcc337668c0b4b17550660deaa31`.
+- All 14 derived complaints-board case hashes changed in `cases/manifest.json`.
 
-The local Medium branch revision `agentclinic-medium-r2` has case hash
-`8613af08c40a267343eebd85bd40322131f4dcc337668c0b4b17550660deaa31`.
-The branch replaces source-syntax checks in Feature 2 and Feature 4 with runtime
-behavior checks. It accepts a named ID factory, a timestamp set in
-`__post_init__`, keyword seeds, and a list append. It rejects a naive timestamp,
-duplicate or missing IDs, and a later edit that removes an earlier route. The
-branch qualification and its 6 grader tests passed. The full Satyrn Evals
-suite passed 811 tests with 22 skipped and 34 subtests. Keep the branch held
-until the isolation proof passes.
+Verification: `satyrn-evals qualify` passed for all 15 affected cases. The full
+Satyrn Evals suite passed 836 tests with 22 skipped and 34 subtests. Static
+gate and strict site build passed after `a515d85`. Open risks: static source
+checks may reject unusual equivalent syntax outside the tested matrix, such as
+dynamic seed construction or unsupported timezone aliases. Review retained
+submissions during regrade. No regrade ran, and full regrade coverage remains
+unverified.
 
 Regrade inventory facts:
 
@@ -455,7 +466,7 @@ Satyrn Agent lock still names `fb813a8`. Upstream delivery
 requires publication of the ds4-py commit and an Agent lock update. Neither
 item is upstream.
 
-Evals integration `06f38fd` in `sandbox/agent.py:549-668,712-724` supports Pax with one
+Evals integration `a515d85` in `sandbox/agent.py:549-668,712-724` supports Pax with one
 prompt or a sequence. Agent `30171e0` in `cli.py:440-443` dispatches Pax before
 the stock sequence handler. In ds4-py `caa0efa`,
 `src/ds4py/pax_launcher.py:230-267` starts a child for each prompt. The first
@@ -570,7 +581,7 @@ differences to inference.
 M-01 preparation is in
 [M-01 Medium qualification preparation](2026-12-29-m01-medium-qualification-prep.md).
 The original four prompts start with Home. Hold the `agentclinic-medium-r2`
-case at `0edb9f0` until the isolation and contract checks pass. M-01 proves the
+case at `a515d85` after the isolation and contract checks passed. M-01 proves the
 live path on both frontends. The proposed two-worker $6 smoke still needs
 spending approval. M-02 starts fresh with eight plain trials per frontend, 16
 total, subject to separate approval. Keep smoke trials outside the sample. No
@@ -603,15 +614,16 @@ Localpowers:
 
 Satyrn Evals:
 
-- Integration is at `06f38fd`.
+- Integration is at `a515d85`.
 - `06f38fd` adds Goal exhaustion public-record tests. It changes no production
   source.
-- The Goal attribution tests passed: 20 focused tests and 813 tests, 22
-  skipped, 34 subtests in the full suite. Static gate and strict site build
-  passed.
-- The Medium branch `0edb9f0` is held.
-- Grader isolation and Medium contract work is local work in progress on branch
-  `fix/grader-isolation-contract`. It is not integrated.
+- `ba7e284` adds grader isolation and the corrected Medium r2 contract; merge
+  `a2bb345` and style commit `a515d85` integrate it.
+- The full suite passed 836 tests, 22 skipped, and 34 subtests. Static gate and
+  strict site build passed.
+- `satyrn-evals qualify` passed for all 15 affected cases.
+- The historical Medium branch `0edb9f0` is superseded by the integrated
+  corrected r2 case. Paid Medium grading still needs approval.
 - The review reconciled the outcomes, validity, check counts, and selected
   measurements in 224 archived public records with the worker summaries. The
   assigned order matched both designs. The listed files matched the three
@@ -647,10 +659,10 @@ Evidence and regrade checks:
   final digest pairs.
 - The Mac n=4 and n=8 collection blocks and LP.5c have public records and
   workspaces, with no launch or final digest files.
-- Regrades have not completed. The grader isolation fix is local work in
-  progress on `fix/grader-isolation-contract` and is not integrated. The Goal
-  attribution fix is implemented locally and integrated locally in the Agent
-  and Evals worktrees. The Medium branch stays held.
+- Regrades have not completed. Grader isolation and the corrected Medium r2
+  contract are integrated in Satyrn Evals at `a515d85`. The Goal attribution
+  fix is integrated in the Agent and Evals worktrees. No regrade ran, and full
+  regrade coverage remains unverified.
 
 ## What is still missing from this report
 
@@ -667,7 +679,7 @@ Evidence and regrade checks:
   has no follow-up measure in its summaries. E-05 slot 111 has no check
   observations.
 - Paired regrades for E-04, E-05, LP.5c, and the Mac collection blocks. The
-  grader isolation repair must pass first.
+  grader isolation repair is integrated. The paired regrades are not done.
 - Satyrn Evals `compare` and `audit` commands and the shared validity and
   arithmetic contract. The Localpowers public-record CLI and its 12 acceptance
   checks are implemented locally and integrated locally.
@@ -684,8 +696,8 @@ Evidence and regrade checks:
   No pull request exists.
 - Resolution of the Agent coverage gap at 97.86%. The portable shell suite
   passed in the Goal repair thread after earlier parent runs timed out.
-- Evidence that Medium r2 passes isolation and contract checks before its
-  integration and before M-02.
+- Live M-01 runtime and sequence continuity evidence, and spending approval
+  for the Medium smoke and M-02.
 
 Related records: [Satyrn local integration fixes](2026-12-26-satyrn-local-integration-fixes.md),
 [E-03 LP5c corrections](2026-12-29-e03-lp5c-corrections.md),

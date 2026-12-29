@@ -14,9 +14,9 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `06f38fd` |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `a515d85` |
 | Satyrn Evals Easy collection case branch | `satyrn-evals` (local branch, no worktree) | `experiment/lpe-easy-collection` at `79a6155` |
-| Satyrn Evals Medium qualification branch | `satyrn-evals` (local branch, no worktree) | `feat/m01-medium-qualification` at `0edb9f0` (held) |
+| Satyrn Evals Medium qualification branch | `satyrn-evals` (local branch, no worktree) | `feat/m01-medium-qualification` at `0edb9f0` (historical; corrected r2 integrated at `a515d85`) |
 | Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `be15c7b` |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `caa0efa` |
 | AgentClinic workshop prototype | `satyrn-evals/.worktrees/agentclinic-workshop-case` | `prototype/agentclinic-workshop-case` at `30d7436` |
@@ -51,7 +51,7 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `06f38fd`. This worktree combines
+Branch `integration/agentclinic-bonsai9b` at `a515d85`. This worktree combines
 the macOS harness fixes, prompt sequences, workshop cases, imported
 AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
 [the local integration fixes record](docs/research/2026-12-26-satyrn-local-integration-fixes.md).
@@ -107,6 +107,10 @@ AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
   branch `experiment/lpe12-completion-followups` points at `dd1c6a3`.
 - Added scripted mixed-retry public-record tests at `06f38fd` for the Goal
   exhaustion attribution repair.
+- At `ba7e284`, isolated the complaints-board graders from evaluated Python and
+  corrected the Medium r2 contract. All derived complaints-board cases and
+  `agentclinic-medium-r2` are updated, with `a515d85` formatting the new
+  contract tests.
 - Added the LP.5c acceptance declaration, arm flags, runtime block, trace
   metrics, and valid-failed Goal exhaustion handling at `82db4d9`, and the
   local-only `agentclinic-workshop-01-complaints-board-lp5c-acceptance` case on

@@ -1,11 +1,10 @@
 # E-05 Easy lesson repeats preregistration
 
 - Date: 2026-12-29
-- Status: preregistered before slot 1. No counted E-05 slot has run. The owner
-  approved four Secure RTX 4090 workers in EUR-IS-2, a six-hour stop, and a
-  $20 maximum spend cap for E-05 waves on 2026-12-29 UTC (actual stop capped
-  at 5.5 hours to stay within $20). All 10 unique cases passed `qualify` on
-  the pinned hosts before slot 1.
+- Status: completed. The 192-slot block ran on 2026-12-29 UTC. See
+  [E-05 Easy lesson repeats results](2026-12-29-e05-easy-lesson-repeats-results.md).
+  The design fields did not change after slot 1. All pods were terminated after
+  evidence retrieval.
 - Cycle: E-05 Repeat the Easy lessons.
 - Related records: `ROADMAP.md`, [roadmap revision](2026-12-28-roadmap-easy-medium-hard-revision.md),
   [E-04 CUDA controls results](2026-12-29-e04-cuda-controls-results.md),
@@ -127,4 +126,4 @@ Publish all 12 pairs, including null, negative, invalid, and inactive results.
 - LPE11 greedy profile digest: `d0a1790d1f1009cc79a2c1a2be3824ceb3bf32ff3cc7a50d3f991d370bef528b`
 - Native library digest: `971194554a1999879c1e79019bf7dca4472c08dac58805707dc4f289363763e2`, built once from patch tree `b28aef393a2d` and copied to all four workers
 - Runner block ID and plan paths: `e05-easy-repeats-20261229`; four worker plans are in the raw evidence archives under `plan.json` per worker
-- Raw evidence root and manifest digest: `localpowers-evidence/e05-easy-repeats-2026-12-29`; manifest recorded after retrieval
+- Raw evidence root and manifest digest: `localpowers-evidence/e05-easy-repeats-2026-12-29` with manifest SHA-256 `847959d6732127254b7025fa1dc4d26c7854923147ea11dd667a71736c668a3b` and 8 files

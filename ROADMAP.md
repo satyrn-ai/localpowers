@@ -62,7 +62,7 @@ before implementation.
 | E-02 Easy lessons | Preserve LP.5f and all LPE references. | 12 screens and both Mac collection blocks. | complete |
 | E-03 Acceptance verification and corrections | Preserve LP.5c results. Close the review corrections. | Cause-specific outcome tests, corrected narrative, contract correction, and review evidence. | complete: [corrections](docs/research/2026-12-29-e03-lp5c-corrections.md) |
 | E-04 Establish CUDA controls | Qualify one-prompt stock and Pax operation. Transfer the Easy collection to RunPod. | Matched host comparison and fresh Easy collection result on RunPod. | complete: [results](docs/research/2026-12-29-e04-cuda-controls-results.md) |
-| E-05 Repeat the Easy lessons | Freeze the E-04 Pax configuration. Define lesson pairs. | Register of all 12 lessons, fixed samples for approved comparisons, recorded omissions, and costs. | planned, wave approvals |
+| E-05 Repeat the Easy lessons | Freeze the E-04 Pax configuration. Define lesson pairs. | Register of all 12 lessons, fixed samples for approved comparisons, recorded omissions, and costs. | complete: [results](docs/research/2026-12-29-e05-easy-lesson-repeats-results.md) |
 | M-01 Qualify Medium | Start with host preparation. Qualify four turns on both frontends. | Exact identities, isolated grading, continuity, event order, evidence retrieval, and spend estimate. | next, in parallel |
 | M-02 Measure plain Medium | After M-01, collect matched stock and Pax controls. | Final grades, observed stops, frontend differences, invalids, and earliest supported failure diagnosis. | planned |
 | M-03 Establish the Feature edition | Use a new identity after M-02. | Qualified wording and a fresh plain Pax control on that edition. | planned |

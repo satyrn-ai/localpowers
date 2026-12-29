@@ -138,8 +138,8 @@ passed 0 of 8 while Pax collection passed 7 of 8. The direction agrees with the
 Mac Easy collection result. The study does not test statistical significance
 and does not pool Mac and CUDA results.
 
-Pax plain used more tokens, wall time, failed tool calls, and compactions than
-stock plain, while neither plain cell passed. On the collection case, Pax
+Pax plain used more tokens, wall time, and compactions than stock plain. Stock
+plain had 20 failed tool calls and Pax plain had 17. Neither plain cell passed. On the collection case, Pax
 passed 7 of 8 against stock's 6 of 8 and passed 102 of 104 checks against 83 of
 104. The sample is descriptive. Do not select Pax as the general Medium default
 from this block.
@@ -189,3 +189,51 @@ first Medium work is M-01 qualification preparation.
   regrade inventory records this coverage.
 - Review and scorecards: Add block-aware scorecard entries after
   reconciliation. Formal PR review stays pending until a pull request exists.
+
+## Dated correction (2026-12-29): corrected measures and regrade status
+
+- Corrected narrative: The interpretation now states that stock plain had 20
+  failed tool calls and Pax plain had 17. The rest of the failed tool call
+  correction stays unchanged.
+- Corrected measures: The tables below use the 32 original public records.
+  They supply the omitted completion, retry, resource, and maximum measures.
+  All measures have 32 of 32 observations. The original validity labels,
+  fixed sample, totals, medians, and costs do not change. E-04 still has 30
+  valid trials and 2 invalid trials.
+- Missing measures: `tokens_per_second`, `budget`, per-trial monetary cost, the
+  final billing record, sampling values, and seed evidence stay missing.
+  Completion and retry counters other than failed tool calls are measured zero
+  in the original public records. The campaign GPU estimate stays about $3.8.
+- Gaps kept visible: The sampling and seed gap stays open. The approval timing
+  gap stays disclosed. All 32 runs have no launch or final workspace digest
+  file. Workspace identity stays weaker than E-05.
+- Regrade status: The paired offline regrade stopped before execution because
+  the corrected Easy static checks reject valid retained implementations. Read
+  the [E-04 and E-05 paired regrade assessment](2026-12-29-e04-e05-regrade-assessment.md).
+  This record publishes no regrade grade. The original records and costs stay
+  authoritative.
+- Scorecards: The original E-04 public records now have sanitized scorecard
+  entries. The current scorecard schema has no `block_id` grouping key. Regrade
+  entries stay separate when they exist.
+
+### E-04 corrected quality and token table
+
+All values come from the 32 original public records. Validity and costs stay original. `Missing` is distinct from `0`. Resource coverage is 32/32 for all reported measures.
+
+| Cell | Arm | Valid / planned | Invalid | Fixed pass | Valid pass | Checks all | Checks valid | Input tokens total all / valid | Output tokens total all / valid | Total tokens total / median / max, all | Total tokens total / median / max, valid | Tokens per valid pass |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | E-04 A stock plain | 7/8 | 1 | 0/8 | 0/7 | 64/104 (61.5%) | 57/91 (62.6%) | 118,335 / 105,244 | 71,870 / 47,591 | 190,205 / 20,144.5 / 41,252 | 152,835 / 19,156 / 41,252 | undefined |
+| B | E-04 B stock collection | 7/8 | 1 | 6/8 | 6/7 | 83/104 (79.8%) | 83/91 (91.2%) | 72,306 / 54,590 | 65,739 / 26,934 | 138,045 / 10,845.5 / 56,521 | 81,524 / 10,295 / 18,967 | 23,007.5 |
+| C | E-04 C pax plain | 8/8 | 0 | 0/8 | 0/8 | 65/104 (62.5%) | 65/104 (62.5%) | 252,003 / 252,003 | 72,018 / 72,018 | 324,021 / 31,921.5 / 116,797 | 324,021 / 31,921.5 / 116,797 | undefined |
+| D | E-04 D pax collection | 8/8 | 0 | 7/8 | 7/8 | 102/104 (98.1%) | 102/104 (98.1%) | 105,104 / 105,104 | 38,750 / 38,750 | 143,854 / 16,545 / 28,008 | 143,854 / 16,545 / 28,008 | 20,550.6 |
+
+### E-04 corrected execution, retry, completion, and cost table
+
+| Arm | Turns total / median / max, all | Turns total / median / max, valid | Tool calls total all / valid | Failed tools total all / valid | Compactions total all / valid | Wall total / median / max, all | Wall total / median / max, valid | Wall per valid pass | Follow-ups | Completion extras | Replacements | Redirects | Largest failed trial by tokens | Largest failed trial by wall | Largest failed trial by turns |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
+| E-04 A stock plain | 588 / 50 / 200 | 388 / 47 / 122 | 577 / 377 | 20 / 19 | 8 / 6 | 1,375.9s / 113.6s / 504.7s | 871.2s / 104.0s / 250.6s | undefined | 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 | slot 31: 41,252 (valid, failed) | slot 11: 504.7s (invalid, agent_failed) | slot 11: 200 (invalid, agent_failed) |
+| E-04 B stock collection | 447 / 30.5 / 200 | 247 / 29 / 64 | 440 / 240 | 13 / 12 | 5 / 2 | 1,071.2s / 78.6s / 481.0s | 590.2s / 73.3s / 145.1s | 178.5s | 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 | slot 15: 56,521 (invalid, agent_failed) | slot 15: 481.0s (invalid, agent_failed) | slot 15: 200 (invalid, agent_failed) |
+| E-04 C pax plain | 655 / 39 / 200 | 655 / 39 / 200 | 647 / 647 | 17 / 17 | 18 / 18 | 2,135.4s / 142.2s / 724.6s | 2,135.4s / 142.2s / 724.6s | undefined | 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 | slot 29: 116,797 (valid, failed) | slot 29: 724.6s (valid, failed) | slot 16: 200 (valid, failed) |
+| E-04 D pax collection | 293 / 37.5 / 57 | 293 / 37.5 / 57 | 285 / 285 | 5 / 5 | 5 / 5 | 1,101.4s / 143.1s / 172.6s | 1,101.4s / 143.1s / 172.6s | 157.3s | 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 | slot 22: 23,029 (valid, failed) | slot 22: 163.8s (valid, failed) | slot 22: 41 (valid, failed) |
+
+All 32 attempts used 796,125 tokens, 1,983 turns, 1,949 tool calls, 55 failed tool calls, 36 compactions, and 5,684.0s of summed trial time. The all-trial medians are 17,375 tokens and 121.5s. The 30 valid trials used 702,234 tokens, 1,583 turns, and 4,698.3 seconds. Their medians are 16,707.5 tokens and 117.2s. Across all attempts, 61,240.4 tokens, 152.5 turns, and 437.2s are spent per valid pass. All completion and retry counters except failed tool calls are measured zero. These counters are `followups`, `empty_turns`, `refused_finishes`, `question_turns`, `completion_unverified`, guard blocks, guard replacements, timeout replacements, verification redirects, Goal events, and acceptance events. `tokens_per_second`, `budget`, per-trial monetary cost, sampling values, and seed evidence are missing. Slot 29 (Pax plain, valid failed) is the largest token failure with 116,797 tokens and 724.6s. Slot 16 (Pax plain, valid failed) reached 200 turns. Slot 11 (stock plain, invalid) is the largest invalid wall failure with 504.7s. Slot 15 (stock collection, invalid) used 56,521 tokens. The campaign GPU estimate stays about $3.8 and the final billing record is missing.

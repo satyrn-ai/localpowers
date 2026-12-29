@@ -63,13 +63,13 @@ before implementation.
 | E-03 Acceptance verification and corrections | Preserve LP.5c results. Close the review corrections. | Cause-specific outcome tests, corrected narrative, contract correction, and review evidence. | counted experiment complete, five original corrections closed, Goal attribution implemented locally and integrated locally in the integration worktrees and review open: [corrections](docs/research/2026-12-29-e03-lp5c-corrections.md) |
 | E-04 Establish CUDA controls | Qualify one-prompt stock and Pax operation. Transfer the Easy collection to RunPod. | Matched host comparison and fresh Easy collection result on RunPod. | counted block complete, corrections and paired regrade open: [results](docs/research/2026-12-29-e04-cuda-controls-results.md) |
 | E-05 Repeat the Easy lessons | E-05 used stock Satyrn Agent only and excluded Pax. Freeze the stock configuration. Define lesson pairs. | Register of all 12 lessons, fixed samples for approved comparisons, recorded omissions, and costs. | counted block complete, corrections and paired regrade open: [results](docs/research/2026-12-29-e05-easy-lesson-repeats-results.md) |
-| Retrospective Easy event search | Extend the pathology event search to all 192 E-05 trials. Reconcile E-04 and Mac n=8. Update the planning rules. | Sanitized event-search record with counts by worker and condition, opportunities, false positives, and missing limits. | implemented locally on branch `research/e05-retrospective-replan`; integration pending: [record](docs/research/2026-12-29-easy-pathology-event-search.md) |
+| Retrospective Easy event search | Extend the pathology event search to all 192 E-05 trials. Reconcile E-04 and Mac n=8. Update the planning rules. | Sanitized event-search record with counts by worker and condition, opportunities, false positives, and missing limits. | implemented locally and integrated locally at `1bec288`: [record](docs/research/2026-12-29-easy-pathology-event-search.md) |
 | Terminology and reporting rules | Start in Localpowers. Propose the common terms to Satyrn Evals. | Both projects use the same example. A reader can identify the scheduled count, public records, and valid trials. | implemented locally and integrated locally in Localpowers at `a29582c`; Satyrn Evals proposal open |
-| Grader isolation and contract | Satyrn Evals. Do this before the next model trial with these cases. | Trusted tests read data only. Correct, broken, and equivalent submissions give the expected grades in the real sandbox. | implemented locally and integrated locally at `a515d85`; review and regrade open |
+| Grader isolation and contract | Satyrn Evals. Do this before the next model trial with these cases. | Trusted tests read data only. Correct, broken, and equivalent submissions give the expected grades in the real sandbox. | isolation integrated at `a515d85`; Easy static contract repair in progress on `fix/easy-contract-retained-forms`; regrade blocked |
 | E-03 Goal attribution | Satyrn Agent and Satyrn Evals. This work can proceed independently. | Scripted mixed retries keep their cause through the public record. | implemented locally and integrated locally in the integration worktrees: Agent `be15c7b`, Evals `a515d85` (tests `06f38fd`); review open |
 | Public-record reporting and case composition | Prototype reporting in Localpowers. Design the reusable parts for Satyrn Evals. | Reproduce E-04 and E-05 from retained evidence. Prove the acceptance checks. Produce a case composition decision. | reporting CLI implemented locally and integrated locally at `a29582c` (through `b59eee8`); Evals contract, regrade, and case composition open |
-| E-04 and E-05 corrections | Localpowers with the corrected grader and reporting CLI. | Publish paired regrades, limits, corrected measures, scorecards, and both reviews. Record evidence that cannot be recovered. | ready for paired regrade; required before new inference |
-| CUDA and Pax investigation | Satyrn Agent, ds4-py, and Satyrn Evals. Prepare locally in parallel. | Capture effective settings and worker identities. Explain or bound variation. Prove the one-prompt path before a new comparison. | active, parallel |
+| E-04 and E-05 corrections | Localpowers with the corrected grader and reporting CLI. | Publish paired regrades, limits, corrected measures, scorecards, and both reviews. Record evidence that cannot be recovered. | corrected measures and 224 scorecards at `f855434`; paired regrade stopped at 0/224; 223 coverable and slot 111 missing; blocked on Easy contract repair: [assessment](docs/research/2026-12-29-e04-e05-regrade-assessment.md) |
+| CUDA and Pax investigation | Satyrn Agent, ds4-py, and Satyrn Evals. Prepare locally in parallel. | Capture effective settings and worker identities. Explain or bound variation. Prove the one-prompt path before a new comparison. | active, parallel; model-free runtime checks prepared at `782b8ab`; not integrated or run on CUDA |
 | Single-feature Easy confirmation | After the corrections and the CUDA pre-baseline qualification, with separate cost approval. | A fresh matched comparison on the complaints board answers the Pax suitability question. | planned |
 | E-06 Identify contributions | After single-feature readiness. | A registered interaction study, targeted removals, and a fresh confirmation identify what merits transfer. | planned |
 | E-07 Easy-All | After a reproducible single-feature path and a frozen treatment. | One new three-prompt case measures retention, compaction, and cumulative correctness. | planned |
@@ -339,19 +339,27 @@ separate from original scores. A regrade keeps original validity and costs.
 ### Post-E-05 gate order (2026-12-29)
 
 1. Repair terminology and reporting rules. Adopt the learner and operator terms
-   in the [glossary](docs/glossary.md).
+   in the [glossary](docs/glossary.md). Complete locally at `a29582c`.
 2. Repair grader isolation and the Medium contract. Make sure that trusted
    tests read data only. Qualify correct, broken, and equivalent fixtures in
-   the real sandbox.
+   the real sandbox. The isolation repair is integrated at `a515d85`. The
+   Easy static contract checks reject retained valid forms. Repair them on
+   `fix/easy-contract-retained-forms` and requalify the affected cases before
+   regrade.
 3. Repair Goal attribution. Reopen only the Goal classification part of E-03.
+   Complete locally in Agent `be15c7b` and Evals `a515d85`.
 4. Add public-record reporting. Read `result.json` and runner state directly.
-   Make sure that runner identity matches frozen expectations.
+   Make sure that runner identity matches frozen expectations. Complete locally
+   in Localpowers at `b59eee8`.
 5. Publish E-04 and E-05 corrections and paired regrades. Keep regrades
-   separate from original scores. Keep original validity and costs.
+   separate from original scores. Keep original validity and costs. Corrected
+   measures and 224 scorecards are published at `f855434`. The paired regrade
+   stopped before execution. Complete the Easy contract repair and rerun it.
 6. Complete the CUDA pre-baseline qualification order before a new Easy
-   baseline.
+   baseline. Model-free runtime checks are prepared at `782b8ab`. Integration,
+   CUDA execution, and separate spend approval are still required.
 
-The retrospective event search is complete locally in the
+The retrospective event search is integrated in the
 [event-search record](docs/research/2026-12-29-easy-pathology-event-search.md).
 It does not change the gate order or authorize a trial.
 
@@ -634,7 +642,7 @@ separate states.
 | Completion follow-ups | Satyrn Agent | Exercise a real follow-up and a no-op case before LPE12. Do not silently drop an unsupported flag. |
 | GPU placement and isolation | Evals and RunPod operator | Resolve the physical device granted to Nono. Inspect Evals #86 and #87. Prove native CUDA separately from llama.cpp. |
 | Preregistered runner and scorecards | Evals and Localpowers | Generate preflight identities. Resume only unstarted slots. Distinguish block IDs and audit all missing and invalid public records. |
-| Grader isolation and contract | Satyrn Evals | Trusted tests read data only. Correct, broken, and equivalent fixtures give the expected grades in the real sandbox. |
+| Grader isolation and contract | Satyrn Evals | Trusted tests read data only. Correct, broken, and equivalent fixtures give the expected grades in the real sandbox. Repair the Easy static contract checks for retained valid forms before regrade. |
 | Goal exhaustion attribution | Satyrn Agent and Evals | Scripted mixed retries retain their cause through the public record. |
 | Public-record reporting and runner identity | Evals and Localpowers | Audit planned trials from public records and runner state. Match weights, host, profiles, native library, sources, case, inputs, tools, sampling, and command to frozen expectations. |
 | Case composition | Satyrn Evals | Resolve a pinned source case plus declared changes. Reproduce published cases byte for byte. |
@@ -642,19 +650,22 @@ separate states.
 | Shell presentation and command outcomes | Pydantic AI Harness, Pax, Satyrn Agent, Satyrn Evals, and Localpowers | Keep Study A instruction and Study B compact result separate. Preserve output, exit status, truncation, job metadata, and retrieval details. Record command exit, tool result, process state, and final response separately. |
 | Final-request and wrap-up telemetry | Satyrn Agent, ds4-py, and Satyrn Evals | Capture the last request, wrap-up event, completion reason, and actual tool availability on both frontends. Keep original validity labels. |
 | Minimal-launch loop detector and tool availability | Pax, Satyrn Agent, ds4-py, and Satyrn Evals | Examine the existing loop nudge before a new controller. Compare tool names and schemas. Test the `list_files` and `grep` allowlist change with fixed instructions. |
-| CUDA pre-baseline qualification | Evals, Satyrn Agent, ds4-py, and Localpowers | Examine a clean sandbox per worker, interpreter and package origins, runtime identity, and one clean launch per frontend before a new Easy baseline. |
+| CUDA pre-baseline qualification | Evals, Satyrn Agent, ds4-py, and Localpowers | Examine a clean sandbox per worker, interpreter and package origins, runtime identity, and one clean launch per frontend before a new Easy baseline. Model-free runtime checks are prepared at `782b8ab` and await integration and CUDA execution. |
 
-Current local state: Localpowers `main` is at `a29582c`, with the terms,
-evidence rules, reporting CLI, runner identity checks, and acceptance checks
-integrated locally through `b59eee8`. Branch `research/e05-retrospective-replan`
-adds the event-search record and planning rules locally. Satyrn Evals
-integration is at `a515d85` with Goal attribution tests, grader isolation, and
-corrected Medium r2. Satyrn Agent integration is at `be15c7b`
-with the Goal attribution fix after `cf16f29` for the Pax sequence launcher.
-ds4-py integration is at `caa0efa`. The Satyrn Agent lock still names ds4-py
-`fb813a8`. The historical Medium branch `feat/m01-medium-qualification` at
-`0edb9f0` is superseded by the integrated corrected r2 case. A locked `fb813a8` launcher is refused until
-the ds4-py commit is published and the pin moves. Read the
+Current local state: Localpowers `main` is at `1bec288` plus the documentation
+updates. It includes the terms, evidence rules, reporting CLI, runner identity
+checks, acceptance checks through `b59eee8`, regrade review `f855434`, and the
+retrospective event-search merge `1bec288`. Branch
+`feat/model-free-runtime-checks` at `782b8ab` is prepared locally and not
+integrated. Satyrn Evals integration is at `a515d85` with Goal attribution
+tests, grader isolation, and corrected Medium r2. The Easy contract repair is
+in progress on `fix/easy-contract-retained-forms`. Satyrn Agent integration is
+at `be15c7b` with the Goal attribution fix after `cf16f29` for the Pax sequence
+launcher. ds4-py integration is at `caa0efa`. The Satyrn Agent lock still names
+ds4-py `fb813a8`. The historical Medium branch `feat/m01-medium-qualification`
+at `0edb9f0` is superseded by the integrated corrected r2 case. A locked
+`fb813a8` launcher is refused until the ds4-py commit is published and the pin
+moves. Read the
 [continuation](docs/research/2026-12-29-satyrn-local-integration-fixes-continuation.md)
 for verification facts and missing report items.
 
@@ -896,13 +907,17 @@ The open decisions are:
    Evals.
 2. Grader isolation and the corrected `agentclinic-medium-r2` contract are
    implemented locally and integrated locally in Satyrn Evals at `a515d85`.
+   The Easy static contract repair is in progress on
+   `fix/easy-contract-retained-forms`.
 3. The E-03 Goal attribution repair is implemented locally and integrated
    locally in the Satyrn Agent and Satyrn Evals integration worktrees at
    `be15c7b` and `a515d85`.
 4. The public-record reporting CLI slice and runner identity checks are
    implemented locally and integrated locally in Localpowers at `a29582c`
    (through `b59eee8`).
-5. Approve the E-04 and E-05 corrections and paired regrades. Decide which
+5. The corrected E-04 and E-05 measures and scorecards are published at
+   `f855434`. The paired regrade stopped at 0/224 due to Easy contract false
+   negatives. Complete the contract repair and rerun the regrade. Decide which
    evidence is unavailable and record it.
 6. Approve separate cost for the single-feature Easy confirmation after the
    corrections. Fix its sample size and cap before the first counted trial.

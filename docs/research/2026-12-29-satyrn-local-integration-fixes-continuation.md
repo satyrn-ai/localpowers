@@ -11,14 +11,14 @@
 
 | Repository | Branch or worktree | Commit | State |
 | --- | --- | --- | --- |
-| Localpowers | `main` | `a29582c` | `9b44a35` records the post-E-05 roadmap and corrections. `73659f8` adds the summary-based audit and reporting CLI. `010ee59` adds public-record reconciliation and runner identity checks through merge `b59eee8`. `0a3520b` and `a29582c` record Goal, public-record reporting, grader isolation, and Medium contract integration. Local only. |
+| Localpowers | `main` | `1bec288` | `a29582c` records Goal, public-record reporting, grader isolation, and Medium contract integration. `f855434` records the regrade review, corrected E-04/E-05 measures, and 224 scorecards. Merge `1bec288` integrates the retrospective event search and planning rules. This record adds the regrade and runtime-check state. Local only. |
 | Satyrn Evals integration | `integration-agentclinic` worktree | `a515d85` | Integration tip. `06f38fd` adds Goal attribution public-record tests. `ba7e284` adds grader isolation and the corrected Medium r2 contract; `a2bb345` and `a515d85` integrate it. |
 | Satyrn Evals Medium branch | local branch `feat/m01-medium-qualification` | `0edb9f0` | Historical local r2 revision. The corrected r2 case is integrated through `ba7e284`. Paid Medium grading still needs approval. |
 | Satyrn Agent integration | `integration-agentclinic` worktree | `be15c7b` | `cf16f29` fixes the Pax sequence launcher. `be15c7b` fixes Goal exhaustion attribution. Not upstream. |
 | ds4-py integration | `integration-agentclinic` worktree | `caa0efa` | Adds `CapabilityAgentExtension`, `compose_capabilities()`, and Pax prompt sequence support. |
 | Satyrn Agent lock | `satyrn-agent` integration worktree | `fb813a8` | The lock still names `fb813a8eef1d5f2c444bedc84b5bc289e81eb7be`. This locked launcher lacks sequence support. |
 
-The local branch `research/e05-retrospective-replan` starts from `a29582c`. It adds the retrospective event-search record and the planning rules in this record. These changes are implemented locally only. Integration into `main` stays open.
+The retrospective event-search branch is merged into Localpowers `main` at `1bec288`. Branch `feat/model-free-runtime-checks` at `782b8ab` adds the model-free runtime checks. It is implemented locally and not integrated. Satyrn Evals branch `fix/easy-contract-retained-forms` is repairing the Easy static contract checks. Regrade waits for that repair and requalification.
 
 ## Status terms
 
@@ -36,6 +36,8 @@ None of the post-E-05 items in this record is delivered upstream.
 | --- | --- | --- | --- | --- |
 | Terms and reporting rules | Satyrn Evals | Localpowers glossary and SDD | Localpowers `main` at `a29582c` | None |
 | Grader isolation and Medium contract | Satyrn Evals | `Satyrn Evals ba7e284` | Satyrn Evals integration worktree at `a515d85` | None |
+| Easy static contract repair | Satyrn Evals | In progress on branch `fix/easy-contract-retained-forms` | None | None |
+| E-04 and E-05 paired regrade | Localpowers and Satyrn Evals | `Localpowers f855434` corrected measures and 224 scorecards. Regrade stopped at 0/224 and awaits the Easy contract repair. | Localpowers `main` at `1bec288` | None |
 | Goal exhaustion attribution | Satyrn Agent and Satyrn Evals | `Satyrn Agent be15c7b; Satyrn Evals 06f38fd` | Agent and Evals integration worktrees at `be15c7b` and `a515d85` | None |
 | Public-record reporting CLI and runner identity | Satyrn Evals and Localpowers | `Localpowers 010ee59` | Localpowers `main` at `a29582c` (through `b59eee8`) | None |
 | Permanent evaluation and budget-index rules | Satyrn Evals and Localpowers | Localpowers SDD, glossary, and public-record CLI support | Localpowers `main` at `a29582c` (through `b59eee8`) | None |
@@ -43,9 +45,10 @@ None of the post-E-05 items in this record is delivered upstream.
 | Case composition study | Satyrn Evals | None | None | None |
 | Pax sequence launcher and ds4-py pin | Satyrn Agent, ds4-py, and Satyrn Evals | Agent `cf16f29` and ds4-py `caa0efa` | Local integration worktrees | None. The Agent lock still names `fb813a8`. |
 | CUDA worker variation and seed controls | Satyrn Evals, Satyrn Agent, and ds4-py | None | None | None |
-| Retrospective Easy event search | Localpowers | Markdown record on this branch: [event search](2026-12-29-easy-pathology-event-search.md) | None | None |
-| Evidence admission threshold | Localpowers and Satyrn Evals | Localpowers SDD, glossary, and roadmap on this branch | None | None |
-| Configuration in Easy | Localpowers and Satyrn Evals | Localpowers glossary, roadmap, and this record on this branch | None | None |
+| Retrospective Easy event search | Localpowers | Markdown record: [event search](2026-12-29-easy-pathology-event-search.md) | Localpowers `main` at `1bec288` | None |
+| Evidence admission threshold | Localpowers and Satyrn Evals | Localpowers SDD, glossary, and roadmap | Localpowers `main` at `1bec288` | None |
+| Configuration in Easy | Localpowers and Satyrn Evals | Localpowers glossary, roadmap, and this record | Localpowers `main` at `1bec288` | None |
+| Model-free runtime checks | Localpowers | `Localpowers 782b8ab` on branch `feat/model-free-runtime-checks` | None | None |
 | Shell presentation and command outcomes | Pydantic AI Harness, Pax, Satyrn Agent, Satyrn Evals, and Localpowers | Local probe evidence only. No production change. | None | None |
 | Final-request and wrap-up investigation | Satyrn Agent, ds4-py, and Satyrn Evals | Local trace and probe evidence only. No production change. | None | None |
 | Minimal-launch loop detector and tool availability | Pax, Satyrn Agent, ds4-py, and Satyrn Evals | Local probe evidence only. No production change. | None | None |
@@ -89,7 +92,10 @@ Status: implemented locally and integrated locally in Satyrn Evals at
 `a515d85`. Branch `fix/grader-isolation-contract` at `ba7e284` adds the
 isolation and contract fixes. Merge `a2bb345` and style commit `a515d85`
 integrate it into `integration/agentclinic-bonsai9b`. Formal review and
-upstream delivery remain open. No regrade ran.
+upstream delivery remain open. The paired regrade stopped before execution
+because the Easy static contract checks reject retained valid forms. Read the
+[regrade assessment](2026-12-29-e04-e05-regrade-assessment.md). The contract
+repair is in progress on branch `fix/easy-contract-retained-forms`.
 
 At Satyrn Evals `400066d`, the complaints-board `_contract.py` and its derived
 cases imported `models.py` in trusted pytest. The Medium r2 contract also had
@@ -145,8 +151,9 @@ Regrade inventory facts:
 - E-04: 32 planned trials, 32 public records, 32 verifier workspaces, 0 launch
   digest files, 0 final digest files, and 32 of 32 run IDs match the worker
   summaries.
-- E-05: 192 planned trials, 192 public records, 192 verifier workspaces, 192
-  launch digest files, 192 final digest files, and 192 of 192 run IDs match the
+- E-05: 192 planned trials, 192 public records, and 192 verifier workspaces.
+  191 final workspace digests match. Slot 111 has a partial verifier workspace,
+  a digest mismatch, and no check observations. All 192 run IDs match the
   worker summaries.
 - Mac `lpe-easy-collection-n4`: 8 public records and 8 workspaces, with no
   launch or final digest files.
@@ -419,6 +426,15 @@ block-aware scorecards, and both reviews. Record evidence that cannot be
 recovered. Formal PR review stays pending until a pull request exists. No Easy
 result automatically enters M-02.
 
+Regrade review update: commit `f855434` adds corrected E-04/E-05 measures and
+224 sanitized scorecard entries. The review extracted and hashed 272 retained
+submissions. E-05 slot 111 has a partial verifier workspace, a digest mismatch,
+and no check observations. The review found 29 flagged retained submissions,
+including 22 counted E-04/E-05 submissions, and four isolated false negatives
+in the Easy static contract checks. Completed regrade coverage is 0 of 224.
+Rerun the paired regrade after the contract repair is integrated and
+requalified. Block-aware scorecard grouping remains open.
+
 ## Automated acceptance checks
 
 Status: implemented locally and integrated locally in Localpowers at
@@ -590,8 +606,8 @@ differences to inference.
 
 ## Retrospective Easy event search
 
-Status: implemented locally on branch `research/e05-retrospective-replan`.
-Integration into `main` stays open. Delivered upstream: no. The sanitized
+Status: implemented locally and integrated locally in Localpowers `main` at
+`1bec288`. Delivered upstream: no. The sanitized
 record is [Easy pathology retrospective event search](2026-12-29-easy-pathology-event-search.md).
 
 The search covers all 192 E-05 stock trials on CUDA, all 32 E-04 trials on
@@ -636,9 +652,9 @@ assessment.
 
 ## Evidence admission threshold
 
-Status: implemented locally in Localpowers SDD, glossary, and roadmap on branch
-`research/e05-retrospective-replan`. Integration into `main` stays open. The
-Satyrn Evals proposal stays open. Delivered upstream: no.
+Status: implemented locally and integrated locally in Localpowers SDD,
+glossary, and roadmap at `1bec288`. The Satyrn Evals proposal stays open.
+Delivered upstream: no.
 
 Before a retrospective signal justifies a general lesson or a new default, use
 the [evidence admission threshold](../glossary.md#evidence-admission-threshold).
@@ -652,9 +668,9 @@ report insufficient evidence. Keep original validity labels and denominators.
 
 ## Configuration in Easy
 
-Status: Localpowers planning and glossary rule implemented locally on branch
-`research/e05-retrospective-replan`. Integration into `main` stays open. The
-Satyrn Evals proposal stays open. No Easy trial or paid operation is authorized.
+Status: Localpowers planning and glossary rule implemented locally and
+integrated locally at `1bec288`. The Satyrn Evals proposal stays open. No Easy
+trial or paid operation is authorized.
 
 Easy includes a static selection of existing model, Pax, Agent, project, and
 tool settings. A switch that starts a controller after a model action changes
@@ -955,11 +971,16 @@ Localpowers:
   freeze checks, JSON schema version 2, and 12 automated acceptance checks.
   Merge `b59eee8` integrates it into `main`.
 - `0a3520b` and `a29582c` record Goal, public-record reporting, grader
-  isolation, and Medium contract integration. Current `main` is `a29582c`.
+  isolation, and Medium contract integration.
+- `f855434` records the regrade review, corrected E-04/E-05 measures, and 224
+  sanitized scorecard entries.
+- Merge `1bec288` integrates the retrospective event-search record, evidence
+  admission threshold, configuration-in-Easy rule, and CUDA pre-baseline
+  qualification order.
+- Branch `feat/model-free-runtime-checks` at `782b8ab` prepares the model-free
+  runtime checks. It is not integrated or run on CUDA.
+- Current `main` is `1bec288` plus this documentation update.
 - The merged CLI passed 71 tests, static checks, and the strict site build.
-- Branch `research/e05-retrospective-replan` adds the event-search record,
-  evidence admission threshold, configuration-in-Easy rule, CUDA pre-baseline
-  qualification order, and this work-index update. Integration stays open.
 - Independent checks on the 224 E-04 and E-05 summaries matched all 28 groups
   and 12 budget indices.
 - Kimi K3.1 confirmed that the launcher change keeps the sequence parent alive.
@@ -983,6 +1004,10 @@ Satyrn Evals:
   measurements in 224 archived public records with the worker summaries. The
   assigned order matched both designs. The listed files matched the three
   evidence manifests.
+- The paired regrade stopped before execution. The review found four isolated
+  false negatives in the Easy static contract checks and flagged 29 retained
+  submissions, including 22 counted E-04/E-05 submissions. Branch
+  `fix/easy-contract-retained-forms` is repairing the checks.
 - The review did not repeat inference, prove the final bills, or independently
   establish pod termination. The reported GPU costs of about $3.80 and $12 are
   estimates.
@@ -1010,14 +1035,16 @@ Evidence and regrade checks:
   archives hold workspaces for their 8 runs. E-04 has no launch or final digest
   files. Workspace identity relies on the archived run path and the public
   record link in the worker summary.
-- E-05 has 192 public records, 192 verifier workspaces, and 192 launch and
-  final digest pairs.
-- The Mac n=4 and n=8 collection blocks and LP.5c have public records and
-  workspaces, with no launch or final digest files.
-- Regrades have not completed. Grader isolation and the corrected Medium r2
-  contract are integrated in Satyrn Evals at `a515d85`. The Goal attribution
-  fix is integrated in the Agent and Evals worktrees. No regrade ran, and full
-  regrade coverage remains unverified.
+- E-05 has 192 public records and 192 verifier workspaces. 191 final workspace
+  digests match. Slot 111 has a partial verifier workspace, a digest mismatch,
+  and no check observations.
+- The review extracted and hashed 272 retained submissions. E-04, Mac n=4, Mac
+  n=8, and LP.5c have no launch or final digest files.
+- Regrade coverage is 0 of 224 counted E-04/E-05 submissions. Grader isolation
+  and the corrected Medium r2 contract are integrated in Satyrn Evals at
+  `a515d85`. The Easy contract repair is in progress on
+  `fix/easy-contract-retained-forms`. The Goal attribution fix is integrated in
+  the Agent and Evals worktrees. No regrade grade changed.
 
 ## What is still missing from this report
 
@@ -1033,8 +1060,12 @@ Evidence and regrade checks:
 - Full completion, retry, resource, and cost measures for E-04 and E-05. E-04
   has no follow-up measure in its summaries. E-05 slot 111 has no check
   observations.
-- Paired regrades for E-04, E-05, LP.5c, and the Mac collection blocks. The
-  grader isolation repair is integrated. The paired regrades are not done.
+- Repair the Easy static contract checks for retained valid forms, requalify
+  the affected cases, and rerun the paired regrades for E-04, E-05, LP.5c, and
+  the Mac collection blocks. The grader isolation repair is integrated. The
+  paired regrades are not done.
+- Integrate branch `feat/model-free-runtime-checks` at `782b8ab` and run its
+  environment and runtime checks in a clean CUDA sandbox after spend approval.
 - Satyrn Evals `compare` and `audit` commands and the shared validity and
   arithmetic contract. The Localpowers public-record CLI and its 12 acceptance
   checks are implemented locally and integrated locally.
@@ -1064,6 +1095,7 @@ Evidence and regrade checks:
 
 Related records: [Satyrn local integration fixes](2026-12-26-satyrn-local-integration-fixes.md),
 [Easy pathology retrospective event search](2026-12-29-easy-pathology-event-search.md),
+[E-04 and E-05 paired regrade assessment](2026-12-29-e04-e05-regrade-assessment.md),
 [E-03 LP5c corrections](2026-12-29-e03-lp5c-corrections.md),
 [E-04 CUDA controls results](2026-12-29-e04-cuda-controls-results.md),
 [E-05 Easy lesson repeats results](2026-12-29-e05-easy-lesson-repeats-results.md),

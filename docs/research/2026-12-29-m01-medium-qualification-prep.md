@@ -1,6 +1,6 @@
 # M-01 Medium qualification preparation
 
-- Status: preparation only. No Medium slot ran and no Medium code changed.
+- Status: preparation plus qualified grader revision. No Medium slot ran. A local Evals branch holds the grader corrections and regression fixtures.
 - Cycle: M-01 Qualify Medium.
 - Related records: `ROADMAP.md`, [roadmap revision](2026-12-28-roadmap-easy-medium-hard-revision.md), and [E-04 CUDA proc verification](2026-12-29-e04-cuda-proc-verification.md).
 
@@ -71,8 +71,33 @@ two baseline directories. It does not prove equivalent implementations.
 - Decide whether prompt-boundary snapshots are required for M-02 or whether
   final grades and observed stops are enough.
 
+## Prepared grader revision
+
+The Satyrn Evals branch `feat/m01-medium-qualification` (commit `0edb9f0`)
+adds the qualified case revision `agentclinic-medium-r2`, case hash
+`8613af08c40a267343eebd85bd40322131f4dcc337668c0b4b17550660deaa31`.
+The original `agentclinic-medium` case stays unchanged.
+
+The revision replaces source-syntax checks in Phase 2 and Phase 4 with runtime
+behaviour checks. It accepts a named ID factory, a timestamp set in
+`__post_init__`, keyword seeds, and a list append. It rejects a naive
+timestamp, duplicate or missing IDs, and a later edit that removes an earlier
+route. Known-good passes and known-broken fails only the heading check.
+
+Verification:
+
+- `satyrn-evals qualify --case agentclinic-medium-r2` passed.
+- `tests/cases/test_agentclinic_medium_grader.py` passed 6 tests.
+- Full Satyrn Evals suite passed 811 tests, 22 skipped, 34 subtests.
+- Satyrn Evals quality gate passed.
+
+The branch is not integrated yet. Integration waits for the E-05 block to
+close so the E-05 pinned tree stays fixed. M-01 smoke and four-turn
+qualification still need separate spend approval.
+
 ## Next action
 
-After the E-04 block closes, work on the Medium grader corrections and
-qualification fixtures in a separate Satyrn Evals cycle. Do not change the E-04
-pinned tree while the E-04 block is open.
+After E-05 closes, integrate the Medium grader branch and use the r2 case for
+M-01 qualification. Obtain separate approval for M-01 smoke spend before any
+model trial. Keep the M-01 smoke and qualification slots separate from counted
+M-02 results.

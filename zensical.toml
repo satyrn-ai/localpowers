@@ -24,6 +24,7 @@ nav = [
   ] },
   { "Scorecard" = "scorecard.md" },
   { "Evaluation reporting CLI" = "reporting-cli.md" },
+  { "Model-free runtime checks" = "qualification-checks.md" },
   { "Acceptance verification" = "acceptance-verification.md" },
   { "Development process" = "sdd.md" },
   { "Raw evidence" = "evidence.md" },

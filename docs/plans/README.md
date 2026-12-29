@@ -11,6 +11,7 @@ plans live in `docs/plans/`. Completed plans move to `docs/plans/archive/`.
 | 2026-12-27 | [LP.8b Scorecard page](2026-12-27-lp8b-scorecard-page.md) | Active |
 | 2026-12-29 | [Evaluation reporting CLI](2026-12-29-reporting-cli.md) | Active: summary-based CLI at `73659f8`, integrated at `a29582c` through `b59eee8`. Formal review stays open. |
 | 2026-12-30 | [Reporting public records](2026-12-30-reporting-public-records.md) | Active: public-record slice at `010ee59`, integrated at `a29582c` through `b59eee8`. Formal review stays open. |
+| 2026-12-30 | [Model-free runtime checks](2026-12-30-model-free-runtime-checks.md) | Active: prepared environment and runtime probes. |
 
 ## Archived plans
 

@@ -1,12 +1,15 @@
 # E-04 CUDA controls preregistration draft
 
-- Status: draft, no counted slot has run, no cost cap is approved, and no
-  RunPod resource exists.
+- Status: draft, no counted slot has run. The owner approved a $10 pilot
+  cap on 2026-12-29 UTC. The pilot completed and both pods were terminated.
+  The counted campaign is not approved. The Linux GPU sandbox profile needs
+  a child-scoped `/proc` fix before the counted campaign.
 - Cycle: E-04 Establish CUDA controls.
 - Related records: `ROADMAP.md`,
   [roadmap revision research](2026-12-28-roadmap-easy-medium-hard-revision.md),
   [Easy collection n=8 results](2026-12-28-lpe-easy-collection-n8-results.md),
-  and [LP.5c acceptance verification results](2026-12-28-lp5c-acceptance-verification-results.md).
+  [LP.5c acceptance verification results](2026-12-28-lp5c-acceptance-verification-results.md),
+  and [E-04 CUDA pilot results](2026-12-28-e04-cuda-pilot-results.md).
 
 This draft fixes the E-04 design before any counted slot. The owner must
 approve the RunPod GPU, lease, and maximum spend after the separate
@@ -182,12 +185,12 @@ support a comparison.
 
 ## Status fields to fill before slot 1
 
-- Owner cost approval: pending
-- GPU SKU, region, and lease: pending; one pinned SKU, at least 24 GB VRAM
+- Owner cost approval: approved for the pilot only on 2026-12-29 UTC with a $10 maximum spend cap; the counted 32-slot campaign is not yet approved
+- GPU SKU, region, and lease: pilot used a Secure NVIDIA GeForce RTX 4090, 24 GB, in EUR-IS-2 after US-IL-1 failed the cgroup v2 requirement; both pilot pods were terminated; the counted host and lease are pending
 - GPU swap policy: one pinned SKU for all 32 slots; any change is a new host qualification and block
-- Host profile digest: pending
-- Model profile digest: pending
-- Native library digest: pending
-- Satyrn Agent, Satyrn Evals, and ds4-py digests: pending
+- Host profile digest: pilot value `5bdee68afb89084278c19ff8d7f87da81427a63eb544b28ec4593cd651741154`; counted value pending the Linux GPU sandbox fix
+- Model profile digest: pilot value `14889906891bb7b0d768a37d44dc4aa3dc2b084125648a92537f5b6ff16fb3f4`
+- Native library digest: pilot value `0c0d7965971556d2adacd07522332be012aa8fecc6d93084cc63f38d788ff58f`; built for `sm_89` from patch tree `b28aef393a2d`
+- Satyrn Agent, Satyrn Evals, and ds4-py digests: pilot values `63427f7`, `8887488`, and `caa0efa`; Satyrn Evals will change with the Linux GPU sandbox fix
 - Runner block ID and local plan path: pending
-- Raw evidence root and manifest digest: pending
+- Raw evidence root and manifest digest: pilot root `localpowers-evidence/e04-pilot-runpod-2026-12-28`; manifest SHA-256 `69073db328dc5976c17f3cb402ca81f71cc7e8fd13be07633cc37710aff73a11`; counted root pending

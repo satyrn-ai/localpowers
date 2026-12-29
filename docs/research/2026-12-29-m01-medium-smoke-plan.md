@@ -1,11 +1,12 @@
 # M-01 Medium smoke plan
 
 - Date: 2026-12-29
-- Status: complete for the smoke; results in
-  [M-01 Medium smoke results](2026-12-29-m01-medium-smoke-results.md). The design
-  and stop rules were frozen before worker provisioning. This is a non-counted
-  qualification smoke. It is not M-02 and makes no comparative claim. M-01
-  remains open for Pax four-prompt qualification.
+- Status: complete. Results are in
+  [M-01 Medium smoke results](2026-12-29-m01-medium-smoke-results.md) and
+  [M-01 Medium smoke fresh-worker results](2026-12-29-m01-medium-smoke-fresh-results.md).
+  The design and stop rules were frozen before worker provisioning. This is a
+  non-counted qualification smoke. It is not M-02 and makes no comparative
+  claim. The fresh-worker retry closed the Pax four-prompt qualification gap.
 - Related records: [M-01 Medium qualification preparation](2026-12-29-m01-medium-qualification-prep.md),
   [roadmap revision](2026-12-28-roadmap-easy-medium-hard-revision.md), and
   [SATYRN local integration continuation](2026-12-29-satyrn-local-integration-fixes-continuation.md).

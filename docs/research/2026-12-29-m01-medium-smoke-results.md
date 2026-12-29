@@ -1,10 +1,13 @@
 # M-01 Medium smoke results
 
 - Date: 2026-12-29
-- Status: complete as a non-counted smoke. M-01 is not complete for the Pax
-  four-prompt sequence path.
+- Status: complete as a non-counted smoke. The fresh-worker follow-up closed
+  the Pax four-prompt qualification gap.
 - Follow-up: [Pax four-prompt sandbox fix](2026-12-29-pax-four-prompt-sandbox-fix.md)
   keeps the sequence in one process without opening `/proc` to all processes.
+- Fresh-worker follow-up: [M-01 Medium smoke fresh-worker results](2026-12-29-m01-medium-smoke-fresh-results.md)
+  completed after the fix and upstream sync. Both smoke trials were
+  mechanically valid, and M-01 qualification is complete.
 - Preregistration: [M-01 Medium smoke plan](2026-12-29-m01-medium-smoke-plan.md)
 - Related records: [M-01 Medium qualification preparation](2026-12-29-m01-medium-qualification-prep.md)
   and [SATYRN local integration continuation](2026-12-29-satyrn-local-integration-fixes-continuation.md).

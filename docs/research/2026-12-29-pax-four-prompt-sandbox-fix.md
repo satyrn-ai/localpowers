@@ -1,8 +1,9 @@
 # Pax four-prompt sandbox fix
 
 - Date: 2026-12-29
-- Status: implemented with model-free checks. A fresh-worker Linux CUDA smoke
-  remains open. No new spend is authorized.
+- Status: implemented and confirmed in a fresh-worker Linux CUDA smoke.
+  See [M-01 Medium smoke fresh-worker results](2026-12-29-m01-medium-smoke-fresh-results.md).
+  M-02 still needs new cost approval.
 - Related records: [M-01 Medium smoke results](2026-12-29-m01-medium-smoke-results.md),
   [M-01 Medium smoke plan](2026-12-29-m01-medium-smoke-plan.md), and
   [SATYRN local integration continuation](2026-12-29-satyrn-local-integration-fixes-continuation.md).
@@ -66,11 +67,11 @@ not open `/proc` to all processes.
 
 The model-free checks cannot prove Linux Nono `/proc/self` access or CUDA
 startup. The fake-engine probe proves that repeated Pax runs in one process
-can open and close the plugin twice and keep one native session. The next
-step is a fresh-worker Linux CUDA smoke with the clean archive from Satyrn
-Evals `ee74922` (code `45b601b`), Satyrn Agent `caaaadd`, and ds4-py
-`65584c7`. This needs new cost approval. Do not widen `/proc` to make the
-smoke pass.
+can open and close the plugin twice and keep one native session. The fresh-worker
+Linux CUDA smoke completed on 2026-12-29 with Satyrn Evals `7e2f888`, Satyrn
+Agent `caaaadd`, and ds4-py `65584c7`. Both smoke trials were mechanically
+valid. The Pax trial completed four prompts in one conversation. Do not widen
+`/proc` to make a smoke pass.
 
 This fix changes no user-facing behavior. No user documentation change is
 needed.

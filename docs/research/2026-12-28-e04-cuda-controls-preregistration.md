@@ -1,17 +1,16 @@
 # E-04 CUDA controls preregistration draft
 
-- Status: draft, no counted slot has run. The owner approved a $10 pilot
-  cap on 2026-12-29 UTC. The pilot and the follow-up proc verification
-  completed and all pods were terminated. The counted campaign is not
-  approved. The Linux GPU sandbox fix is verified; the counted host profile,
-  lease, spend cap, and shutdown owner are pending.
+- Status: completed. The 32-slot counted block ran on 2026-12-29 UTC and
+  closed E-04. See [E-04 CUDA controls results](2026-12-29-e04-cuda-controls-results.md).
+  The design fields did not change after slot 1. All pods were terminated.
 - Cycle: E-04 Establish CUDA controls.
 - Related records: `ROADMAP.md`,
   [roadmap revision research](2026-12-28-roadmap-easy-medium-hard-revision.md),
   [Easy collection n=8 results](2026-12-28-lpe-easy-collection-n8-results.md),
   [LP.5c acceptance verification results](2026-12-28-lp5c-acceptance-verification-results.md),
-  [E-04 CUDA pilot results](2026-12-28-e04-cuda-pilot-results.md), and
-  [E-04 CUDA proc verification](2026-12-29-e04-cuda-proc-verification.md).
+  [E-04 CUDA pilot results](2026-12-28-e04-cuda-pilot-results.md),
+  [E-04 CUDA proc verification](2026-12-29-e04-cuda-proc-verification.md), and
+  [E-04 CUDA controls results](2026-12-29-e04-cuda-controls-results.md).
 
 This draft fixes the E-04 design before any counted slot. The owner must
 approve the RunPod GPU, lease, and maximum spend after the separate
@@ -185,14 +184,14 @@ Metal results with CUDA results. Report actual elapsed time and cost per
 valid trial; report a null or incomplete result when the sample cannot
 support a comparison.
 
-## Status fields to fill before slot 1
+## Status fields filled before slot 1
 
-- Owner cost approval: approved for the pilot only on 2026-12-29 UTC with a $10 maximum spend cap; the counted 32-slot campaign is not yet approved
-- GPU SKU, region, and lease: pilot and verification used a Secure NVIDIA GeForce RTX 4090, 24 GB, in EUR-IS-2 with three-hour stop leases; all pods were terminated; the counted four-worker lease and shutdown owner are pending
-- GPU swap policy: one pinned SKU for all 32 slots; any change is a new host qualification and block
-- Host profile digest: verification value `534bb23d6106c63cdfcedd66b0a043034615fd7bef4d771fadb55c00e1c7f567`; regenerate the counted value on the counted host layout and confirm it before slot 1
+- Owner cost approval: counted 32-slot campaign approved on 2026-12-29 UTC for four Secure NVIDIA GeForce RTX 4090 24 GB workers in EUR-IS-2, with a three-hour stop per worker, $12 maximum spend cap, and the agent as shutdown owner. The earlier $10 pilot cap covered the pilot and proc verification.
+- GPU SKU, region, and lease: four Secure NVIDIA GeForce RTX 4090, 24 GB, workers in EUR-IS-2 with a 06:10 UTC stop; all pods were terminated after retrieval. One provisional pod failed the cgroup v1 qualification before any counted slot and was replaced.
+- GPU swap policy: one pinned SKU for all 32 slots; no substitution occurred.
+- Host profile digest: `534bb23d6106c63cdfcedd66b0a043034615fd7bef4d771fadb55c00e1c7f567` on all four workers
 - Model profile digest: `14889906891bb7b0d768a37d44dc4aa3dc2b084125648a92537f5b6ff16fb3f4`
-- Native library digest: verification value `4a8d626ac86f7df1e940dd4bd9ce9de2ef51c45b0e6ad74c615d7d3140944c12`; build for `sm_89` from patch tree `b28aef393a2d` and confirm it on each worker
+- Native library digest: `bf8ad2853b8445e945ad43a91eed0348b40de9c733f55328961020c4168ce350`, built once from patch tree `b28aef393a2d` and copied to all four workers. The verification build digest was `4a8d626ac86f7df1e940dd4bd9ce9de2ef51c45b0e6ad74c615d7d3140944c12`.
 - Satyrn Agent, Satyrn Evals, and ds4-py digests: `d307bf8`, `e91d7e2`, and `caa0efa`
-- Runner block ID and local plan path: pending
-- Raw evidence root and manifest digest: pilot root `localpowers-evidence/e04-pilot-runpod-2026-12-28` with manifest SHA-256 `69073db328dc5976c17f3cb402ca81f71cc7e8fd13be07633cc37710aff73a11`; verification root `localpowers-evidence/e04-proc-verify-2026-12-29` with manifest SHA-256 `b16d8909a7eda78314c19fc5acc0031a5783bc6dca266f3e0c2b126939cba354`; counted root pending
+- Runner block ID and local plan paths: `e04-cuda-20261229`; four worker plans are in the raw evidence archives under `plan.json` per worker.
+- Raw evidence root and manifest digest: `localpowers-evidence/e04-cuda-counted-2026-12-29` with manifest SHA-256 `7b744266bf06de7a8685d9bc2ccd8cd53f1c7ea3fd5076336f884bc482a2ca46` and 9 files. Earlier pilot and verification roots remain listed above.

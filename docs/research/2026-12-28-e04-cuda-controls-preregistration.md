@@ -76,6 +76,9 @@ this order and records every started slot. A started slot is never rerun.
   `3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b`.
   Use context window 20,480. Keep the Metal `PQ2_0` profile with the Mac
   records.
+- GPU memory floor: the host GPU must have at least 24 GB of VRAM. A 20 GB
+  card, including NVIDIA RTX 4000 Ada Generation, does not meet this floor and
+  is not eligible for E-04 or the pilot.
 - CUDA profile fields to fill from the qualified RunPod smoke: host profile
   digest, model profile digest, image digest, driver version, GPU SKU and
   UUID, native `libds4.so` digest, and Satyrn Evals, Satyrn Agent, and ds4-py
@@ -85,6 +88,30 @@ this order and records every started slot. A started slot is never rerun.
   `scripts/install-local-ds4py.sh` inside `devenv shell` before the pilot.
 - Preserve the two frontend profiles separately. Do not treat the stock
   `run_command` name and the Pax `shell` name as the same literal flag.
+
+## GPU swap constraints
+
+All 32 E-04 slots must use one pinned GPU SKU, driver image, CUDA stack, and
+host profile. Do not substitute a different GPU type, image, driver, region,
+or CUDA target during a block.
+
+A GPU swap is a new qualification, not a silent replacement. A different GPU
+type needs its own host profile digest, hardware identity, cache and build
+proof, and pilot qualification. Do not pool a replacement GPU into the E-04
+counts or compare it as if it were the same host. Swappable GPUs are a later
+operational goal after per-SKU qualification.
+
+The local llama.cpp build currently names CUDA targets 86 and 89. Targets 90
+and newer are not configured or qualified. Add another target only after a
+real device trial shows that the target works. The build cache and the native
+Satyrn Agent CUDA library need separate proof for each target; a llama.cpp
+cache hit does not prove a native library hit.
+
+The RunPod RTX 4090 catalog entry currently lists only CUDA 13.2 capacity. The
+pilot must prove the native CUDA build on that host before slot 1. If that
+proof fails, halt and select a new approved GPU and host profile. Do not
+substitute an unqualified GPU. The 20 GB RTX 4000 Ada fallback from the first
+catalog quote is not eligible because it is below the 24 GB floor.
 
 ## Preflight and configuration checks
 
@@ -156,7 +183,8 @@ support a comparison.
 ## Status fields to fill before slot 1
 
 - Owner cost approval: pending
-- GPU SKU, region, and lease: pending
+- GPU SKU, region, and lease: pending; one pinned SKU, at least 24 GB VRAM
+- GPU swap policy: one pinned SKU for all 32 slots; any change is a new host qualification and block
 - Host profile digest: pending
 - Model profile digest: pending
 - Native library digest: pending

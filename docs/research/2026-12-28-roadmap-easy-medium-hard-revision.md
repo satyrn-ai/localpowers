@@ -499,9 +499,11 @@ pilot GPU:
 The RTX 4090 catalog entry lists only CUDA 13.2 capacity. The recorded Satyrn
 Agent RTX 4090 live fixture used CUDA 12.8.1. The pilot must prove the pinned
 native CUDA build on a CUDA 13.2 host before a counted run. If that proof
-fails, the catalog also reports NVIDIA RTX 4000 Ada Generation at $0.28 per
-Secure GPU hour, 20 GB, availability LOW, with CUDA 12.8 capacity. That card
-still needs its own native-build qualification.
+fails, halt and select a new approved GPU and host profile. The earlier
+catalog note about NVIDIA RTX 4000 Ada Generation at $0.28 per Secure GPU
+hour is corrected: that card has 20 GB VRAM, below the documented 24 GB floor,
+so it is not eligible without an owner-approved floor change. A different GPU
+type needs its own qualification and block; do not swap it into E-04 counts.
 
 A two-hour Secure RTX 4090 pilot costs $1.78 in GPU time at the catalog rate.
 One hour with four Secure workers costs $3.56. Storage, transfer, failed

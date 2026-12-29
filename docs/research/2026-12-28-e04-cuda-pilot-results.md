@@ -1,6 +1,6 @@
 # E-04 CUDA pilot results
 
-- Status: pilot ran on 2026-12-29 UTC under the approved $10 maximum spend cap. No counted E-04 slot ran. One blocker for the counted campaign remains open.
+- Status: pilot ran on 2026-12-29 UTC under the approved $10 maximum spend cap. No counted E-04 slot ran. The proc blocker was fixed and verified in [E-04 CUDA proc verification](2026-12-29-e04-cuda-proc-verification.md).
 - Evidence root: `localpowers-evidence/e04-pilot-runpod-2026-12-28`.
 - Raw evidence archive: `archive.tgz` (two smoke run roots and setup logs), `pod-profile.patch`, and `qualify.log`.
 
@@ -28,8 +28,8 @@
 - The committed Linux GPU sandbox profile does not start CUDA inside nono. `cuInit` fails with `failed to set Linux cuda backend oom_score_adj=1000: Permission denied` and then `cuda backend unavailable; aborting startup`.
 - The cause is the child process view of `/proc`. The current profile grants `/proc/self` and a few `/proc` files in the parent, but the sandboxed child needs its own `/proc/self/maps`, `/proc/self/status`, `/proc/self/task/<tid>/comm`, `/proc/devices`, and `/proc/sys/vm/mmap_min_addr`.
 - The pilot used a pod-only workaround in `src/satyrn_evals/nono/profile.py` that adds `/proc` with `read_write` after the `/dev/nvidia-caps` grant. The patch is not committed. It widens `/proc` access and is not permitted for counted slots.
-- Replace the workaround with a child-scoped `/proc` rule before the counted campaign. Then rerun the host qualification and both smoke trials on a cgroup v2 host.
-- `satyrn-evals qualify` did not finish within a 60 s timeout on the pilot pod after the workaround. The two smoke trials completed grading and cleanup. Rerun qualification after the profile fix.
+- Replace the workaround with a child-scoped `/proc` rule before the counted campaign. Then rerun the host qualification and both smoke trials on a cgroup v2 host. This was completed in the follow-up verification record.
+- `satyrn-evals qualify` did not finish within a 60 s timeout on the pilot pod after the workaround. The follow-up verification completed qualification in 42.3 s.
 - `ds4py check` reports valid layouts and required bindings for the built library. It also reports an unknown `ds4.h` header digest for the reconstructed patch tree.
 - One exploratory stock trial on the plain workshop case was stopped after about 4.5 min of repeated tool calls. It was not a pilot smoke result and had no counted status.
 

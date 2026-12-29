@@ -1,15 +1,17 @@
 # E-04 CUDA controls preregistration draft
 
 - Status: draft, no counted slot has run. The owner approved a $10 pilot
-  cap on 2026-12-29 UTC. The pilot completed and both pods were terminated.
-  The counted campaign is not approved. The Linux GPU sandbox profile needs
-  a child-scoped `/proc` fix before the counted campaign.
+  cap on 2026-12-29 UTC. The pilot and the follow-up proc verification
+  completed and all pods were terminated. The counted campaign is not
+  approved. The Linux GPU sandbox fix is verified; the counted host profile,
+  lease, spend cap, and shutdown owner are pending.
 - Cycle: E-04 Establish CUDA controls.
 - Related records: `ROADMAP.md`,
   [roadmap revision research](2026-12-28-roadmap-easy-medium-hard-revision.md),
   [Easy collection n=8 results](2026-12-28-lpe-easy-collection-n8-results.md),
   [LP.5c acceptance verification results](2026-12-28-lp5c-acceptance-verification-results.md),
-  and [E-04 CUDA pilot results](2026-12-28-e04-cuda-pilot-results.md).
+  [E-04 CUDA pilot results](2026-12-28-e04-cuda-pilot-results.md), and
+  [E-04 CUDA proc verification](2026-12-29-e04-cuda-proc-verification.md).
 
 This draft fixes the E-04 design before any counted slot. The owner must
 approve the RunPod GPU, lease, and maximum spend after the separate
@@ -86,8 +88,8 @@ this order and records every started slot. A started slot is never rerun.
   digest, model profile digest, image digest, driver version, GPU SKU and
   UUID, native `libds4.so` digest, and Satyrn Evals, Satyrn Agent, and ds4-py
   revision digests.
-- Use the reviewed local integration pins: Satyrn Evals `8887488`, Satyrn
-  Agent `63427f7`, and ds4-py `caa0efa`. Install local ds4-py with
+- Use the reviewed local integration pins: Satyrn Evals `e91d7e2`, Satyrn
+  Agent `d307bf8`, and ds4-py `caa0efa`. Install local ds4-py with
   `scripts/install-local-ds4py.sh` inside `devenv shell` before the pilot.
 - Preserve the two frontend profiles separately. Do not treat the stock
   `run_command` name and the Pax `shell` name as the same literal flag.
@@ -186,11 +188,11 @@ support a comparison.
 ## Status fields to fill before slot 1
 
 - Owner cost approval: approved for the pilot only on 2026-12-29 UTC with a $10 maximum spend cap; the counted 32-slot campaign is not yet approved
-- GPU SKU, region, and lease: pilot used a Secure NVIDIA GeForce RTX 4090, 24 GB, in EUR-IS-2 after US-IL-1 failed the cgroup v2 requirement; both pilot pods were terminated; the counted host and lease are pending
+- GPU SKU, region, and lease: pilot and verification used a Secure NVIDIA GeForce RTX 4090, 24 GB, in EUR-IS-2 with three-hour stop leases; all pods were terminated; the counted four-worker lease and shutdown owner are pending
 - GPU swap policy: one pinned SKU for all 32 slots; any change is a new host qualification and block
-- Host profile digest: pilot value `5bdee68afb89084278c19ff8d7f87da81427a63eb544b28ec4593cd651741154`; counted value pending the Linux GPU sandbox fix
-- Model profile digest: pilot value `14889906891bb7b0d768a37d44dc4aa3dc2b084125648a92537f5b6ff16fb3f4`
-- Native library digest: pilot value `0c0d7965971556d2adacd07522332be012aa8fecc6d93084cc63f38d788ff58f`; built for `sm_89` from patch tree `b28aef393a2d`
-- Satyrn Agent, Satyrn Evals, and ds4-py digests: pilot values `63427f7`, `8887488`, and `caa0efa`; Satyrn Evals will change with the Linux GPU sandbox fix
+- Host profile digest: verification value `534bb23d6106c63cdfcedd66b0a043034615fd7bef4d771fadb55c00e1c7f567`; regenerate the counted value on the counted host layout and confirm it before slot 1
+- Model profile digest: `14889906891bb7b0d768a37d44dc4aa3dc2b084125648a92537f5b6ff16fb3f4`
+- Native library digest: verification value `4a8d626ac86f7df1e940dd4bd9ce9de2ef51c45b0e6ad74c615d7d3140944c12`; build for `sm_89` from patch tree `b28aef393a2d` and confirm it on each worker
+- Satyrn Agent, Satyrn Evals, and ds4-py digests: `d307bf8`, `e91d7e2`, and `caa0efa`
 - Runner block ID and local plan path: pending
-- Raw evidence root and manifest digest: pilot root `localpowers-evidence/e04-pilot-runpod-2026-12-28`; manifest SHA-256 `69073db328dc5976c17f3cb402ca81f71cc7e8fd13be07633cc37710aff73a11`; counted root pending
+- Raw evidence root and manifest digest: pilot root `localpowers-evidence/e04-pilot-runpod-2026-12-28` with manifest SHA-256 `69073db328dc5976c17f3cb402ca81f71cc7e8fd13be07633cc37710aff73a11`; verification root `localpowers-evidence/e04-proc-verify-2026-12-29` with manifest SHA-256 `b16d8909a7eda78314c19fc5acc0031a5783bc6dca266f3e0c2b126939cba354`; counted root pending

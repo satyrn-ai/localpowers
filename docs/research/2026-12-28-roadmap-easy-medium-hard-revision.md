@@ -522,9 +522,17 @@ Evals #87. A real Ada device trial remains for the paid pilot and must record
 the architecture target. Satyrn Evals checks pass with 789 tests, 21 skipped
 tests, 34 subtests, the quality gate, and the strict site build.
 
+Satyrn Evals `85c85a3` adds `preflight-identity`. It generates the expected
+case, instruction, input, model, agent, and command digests from the qualified
+manifest, loaded case data, model profile, and explicit policy flags. It
+starts no model and writes no trial. The command matched a real workshop case
+identity and matched `prepare_attempt` in tests. Satyrn Evals checks pass with
+791 tests, 21 skipped tests, 34 subtests, the quality gate, and the strict
+site build.
+
 Local readiness is not complete. The four-prompt Pax sequence belongs to
 M-01. Runtime proof of plugin selection, command and trace parity, and the
-preregistered runner with automatic preflight identities still need work. No
+preregistered runner that resumes only unstarted slots still need work. No
 RunPod resource was provisioned and no spend occurred.
 
 ## Open decisions

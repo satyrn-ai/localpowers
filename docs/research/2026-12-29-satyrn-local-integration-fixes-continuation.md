@@ -20,6 +20,47 @@
 
 The retrospective event-search branch is merged into Localpowers `main` at `1bec288`. Branch `feat/model-free-runtime-checks` at `782b8ab` adds the model-free runtime checks. It is implemented locally and not integrated. Satyrn Evals contract repairs `168c304` and `7e90951` are integrated, and the paired offline regrade is complete.
 
+## Upstream delivery status (2026-12-29)
+
+The upstream cleanup thread merged the Satyrn Evals submission set into
+`satyrn-evals` `main` and deleted the local fix branches after ancestry checks.
+Upstream merges include PR #88, PR #78, and the later batch #66, #67, #68, #80,
+#81, #83, #85, #89, #90, #91, #92, #93, #94, and #79. PR #79 merged at
+`d41d76354c80e55bae363d831ef3c93c15dbc300` and closed issue #64. PR #81 was
+narrowed to a test-only row under `Refs #33`; issue #33 stays open. Other later
+merge commits include #67 `60bf3121d70358900b48dfc862c605fcc2424514`, #89
+`a3aaf7f59986cad694e2e3f8fb68fa1e5913c367`, #93
+`b3d043e40780fc7f1b6ec795ab5a5aca3d389132`, #94
+`f80fabaa851f1a5e0a078b3b2e33952ae0b3fdc7`, #66
+`41d76631a45d66244ea42f10de19f4ee9a3a9d4e`, #83
+`7c569a98d91491335604b643da21e6348b7a4da1`, #68
+`66b5e6ee93b9f84a91a16a95e5e2742fdc35ae69`, #80
+`d872c7fd28cd25f29ff170eebba4eb50b8f67da1`, and #85
+`c8debfa2d22a7e4f94c153c1ab14e395505e6d13`. Earlier Dec 27 merges were #90
+`f7f40d0`, #91 `0ba3714`, #92 `1491d9c`, and #81 `38cf228`.
+
+Other upstream delivery facts:
+
+- `ds4-py#94` (`fix/restore-repeated-message`) merged upstream on 2026-12-29 at
+  `59b2be97e054365012d712515b0a0d0952e6210d`. It is not in the Agent lock
+  pin `fb813a8`.
+- `satyrn-agent#110` (`upstream/eval-metadata`) merged upstream as `1d0a0c6`.
+- `satyrn-agent#108`, `satyrn-agent#111`, and `satyrn-agent#112` remain open.
+- `satyrn-agent#112` is held until the ds4-py prompt-sequence work lands.
+- The ds4-py prompt-sequence PR is `rochecompaan/ds4-py#97` (closes issue #96).
+  Issue #96 is not the PR. PR #97 is not merged yet and was marked Ready to
+  merge with two minor items.
+- Leave sequence items marked not upstream until PR #97 merges.
+- The Satyrn Evals integration branch has not yet merged the new `origin/main`
+  tip. The next integration sync must update
+  `integration/agentclinic-bonsai9b.lock.json`,
+  `integration/agentclinic-bonsai9b.md`, and the integration commit pins in
+  `PATHS.md`.
+
+The GitHub labels `localpowers` on `satyrn-evals`, `satyrn-agent`, and
+`ds4-py` and `blocker` on the two `satyrn-ai` repositories now index the
+Localpowers submissions and blocking items.
+
 ## Status terms
 
 - Proposed: recorded in this index. No implementation exists. The owning
@@ -492,9 +533,9 @@ plus immutable resolved artifacts. Do not replace the registry silently.
 Status: implemented locally and integrated locally in the working trees. The
 Satyrn Agent integration contains the sequence fix at `cf16f29` and the Goal
 fix at `be15c7b`. The ds4-py sequence implementation is at `caa0efa`. The
-Satyrn Agent lock still names `fb813a8`. Upstream delivery
-requires publication of the ds4-py commit and an Agent lock update. Neither
-item is upstream.
+Satyrn Agent lock still names `fb813a8`. Upstream delivery requires the
+ds4-py prompt-sequence PR `rochecompaan/ds4-py#97` (issue #96) and the held
+Satyrn Agent PR #112. Neither is upstream. PR #97 is not issue #96.
 
 Evals integration `a515d85` in `sandbox/agent.py:549-668,712-724` supports Pax with one
 prompt or a sequence. Agent `30171e0` in `cli.py:440-443` dispatches Pax before
@@ -508,7 +549,7 @@ process at prompt one. A four-prompt model-free reproduction reached `execvpe`
 on the first prompt. The loop did not continue. The locked ds4-py `fb813a8`
 also lacks the sequence implementation.
 
-The uncommitted Agent change kept the parent for sequences. It kept
+The Agent change at `cf16f29` kept the parent for sequences. It kept
 single-prompt replacement and refused unsupported builds explicitly. With the
 reviewed ds4-py source, four simulated child launches used the same session ID.
 Two prompts had identical text. A separate run stopped after child two returned

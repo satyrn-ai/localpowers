@@ -58,9 +58,15 @@ merge commits include #67 `60bf3121d70358900b48dfc862c605fcc2424514`, #89
   exit code 0. It adds `fixed_sample_pass_rate` and `outcome_reasons` to arm
   reports. Case files, graders, and manifest hashes did not change. Issue #101
   closed and the `blocker` label was removed; issue #100 stays open with
-  `blocker` and `localpowers`. Local integration merged it at `a760b0c` and
-  reconciled the local cleanup mapping to the upstream timeout contract; docs
-  fix `45b601b` aligned ADR links.
+  `blocker` and `localpowers`, assigned upstream to `rochecompaan`. Local
+  integration merged it at `a760b0c` and reconciled the local cleanup mapping
+  to the upstream timeout contract; docs fix `45b601b` aligned ADR links.
+- Upstream coordination note for `satyrn-evals#100`: it is open and assigned to
+  `rochecompaan`; no competing local PR is planned. Local `168c304` is an
+  interim static-AST patch in 14 case dirs. Its manifest hashes differ from the
+  original upstream hashes and from the future Roche revision. Keep
+  `case_sha256` groups separate and requalify before runs after the new revision
+  lands.
 - `satyrn-agent#120` (closes #118; child-shell TMPDIR and leading-slash
   workspace paths) merged upstream as
   `300f7829189154b4d0f920485a7c8aa568571f9d` from head

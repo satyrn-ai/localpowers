@@ -39,6 +39,45 @@ merge commits include #67 `60bf3121d70358900b48dfc862c605fcc2424514`, #89
 `c8debfa2d22a7e4f94c153c1ab14e395505e6d13`. Earlier Dec 27 merges were #90
 `f7f40d0`, #91 `0ba3714`, #92 `1491d9c`, and #81 `38cf228`.
 
+### Newly merged upstream items (2026-12-29)
+
+- `satyrn-agent#111` (test-only Pax terminal group-kill) merged upstream on
+  2026-12-29 at 21:34:16Z as
+  `4986c2afa96295070d0db1fa4460e965032bbce4` from approved head
+  `c4457c8a39904533777a1dd3b13e20508d892a98`. It changes
+  `tests/e2e/model_free/_pax_terminal.py` and `test_harness_pax.py`. The remote
+  branch is deleted. Local integration merged it at `3350f15`.
+- `satyrn-evals#112` (closes #101; timeout and cleanup diagnostics plus model
+  outcome reasons) merged upstream as
+  `4b4e9bd6006378df4655bb5998abb3112805d710` from head
+  `4297b6bac588aeea943edd8c8db2d09088fb8d87`. All CI checks passed on the head.
+  The remote branch is deleted. The change keeps exit 124 on timeout with
+  `CommandResult.timed_out`. It writes `outcome_reason: timeout` and
+  `error.stage: stopped` with combined timeout and cleanup diagnostics. It
+  marks `parser_error` and `request_limit` as valid model outcomes with CLI
+  exit code 0. It adds `fixed_sample_pass_rate` and `outcome_reasons` to arm
+  reports. Case files, graders, and manifest hashes did not change. Issue #101
+  closed and the `blocker` label was removed; issue #100 stays open with
+  `blocker` and `localpowers`. Local integration merged it at `a760b0c` and
+  reconciled the local cleanup mapping to the upstream timeout contract; docs
+  fix `45b601b` aligned ADR links.
+- `satyrn-agent#120` (closes #118; child-shell TMPDIR and leading-slash
+  workspace paths) merged upstream as
+  `300f7829189154b4d0f920485a7c8aa568571f9d` from head
+  `9127853c6a57f313ee408f7a6a7bc3aa6c437173`. All 6 CI checks passed. The
+  remote branch is deleted. It adds `SatyrnLocalWorkspace` with `TMPDIR` in
+  `LocalWorkspaceBackend.env`, leading-slash path normalization in
+  `SatyrnFileSystem` and `SatyrnPiProfile`, and spill-handle normalization in
+  `SatyrnWorkspaceOverflowStore.read`. No native patches changed. Issue #118
+  closed and the `blocker` label was removed; labels are `bug` and
+  `localpowers`. Local integration merged it at `3350f15` and added the Darwin
+  `mktemp` template in test code at `caaaadd`. The change does not touch the
+  Pax four-prompt in-process sequence fix at `faf06ea` and `65584c7`.
+- Label and close housekeeping from the same cleanup records that
+  `rochecompaan/ds4-py#88` closed COMPLETED because merged #94 `59b2be9` fixed
+  it, and `localpowers` was added to `satyrn-evals#29` (closed), `#33` (open),
+  `#100` (open, keeps `blocker`), and `#101` (closed, keeps `localpowers`).
+
 Other upstream delivery facts:
 
 - `satyrn-evals#108` (`feat(nono): use the Nono supervisor for macOS cleanup`,

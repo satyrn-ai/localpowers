@@ -68,8 +68,9 @@ The model-free checks cannot prove Linux Nono `/proc/self` access or CUDA
 startup. The fake-engine probe proves that repeated Pax runs in one process
 can open and close the plugin twice and keep one native session. The next
 step is a fresh-worker Linux CUDA smoke with the clean archive from Satyrn
-Evals `0f36ff5`, Satyrn Agent `faf06ea`, and ds4-py `65584c7`. This needs new
-cost approval. Do not widen `/proc` to make the smoke pass.
+Evals `ee74922` (code `45b601b`), Satyrn Agent `caaaadd`, and ds4-py
+`65584c7`. This needs new cost approval. Do not widen `/proc` to make the
+smoke pass.
 
 This fix changes no user-facing behavior. No user documentation change is
 needed.

@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import io
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -23,25 +24,26 @@ REPOS = {
 }
 
 
-def tracked_files(repo: Path, commit: str) -> set[str]:
-    raw = subprocess.check_output(
-        ["git", "-C", str(repo), "ls-tree", "-r", "--name-only", "-z", commit]
+def _git(repo: Path, *args: str) -> bytes:
+    git = shutil.which("git")
+    if git is None:
+        raise RuntimeError("git is not available")
+    completed = subprocess.run(  # noqa: S603 - trusted local repository arguments
+        [git, "-C", str(repo), *args],
+        check=True,
+        capture_output=True,
+        text=False,
     )
+    return completed.stdout
+
+
+def tracked_files(repo: Path, commit: str) -> set[str]:
+    raw = _git(repo, "ls-tree", "-r", "--name-only", "-z", commit)
     return {item.decode("utf-8") for item in raw.split(b"\0") if item}
 
 
 def repo_archive(repo: Path, commit: str, prefix: str) -> tarfile.TarFile:
-    raw = subprocess.check_output(
-        [
-            "git",
-            "-C",
-            str(repo),
-            "archive",
-            "--format=tar",
-            f"--prefix={prefix}/",
-            commit,
-        ]
-    )
+    raw = _git(repo, "archive", "--format=tar", f"--prefix={prefix}/", commit)
     return tarfile.open(fileobj=io.BytesIO(raw), mode="r:")
 
 
@@ -72,11 +74,13 @@ def main() -> int:
             for item in archive.getmembers():
                 if item.isdir():
                     continue
-                assert item.name.startswith(prefix + "/"), item.name
+                if not item.name.startswith(prefix + "/"):
+                    raise ValueError(f"unexpected archive member: {item.name}")
                 relative = item.name[len(prefix) + 1 :]
                 seen.add(relative)
                 source = archive.extractfile(item)
-                assert source is not None, item.name
+                if source is None:
+                    raise ValueError(f"archive member is not a file: {item.name}")
                 data = source.read()
                 members.append((item, data))
         if seen != expected:

@@ -156,9 +156,36 @@ comparison.
 
 - Runner block ID: `e04-cuda-repeat-20261229`
 - Worker count and schedule: four workers, each runs four slots in its fixed
-  order.
-- Host profile digest, model profile digest, native library digest, and
-  installed source digests: to fill from worker setup.
-- Smoke and qualification results: to fill before slot 1.
-- Raw evidence root and manifest digest: `localpowers-evidence/e04-cuda-repeat-20261229`
-  to fill after retrieval.
+  order. Provisional fourth-worker pods on cgroup v1 hosts failed
+  qualification and were terminated before any counted slot; the cgroup v2
+  replacement qualified.
+- Host profile digest: `534bb23d6106c63cdfcedd66b0a043034615fd7bef4d771fadb55c00e1c7f567`
+  on all four workers.
+- Model profile digest: `14889906891bb7b0d768a37d44dc4aa3dc2b084125648a92537f5b6ff16fb3f4`
+  on all four workers.
+- Native library digest: `3c6e797f0a090923f7c1f2e5348bdcdb8a2b20bc0d254be1484a91a0360f239e`
+  and ABI manifest digest `7188b161b95b9b7a525f333c5dce68737e740ea967b7ed6827f0ab7b5cbb3251`
+  from one canonical build generation, copied to all four workers. Model
+  weights digest: `3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b`.
+- Installed ds4-py `caa0efa` source digests are identical on all four workers:
+  `agent.py` `fd1bcb7cac0928983e8d931ef7517aaa67f5d8b92e0327e626526c35e7c42c4b`,
+  `binding_provenance.py` `7d4771dd3ec6ec2fab126e6aaa903bdea7ed738705112641d074f48c1c4f225e`,
+  `message_rendering.py` `b57dae6aab94d124c28cb869a880a22e43e08c9e4e4cd119394012fe75c9106e`,
+  `pax_entrypoint.py` `61e10115b91795bc47c13cfb161bee1387e1f658bda95614fbcf5c5941e6cc94`,
+  `pax_launcher.py` `969bfaff528a3ee8cdff4555c45b5e22df38911430f5520d44e817d1fd65c469`,
+  and `pax_plugin.py` `e98bddcd5b1c54bf2e25b067fb95e4e0c7af45d3d37c0c914946144b6a52b2e5`.
+- Qualification results: `satyrn-evals qualify` passed for the plain and
+  collection cases on all four workers. The frozen runner and worker plan
+  digests matched across workers; the four plans differ only in slot order.
+- Smoke results (LPE7 short-prompt, non-counted, outside the counted run root):
+  all four workers returned mechanically valid stock and Pax smokes with exit
+  0, clean teardown, and no cgroup cleanup error. Passed checks were: worker 1
+  stock 9/13 and Pax 8/13; worker 2 stock 11/13 and Pax 9/13; worker 3 stock
+  9/13 and Pax 8/13; worker 4 stock 9/13 and Pax 13/13. Early setup and parser
+  smoke attempts stay in the raw evidence under `smoke-*-attempt1` roots.
+- Smoke trace inspection: one stock and one Pax trace on worker 1 show no
+  `mktemp` error. The stock trace has one outside-workspace `read_file` error
+  for `/app.py` that the agent retried; the Pax trace has no outside-workspace
+  tool error.
+- Raw evidence root: `localpowers-evidence/e04-cuda-repeat-20261229`; manifest
+  SHA-256 to fill after retrieval and pod termination.

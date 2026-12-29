@@ -530,6 +530,30 @@ identity and matched `prepare_attempt` in tests. Satyrn Evals checks pass with
 791 tests, 21 skipped tests, 34 subtests, the quality gate, and the strict
 site build.
 
+A local one-prompt Pax smoke on the Mac model exposed runtime gaps. The smoke
+is not a counted trial and made no spend. `pydantic_ai_pax` adds a
+request-scoped `WrapUpPart`, which is an `InstructionCapabilityPart`. The
+pinned ds4-py rejected that part at the model boundary. ds4-py integration
+commit `c68ae0c` validates, hashes, and renders instruction capability parts;
+its focused tests pass. The Satyrn Agent lock still pins public ds4-py
+`fb813a8`, so the local smoke used copied patched files in the Agent
+environment. The integration recipe must install the reviewed ds4-py commit
+before counted runs.
+
+The next smoke reached about 71 model steps and then failed at context
+compaction with `compaction history does not cover the bound transcript`.
+Pax also wrote configuration and capability events in an initial session and
+run events in a second session below `DS4_PAX_HOME/ds4-native`. The Evals
+trace reader looks below the `satyrn-agent` state root and reads only the
+newest session, so it currently misses both the path and the split events.
+The isolated workspace stayed untrusted, so Pax denied file writes with
+`Operation not permitted`. The explicit allowlist named `run_command`, but
+the observed Pax tool set exposed only `edit_file`, `load_capability`,
+`read_file`, and `write_file`. The model called `bash` and looped after the
+write refusal. These four gaps block a clean Pax runtime proof: compaction
+history, event trace path and session merge, headless workspace trust, and the
+qualified tool-name profile.
+
 Local readiness is not complete. The four-prompt Pax sequence belongs to
 M-01. Runtime proof of plugin selection, command and trace parity, and the
 preregistered runner that resumes only unstarted slots still need work. No

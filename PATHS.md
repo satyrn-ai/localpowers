@@ -17,7 +17,7 @@ exists.
 | Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `85c85a3` |
 | Satyrn Evals Easy collection case branch | `satyrn-evals` (local branch, no worktree) | `experiment/lpe-easy-collection` at `79a6155` |
 | Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `63427f7` |
-| ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `45170e2` |
+| ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `c68ae0c` |
 | AgentClinic workshop prototype | `satyrn-evals/.worktrees/agentclinic-workshop-case` | `prototype/agentclinic-workshop-case` at `30d7436` |
 | Satyrn Agent harness spike | `satyrn-evals/.worktrees/agentclinic-satyrn-agent` | `experiment/agentclinic-satyrn-agent` at `fc89980` |
 | Integration helper assets | `satyrn-evals/.worktrees/agentclinic-satyrn-agent-aux` | local helper worktree |
@@ -187,7 +187,7 @@ the current Satyrn Agent stack for the integration:
 
 ### ds4-py integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `45170e2`. This worktree adds the
+Branch `integration/agentclinic-bonsai9b` at `c68ae0c`. This worktree adds the
 `CapabilityAgentExtension` protocol and the `compose_capabilities()` hook to
 the runtime composition contract. The hook reaches both the stock and Pax
 frontends. The Satyrn Agent pin still names public commit `fb813a8` until this

@@ -530,73 +530,47 @@ identity and matched `prepare_attempt` in tests. Satyrn Evals checks pass with
 791 tests, 21 skipped tests, 34 subtests, the quality gate, and the strict
 site build.
 
-A local one-prompt Pax smoke on the Mac model exposed runtime gaps. The smoke
-is not a counted trial and made no spend. `pydantic_ai_pax` adds a
-request-scoped `WrapUpPart`, which is an `InstructionCapabilityPart`. The
-pinned ds4-py rejected that part at the model boundary. ds4-py integration
-commit `c68ae0c` validates, hashes, and renders instruction capability parts;
-its focused tests pass. The Satyrn Agent lock still pins public ds4-py
-`fb813a8`, so the local smoke used copied patched files in the Agent
-environment. The integration recipe must install the reviewed ds4-py commit
-before counted runs.
+## Pax runtime fixes
 
-The next smoke reached about 71 model steps and then failed at context
-compaction with `compaction history does not cover the bound transcript`.
-Pax also wrote configuration and capability events in an initial session and
-run events in a second session below `DS4_PAX_HOME/ds4-native`. The Evals
-trace reader looks below the `satyrn-agent` state root and reads only the
-newest session, so it currently misses both the path and the split events.
-The isolated workspace stayed untrusted, so Pax denied file writes with
-`Operation not permitted`. The explicit allowlist named `run_command`, but
-the observed Pax tool set exposed only `edit_file`, `load_capability`,
-`read_file`, and `write_file`. The model called `bash` and looped after the
-write refusal. These four gaps block a clean Pax runtime proof: compaction
-history, event trace path and session merge, headless workspace trust, and the
-qualified tool-name profile.
+A local one-prompt Pax smoke on the Mac model exposed four runtime gaps. The
+smoke is not a counted trial and made no spend. All four local blockers now
+have fixes and regression tests.
 
-## Ongoing Pax runtime fixes
-
-These items are open local fixes. No item is a counted E-04 trial, and no
-RunPod resource or spend is authorized.
-
-1. Compaction history with instruction capability parts. ds4-py `c68ae0c`
-   adds validation, hashing, and rendering for `InstructionCapabilityPart`,
-   including the Pax `WrapUpPart`. The local smoke still fails at context
-   compaction with `compaction history does not cover the bound transcript`.
-   Next, add a regression that binds and compacts a history with an
-   `InstructionCapabilityPart`, fix the key mismatch, and verify with a
-   small-context scripted run before a live smoke.
-2. Pax event path and session merge. Evals reads the `satyrn-agent` state
-   root and the newest session. Pax writes below
-   `DS4_PAX_HOME/ds4-native/sessions`, records configuration and capability
-   events in an initial session, and records the run in a second session.
-   Next, align the Evals path and merge the session logs, or make Pax use one
-   session, then test that configuration, capability, usage, tool, and
-   offload events reach `agent.trace.jsonl`.
-3. Isolated workspace trust and path confinement. The smoke reported an
-   untrusted workspace, but normal workspace writes succeeded. The
-   `Operation not permitted` failures came from writes to paths outside the
-   workspace, such as `/app.py` and a missing `workspace` directory. The
-   workspace trust setting controls instruction authority, not write access.
-   Pax Coder also sets `unrestricted_filesystem=True`, so file tools can
-   request host-root paths until Nono denies them. Next, pre-trust only the
-   isolated trial workspace for headless runs and decide whether eval arms
-   disable unrestricted filesystem access. Keep discovery off.
+1. Instruction capability parts and compaction. ds4-py `c68ae0c` validates,
+   hashes, and renders `InstructionCapabilityPart`, including the Pax
+   `WrapUpPart`. ds4-py `b3c86ed` adds a compaction regression with an
+   instruction capability part and proves the bound history still compacts.
+   The local smoke exercised one compaction without error.
+2. Pax event path and session merge. ds4-py `b3c86ed` makes a headless Pax
+   launch honor `DS4PY_HOME` for the native session store. Satyrn Evals
+   `3c26aa3` merges every trusted session event log below the state root, so
+   setup configuration and active run events both reach `agent.trace.jsonl`.
+   The local smoke recorded a measured trace with 149 lines.
+3. Headless trust and isolation. ds4-py `b3c86ed` sets `run.permissions` to
+   `full`, trusts only the current isolated workspace, and disables Coder
+   `unrestricted_filesystem` for a non-interactive launch. The workspace
+   grant stays confined by Nono. The local smoke passed as mechanically valid
+   with cleanup complete.
 4. Qualified Pax tool profile. Stock Satyrn Agent exposes `read_file`,
-   `write_file`, `edit_file`, and `run_command`. The observed Pax minimal
-   tool set exposes `read_file`, `write_file`, `edit_file`, `shell`, and
-   `load_capability`. An allowlist naming `run_command` did not expose a
-   shell in Pax. Next, record the frontend-specific tool mapping, qualify
-   the minimum profile, and add a test that the declared profile matches the
-   exposed tool set.
+   `write_file`, `edit_file`, and `run_command`. The qualified Pax profile
+   exposes `read_file`, `write_file`, `edit_file`, and `shell`. The mapping is
+   recorded in the Evals guide and in the smoke configuration. The local
+   smoke used the Pax profile with zero failed tool calls.
 
-The Satyrn Agent lock pins public ds4-py `fb813a8`. The local smoke used
+The final local smoke used the LPE7 short-prompt workshop case on the Mac
+Metal stack. It was a `satyrn-agent-pax` trial and passed all 13 checks with
+a valid, passed result. It recorded 31 turns, 35 tool calls, 22,447 total
+tokens, one compaction, a measured trace, qualified Metal offload evidence,
+and 162.2 seconds of wall time. Its raw evidence stays in the local evidence
+store outside Git. It is not an E-04 counted slot.
+
+The Satyrn Agent lock still pins public ds4-py `fb813a8`. The local smoke used
 copied patched ds4-py files in the Agent environment. The integration recipe
-must install the reviewed ds4-py commit before counted runs.
+must install reviewed ds4-py `b3c86ed` before counted runs.
 
-Local readiness is not complete. The four-prompt Pax sequence belongs to
-M-01. Runtime proof of plugin selection, command and trace parity, and the
-preregistered runner that resumes only unstarted slots still need work. No
+Local readiness is not complete. Four-prompt Pax sequence support remains for
+M-01. The preregistered runner that resumes only unstarted slots remains. The
+E-04 counted campaign still needs its preregistration and cost approval. No
 RunPod resource was provisioned and no spend occurred. A macOS prompt for
 Command Line Tools appeared during local git tooling. No installation was
 approved; use the `devenv shell` tooling and cancel the prompt unless the

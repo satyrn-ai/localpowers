@@ -41,6 +41,16 @@ merge commits include #67 `60bf3121d70358900b48dfc862c605fcc2424514`, #89
 
 Other upstream delivery facts:
 
+- `satyrn-evals#108` (`feat(nono): use the Nono supervisor for macOS cleanup`,
+  by `rochecompaan`) merged upstream on 2026-12-29 at 15:17:02Z as
+  `bdade3067cf1b8b32f085c235a26193575172c40`. It closed `satyrn-evals` issue
+  #54 and issue #96. Issue #54 is processed upstream through #108, not through
+  a separate #96 pull request; satyrn-evals issue #96 also closed. Both issues
+  are closed. The PR removed the custom macOS process tracker and delegates to
+  the Nono supervisor. It pins `nono-py==0.16.0+satyrn.1`, a fork with a
+  locked Rust build, replacing plain `0.16.0`. The next `satyrn-evals`
+  `origin/main` merge includes #108, #79, #80, and #85 and can overlap local
+  `nono/` code and `uv.lock`; reconcile those at the held integration sync.
 - `ds4-py#94` (`fix/restore-repeated-message`) merged upstream on 2026-12-29 at
   `59b2be97e054365012d712515b0a0d0952e6210d`. It is not in the Agent lock
   pin `fb813a8`.
@@ -78,9 +88,9 @@ Other upstream delivery facts:
   added one native patch file,
   `patches/qwen35/0075-fix-ds4-stage-session-payloads-under-TMPDIR.patch`
   (+34 lines), so `ds4_session_stage_payload` uses `TMPDIR` with `/tmp`
-  fallback. No issue auto-closed; issue #101 remains open. The remote branch,
-  local branch `fix/ds4-configurable-session-temp`, and its worktree were
-  removed.
+  fallback. No issue auto-closed; `satyrn-agent#101` was already closed by
+  merged PR #110. The remote branch, local branch
+  `fix/ds4-configurable-session-temp`, and its worktree were removed.
 - At the next `satyrn-agent` `origin/main` sync, compare upstream patch `0075`
   with the local integration's higher-numbered Bonsai patch range (`0113` to
   `0122`) and check whether the local branch also stages payloads or overlaps.

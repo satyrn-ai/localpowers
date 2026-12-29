@@ -101,3 +101,12 @@ After E-05 closes, integrate the Medium grader branch and use the r2 case for
 M-01 qualification. Obtain separate approval for M-01 smoke spend before any
 model trial. Keep the M-01 smoke and qualification slots separate from counted
 M-02 results.
+
+## Dated note (2026-12-29)
+
+The corrected `agentclinic-medium-r2` case and the grader isolation repair are
+now integrated locally in Satyrn Evals at `a515d85`. The statements in
+[Prepared grader revision](#prepared-grader-revision) about a branch that is not
+yet integrated stay as the historical preparation record. Read the
+[integration continuation](2026-12-29-satyrn-local-integration-fixes-continuation.md)
+for the current state. Paid Medium grading still needs approval. No regrade ran.

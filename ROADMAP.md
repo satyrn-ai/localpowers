@@ -60,18 +60,20 @@ before implementation.
 | Shared host and gap work | Continue the post-E-05 gaps in the [continuation](docs/research/2026-12-29-satyrn-local-integration-fixes-continuation.md). Qualify the host and close integration blockers. | Qualified CUDA artifact, runtime profile, hardware identity, cost estimate, local reporting evidence, and one headless trial per frontend. | in progress, in parallel |
 | E-01 Complaints board | Preserve LP.3b. | Qualified workshop case and baseline. | complete |
 | E-02 Easy lessons | Preserve LP.5f and all LPE references. | 12 screens and both Mac collection blocks. | complete |
-| E-03 Acceptance verification and corrections | Preserve LP.5c results. Close the review corrections. | Cause-specific outcome tests, corrected narrative, contract correction, and review evidence. | counted experiment complete, five original corrections closed, Goal attribution implemented locally and review open: [corrections](docs/research/2026-12-29-e03-lp5c-corrections.md) |
+| E-03 Acceptance verification and corrections | Preserve LP.5c results. Close the review corrections. | Cause-specific outcome tests, corrected narrative, contract correction, and review evidence. | counted experiment complete, five original corrections closed, Goal attribution implemented locally and integrated locally in the integration worktrees and review open: [corrections](docs/research/2026-12-29-e03-lp5c-corrections.md) |
 | E-04 Establish CUDA controls | Qualify one-prompt stock and Pax operation. Transfer the Easy collection to RunPod. | Matched host comparison and fresh Easy collection result on RunPod. | counted block complete, corrections and paired regrade open: [results](docs/research/2026-12-29-e04-cuda-controls-results.md) |
 | E-05 Repeat the Easy lessons | E-05 used stock Satyrn Agent only and excluded Pax. Freeze the stock configuration. Define lesson pairs. | Register of all 12 lessons, fixed samples for approved comparisons, recorded omissions, and costs. | counted block complete, corrections and paired regrade open: [results](docs/research/2026-12-29-e05-easy-lesson-repeats-results.md) |
-| Terminology and reporting rules | Start in Localpowers. Propose the common terms to Satyrn Evals. | Both projects use the same example. A reader can identify the scheduled count, public records, and valid trials. | active |
-| Grader isolation and contract | Satyrn Evals. Do this before the next model trial with these cases. | Trusted tests read data only. Correct, broken, and equivalent submissions give the expected grades in the real sandbox. | implemented locally and integrated at `a515d85`; review and regrade open |
-| E-03 Goal attribution | Satyrn Agent and Satyrn Evals. This work can proceed independently. | Scripted mixed retries keep their cause through the public record. | implemented locally: Agent `be15c7b`, Evals `06f38fd`; review open |
-| Public-record reporting and case composition | Prototype reporting in Localpowers. Design the reusable parts for Satyrn Evals. | Reproduce E-04 and E-05 from retained evidence. Prove the acceptance checks. Produce a case composition decision. | reporting CLI implemented locally at `b59eee8`; Evals contract, regrade, and case composition open |
+| Retrospective Easy event search | Extend the pathology event search to all 192 E-05 trials. Reconcile E-04 and Mac n=8. Update the planning rules. | Sanitized event-search record with counts by worker and condition, opportunities, false positives, and missing limits. | implemented locally on branch `research/e05-retrospective-replan`; integration pending: [record](docs/research/2026-12-29-easy-pathology-event-search.md) |
+| Terminology and reporting rules | Start in Localpowers. Propose the common terms to Satyrn Evals. | Both projects use the same example. A reader can identify the scheduled count, public records, and valid trials. | implemented locally and integrated locally in Localpowers at `a29582c`; Satyrn Evals proposal open |
+| Grader isolation and contract | Satyrn Evals. Do this before the next model trial with these cases. | Trusted tests read data only. Correct, broken, and equivalent submissions give the expected grades in the real sandbox. | implemented locally and integrated locally at `a515d85`; review and regrade open |
+| E-03 Goal attribution | Satyrn Agent and Satyrn Evals. This work can proceed independently. | Scripted mixed retries keep their cause through the public record. | implemented locally and integrated locally in the integration worktrees: Agent `be15c7b`, Evals `a515d85` (tests `06f38fd`); review open |
+| Public-record reporting and case composition | Prototype reporting in Localpowers. Design the reusable parts for Satyrn Evals. | Reproduce E-04 and E-05 from retained evidence. Prove the acceptance checks. Produce a case composition decision. | reporting CLI implemented locally and integrated locally at `a29582c` (through `b59eee8`); Evals contract, regrade, and case composition open |
 | E-04 and E-05 corrections | Localpowers with the corrected grader and reporting CLI. | Publish paired regrades, limits, corrected measures, scorecards, and both reviews. Record evidence that cannot be recovered. | ready for paired regrade; required before new inference |
 | CUDA and Pax investigation | Satyrn Agent, ds4-py, and Satyrn Evals. Prepare locally in parallel. | Capture effective settings and worker identities. Explain or bound variation. Prove the one-prompt path before a new comparison. | active, parallel |
-| Single-feature Easy confirmation | After the corrections, with separate cost approval. | A fresh matched comparison on the complaints board answers the Pax suitability question. | planned |
+| Single-feature Easy confirmation | After the corrections and the CUDA pre-baseline qualification, with separate cost approval. | A fresh matched comparison on the complaints board answers the Pax suitability question. | planned |
 | E-06 Identify contributions | After single-feature readiness. | A registered interaction study, targeted removals, and a fresh confirmation identify what merits transfer. | planned |
 | E-07 Easy-All | After a reproducible single-feature path and a frozen treatment. | One new three-prompt case measures retention, compaction, and cumulative correctness. | planned |
+| Easy follow-up studies | After the corrections and CUDA pre-baseline qualification. Keep the LPE3 efficiency study. | Registered separate comparisons for repetition, specification wording, shell instruction, tool discovery, and conditional environment instruction. No Easy result enters M-02. | planned; no new trial or spend authorized |
 | M-01 Qualify Medium | Prepare in parallel. Require grader and runtime evidence before counting M-02. | Exact identities, isolated grading, continuity, event order, evidence retrieval, and spend estimate. | grader revision integrated at `a515d85`; live smoke and spend approval pending |
 | M-02 Measure plain Medium | After M-01 and the gate order. A fresh no-help model baseline precedes any selected remedy. No Easy result automatically enters M-02. | Final grades, observed stops, frontend differences, invalids, and earliest supported failure diagnosis. | planned |
 | M-03 Establish the Feature edition | Use a new identity after M-02. | Qualified wording and a fresh plain Pax control on that edition. | planned |
@@ -120,6 +122,34 @@ home page. Localpowers used an existing home page and added a board. The Mac
 result is a starting line for its case and stack, not a general Easy result.
 LP.5c used a plain case and a separate public acceptance variant. It did not
 add the gate to the Easy collection.
+
+The [retrospective event search](docs/research/2026-12-29-easy-pathology-event-search.md)
+is complete locally. It covers all 192 E-05 trials and reconciles the 32 E-04
+trials and 16 Mac n=8 trials. Keep hosts separate. Preserve original validity
+labels and denominators.
+
+### Configuration-in-Easy rule (2026-12-29)
+
+Easy includes a static selection of existing model, Pax, Agent, project, and
+tool settings. Static instructions and project configuration belong in Easy.
+A switch that starts a controller after a model action changes the workflow.
+Keep that switch in Medium under the difficulty rules. Runtime intervention
+belongs in Medium. A broken environment or a misleading measurement belongs to
+the infrastructure owner. One observed problem can lead to work in more than
+one category.
+
+Do not assign LPE13 to LPE20. The earlier discussion used those numbers for
+different ideas. Keep proposed Easy questions as named studies until the owner
+approves a cycle.
+
+Use the [evidence admission threshold](docs/glossary.md#evidence-admission-threshold)
+before a retrospective signal justifies a general lesson or a new default.
+Record independent affected trials by worker and condition, opportunity counts,
+false positives, and missing opportunities. Do not pool hosts. Require two
+affected trials on different seeds or workers, or a reproducible software
+mechanism plus a fresh affected trial. The threshold sets priority only. A
+fresh comparison must confirm a proposed default. If the control never shows
+the behavior, report insufficient evidence.
 
 Standard Medium is four sequential prompts for Home Page, Complaints Board,
 Add Complaint, and Resolve and Reopen. It uses one continuing session and no
@@ -172,6 +202,16 @@ Keep the original records and denominators. E-05 used stock Satyrn Agent only
 and excluded Pax. Repair the [gate order](#post-e-05-gate-order) before new
 inference. Prepare Medium in parallel. Do not wait for the Easy corrections
 to start independent Medium preparation.
+
+Retrospective update (2026-12-29): The
+[event search](docs/research/2026-12-29-easy-pathology-event-search.md) covers
+all 192 E-05 trials and reconciles E-04 and Mac n=8. The five-call threshold
+finds only invalid request-limit trials in E-05 and Mac n=8, plus one passing,
+two valid failing, and one invalid request-limit trial in E-04. Keep
+repeated writes, shell metadata,
+provisional Python annotations, time API errors, template errors, and bare
+Python usage separate. Do not pool hosts. No Easy result automatically enters
+M-02. No paid trial is authorized.
 
 Do independent work in parallel where possible. Freeze the measured stack for
 each block. A change to a shared dependency needs a new identity and a new
@@ -263,6 +303,31 @@ active pair on an interim result. A separate Easy collection transfer to
 Medium requires a matched Medium control. Never assume the Easy winner is the
 Medium default.
 
+### CUDA before the next Easy baseline (2026-12-29)
+
+Before a new Easy baseline, complete the six-step order in the
+[continuation](docs/research/2026-12-29-satyrn-local-integration-fixes-continuation.md#cuda-pre-baseline-qualification-order).
+In summary: finish the correction and regrade evidence. Examine a clean CUDA
+sandbox on each worker. Repair the environment or document its contract.
+Record runtime identity and one clean launch per frontend. Measure a fresh
+Plain sample after approval. Examine an environment instruction only if needed.
+Preserve old Mac and CUDA baselines. A changed environment, instruction,
+model-visible output, or sampling needs new inference for claims about that
+change. No paid trial is authorized.
+
+### Easy follow-up studies (2026-12-29)
+
+Keep the original Easy results. Do not repeat all 12 lessons. Do not add a
+Remedy to plain Easy. Keep LPE13 to LPE20 unassigned. Schedule separate
+comparisons after the corrections and CUDA qualification for the repetition
+instruction, specification wording, shell Study A instruction, tool discovery,
+and conditional environment instruction. Preserve the LPE3 efficiency study as
+a separate question. Use the fresh no-help baseline on the qualified Pax stack
+as Plain in the single-feature confirmation. E-06 uses targeted removals and a
+fresh confirmation. E-07 is Easy-All. No Easy result automatically enters
+M-02. Detailed proposals are in the
+[continuation](docs/research/2026-12-29-satyrn-local-integration-fixes-continuation.md).
+
 ## Close the LP.5c corrections
 
 Dated update (2026-12-29): The five corrections closed in the
@@ -283,12 +348,18 @@ separate from original scores. A regrade keeps original validity and costs.
    Make sure that runner identity matches frozen expectations.
 5. Publish E-04 and E-05 corrections and paired regrades. Keep regrades
    separate from original scores. Keep original validity and costs.
+6. Complete the CUDA pre-baseline qualification order before a new Easy
+   baseline.
+
+The retrospective event search is complete locally in the
+[event-search record](docs/research/2026-12-29-easy-pathology-event-search.md).
+It does not change the gate order or authorize a trial.
 
 After these repairs, do the single-feature Easy confirmation. Then do E-06 and
 E-07. Medium preparation can continue in parallel. No Easy result automatically
 enters M-02. Medium measurement waits for the gate order and a fresh no-help
 model baseline. E-06 and E-07 are proposed references. An Easy study must not
-delay independent Medium preparation. Detailed work is in the
+delay independent Medium preparation. No paid trial is authorized. Detailed work is in the
 [integration fixes continuation](docs/research/2026-12-29-satyrn-local-integration-fixes-continuation.md).
 
 The LP.5c preregistered decision stands: arm C had 5/8 fixed-sample passes
@@ -568,10 +639,17 @@ separate states.
 | Public-record reporting and runner identity | Evals and Localpowers | Audit planned trials from public records and runner state. Match weights, host, profiles, native library, sources, case, inputs, tools, sampling, and command to frozen expectations. |
 | Case composition | Satyrn Evals | Resolve a pinned source case plus declared changes. Reproduce published cases byte for byte. |
 | CUDA worker variation and seed controls | Evals, Satyrn Agent, and ds4-py | Explain or bound worker variation. Record requested and effective seed and sampling evidence for every trial. |
+| Shell presentation and command outcomes | Pydantic AI Harness, Pax, Satyrn Agent, Satyrn Evals, and Localpowers | Keep Study A instruction and Study B compact result separate. Preserve output, exit status, truncation, job metadata, and retrieval details. Record command exit, tool result, process state, and final response separately. |
+| Final-request and wrap-up telemetry | Satyrn Agent, ds4-py, and Satyrn Evals | Capture the last request, wrap-up event, completion reason, and actual tool availability on both frontends. Keep original validity labels. |
+| Minimal-launch loop detector and tool availability | Pax, Satyrn Agent, ds4-py, and Satyrn Evals | Examine the existing loop nudge before a new controller. Compare tool names and schemas. Test the `list_files` and `grep` allowlist change with fixed instructions. |
+| CUDA pre-baseline qualification | Evals, Satyrn Agent, ds4-py, and Localpowers | Examine a clean sandbox per worker, interpreter and package origins, runtime identity, and one clean launch per frontend before a new Easy baseline. |
 
-Current local state: Satyrn Evals integration is at `a515d85` with Goal
-attribution tests, grader isolation, and corrected Medium r2. Satyrn Agent
-integration is at `be15c7b`
+Current local state: Localpowers `main` is at `a29582c`, with the terms,
+evidence rules, reporting CLI, runner identity checks, and acceptance checks
+integrated locally through `b59eee8`. Branch `research/e05-retrospective-replan`
+adds the event-search record and planning rules locally. Satyrn Evals
+integration is at `a515d85` with Goal attribution tests, grader isolation, and
+corrected Medium r2. Satyrn Agent integration is at `be15c7b`
 with the Goal attribution fix after `cf16f29` for the Pax sequence launcher.
 ds4-py integration is at `caa0efa`. The Satyrn Agent lock still names ds4-py
 `fb813a8`. The historical Medium branch `feat/m01-medium-qualification` at
@@ -813,14 +891,17 @@ in the [E-04](docs/research/2026-12-29-e04-cuda-controls-results.md) and
 [E-05](docs/research/2026-12-29-e05-easy-lesson-repeats-results.md) records.
 The open decisions are:
 
-1. Terminology and reporting rules are implemented locally in Localpowers and
-   the proposal remains open for Satyrn Evals.
+1. Terminology and reporting rules are implemented locally and integrated
+   locally in Localpowers at `a29582c`. The proposal remains open for Satyrn
+   Evals.
 2. Grader isolation and the corrected `agentclinic-medium-r2` contract are
-   implemented locally and integrated in Satyrn Evals at `a515d85`.
-3. The E-03 Goal attribution repair is implemented locally in Satyrn Agent and
-   Satyrn Evals.
+   implemented locally and integrated locally in Satyrn Evals at `a515d85`.
+3. The E-03 Goal attribution repair is implemented locally and integrated
+   locally in the Satyrn Agent and Satyrn Evals integration worktrees at
+   `be15c7b` and `a515d85`.
 4. The public-record reporting CLI slice and runner identity checks are
-   implemented locally and integrated in Localpowers at `b59eee8`.
+   implemented locally and integrated locally in Localpowers at `a29582c`
+   (through `b59eee8`).
 5. Approve the E-04 and E-05 corrections and paired regrades. Decide which
    evidence is unavailable and record it.
 6. Approve separate cost for the single-feature Easy confirmation after the
@@ -836,3 +917,13 @@ The open decisions are:
    automatically enters M-02.
 10. Decide whether LP.5d stays a candidate for M-04 or a separate Easy
     follow-up, and does not run ahead of the Medium baseline by default.
+11. Approve the separate shell Study A instruction and Study B Harness/Pax
+    result presentation work. Do not combine them in the first comparison.
+    Approve the command-outcome evidence contract before event-derived reporting
+    CLI measures.
+12. Approve the existing loop-detector and tool-availability investigation,
+    final-request and wrap-up capture, and the Easy follow-up studies. Preserve
+    the LPE3 efficiency study. Leave LPE13 to LPE20 unassigned.
+13. Approve the CUDA pre-baseline qualification order and the single-feature
+    comparison after the corrections and paired regrades. Fix any separate
+    cost and cap before the first counted trial. No paid trial is authorized.

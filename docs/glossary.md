@@ -87,6 +87,13 @@ The `--arm` value is metadata for an arm. It cannot establish comparability.
 
 Related: [arm](#arm), [effective configuration identity](#effective-configuration-identity).
 
+## Command outcome
+
+The separate observations of a tool result status and a program exit code. A
+successful tool result can contain a nonzero program exit code.
+
+Related: [intervention](#intervention), [public record](#public-record).
+
 ## Completion gate
 
 The Satyrn Agent policy that rejects a final answer until the declared
@@ -100,6 +107,14 @@ Related: [acceptance check](#acceptance-check), [intervention](#intervention).
 A design that links conditions or [experiments](#experiment) for a decision. Use
 [control](#control) and [treatment](#treatment) terms only when a comparison
 needs them.
+
+## Configuration
+
+A static selection of existing model, Pax, Agent, project, and tool settings. A
+switch that starts a controller after a model action is an intervention, not
+configuration. Do not use `config` as an alias in prose.
+
+Related: [intervention](#intervention), [remedy](#remedy).
 
 ## Control
 
@@ -135,6 +150,14 @@ Related: [arm](#arm), [trial](#trial).
 The ordered set of interventions from a bare model to stronger deterministic
 controls. It starts with prompt and skill changes and ends with low-level
 engine controls.
+
+## Evidence admission threshold
+
+A screening rule for a general lesson: two affected trials on different seeds
+or workers, or a reproducible software mechanism plus a fresh affected trial.
+It sets priority only, and a fresh comparison must confirm a proposed default.
+
+Related: [pathology](#pathology), [remedy](#remedy), [trial](#trial).
 
 ## Evidence manifest
 
@@ -208,6 +231,14 @@ A fixture implementation that passes the relevant checks. Use it for
 
 The workflow harness in this repository. It keeps Superpowers artifact formats
 and workflow for small local models.
+
+## Loop detector
+
+A component that examines repeated actions and can send a reminder or stop
+instruction. A reactive nudge is an intervention, not configuration, even when
+a configuration switch enables it.
+
+Related: [intervention](#intervention), [pathology](#pathology).
 
 ## No-help model baseline
 
@@ -372,3 +403,10 @@ The execution resource assigned to a planned trial. Keep the worker identifier
 separate from the physical device identity.
 
 Related: [planned trial](#planned-trial).
+
+## Wrap-up instruction
+
+An added instruction that tells the model to stop tool use and give a final
+answer near a limit.
+
+Related: [intervention](#intervention), [trial](#trial).

@@ -192,6 +192,24 @@ block as incomplete and keep the started records. A regrade stays separate
 from the original scores. A regrade keeps the original public record, original
 validity, and original costs. Do not count a regrade as a new trial.
 
+Use the [evidence admission threshold](glossary.md#evidence-admission-threshold)
+before a retrospective signal justifies a general lesson or a new default.
+Record independent affected trials by worker and condition, opportunity counts,
+false positives, and missing opportunities. Do not pool hosts. Count a trial
+once for incidence when a call repeats inside that trial. Require two affected
+trials on different seeds or workers, or a reproducible software mechanism plus
+a fresh affected trial. The threshold sets priority only. A fresh comparison
+must confirm a proposed default. If the control never shows the behavior,
+report insufficient evidence.
+
+Classify a candidate by what it changes. A static selection of existing model,
+Pax, Agent, project, and tool settings is
+[configuration](glossary.md#configuration) in Easy. A switch that starts a
+controller after a model action is an [intervention](glossary.md#intervention)
+in Medium. A broken environment or a misleading measurement belongs to the
+infrastructure owner. One observed problem can lead to work in more than one
+category.
+
 Before you add suites or transcripts, make sure that the dataset license
 permits redistribution. Review the sensitive-content requirements too. Raw Pi
 telemetry and large evidence directories stay in the local evidence store and

@@ -55,7 +55,7 @@ cases, imported AgentClinic suites, and the LP.2 and LP.3 gap work. The
 2026-12-29 sync merged `origin/main` `d41d763` (PRs #66-#68, #79-#81, #83, #85,
 #89-#95, #106, and #108) into `411220b`, adopted the Nono supervisor and
 `nono-py==0.16.0+satyrn.1`, and kept the local contract, case, evidence, and
-launcher deltas. Full suite: 887 passed, 28 skipped, 95 subtests; static gate
+launcher deltas. Full suite: 888 passed, 28 skipped, 95 subtests; static gate
 and strict site build passed. `cf452f0` restored Linux launcher-process sandbox
 capability application after the first M-01 fresh-stack smoke failed. Test-only
 repair `8b0e869` and environment refactor `0f36ff5` followed the smoke. The full

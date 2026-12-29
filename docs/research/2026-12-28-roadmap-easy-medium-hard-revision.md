@@ -466,6 +466,53 @@ The five LP.5c review corrections remain open in the roadmap. Preserve all 24
 slots and the positive preregistered verdict. Do not repeat the historical
 experiment.
 
+## Local readiness and initial RunPod quote
+
+On 2026-12-28, local readiness work added an explicit Pax frontend to Satyrn
+Evals. `satyrn-evals run --agent satyrn-agent-pax` passes `--ui pax` to
+Satyrn Agent for one-prompt trials. The frontend rejects prompt sequences and
+completion follow-ups until those paths exist. Each trial gets an isolated
+`DS4_PAX_HOME`. The command digest and agent name separate it from stock
+`satyrn-agent`. The change is Satyrn Evals `ef5e830`.
+
+Satyrn Evals also took upstream cache commit `6ec5e85` as local integration
+commit `1b4a079`. This adds the public `satyrn-evals` Cachix pull configuration
+and the `build-cache.md` guide. It covers the pinned llama.cpp package. It
+does not prove a cache hit for the native Satyrn Agent CUDA build.
+
+Checks at this point: Satyrn Evals quality gate, 778 tests, 21 skipped tests,
+34 subtests, and strict site build pass.
+
+The RunPod catalog read on 2026-12-28 returned this quote for the proposed
+pilot GPU:
+
+| Item | Value from the catalog read |
+| --- | --- |
+| GPU | NVIDIA GeForce RTX 4090, 24 GB |
+| Secure Cloud price | $0.89 per GPU hour |
+| Community Cloud price | $0.34 per GPU hour |
+| Availability | LOW |
+| Data centers with capacity | EU-RO-1, EUR-IS-1, EUR-IS-2, US-IL-1, US-NC-1 |
+| CUDA capacity | 13.2 only |
+| Maximum count | 8 Secure and 8 Community |
+
+The RTX 4090 catalog entry lists only CUDA 13.2 capacity. The recorded Satyrn
+Agent RTX 4090 live fixture used CUDA 12.8.1. The pilot must prove the pinned
+native CUDA build on a CUDA 13.2 host before a counted run. If that proof
+fails, the catalog also reports NVIDIA RTX 4000 Ada Generation at $0.28 per
+Secure GPU hour, 20 GB, availability LOW, with CUDA 12.8 capacity. That card
+still needs its own native-build qualification.
+
+A two-hour Secure RTX 4090 pilot costs $1.78 in GPU time at the catalog rate.
+One hour with four Secure workers costs $3.56. Storage, transfer, failed
+provisioning, and counted-slot duration are not quoted here. The pilot smoke
+trials must supply the duration and cost estimate before a counted cap is set.
+
+Local readiness is not complete. The four-prompt Pax sequence belongs to
+M-01. Runtime proof of plugin selection, command and trace parity, GPU
+placement and isolation, and the preregistered runner still need work. No
+RunPod resource was provisioned and no spend occurred.
+
 ## Open decisions
 
 - Approve the E-04 pilot and set the maximum cost of the first wave.

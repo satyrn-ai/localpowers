@@ -75,7 +75,7 @@ before implementation.
 | E-07 Easy-All | After a reproducible single-feature path and a frozen treatment. | One new three-prompt case measures retention, compaction, and cumulative correctness. | planned |
 | Easy follow-up studies | After the corrections and CUDA pre-baseline qualification. Keep the LPE3 efficiency study. | Registered separate comparisons for repetition, specification wording, shell instruction, tool discovery, and conditional environment instruction. No Easy result enters M-02. | planned; no new trial or spend authorized |
 | M-01 Qualify Medium | Prepare in parallel. Require grader and runtime evidence before counting M-02. | Exact identities, isolated grading, continuity, event order, evidence retrieval, and spend estimate. | complete: fresh-worker smoke on Satyrn Evals `7e2f888`, Agent `caaaadd`, ds4-py `65584c7` passed qualification and validation; stock was valid and failed 0/18 checks; Pax completed four prompts in one valid conversation and failed 1/18 checks; estimated spend `$1.45`; M-02 approval pending |
-| M-02 Measure plain Medium | After M-01 and the gate order. A fresh no-help model baseline precedes any selected remedy. No Easy result automatically enters M-02. | Final grades, observed stops, frontend differences, invalids, and earliest supported failure diagnosis. | preregistered on 2026-12-29 with `$12` cap: 16 slots, 8 stock and 8 Pax, four fresh RTX 4090 workers, fixed schedule; no slot ran at preregistration |
+| M-02 Measure plain Medium | After M-01 and the gate order. A fresh no-help model baseline precedes any selected remedy. No Easy result automatically enters M-02. | Final grades, observed stops, frontend differences, invalids, and earliest supported failure diagnosis. | preregistered exploratory iteration on 2026-12-29 with `$12` cap: amended before slot 1 to 8 slots, 4 stock and 4 Pax, four fresh RTX 4090 workers, fixed schedule; final M-02 baseline stays separate |
 | M-03 Establish the Feature edition | Use a new identity after M-02. | Qualified wording and a fresh plain Pax control on that edition. | planned |
 | M-03a Establish the Superpowers reference | Use M-03 and actual pinned skills. | Reproducible reference run, artifact review, stage omissions, and cost per feature. | planned |
 | M-04 Address one observed failure | Use M-02, M-03, and M-03a to select a failure that recurs on the target edition. | One intervention, fresh matched control, activation record, and verdict. If evidence cannot identify a failure, record the limit and defer the intervention. | candidate |
@@ -423,11 +423,12 @@ The Pax four-prompt fix runs the sequence in one sandboxed process and does not
 widen `/proc`. The fresh-worker M-01 smoke passed qualification and validation;
 both stock and Pax smoke trials were mechanically valid. Results are in
 [M-01 Medium smoke fresh-worker results](docs/research/2026-12-29-m01-medium-smoke-fresh-results.md).
-No Easy result automatically enters M-02. The M-02 plain Medium baseline is
-preregistered in
+No Easy result automatically enters M-02. The M-02 plain Medium exploratory
+iteration is preregistered in
 [M-02 plain Medium baseline preregistration](docs/research/2026-12-29-m02-plain-medium-baseline-preregistration.md)
-with owner approval and a `$12` cap. It uses 16 fixed slots, 8 stock and 8 Pax,
-on four fresh RTX 4090 workers. It waits for the
+with owner approval and a `$12` cap. It was amended before slot 1 to 8 fixed
+slots, 4 stock and 4 Pax, on four fresh RTX 4090 workers. A separate final
+M-02 baseline is still required. It waits for the
 [gate order](#post-e-05-gate-order) and runs before any selected remedy.
 
 The first Medium research question is where the first failure happens across

@@ -1,10 +1,13 @@
 # M-02 plain Medium baseline preregistration
 
 - Date: 2026-12-29
-- Status: preregistered before the first counted slot. This record fixes the
-  stack, case, sample, frontend schedule, cost cap, stop rules, and reporting
-  rules. It is a descriptive baseline. It makes no comparative claim and no
-  significance claim.
+- Status: preregistered before the first counted slot and amended before slot
+  1 by owner decision to n=4 per frontend, 8 slots total. This block is an
+  exploratory M-02 plain Medium iteration. It is not the final M-02 baseline.
+  A final M-02 baseline needs a separate preregistration and approval. This
+  record fixes the stack, case, sample, frontend schedule, cost cap, stop
+  rules, and reporting rules. It is descriptive. It makes no comparative claim
+  and no significance claim.
 - Approval: owner approved the M-02 plain Medium baseline on the current stack
   with a `$12` maximum spend cap on 2026-12-29 UTC. The agent owns shutdown.
 - Related records:
@@ -45,24 +48,24 @@ weights, native library, and installed source digests before any counted slot.
 
 ## Fixed sample and schedule
 
-The sample is 16 independent slots: 8 stock and 8 Pax. All 16 slots are fixed
+The sample is 8 independent slots: 4 stock and 4 Pax. All 8 slots are fixed
 before slot 1. No slot is replaced, retried, or added. Keep invalid trials,
 missing records, and unstarted slots in the scheduled denominator. Do not make
-a comparative claim from this baseline.
+a comparative claim from this exploratory iteration.
 
 Four fresh Secure NVIDIA GeForce RTX 4090 24 GB workers run in EUR-IS-2,
 image `runpod/pytorch:3.1.1-cu1320-torch2150-ubuntu2404`, cgroup v2. Each
-worker runs two stock slots and two Pax slots. The schedule below is fixed.
+worker runs one stock slot and one Pax slot. The schedule below is fixed.
 Within each worker the slots run in the listed order.
 
-| Worker | Order 1 | Order 2 | Order 3 | Order 4 |
-| --- | --- | --- | --- | --- |
-| W1 | S1 | P1 | S2 | P2 |
-| W2 | P3 | S3 | P4 | S4 |
-| W3 | S5 | P5 | S6 | P6 |
-| W4 | P7 | S7 | P8 | S8 |
+| Worker | Order 1 | Order 2 |
+| --- | --- | --- |
+| W1 | S1 | P1 |
+| W2 | P2 | S2 |
+| W3 | S3 | P3 |
+| W4 | P4 | S4 |
 
-`S1` to `S8` are the stock slots. `P1` to `P8` are the Pax slots. Each slot is
+`S1` to `S4` are the stock slots. `P1` to `P4` are the Pax slots. Each slot is
 one complete four-prompt trial outside any smoke or validation directory.
 
 ## Fresh stack validation before slot 1
@@ -87,7 +90,7 @@ native library digests.
 - Stop the block on a configuration mismatch, host identity mismatch, failed
   fresh-stack validation, or risk of exceeding the `$12` cap.
 - If a counted slot writes no `result.json`, keep it as a missing record in the
-  16-slot denominator. Do not retry or replace it. Continue the worker's fixed
+  8-slot denominator. Do not retry or replace it. Continue the worker's fixed
   order when the host remains usable.
 - If one worker cannot continue after a harness fault, stop that worker and
   mark its unstarted slots as unstarted. Do not move slots to another worker.
@@ -102,7 +105,7 @@ cleanup state, and cost. A false completion is agent exit code 0 with at least
 one failed check. Keep unobserved checks separate from failed checks.
 
 Report valid passes per scheduled slot and per valid slot. Report all-record
-and valid-only check fractions. The all-record fraction uses `16 * 18`
+and valid-only check fractions. The all-record fraction uses `8 * 18`
 scheduled check positions. The valid-only fraction uses the 18 checks of each
 valid record. Give per-check outcomes and failure causes. Do not infer a
 regression without comparable earlier and later check evidence. Per-prompt
@@ -126,10 +129,11 @@ from counted-slot cost.
 
 Four Secure RTX 4090 workers cost `$0.89/hr` each. Each worker has a two-hour
 stop. Maximum compute for four workers is about `$7.12`, below the `$12` cap.
-Estimated spend is about `$4` to `$5` including setup and validation. Stop and
-terminate all pods after evidence retrieval. Do not create a new network
-volume. Use the existing `satyrn-evals-models` global volume. Leave the
-pre-existing exited L4 pod untouched.
+Estimated spend for the 8-slot exploratory iteration is about `$2.50` to
+`$3.50` including setup and validation. Stop and terminate all pods after
+evidence retrieval. Do not create a new network volume. Use the existing
+`satyrn-evals-models` global volume. Leave the pre-existing exited L4 pod
+untouched.
 
 Store raw evidence outside Git under
 `localpowers-evidence/m02-plain-medium-baseline-2026-12-29`, with a manifest

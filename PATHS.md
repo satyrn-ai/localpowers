@@ -16,7 +16,7 @@ exists.
 | Localpowers | `localpowers` | `main`, current local repository |
 | Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `0f36ff5` (M-01 smoke used `cf452f0`; code merge `411220b`) |
 | Satyrn Evals Medium qualification branch | `satyrn-evals` (local branch, no worktree) | `feat/m01-medium-qualification` at `0edb9f0` (historical; corrected r2 integrated at `a515d85`) |
-| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `e60bfd5` |
+| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `faf06ea` |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `65584c7` |
 | Integration helper assets | `satyrn-evals/.worktrees/agentclinic-satyrn-agent-aux` | local helper worktree |
 | Mellum prior work | `../pauleveritt/mellum-worker` | local checkout |
@@ -151,11 +151,11 @@ fix record is in
 
 ### Satyrn Agent integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `e60bfd5`. This worktree holds
+Branch `integration/agentclinic-bonsai9b` at `faf06ea`. This worktree holds
 the current Satyrn Agent stack for the integration. The 2026-12-29 sync merged
 upstream `526070f` at `040b65a`, adopted PR #112 stock prompt sequence routing
 through `ds4py.agent_cli`, kept local Pax sequence support, and removed the
-canonical qwen35 series at `f6edbd6` after upstream patch `0075`. `e60bfd5`
+canonical qwen35 series at `f6edbd6` after upstream patch `0075`. `faf06ea`
 requires in-process Pax sequence support and delegates sequences without child
 processes. Model-free and abnormal suites: 814 passed; `prek run --all-files`
 passed.

@@ -33,7 +33,7 @@ not open `/proc` to all processes.
   restores the working directory. It gives the first prompt `--session-id` and
   later prompts `--resume` with that one ID. It stops at the first non-zero
   status. The single-prompt child path is unchanged.
-- Satyrn Agent `e60bfd5` requires both `_prompt_sequence` and
+- Satyrn Agent `faf06ea` requires both `_prompt_sequence` and
   `_run_pax_sequence` in the installed ds4-py. The wrapper delegates a sequence
   without replacing the parent or spawning an agent child. A single headless
   prompt still execs in place.
@@ -68,7 +68,7 @@ The model-free checks cannot prove Linux Nono `/proc/self` access or CUDA
 startup. The fake-engine probe proves that repeated Pax runs in one process
 can open and close the plugin twice and keep one native session. The next
 step is a fresh-worker Linux CUDA smoke with the clean archive from Satyrn
-Evals `0f36ff5`, Satyrn Agent `e60bfd5`, and ds4-py `65584c7`. This needs new
+Evals `0f36ff5`, Satyrn Agent `faf06ea`, and ds4-py `65584c7`. This needs new
 cost approval. Do not widen `/proc` to make the smoke pass.
 
 This fix changes no user-facing behavior. No user documentation change is

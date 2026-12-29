@@ -29,8 +29,12 @@ The arm owns the enforcement mode. The arm flags select `RequireVerification`,
 `Goal`, or both. The arm does not change the case hash.
 
 The base Phase 2 case and the confirmed Easy collection case stay unchanged.
-A new case variant adds the public acceptance check. The variant keeps the base
-instruction and the base hidden grader.
+The LP.5c case `agentclinic-workshop-01-complaints-board-lp5c-acceptance` is
+kept for historical comparison. The corrected revision is
+`agentclinic-workshop-01-complaints-board-lp5c-acceptance-r2`. Its public
+acceptance check loads `models.py` by file path, the same file identity that
+the hidden grader uses. A `models/` package that shadows `models.py` cannot
+pass the public check.
 
 ### Case declaration
 
@@ -88,12 +92,14 @@ The policy has two parts.
    `acceptance_check`, each rejection emits `goal_rejected`, and each accepted
    final output emits `goal_accepted`.
 
-A rejection after the retry limit emits `goal_exhausted`. Satyrn Agent exits
-with code 1. Satyrn Evals records that trial as `status: "failed"` and
-`mechanical_status: "valid"`, with a completion rejection in its trace. A
-request limit, wall limit, parser fault, cleanup fault, proxy fault, or grader
-fault keeps its current classification and remains invalid when it is a
-mechanical fault.
+A rejection after the retry limit emits `goal_exhausted` only when the
+output-retry error is a Goal `model_retry` exhaustion. An unrelated model
+fault after a rejection keeps its agent-failure classification. Satyrn Agent
+exits with code 1. Satyrn Evals records a genuine Goal exhaustion as
+`status: "failed"` and `mechanical_status: "valid"`, with a completion
+rejection in its trace. A request limit, wall limit, parser fault, cleanup
+fault, proxy fault, or grader fault keeps its current classification and
+remains invalid when it is a mechanical fault.
 
 ## Trust boundary
 
@@ -146,6 +152,12 @@ The record adds capability ids for the gate. The arm registers
 `acceptance_verification_hooks`, `require_verification`, and `acceptance_goal`
 when the matching policy flag is on. The default-off path keeps its existing
 configuration hash and capability list.
+
+Each `acceptance_check` trace event records the approved launch digest
+`approved_sha256`, the digest before the command `acceptance_sha256_before`,
+and the digest after the command `acceptance_sha256_after`. A new public
+record also holds `workspace.launch_sha256` and `workspace.final_sha256` for
+the launch and final workspace files. These digests stay separate.
 
 The trace and metrics record these event counts:
 
@@ -210,5 +222,9 @@ deltas only for this case, model, and host. The full record is in the
 [LP.5c results](research/2026-12-28-lp5c-acceptance-verification-results.md).
 
 A preflight identity transcription error caused a false halt after slot 1.
-Slot 1 stayed in the sample. Future preflight identity files must be generated
-from qualified case manifests and loaded case data, not hand-entered.
+Slot 1 stayed in the sample. Future preflight identity files are generated
+from qualified case manifests and loaded case data with
+`satyrn-evals preflight-identity`. Localpowers runner compares the generated
+identity with every completed record. In slot 18, the public acceptance check
+passed and Goal accepted before the only verification redirect. The redirect
+did not repair a failed check or a defect.

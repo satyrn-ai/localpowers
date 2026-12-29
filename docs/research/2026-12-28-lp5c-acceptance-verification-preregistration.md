@@ -231,9 +231,9 @@ is `localpowers-evidence/lp5c-acceptance-n8` from `~/projects/satyrn`.
    are new. The base case and the confirmed Easy collection case are
    byte-identical to `79a6155`. The new case hash is
    `b742a6974dbff608e737d6e2a5dfdb31d9ffc11ce16c1457442d669ee5b015c2`. The
-   manifest entry has `id`, `sha256`, `approved_by` `pauleveritt`,
-   `publication` `local-only`, and `suite` `lp5c-acceptance`, with no
-   `requires`. The instruction artifact SHA-256 is
+   manifest entry has `id`, `sha256`, `publication` `local-only`, and `suite`
+   `lp5c-acceptance`, with no `requires`. The approval evidence stays in the
+   local manifest and is not copied into this public record. The instruction artifact SHA-256 is
    `61fe49eb593b4698560601e41459b71c40b08cf471f76deb620da31ae008f41f` in
    all arms (corrected by the post-registration erratum below).
 3. Qualification and proof: `satyrn-evals qualify` exits 0 for both the base
@@ -291,3 +291,10 @@ checker expected value was corrected before slot 2. Slot 1 stays in the fixed
 sample at slot 1 and is not replaced or repeated. The sample size, fixed order,
 arms, measures, decision rule, and halt rule did not change. The original halt
 log files remain in the preflight directory under their false-halt names.
+
+## Post-results correctness correction (2026-12-29)
+
+The public preregistration no longer copies the owner account identifier.
+The case manifest keeps the approval evidence. The numeric results, sample,
+erratum, and decision rule did not change. The correction record is
+[E-03 LP.5c corrections](2026-12-29-e03-lp5c-corrections.md).

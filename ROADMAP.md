@@ -60,7 +60,7 @@ before implementation.
 | Shared host and gap work | Start with the gap report and existing Pax frontend. Qualify the host and close integration blockers. | Qualified CUDA artifact, runtime profile, hardware identity, cost estimate, and one headless trial per frontend. | next, in parallel |
 | E-01 Complaints board | Preserve LP.3b. | Qualified workshop case and baseline. | complete |
 | E-02 Easy lessons | Preserve LP.5f and all LPE references. | 12 screens and both Mac collection blocks. | complete |
-| E-03 Acceptance verification and corrections | Preserve LP.5c results. Close the review corrections. | Cause-specific outcome tests, corrected narrative, contract correction, and review evidence. | experiment complete, corrections next |
+| E-03 Acceptance verification and corrections | Preserve LP.5c results. Close the review corrections. | Cause-specific outcome tests, corrected narrative, contract correction, and review evidence. | complete: [corrections](docs/research/2026-12-29-e03-lp5c-corrections.md) |
 | E-04 Establish CUDA controls | Qualify one-prompt stock and Pax operation. Transfer the Easy collection to RunPod. | Matched host comparison and fresh Easy collection result on RunPod. | complete: [results](docs/research/2026-12-29-e04-cuda-controls-results.md) |
 | E-05 Repeat the Easy lessons | Freeze the E-04 Pax configuration. Define lesson pairs. | Register of all 12 lessons, fixed samples for approved comparisons, recorded omissions, and costs. | planned, wave approvals |
 | M-01 Qualify Medium | Start with host preparation. Qualify four turns on both frontends. | Exact identities, isolated grading, continuity, event order, evidence retrieval, and spend estimate. | next, in parallel |

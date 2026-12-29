@@ -136,9 +136,12 @@ Arm C has 7 `acceptance_check` events across 6 valid slots: 7 passed, 0
 failed, 0 timed out, 0 digest failures. Check durations are 0.429 s to
 0.509 s. Arm C has 1 `verification_redirect` (slot 18), 0
 `completion_unverified`, 7 `goal_accepts`, 0 `goal_rejections`, and 0
-`goal_exhaustions`. Slot 18 has 1 redirect and 2 accepted completion checks
-after the redirect. Slot 5 has 1 accepted completion check but failed 5 hidden
-grader checks, so it is a gate false accept. All 24 configuration checks pass;
+`goal_exhaustions`. In slot 18, the first public acceptance check passed and
+Goal accepted at event 305. The only `verification_redirect` followed at event
+306. A second acceptance check passed and Goal accepted after that redirect.
+The redirect did not repair a failed public check or a defect. Slot 5 has 1
+accepted completion check but failed 5 hidden grader checks, so it is a gate
+false accept. All 24 configuration checks pass;
 arm C records the acceptance policy block and the three gate capability ids.
 Arms A and B record no gate flags, no gate capability ids, and zero gate
 events.
@@ -239,3 +242,12 @@ the hidden grader reads `models.py`.
   gate arm still has a wall-limit invalid and a request-limit invalid, and a
   later gate experiment should exercise the Goal rejection and exhaustion
   path and repair the public check module-path gap.
+
+## Post-results corrections (2026-12-29)
+
+Five review corrections are closed in [E-03 LP5c corrections](2026-12-29-e03-lp5c-corrections.md).
+They fix Goal exhaustion classification, the slot 18 narrative, digest
+separation and preflight identity generation, the public-check `models.py`
+contract, and the public preregistration account identifier. The fixed sample,
+slot 1 erratum, original result files, decision rule, and positive verdict did
+not change.

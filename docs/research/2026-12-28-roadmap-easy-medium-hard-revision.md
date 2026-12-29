@@ -554,10 +554,53 @@ write refusal. These four gaps block a clean Pax runtime proof: compaction
 history, event trace path and session merge, headless workspace trust, and the
 qualified tool-name profile.
 
+## Ongoing Pax runtime fixes
+
+These items are open local fixes. No item is a counted E-04 trial, and no
+RunPod resource or spend is authorized.
+
+1. Compaction history with instruction capability parts. ds4-py `c68ae0c`
+   adds validation, hashing, and rendering for `InstructionCapabilityPart`,
+   including the Pax `WrapUpPart`. The local smoke still fails at context
+   compaction with `compaction history does not cover the bound transcript`.
+   Next, add a regression that binds and compacts a history with an
+   `InstructionCapabilityPart`, fix the key mismatch, and verify with a
+   small-context scripted run before a live smoke.
+2. Pax event path and session merge. Evals reads the `satyrn-agent` state
+   root and the newest session. Pax writes below
+   `DS4_PAX_HOME/ds4-native/sessions`, records configuration and capability
+   events in an initial session, and records the run in a second session.
+   Next, align the Evals path and merge the session logs, or make Pax use one
+   session, then test that configuration, capability, usage, tool, and
+   offload events reach `agent.trace.jsonl`.
+3. Isolated workspace trust and path confinement. The smoke reported an
+   untrusted workspace, but normal workspace writes succeeded. The
+   `Operation not permitted` failures came from writes to paths outside the
+   workspace, such as `/app.py` and a missing `workspace` directory. The
+   workspace trust setting controls instruction authority, not write access.
+   Pax Coder also sets `unrestricted_filesystem=True`, so file tools can
+   request host-root paths until Nono denies them. Next, pre-trust only the
+   isolated trial workspace for headless runs and decide whether eval arms
+   disable unrestricted filesystem access. Keep discovery off.
+4. Qualified Pax tool profile. Stock Satyrn Agent exposes `read_file`,
+   `write_file`, `edit_file`, and `run_command`. The observed Pax minimal
+   tool set exposes `read_file`, `write_file`, `edit_file`, `shell`, and
+   `load_capability`. An allowlist naming `run_command` did not expose a
+   shell in Pax. Next, record the frontend-specific tool mapping, qualify
+   the minimum profile, and add a test that the declared profile matches the
+   exposed tool set.
+
+The Satyrn Agent lock pins public ds4-py `fb813a8`. The local smoke used
+copied patched ds4-py files in the Agent environment. The integration recipe
+must install the reviewed ds4-py commit before counted runs.
+
 Local readiness is not complete. The four-prompt Pax sequence belongs to
 M-01. Runtime proof of plugin selection, command and trace parity, and the
 preregistered runner that resumes only unstarted slots still need work. No
-RunPod resource was provisioned and no spend occurred.
+RunPod resource was provisioned and no spend occurred. A macOS prompt for
+Command Line Tools appeared during local git tooling. No installation was
+approved; use the `devenv shell` tooling and cancel the prompt unless the
+owner chooses to install Apple tools.
 
 ## Open decisions
 

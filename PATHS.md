@@ -15,7 +15,6 @@ exists.
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
 | Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `1d495ad` (code merge `411220b`) |
-| Satyrn Evals Easy collection case branch | `satyrn-evals` (local branch, no worktree) | `experiment/lpe-easy-collection` at `79a6155` |
 | Satyrn Evals Medium qualification branch | `satyrn-evals` (local branch, no worktree) | `feat/m01-medium-qualification` at `0edb9f0` (historical; corrected r2 integrated at `a515d85`) |
 | Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `1972abc` |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `03849bb` |
@@ -120,10 +119,10 @@ and strict site build passed. The full fix record is in
   local-only `agentclinic-workshop-01-complaints-board-lp5c-acceptance` case on
   branch `experiment/lp5c-acceptance-case` at `599f145`. Both are merged into
   `integration/agentclinic-bonsai9b` at `599f145`.
-- The local-only case branch `experiment/lpe-easy-collection` at `79a6155`
-  starts from `4b8d012` and adds only the
-  `agentclinic-workshop-01-complaints-board-lpe-collection` case and one
-  manifest entry. It changes no harness source. The n=4 comparison result is in the
+- The local-only case `agentclinic-workshop-01-complaints-board-lpe-collection`
+  was added on branch `experiment/lpe-easy-collection` at `79a6155` from
+  `4b8d012`. The branch is merged into the integration branch and was removed
+  in the 2026-12-29 cleanup. The n=4 comparison result is in the
   [LPE Easy collection results](docs/research/2026-12-28-lpe-easy-collection-results.md).
   Raw evidence is in `localpowers-evidence/lpe-easy-collection-n4`, with the
   manifest at `localpowers-evidence/lpe-easy-collection-n4.manifest.jsonl`.
@@ -200,9 +199,8 @@ abnormal suites: 813 passed; `prek run --all-files` passed.
   it rejects capability instruction parts.
 - Added `configuration_effective`, `capability_registered`, and marked
   timeout replacements at `69678b8`. The composition seam uses the ds4-py
-  `CapabilityAgentExtension` hook when present and keeps the fallback for the
-  pinned ds4-py at `fb813a8`. The pin bump stays open until the ds4-py commit
-  is published.
+  `CapabilityAgentExtension` hook. The lock pins public ds4-py `8b382dc`, and
+  local runs overlay the reviewed worktree `03849bb`.
 - Fixed Goal exhaustion attribution at `be15c7b`. Every consumed output retry
   is attributed to its source. `goal_exhausted` is emitted only when Goal
   accounts for every retry. Mixed and non-Goal causes stay agent failures.

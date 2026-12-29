@@ -11,12 +11,14 @@
 
 | Repository | Branch or worktree | Commit | State |
 | --- | --- | --- | --- |
-| Localpowers | `main` | `b59eee8` | `9b44a35` records the post-E-05 roadmap and corrections. `73659f8` adds the summary-based audit and reporting CLI. `010ee59` adds public-record reconciliation and runner identity checks through merge `b59eee8`. Local only. |
+| Localpowers | `main` | `a29582c` | `9b44a35` records the post-E-05 roadmap and corrections. `73659f8` adds the summary-based audit and reporting CLI. `010ee59` adds public-record reconciliation and runner identity checks through merge `b59eee8`. `0a3520b` and `a29582c` record Goal, public-record reporting, grader isolation, and Medium contract integration. Local only. |
 | Satyrn Evals integration | `integration-agentclinic` worktree | `a515d85` | Integration tip. `06f38fd` adds Goal attribution public-record tests. `ba7e284` adds grader isolation and the corrected Medium r2 contract; `a2bb345` and `a515d85` integrate it. |
 | Satyrn Evals Medium branch | local branch `feat/m01-medium-qualification` | `0edb9f0` | Historical local r2 revision. The corrected r2 case is integrated through `ba7e284`. Paid Medium grading still needs approval. |
 | Satyrn Agent integration | `integration-agentclinic` worktree | `be15c7b` | `cf16f29` fixes the Pax sequence launcher. `be15c7b` fixes Goal exhaustion attribution. Not upstream. |
 | ds4-py integration | `integration-agentclinic` worktree | `caa0efa` | Adds `CapabilityAgentExtension`, `compose_capabilities()`, and Pax prompt sequence support. |
 | Satyrn Agent lock | `satyrn-agent` integration worktree | `fb813a8` | The lock still names `fb813a8eef1d5f2c444bedc84b5bc289e81eb7be`. This locked launcher lacks sequence support. |
+
+The local branch `research/e05-retrospective-replan` starts from `a29582c`. It adds the retrospective event-search record and the planning rules in this record. These changes are implemented locally only. Integration into `main` stays open.
 
 ## Status terms
 
@@ -32,20 +34,28 @@ None of the post-E-05 items in this record is delivered upstream.
 
 | Work item | Proposed owner | Local implementation | Local integration | Upstream delivery |
 | --- | --- | --- | --- | --- |
-| Terms and reporting rules | Satyrn Evals | Localpowers glossary and SDD in this change | Localpowers `main` after this commit | None |
+| Terms and reporting rules | Satyrn Evals | Localpowers glossary and SDD | Localpowers `main` at `a29582c` | None |
 | Grader isolation and Medium contract | Satyrn Evals | `Satyrn Evals ba7e284` | Satyrn Evals integration worktree at `a515d85` | None |
-| Goal exhaustion attribution | Satyrn Agent and Satyrn Evals | `Satyrn Agent be15c7b; Satyrn Evals 06f38fd` | Agent and Evals integration worktrees | None |
-| Public-record reporting CLI and runner identity | Satyrn Evals and Localpowers | `Localpowers 010ee59` | Localpowers `main` at `b59eee8` | None |
-| Permanent evaluation and budget-index rules | Satyrn Evals and Localpowers | Localpowers SDD, glossary, and public-record CLI support | Localpowers `main` at `b59eee8` | None |
-| Automated acceptance checks | Localpowers and Satyrn Evals | `Localpowers 010ee59` | Localpowers `main` at `b59eee8` | None |
+| Goal exhaustion attribution | Satyrn Agent and Satyrn Evals | `Satyrn Agent be15c7b; Satyrn Evals 06f38fd` | Agent and Evals integration worktrees at `be15c7b` and `a515d85` | None |
+| Public-record reporting CLI and runner identity | Satyrn Evals and Localpowers | `Localpowers 010ee59` | Localpowers `main` at `a29582c` (through `b59eee8`) | None |
+| Permanent evaluation and budget-index rules | Satyrn Evals and Localpowers | Localpowers SDD, glossary, and public-record CLI support | Localpowers `main` at `a29582c` (through `b59eee8`) | None |
+| Automated acceptance checks | Localpowers and Satyrn Evals | `Localpowers 010ee59` | Localpowers `main` at `a29582c` (through `b59eee8`) | None |
 | Case composition study | Satyrn Evals | None | None | None |
 | Pax sequence launcher and ds4-py pin | Satyrn Agent, ds4-py, and Satyrn Evals | Agent `cf16f29` and ds4-py `caa0efa` | Local integration worktrees | None. The Agent lock still names `fb813a8`. |
 | CUDA worker variation and seed controls | Satyrn Evals, Satyrn Agent, and ds4-py | None | None | None |
+| Retrospective Easy event search | Localpowers | Markdown record on this branch: [event search](2026-12-29-easy-pathology-event-search.md) | None | None |
+| Evidence admission threshold | Localpowers and Satyrn Evals | Localpowers SDD, glossary, and roadmap on this branch | None | None |
+| Configuration in Easy | Localpowers and Satyrn Evals | Localpowers glossary, roadmap, and this record on this branch | None | None |
+| Shell presentation and command outcomes | Pydantic AI Harness, Pax, Satyrn Agent, Satyrn Evals, and Localpowers | Local probe evidence only. No production change. | None | None |
+| Final-request and wrap-up investigation | Satyrn Agent, ds4-py, and Satyrn Evals | Local trace and probe evidence only. No production change. | None | None |
+| Minimal-launch loop detector and tool availability | Pax, Satyrn Agent, ds4-py, and Satyrn Evals | Local probe evidence only. No production change. | None | None |
+| Easy follow-up studies and LPE3 efficiency study | Localpowers and Satyrn Evals | Proposed. No local implementation. | None | None |
+| CUDA pre-baseline qualification order | Satyrn Evals, Satyrn Agent, ds4-py, and Localpowers | Procedure in this index and roadmap. No run. | None | None |
 
 ## Terms proposal
 
 Status: proposed for Satyrn Evals. Implemented locally and integrated locally
-in Localpowers in this change. Delivered upstream: no. Localpowers adopted the
+in Localpowers at `a29582c`. Delivered upstream: no. Localpowers adopted the
 learner and operator terms in the [glossary](../glossary.md) and the evidence
 rules in [SDD](../sdd.md).
 
@@ -210,11 +220,13 @@ verdict remain unchanged.
 
 ## Public-record reporting CLI and runner identity checks
 
-Status: implemented locally and integrated locally in Localpowers at `b59eee8`.
-`73659f8` adds the summary-based audit and reporting CLI. `010ee59` adds direct
-public-record reads, runner identity checks, design freeze checks, and the 12
-automated acceptance checks. The Satyrn Evals commands remain proposed. No
-Satyrn Evals source change exists. Keep the formal review open.
+Status: implemented locally and integrated locally in Localpowers at `a29582c`
+(through merge `b59eee8`). `73659f8` adds the summary-based audit and reporting
+CLI. `010ee59` adds direct public-record reads, runner identity checks, design
+freeze checks, and the 12 automated acceptance checks. The Satyrn Evals
+reporting commands remain proposed. Satyrn Evals has the integrated grader
+isolation and Medium contract change at `a515d85`. It has no reporting CLI
+change. Keep the formal review open.
 
 The local CLI is in `src/localpowers/audit.py` with the entry point
 `python -m localpowers`. It also uses `public_record.py`, `identity.py`,
@@ -297,7 +309,7 @@ Never publish host paths, GPU UUIDs, prompts, or raw logs.
 ## Permanent evaluation and budget-index rules
 
 Status: implemented locally and integrated locally in the
-[glossary](../glossary.md) and [SDD](../sdd.md) in this change. The Localpowers
+[glossary](../glossary.md) and [SDD](../sdd.md). The Localpowers
 public-record CLI implements these rules for its report and scorecard output.
 Automation and enforcement in Satyrn Evals remain proposed. Delivered
 upstream: no.
@@ -410,7 +422,7 @@ result automatically enters M-02.
 ## Automated acceptance checks
 
 Status: implemented locally and integrated locally in Localpowers at
-`010ee59`, through merge `b59eee8`. The checks use small public-record fixtures
+`010ee59`, through merge `b59eee8` and `main` at `a29582c`. The checks use small public-record fixtures
 and a real end-to-end CLI invocation in `tests/test_reporting_acceptance.py`.
 The Satyrn Evals side remains proposed. The checks prove that these errors
 cannot reach a published verdict:
@@ -576,6 +588,344 @@ same worker. Fixed seeds alone cannot hold kernels, tool output, or evolving
 context constant. Compare actual serialized input before attributing
 differences to inference.
 
+## Retrospective Easy event search
+
+Status: implemented locally on branch `research/e05-retrospective-replan`.
+Integration into `main` stays open. Delivered upstream: no. The sanitized
+record is [Easy pathology retrospective event search](2026-12-29-easy-pathology-event-search.md).
+
+The search covers all 192 E-05 stock trials on CUDA, all 32 E-04 trials on
+CUDA, and all 16 Mac n=8 trials. It keeps hosts separate and preserves the
+original validity labels and denominators. It uses raw archives, public
+records, event traces, and worker summaries. Raw extracts and analysis scripts
+stay outside Git.
+
+Main findings:
+
+- A run of at least five consecutive identical calls affects 25 of 192 E-05
+  trials (all invalid request-limit trials), 4 of 32 E-04 trials (3 valid and
+  1 invalid), and 3 of 16 Mac n=8 trials (all invalid). The threshold has zero
+  false positives from legitimate polling or retries after edits. It misses
+  three E-05 request-limit trials with alternating calls.
+- Repeated same-path writes with the same content hash affect 78 of 192 E-05
+  trials (61 valid and 17 invalid), 13 of 32 E-04 trials (12 valid and 1
+  invalid), and 5 of 16 Mac n=8 trials (4 valid and 1 invalid). Separate
+  redundant rewrites, restores after changes, legitimate retries after a
+  non-success result, and content matched at different paths. The content-hash
+  signal finds the three E-05 loops missed by the five-call threshold.
+- Shell metadata targets a completed process in 3 of 16 E-04 Pax trials: slots
+  7, 27, and 32, all in Pax collection. All three passed the original grader.
+  The script has no PID metadata for E-04 stock, E-05 stock, or Mac n=8. These
+  zero counts have no comparable opportunity.
+- A provisional Python annotation with prose such as `timezone-aware datetime`
+  appears in 16 E-05 trials. The matching `SyntaxError` appears in 14 of them.
+  E-04 repeats the review counts: 1 of 8 stock plain, 3 of 8 stock collection,
+  0 of 8 Pax plain, and 5 of 8 Pax collection. Mac n=8 has 0. Nonexistent time
+  API failures and template errors stay separate.
+- Bare inline `python -c` or `python3 -c` appears in 109 of 192 E-05 trials,
+  17 of 32 E-04 trials, and 9 of 16 Mac n=8 trials. These are usage counts and
+  observed error counts. The traces do not measure interpreter paths or package
+  origins. A clean CUDA sandbox check must precede a new Easy baseline.
+- Unavailable tool calls appear in 20 of 32 E-04 trials, 37 of 192 E-05 trials,
+  and 3 of 16 Mac n=8 trials. Use these counts for the tool-availability work
+  below.
+
+The record also lists missing-opportunity limits and the opportunity count for
+each signal. It changes no result file, scorecard, preregistration, or regrade
+assessment.
+
+## Evidence admission threshold
+
+Status: implemented locally in Localpowers SDD, glossary, and roadmap on branch
+`research/e05-retrospective-replan`. Integration into `main` stays open. The
+Satyrn Evals proposal stays open. Delivered upstream: no.
+
+Before a retrospective signal justifies a general lesson or a new default, use
+the [evidence admission threshold](../glossary.md#evidence-admission-threshold).
+Record independent affected trials by worker and condition, opportunity counts,
+false positives, and missing opportunities. Do not pool hosts. Count a trial
+once for incidence when a call repeats inside that trial. Require two affected
+trials on different seeds or workers, or a reproducible software mechanism plus
+a fresh affected trial. This threshold sets priority only. A fresh comparison
+must confirm a proposed default. If the control never shows the behavior,
+report insufficient evidence. Keep original validity labels and denominators.
+
+## Configuration in Easy
+
+Status: Localpowers planning and glossary rule implemented locally on branch
+`research/e05-retrospective-replan`. Integration into `main` stays open. The
+Satyrn Evals proposal stays open. No Easy trial or paid operation is authorized.
+
+Easy includes a static selection of existing model, Pax, Agent, project, and
+tool settings. A switch that starts a controller after a model action changes
+the workflow. Keep that switch in Medium under the
+difficulty rules in `ROADMAP.md`. A broken
+environment or a misleading measurement belongs to the infrastructure owner.
+One observed problem can lead to work in more than one category.
+
+Use these candidate decisions:
+
+| Candidate | Evidence | Smallest useful change | Decision |
+| --- | --- | --- | --- |
+| Tool discovery | E-04 stock requested an unavailable directory tool in 14 of 16 trials. E-04 Pax plain requested unavailable directory or search tools in 4 of 8 trials. | Add `list_files` and `grep` to the four allowed Pax tools. Keep instructions fixed. | New Easy configuration comparison. Extend LPE6. |
+| Sampling | In E-05 LPE11, greedy had 3/8 passes against 0/8 for model-card control. Both arms had 2 invalid trials. Total tokens fell from 375,688 to 180,505. | Compare the two applied profiles on Pax with the same allowed tools. | High-priority Easy transfer. No Pax result yet. Use the planned E-06 comparison. |
+| Process metadata | Three of eight E-04 Pax collection trials targeted process IDs from commands that completed with exit code 0. | Add one static explanation of shell results. Examine the separate Harness result presentation in Study B. | Easy instruction plus upstream investigation. |
+| Repetition and identical writes | The E-04 examples include passing and failing trials. E-05 repeated writes appear in 61 valid and 17 invalid trials. | Give one rule for when to repeat an action. | One Easy lesson for commands and writes. |
+| Requirements language | The provisional Python annotation appears in 16 E-05 trials, 9 E-04 trials, and 0 Mac n=8 trials. | Separate the type from its behavioral requirements after contract review. | Easy specification wording experiment after contract review. |
+| Python environment | Bare inline Python is common on both hosts. The E-04 Pax plain trial at position 29 has the severe import loop. | Prove environment availability first. Examine one command convention separately. | CUDA readiness check plus conditional Easy experiment. |
+| Verification fidelity | In E-04 Pax collection trial 22, positional construction failed three times. Keyword calls succeeded. The final answer claimed completion. | Require the original interface in the final check. | One incident. Extend LPE4 if it recurs. |
+| Workspace paths | Two E-04 Pax plain trials produced seven file errors outside the project root. Six came from one trial. | Examine a relative-path example after examining file tool descriptions. | Low priority. Keep the project boundary. |
+| Context retention | In E-05 LPE10, only 3 treatment and 3 control trials compacted. | Keep default compaction. Compare the recent-token setting under measured pressure. | Defer to Easy-All. |
+
+Static Pax preferences use `CoderSettings.instructions`. The Evals command
+builder has no general option for that preference. The reviewed ds4-py launcher
+writes isolated Coder settings. Do not rely on a user's saved Pax preferences.
+Use a versioned case instruction for the first comparison. A later Pax setting
+needs an explicit configuration path, a hash, and proof of delivery. Do not
+supply the same text twice.
+
+## Shell presentation and command outcomes
+
+Status: proposed for Pydantic AI Harness, Pax, Satyrn Agent, Satyrn Evals, and
+Localpowers. The local probes give mechanism evidence only. No production
+change exists. Local integration: none. Delivered upstream: no.
+
+### Study A. Existing Easy instruction
+
+Use the same one-feature Remedy case on Pax with and without this instruction
+addition. Keep the tool policy and result format fixed.
+
+> A foreground command with a final exit code has finished. Read the output and
+> the exit code. Do not stop a completed process. A process ID alone does not
+> mean that the command is still running.
+
+Count trials that target a completed process, attempts to call an unavailable
+tool, and broad cleanup attempts. Match each target to its preceding command
+and final status. Separate genuine background work. Require correct handling of
+failures and unchanged sandbox restrictions. Record when the control shows no
+relevant behavior. The instruction is an experiment, not a permanent
+workaround.
+
+### Study B. Harness and Pax result presentation
+
+Propose an opt-in compact result for completed foreground commands in Pydantic
+AI Harness. Keep output, the authoritative exit status, and truncation notices.
+Preserve full job metadata in the event record. Keep retrieval details when
+output is incomplete. Preserve the existing handles and stop guidance for
+running, detached, or unresolved jobs. If a command times out, determine
+whether it still operates before the compact format applies.
+
+Use model-free tests for success, nonzero exit, empty output, truncation,
+background work, timeout, cancellation, and resumption. Make sure that event
+data and display data agree. Measure characters and model-visible tokens. Pax
+owns the preference if it exposes one. Satyrn Agent and ds4-py must select and
+record it. Satyrn Evals must capture it. If the software change qualifies, compare
+it with the unchanged output using identical instructions. Do not combine it
+with Study A in the first comparison.
+
+### Observed shell facts and command outcomes
+
+All 551 Pax shell results in E-04 include supervisor details, output and status
+paths, and an exit code. The suffix occupied about 220,000 of 670,000 characters
+of shell results. This is a character count. Measure serialized model input
+before estimating token savings.
+
+| Pax condition | Shell calls | Nonzero command exits | Shell calls marked as tool errors |
+| --- | ---: | ---: | ---: |
+| Plain | 427 | 156 | 0 |
+| Remedy | 124 | 40 | 0 |
+
+A shell can return successfully after a program fails. A failing test can give
+useful feedback. Count command exit codes and tool errors separately. Never
+classify every nonzero exit as a pathology.
+
+Keep the tool result status, program exit code, process state, and final model
+response as separate observations. The ordinary public record cannot
+reconstruct all of them. Add event-derived measures to the
+[reporting CLI](../reporting-cli.md) only after an evidence contract exists. Save
+identifiers and counts in the report. Keep prompts, command contents, process
+IDs, and raw logs outside Git.
+
+## Final-request and wrap-up investigation
+
+Status: proposed for Satyrn Agent, ds4-py, and Satyrn Evals. Local trace and
+probe evidence only. No production change exists. Local integration: none.
+Delivered upstream: no.
+
+Pax has a built-in `detect_loops` plugin. The ds4-py launch uses
+`--minimal -x ds4`. The minimal set contains Coder, Ask User, and persistence.
+Pax also constructs Coder with `detect_loops=False`. The reviewed launch does
+not automatically enable that plugin. Test the existing nudge mechanism before
+building a new controller. Under current rules a reactive nudge belongs in
+M-04, even if a configuration switch enables it.
+
+Coder separately enables `WrapUpAtLimits` by default. In a two-request scripted
+probe, the last request received an additional instruction and
+`tool_choice=none`. E-04 Pax trials 16 and 29 ended with 200 turns and 199 tool
+calls. Both are valid failures. Stock trials 11 and 15 reached 200 turns and 200
+calls and are invalid. E-05 has 28 request-limit invalid trials with 200 turns.
+Twenty-seven have 200 tool calls and one has 203. The probe offers a possible
+explanation. It does not prove the historical cause or show that ds4 honored
+the setting.
+
+Capture the last request, wrap-up event, completion reason, and actual tool
+availability on both frontends. Keep the original validity labels. Do not infer
+a wrap-up event from a turn count alone.
+
+## Minimal-launch loop detector and tool availability
+
+Status: proposed for Pax, Satyrn Agent, ds4-py, and Satyrn Evals. Local probe
+and trace evidence only. No production change exists. Local integration: none.
+Delivered upstream: no.
+
+### Loop detector
+
+Use the existing Pax `detect_loops` nudge and `WrapUpAtLimits` before a new
+controller. The reviewed minimal launch does not enable `detect_loops`. Record
+intervention count, later progress, and false interruptions. A reactive nudge
+stays in M-04 even when a configuration switch enables it. The retrospective
+search found 25 of 28 E-05 request-limit trials have a run of at least five
+identical calls. Three have alternating calls. Do not classify every repeat as
+wasteful.
+
+### Tool availability
+
+Compare the actual tool schemas and names on stock and Pax. The E-04 search
+found 20 of 32 trials with an unavailable tool call: stock 14 of 16 requested a
+directory tool, Pax plain 4 of 8 requested a directory or search tool, and Pax
+collection 2 of 8 requested a termination tool. E-05 found 37 of 192 trials
+with one unavailable call each: 26 `list_directory`, 6 `list_files`, 3
+`create_file`, 1 `ls`, and 1 malformed tool name. Mac n=8 found 3 of 16 trials
+with an unavailable `list_files` call.
+
+A model-free probe used Harness Coder and the Satyrn Agent ToolAllowlist. It
+exposed the four names `read_file`, `write_file`, `edit_file`, and `shell`,
+then the same four plus `list_files` and `grep` when requested. Evals accepts a
+comma-separated `--tool-allowlist`. Make sure that the model-visible names on
+the installed Pax path match before a counted trial. An allowlist cannot create
+aliases for `list_directory` or `search_files`.
+
+For the new Easy tool-discovery comparison, add `list_files` and `grep` to the
+four allowed Pax tools. Keep all instructions fixed. Measure unavailable calls
+per trial, successful discovery, time and turns to the first useful edit, file
+reads, shell discovery commands, and checks. Extra tools can increase prompt
+cost. If discovery still fails, examine a short static tool guide in a separate
+comparison with the same tool set.
+
+## Easy follow-up studies and LPE3 efficiency study
+
+Status: proposed. No new trial is authorized. No easy winner automatically
+enters M-02. Leave LPE13 to LPE20 unassigned. Do not repeat all 12 lessons. Do
+not add a Remedy to plain Easy. Preserve the original Easy results, case IDs,
+validity labels, and denominators.
+
+After the corrections and paired regrades, complete the CUDA pre-baseline
+qualification order below. Then obtain separate cost approval for the fresh
+no-help baseline on the qualified Pax stack. Use that measurement as Plain in
+the planned single-feature confirmation. Do not buy a separate duplicate
+baseline.
+
+Schedule separate comparisons for these questions:
+
+1. Repetition instruction. Compare this addition against the same project and
+   prompt without it:
+
+   > Before repeating a failed command, identify what changed. If nothing
+   > changed, inspect the error and try a different approach. Do not write the
+   > same file contents again. Repeat a check after a relevant edit.
+
+   Record repeated tool arguments, identical file hashes, output changes, first
+   useful recovery, resources after the last productive change, harmful early
+   stops, and abandoned tests. A reduction in turns with less completed work
+   fails the objective.
+
+2. Requirements language and implementation syntax. First examine the product
+   contract. If the requirement specifies a Python datetime value, examine this
+   wording:
+
+   > The timestamp is a Python `datetime` value. It must include time zone
+   > information. Each new complaint gets its own timestamp by default.
+
+   Keep the original freshness, timezone, and constructor requirements. Do not
+   add a UTC constraint, a code solution, or a hidden grader hint. If the
+   contract permits other representations, keep that flexibility. Repair real
+   ambiguity for all conditions before the baseline. Otherwise treat clearer
+   prose as a remedy with a new case identity. Compare the first attempted
+   implementation, syntax errors, repair turns, final checks, and cost. Count
+   recovered errors even in passing trials.
+
+3. Verification fidelity. Retain the E-04 Pax collection trial 22 trace as a
+   diagnostic example. Examine whether the tested interface changed after the
+   failed call. A working keyword call cannot show that positional construction
+   works. If the problem recurs, add this instruction to a matched LPE4
+   comparison:
+
+   > Verify the interface in the specification. If that call fails, correct
+   > the implementation and run the same check again.
+
+4. Tool discovery and conditional environment instruction. Use the rules in
+   the configuration and tool-availability sections. Add the environment
+   instruction only if the documented command works and the model still
+   switches interpreters.
+
+Preserve the LPE3 efficiency study. LPE3 treatment had more valid checks and
+lower tokens and wall time with equal fixed passes. Keep this as a separate
+efficiency question. Do not merge it with the repetition or specification
+studies.
+
+Preserve E-06 and E-07. E-06 uses the existing Plain and Remedy by sampling
+comparison, targeted removals, and a fresh confirmation. E-07 carries the
+selected recipe to Easy-All with one new three-prompt case. Keep M-01 and M-02
+separate. No Easy result automatically enters M-02. Keep H-01 in the roadmap.
+
+## CUDA pre-baseline qualification order
+
+Status: proposed procedure. No qualification run or paid trial is authorized.
+Use this order before a new Easy baseline.
+
+1. Finish the existing evidence work. Review the integrated grader changes.
+   Regrade the retained workspaces with the corrected contract. Preserve the
+   original public record, validity, and costs. Do not count a regrade as a
+   fresh trial.
+2. Examine a clean CUDA sandbox on each worker. In the actual agent workspace,
+   record the interpreter and package origins for the documented command, bare
+   Python, and Python 3 when present. Make sure that the expected imports, the
+   original home tests, and an in-process request work. Examine the working
+   directory, offline cache, lockfile stability, generated files, cleanup, and
+   verifier transfer. Keep raw paths private.
+3. Decide what to repair. If the documented command fails on a pristine
+   project, repair the environment before inference. If the project promises
+   bare Python, satisfy that promise too. If bare Python is outside the
+   contract, document the difference. Do not silently add aliases, change
+   `PATH`, or give only one condition a prepared environment.
+4. Record and examine the actual runtime. Record model and native digests, GPU architecture,
+   driver, worker, effective tool schemas, shell behavior, sampling, seed, and
+   request limits. Make sure that installed ds4-py source matches after
+   dependency synchronization. Do an operation on one clean launch and one
+   clean next trial per frontend. Keep smoke trials outside the counted sample.
+5. Measure Plain again after approval. Use eight fresh Pax Plain and eight Pax
+   Remedy trials as a descriptive confirmation. Balance order and paired seeds
+   across workers. If the planned stock comparison still answers a specific
+   question, include its two groups in the same design for 32 total trials. Do
+   not count the same trials twice. Use fresh concurrent controls for later
+   comparisons.
+6. Examine an environment instruction only if needed. If the authorized command
+   works and the model still switches interpreters, examine one explicit example
+   for imports, tests, and application probes. Keep the underlying environment
+   identical. Compare selection errors, package installation attempts,
+   recovery, quality, and resource cost.
+
+Suggested instruction for step 6:
+
+> Run project Python commands with `uv run --frozen python`. Use the same
+> command for inline checks and tests. If an import fails, check the interpreter
+> before changing dependencies.
+
+This is a new CUDA measurement on a changed stack. Preserve the old Mac and
+CUDA baselines. A grader-only correction can use a paired regrade. A change to
+the environment, task instructions, model-visible output, or sampling requires
+new inference for claims about that change.
+
 ## Medium sequence state
 
 M-01 preparation is in
@@ -604,7 +954,12 @@ Localpowers:
 - `010ee59` adds public-record reconciliation, runner identity checks, design
   freeze checks, JSON schema version 2, and 12 automated acceptance checks.
   Merge `b59eee8` integrates it into `main`.
+- `0a3520b` and `a29582c` record Goal, public-record reporting, grader
+  isolation, and Medium contract integration. Current `main` is `a29582c`.
 - The merged CLI passed 71 tests, static checks, and the strict site build.
+- Branch `research/e05-retrospective-replan` adds the event-search record,
+  evidence admission threshold, configuration-in-Easy rule, CUDA pre-baseline
+  qualification order, and this work-index update. Integration stays open.
 - Independent checks on the 224 E-04 and E-05 summaries matched all 28 groups
   and 12 budget indices.
 - Kimi K3.1 confirmed that the launcher change keeps the sequence parent alive.
@@ -698,8 +1053,17 @@ Evidence and regrade checks:
   passed in the Goal repair thread after earlier parent runs timed out.
 - Live M-01 runtime and sequence continuity evidence, and spending approval
   for the Medium smoke and M-02.
+- Retrospective event-search limits: no PID metadata for stock or Mac, three
+  alternating E-05 request-limit loops missed by the five-call threshold, two
+  annotation writes without an observed parse error, and no interpreter or
+  package-origin measurement for bare Python.
+- Study A and Study B shell work, command-outcome evidence contract, last-request
+  and wrap-up capture, existing loop-detector and tool-availability
+  qualification, Easy follow-up studies, LPE3 efficiency study, and CUDA
+  pre-baseline qualification. No paid trial is authorized.
 
 Related records: [Satyrn local integration fixes](2026-12-26-satyrn-local-integration-fixes.md),
+[Easy pathology retrospective event search](2026-12-29-easy-pathology-event-search.md),
 [E-03 LP5c corrections](2026-12-29-e03-lp5c-corrections.md),
 [E-04 CUDA controls results](2026-12-29-e04-cuda-controls-results.md),
 [E-05 Easy lesson repeats results](2026-12-29-e05-easy-lesson-repeats-results.md),

@@ -14,7 +14,7 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `1908675` (code merge `411220b`) |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `0f36ff5` (M-01 smoke used `cf452f0`; code merge `411220b`) |
 | Satyrn Evals Medium qualification branch | `satyrn-evals` (local branch, no worktree) | `feat/m01-medium-qualification` at `0edb9f0` (historical; corrected r2 integrated at `a515d85`) |
 | Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `f6edbd6` |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `03849bb` |
@@ -48,14 +48,18 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `1908675` (code merge `411220b`).
+Branch `integration/agentclinic-bonsai9b` at `0f36ff5` (M-01 smoke used
+`cf452f0`; code merge `411220b`).
 This worktree combines the macOS harness fixes, prompt sequences, workshop
 cases, imported AgentClinic suites, and the LP.2 and LP.3 gap work. The
 2026-12-29 sync merged `origin/main` `d41d763` (PRs #66-#68, #79-#81, #83, #85,
 #89-#95, #106, and #108) into `411220b`, adopted the Nono supervisor and
 `nono-py==0.16.0+satyrn.1`, and kept the local contract, case, evidence, and
 launcher deltas. Full suite: 887 passed, 28 skipped, 95 subtests; static gate
-and strict site build passed. The full fix record is in
+and strict site build passed. `cf452f0` restored Linux launcher-process sandbox
+capability application after the first M-01 fresh-stack smoke failed. Test-only
+repair `8b0e869` and environment refactor `0f36ff5` followed the smoke. The full
+fix record is in
 [the local integration fixes record](docs/research/2026-12-26-satyrn-local-integration-fixes.md).
 
 - Merged PR #57 multi-model runs, PR #66 Darwin shell grants, PR #67 seeded agent

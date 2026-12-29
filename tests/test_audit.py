@@ -210,15 +210,16 @@ def test_report_reconciles_worker_plans_and_summaries(
 
     document = cast("dict[str, object]", json.loads(output))
     assert code == 0
-    assert document["schema_version"] == 1
+    assert document["schema_version"] == 2
     assert document["command"] == "report"
     assert document["totals"] == {
         "scheduled": 3,
         "recorded": 3,
-        "missing_record": 0,
+        "invalid": 0,
+        "incomplete": 0,
+        "started_without_record": 0,
         "unstarted": 0,
         "valid": 3,
-        "invalid": 0,
     }
     assert document["findings"] == []
     slots = cast("list[dict[str, object]]", document["slots"])
@@ -271,7 +272,7 @@ def test_unstarted_and_missing_record_are_separate_states(
     slots = cast("list[dict[str, object]]", document["slots"])
     assert [slot["state"] for slot in slots] == [
         "recorded",
-        "missing_record",
+        "started_without_record",
         "unstarted",
     ]
     assert slots[1]["run_id"] is None
@@ -280,16 +281,23 @@ def test_unstarted_and_missing_record_are_separate_states(
     assert document["totals"] == {
         "scheduled": 3,
         "recorded": 1,
-        "missing_record": 1,
+        "invalid": 0,
+        "incomplete": 0,
+        "started_without_record": 1,
         "unstarted": 1,
         "valid": 1,
-        "invalid": 0,
     }
-    assert "missing_record" in _finding_codes(document)
+    assert "started_without_record" in _finding_codes(document)
     assert "unstarted_trial" in _finding_codes(document)
     document = _document(capsys, design, run_root)
     entry = _arm(document, "arm-1")
-    assert entry["states"] == {"recorded": 1, "missing_record": 1, "unstarted": 1}
+    assert entry["states"] == {
+        "recorded": 1,
+        "invalid": 0,
+        "incomplete": 0,
+        "started_without_record": 1,
+        "unstarted": 1,
+    }
     assert entry["valid"] == 1
     assert entry["invalid"] == 0
 
@@ -827,8 +835,32 @@ def test_worker_breakdown_lists_all_observations(
 
     entry = _arm(document, "arm-1")
     assert entry["by_worker"] == [
-        {"worker": "worker-1", "recorded": 4, "valid": 3, "invalid": 1, "passed": 3},
-        {"worker": "worker-2", "recorded": 4, "valid": 1, "invalid": 3, "passed": 1},
+        {
+            "worker": "worker-1",
+            "planned": 4,
+            "recorded": 4,
+            "valid": 3,
+            "invalid": 1,
+            "incomplete": 0,
+            "started_without_record": 0,
+            "unstarted": 0,
+            "passed": 3,
+            "failed": 0,
+            "failures": 1,
+        },
+        {
+            "worker": "worker-2",
+            "planned": 4,
+            "recorded": 4,
+            "valid": 1,
+            "invalid": 3,
+            "incomplete": 0,
+            "started_without_record": 0,
+            "unstarted": 0,
+            "passed": 1,
+            "failed": 0,
+            "failures": 3,
+        },
     ]
     markdown = render_markdown(document)
     assert "worker-2" in markdown

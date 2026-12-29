@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
+from localpowers.public_record import scorecard_fields
+
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
@@ -64,104 +66,71 @@ def entry_from_record(
     record: dict[str, object], run_id: str, *, arm: str
 ) -> dict[str, object]:
     """Return one sanitized scorecard entry from a public trial record."""
-    agent = _object(record.get("agent")) or {}
-    checks = _object(record.get("checks")) or {}
-    failed_checks = sorted(
-        check_id
-        for check_id, value in checks.items()
-        if (_object(value) or {}).get("status") == "failed"
-    )
-    passed_checks = sum(
-        1
-        for value in checks.values()
-        if (_object(value) or {}).get("status") == "passed"
-    )
-    metrics = _object(record.get("metrics")) or {}
-    tokens = _object(metrics.get("tokens")) or {}
-    compactions = _object(metrics.get("compactions")) or {}
-    timing = _object(record.get("timing")) or {}
-    layout = _object(record.get("layout")) or {}
-    sandbox = _object(record.get("sandbox")) or {}
-    hardware = _object(sandbox.get("hardware")) or {}
-    error = _object(record.get("error"))
-    configuration = _object(record.get("configuration")) or {}
-    runtime = _object(configuration.get("runtime")) or {}
-    runtime_model_profile = _object(runtime.get("model_profile"))
-    runtime_completion_followups = _object(runtime.get("completion_followups"))
-    runtime_acceptance_verification = _object(runtime.get("acceptance_verification"))
-    record_arm = _text(configuration.get("arm"))
-    effective_arm = record_arm if record_arm not in (None, "") else arm
-    started_at = _text(timing.get("started_at")) or ""
-    out_of_layout = _list_of_text(layout.get("out_of_layout"))
-    out_of_layout_model = [
-        path for path in out_of_layout if not path.startswith(".pydantic-ai-harness/")
-    ]
-    mechanical_status = _text(record.get("mechanical_status")) or "unknown"
-    status = _text(record.get("status")) or "unknown"
-    return {
-        "schema_version": ENTRY_SCHEMA_VERSION,
-        "id": run_id,
-        "date": started_at[:10],
-        "arm": effective_arm,
-        "case": _text(record.get("case")) or "unknown",
-        "case_sha256": _text(record.get("case_sha256")),
-        "effective_configuration_sha256": _text(configuration.get("effective_sha256")),
-        "command_sha256": _text(configuration.get("command_sha256")),
-        "inputs_sha256": _text(configuration.get("inputs_sha256")),
-        "runtime_remediations": _text(runtime.get("remediations")),
-        "runtime_context_files": _bool(runtime.get("context_files")),
-        "runtime_skills": _bool(runtime.get("skills")),
-        "runtime_model_profile": runtime_model_profile,
-        "runtime_completion_followups": runtime_completion_followups,
-        "runtime_acceptance_verification": runtime_acceptance_verification,
-        "host_profile_sha256": _text(sandbox.get("host_profile_sha256")),
-        "agent_name": _text(agent.get("name")),
-        "agent_version": _text(agent.get("version")),
-        "agent_model": _text(agent.get("model")),
-        "agent_reasoning": _text(agent.get("reasoning")),
-        "model": _text(record.get("model")),
-        "model_sha256": _text(record.get("model_sha256")),
-        "status": status,
-        "mechanical_status": mechanical_status,
-        "valid": mechanical_status == "valid",
-        "passed": mechanical_status == "valid" and status == "passed",
-        "checks_passed": passed_checks,
-        "checks_total": len(checks),
-        "failed_checks": failed_checks,
-        "turns": _int(metrics.get("turns")),
-        "tool_calls": _int(metrics.get("tool_calls")),
-        "tool_errors": _int(metrics.get("failed_tool_calls")),
-        "guard_blocks": _int(metrics.get("guard_blocks")),
-        "guard_replacements": _int(metrics.get("guard_replacements")),
-        "timeout_replacements": _int(metrics.get("timeout_replacements")),
-        "capability_registrations": _int(metrics.get("capability_registrations")),
-        "capability_ids": _optional_list_of_text(metrics.get("capability_ids")),
-        "wall_seconds": _float(timing.get("duration_seconds")),
-        "tokens_input": _int(tokens.get("input")),
-        "tokens_output": _int(tokens.get("output")),
-        "tokens_total": _int(tokens.get("total")),
-        "compactions": _int(compactions.get("count")),
-        "followups": _int(metrics.get("followups")),
-        "empty_turns": _int(metrics.get("empty_turns")),
-        "refused_finishes": _int(metrics.get("refused_finishes")),
-        "question_turns": _int(metrics.get("question_turns")),
-        "verification_redirects": _int(metrics.get("verification_redirects")),
-        "completion_unverified": _int(metrics.get("completion_unverified")),
-        "acceptance_checks": _int(metrics.get("acceptance_checks")),
-        "acceptance_check_failures": _int(metrics.get("acceptance_check_failures")),
-        "acceptance_check_timeouts": _int(metrics.get("acceptance_check_timeouts")),
-        "goal_accepts": _int(metrics.get("goal_accepts")),
-        "goal_rejections": _int(metrics.get("goal_rejections")),
-        "goal_exhaustions": _int(metrics.get("goal_exhaustions")),
-        "out_of_layout": out_of_layout,
-        "out_of_layout_model": out_of_layout_model,
-        "hardware_qualified": hardware.get("qualified")
-        if isinstance(hardware.get("qualified"), bool)
-        else None,
-        "trace": _text(metrics.get("trace")),
-        "agent_exit_code": _int(record.get("agent_exit_code")),
-        "error_stage": _text(error.get("stage")) if error is not None else None,
-    }
+    return scorecard_fields(record, run_id, arm=arm)
+
+
+def entries_from_report(document: dict[str, object]) -> list[dict[str, object]]:
+    """Return sanitized scorecard entries from one reconciled report document."""
+    entries: list[dict[str, object]] = []
+    raw_slots = document.get("slots")
+    if not isinstance(raw_slots, list):
+        return entries
+    for item in raw_slots:
+        slot = _object(item)
+        if slot is None:
+            continue
+        if slot.get("state") not in {"recorded", "invalid"}:
+            continue
+        stored = _object(slot.get("scorecard"))
+        if stored is not None:
+            entries.append(dict(stored))
+            continue
+        measurements = _object(slot.get("measurements")) or {}
+        raw_failed = slot.get("failed_checks")
+        failed_checks = (
+            [item for item in cast("list[object]", raw_failed) if isinstance(item, str)]
+            if isinstance(raw_failed, list)
+            else []
+        )
+        valid = slot.get("valid") is True
+        outcome = _text(slot.get("outcome")) or "unknown"
+        entries.append(
+            {
+                "schema_version": 4,
+                "id": _text(slot.get("run_id")) or "unknown",
+                "date": _text(slot.get("started_at")) or "",
+                "arm": _text(slot.get("arm")) or "unlabelled",
+                "case": _text(slot.get("case")) or "unknown",
+                "case_sha256": _text(slot.get("case_sha256")),
+                "effective_configuration_sha256": _text(slot.get("effective_sha256")),
+                "command_sha256": _text(slot.get("command_sha256")),
+                "inputs_sha256": _text(slot.get("inputs_sha256")),
+                "host_profile_sha256": _text(slot.get("host_profile_sha256")),
+                "agent_name": _text(slot.get("agent_name")),
+                "agent_version": _text(slot.get("agent_version")),
+                "agent_model": _text(slot.get("agent_model")),
+                "agent_reasoning": _text(slot.get("agent_reasoning")),
+                "model": _text(slot.get("model")),
+                "model_sha256": _text(slot.get("model_sha256")),
+                "status": outcome,
+                "mechanical_status": _text(slot.get("mechanical_status")) or "unknown",
+                "valid": valid,
+                "passed": slot.get("passed") is True,
+                "checks_passed": _int(slot.get("checks_passed")) or 0,
+                "checks_total": _int(slot.get("checks_total")) or 0,
+                "failed_checks": failed_checks,
+                "turns": _int(measurements.get("turns")),
+                "tool_calls": _int(measurements.get("tool_calls")),
+                "tool_errors": _int(measurements.get("failed_tool_calls")),
+                "wall_seconds": _float(measurements.get("duration_seconds")),
+                "tokens_input": _int(measurements.get("tokens_input")),
+                "tokens_output": _int(measurements.get("tokens_output")),
+                "tokens_total": _int(measurements.get("tokens_total")),
+                "compactions": _int(measurements.get("compactions")),
+                "followups": _int(measurements.get("followups")),
+            }
+        )
+    return entries
 
 
 def export_scorecard(
@@ -439,6 +408,11 @@ def _parser() -> argparse.ArgumentParser:
         help="Only export records with this host profile hash.",
     )
     parser.add_argument(
+        "--report-json",
+        type=Path,
+        help="A Localpowers report JSON document to export sanitized entries from.",
+    )
+    parser.add_argument(
         "--entries-dir",
         type=Path,
         help="The scorecard entries directory to render.",
@@ -455,6 +429,27 @@ def main(argv: Sequence[str] | None = None) -> int:
     """Run the scorecard exporter or renderer and return an exit code."""
     args = _parser().parse_args(argv)
     if args.command == "export":
+        if args.report_json is not None:
+            if args.output_dir is None:
+                raise SystemExit("export requires --output-dir")
+            raw = json.loads(args.report_json.read_text(encoding="utf-8"))
+            document = _object(raw)
+            if document is None:
+                raise SystemExit("report JSON must be an object")
+            args.output_dir.mkdir(parents=True, exist_ok=True)
+            entries = entries_from_report(document)
+            for entry in entries:
+                identifier = _text(entry.get("id")) or "unknown"
+                (args.output_dir / f"{identifier}.json").write_text(
+                    json.dumps(entry, indent=2, sort_keys=True) + "\n",
+                    encoding="utf-8",
+                )
+            print(
+                json.dumps(
+                    {"entries": len(entries), "output_dir": str(args.output_dir)}
+                )
+            )
+            return 0
         if args.run_root is None or args.output_dir is None or args.arm is None:
             raise SystemExit("export requires --run-root, --output-dir, and --arm")
         written = export_scorecard(

@@ -3,13 +3,20 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, cast
+
+from localpowers.identity import (
+    compare_identity,
+    design_digest,
+    observe_record,
+    preflight_identity_errors,
+    proof_exception_errors,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -77,6 +84,11 @@ def _preflight(
     identity = _object(parsed)
     if identity is None:
         raise RuntimeError("preflight identity must be a JSON object")
+    errors = preflight_identity_errors(identity)
+    if errors:
+        raise RuntimeError(
+            "preflight identity lacks required evidence: " + "; ".join(errors)
+        )
     return identity
 
 
@@ -101,44 +113,9 @@ def _identity_errors(
     result_path: Path,
     expected: dict[str, object],
 ) -> list[str]:
-    errors: list[str] = []
-    expected_case = _text(expected.get("case"))
-    if expected_case is not None and _text(record.get("case")) != expected_case:
-        errors.append("case id mismatch")
-    for key in ("case_sha256",):
-        expected_value = _text(expected.get(key))
-        if expected_value is not None and _text(record.get(key)) != expected_value:
-            errors.append(f"{key} mismatch")
-    configuration = _object(record.get("configuration")) or {}
-    for key in ("command_sha256", "inputs_sha256"):
-        expected_value = _text(expected.get(key))
-        if (
-            expected_value is not None
-            and _text(configuration.get(key)) != expected_value
-        ):
-            errors.append(f"{key} mismatch")
-    expected_arm = _text(expected.get("arm"))
-    if expected_arm is not None and _text(configuration.get("arm")) != expected_arm:
-        errors.append("arm mismatch")
-    expected_agent = _object(expected.get("agent")) or {}
-    agent = _object(record.get("agent")) or {}
-    for key in ("name", "version", "model", "reasoning"):
-        expected_value = _text(expected_agent.get(key))
-        if expected_value is not None and _text(agent.get(key)) != expected_value:
-            errors.append(f"agent {key} mismatch")
-    expected_model = _text(expected.get("model"))
-    if expected_model is not None and _text(record.get("model")) != expected_model:
-        errors.append("model mismatch")
-    expected_instruction = _text(expected.get("instruction_sha256"))
-    instruction = result_path.parent / "instruction.md"
-    if expected_instruction is not None:
-        if not instruction.is_file():
-            errors.append("instruction artifact missing")
-        elif (
-            hashlib.sha256(instruction.read_bytes()).hexdigest() != expected_instruction
-        ):
-            errors.append("instruction artifact hash mismatch")
-    return errors
+    observed, faults = observe_record(record, result_path.parent)
+    missing, mismatches = compare_identity(expected, observed)
+    return [*faults, *missing, *mismatches]
 
 
 def _slot_plan(plan: dict[str, object]) -> tuple[str, list[dict[str, object]], Path]:
@@ -179,6 +156,45 @@ def _slot_plan(plan: dict[str, object]) -> tuple[str, list[dict[str, object]], P
     return block_id, slots, cwd
 
 
+def _ensure_design_freeze(
+    block_state: Path, plan: dict[str, object], block_id: str
+) -> str:
+    """Freeze the approved schedule digest before the first counted slot."""
+    freeze_path = block_state / "design-freeze.json"
+    digest = design_digest(plan)
+    if freeze_path.is_file():
+        existing = _object(json.loads(freeze_path.read_text(encoding="utf-8")))
+        if existing is None:
+            raise ValueError("design-freeze.json must be a JSON object")
+        if _text(existing.get("design_sha256")) != digest:
+            raise ValueError(
+                f"design digest changed for block {block_id}; start a new block"
+            )
+        return digest
+    prior_states = list(block_state.glob("slot-*.json"))
+    exception = plan.get("proof_exception")
+    if prior_states and exception is None:
+        raise ValueError(
+            "schedule freeze is absent before started slots; add a dated proof_exception"
+        )
+    freeze: dict[str, object] = {
+        "schema_version": 1,
+        "block_id": block_id,
+        "design_sha256": digest,
+        "frozen_at": _now(),
+        "exception": None,
+    }
+    if exception is not None:
+        errors = proof_exception_errors(exception)
+        if errors:
+            raise ValueError("; ".join(errors))
+        exception_object = _object(exception) or {}
+        freeze["exception"] = exception_object
+        freeze["date"] = exception_object.get("date")
+    _write_json(freeze_path, freeze)
+    return digest
+
+
 def run_plan(
     plan: dict[str, object],
     state_dir: Path,
@@ -190,6 +206,7 @@ def run_plan(
     state_dir.mkdir(parents=True, exist_ok=True)
     block_state = state_dir / block_id
     block_state.mkdir(parents=True, exist_ok=True)
+    design_sha = _ensure_design_freeze(block_state, plan, block_id)
     outcomes: list[dict[str, object]] = []
     halted = False
     halt_reason: str | None = None
@@ -215,6 +232,8 @@ def run_plan(
                 "block_id": block_id,
                 "slot": number,
                 "arm": arm,
+                "worker": _text(slot.get("worker")) or _text(plan.get("worker")),
+                "design_sha256": design_sha,
                 "status": "started",
                 "expected": expected,
                 "started_at": _now(),

@@ -224,7 +224,9 @@ deltas only for this case, model, and host. The full record is in the
 A preflight identity transcription error caused a false halt after slot 1.
 Slot 1 stayed in the sample. Future preflight identity files are generated
 from qualified case manifests and loaded case data with
-`satyrn-evals preflight-identity`. Localpowers runner compares the generated
-identity with every completed record. In slot 18, the public acceptance check
-passed and Goal accepted before the only verification redirect. The redirect
-did not repair a failed check or a defect.
+`satyrn-evals preflight-identity`. Localpowers runner freezes the schedule and
+compares the observed record with every completed slot. The runner now
+requires the full identity evidence, including weights, profiles, native
+library, installed sources, tools and sampling. In slot 18, the public
+acceptance check passed and Goal accepted before the only verification
+redirect. The redirect did not repair a failed check or a defect.

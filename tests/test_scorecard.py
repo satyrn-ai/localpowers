@@ -8,13 +8,16 @@ from typing import cast
 
 import pytest
 
+from localpowers.audit import build_report
 from localpowers.scorecard import (
+    entries_from_report,
     entry_from_record,
     export_scorecard,
     load_entries,
     main,
     render_scorecard,
 )
+from reporting_fixtures import make_plan, make_slot, write_plan, write_trial
 
 
 def _record(run_id: str) -> dict[str, object]:
@@ -404,3 +407,51 @@ def test_render_groups_by_effective_configuration_and_shows_interventions(
     assert "`ffffffffffff`" in page
     assert "| A0 v2 |" in page
     assert "| A1 v2 |" in page
+
+
+def test_export_reads_report_json_with_the_same_sanitized_data(
+    tmp_path: Path,
+) -> None:
+    design = tmp_path / "design"
+    run_root = tmp_path / "runs"
+    slot = make_slot(1, "arm-1", run_id="run-1", checks_total=13)
+    write_plan(design, "1", make_plan("e05", [slot]))
+    write_trial(
+        run_root,
+        "run-1",
+        identity=cast("dict[str, object]", slot["expected"]),
+        arm="arm-1",
+        checks_total=13,
+        checks_passed=11,
+        status="failed",
+        tokens_total=1500,
+    )
+    report_path = tmp_path / "report.json"
+    report_path.write_text(
+        json.dumps(build_report(design, run_root, command="report")) + "\n",
+        encoding="utf-8",
+    )
+    output = tmp_path / "entries"
+
+    assert (
+        main(
+            [
+                "export",
+                "--report-json",
+                str(report_path),
+                "--output-dir",
+                str(output),
+            ]
+        )
+        == 0
+    )
+    entry = cast("dict[str, object]", json.loads((output / "run-1.json").read_text()))
+    assert entry["valid"] is True
+    assert entry["checks_passed"] == 11
+    assert entry["tokens_total"] == 1500
+    assert (
+        entries_from_report(
+            cast("dict[str, object]", json.loads(report_path.read_text()))
+        )[0]
+        == entry
+    )

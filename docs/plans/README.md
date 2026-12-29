@@ -9,6 +9,7 @@ plans live in `docs/plans/`. Completed plans move to `docs/plans/archive/`.
 | --- | --- | --- |
 | 2026-12-25 | [LP.2 Satyrn Evals gap closure](2026-12-25-lp2-gap-closure.md) | Active |
 | 2026-12-27 | [LP.8b Scorecard page](2026-12-27-lp8b-scorecard-page.md) | Active |
+| 2026-12-29 | [Evaluation reporting CLI](2026-12-29-reporting-cli.md) | Active |
 
 ## Archived plans
 

@@ -187,5 +187,7 @@ comparison.
   `mktemp` error. The stock trace has one outside-workspace `read_file` error
   for `/app.py` that the agent retried; the Pax trace has no outside-workspace
   tool error.
-- Raw evidence root: `localpowers-evidence/e04-cuda-repeat-20261229`; manifest
-  SHA-256 to fill after retrieval and pod termination.
+- Raw evidence root: `localpowers-evidence/e04-cuda-repeat-20261229` with
+  manifest SHA-256
+  `f42d6564ad90cfab1f0d578e573da31b5007765d2103abe54385980f0e4b0a66` and 8
+  files. All four pods were terminated after retrieval.

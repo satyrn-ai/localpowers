@@ -567,7 +567,7 @@ and 162.2 seconds of wall time. Its raw evidence stays in the local evidence
 store outside Git. It is not an E-04 counted slot.
 
 The Satyrn Agent lock still pins public ds4-py `fb813a8`.
-`scripts/install-local-ds4py.sh` installs reviewed local ds4-py `b3c86ed` into
+`scripts/install-local-ds4py.sh` installs reviewed local ds4-py `caa0efa` into
 the Satyrn Agent environment and checks the installed source files against the
 reviewed worktree. Run it inside `devenv shell` before the pilot.
 
@@ -585,12 +585,21 @@ The E-04 local package is complete:
 - Localpowers tests cover the runner, and the quality gate and strict site
   build pass.
 
-Four-prompt Pax sequence support remains for M-01. The E-04 counted campaign
-still needs owner cost and host approval and the separate RunPod qualification
-and smoke trials. No RunPod resource was provisioned and no spend occurred. A
-macOS prompt for Command Line Tools appeared during local git tooling. No
-installation was approved; use the `devenv shell` tooling and cancel the
-prompt unless the owner chooses to install Apple tools.
+Four-prompt Pax sequence support is now locally qualified. ds4-py `caa0efa`
+runs a prompt sequence through one Pax conversation with a fresh session ID
+per trial and stops at the first nonzero prompt. Satyrn Evals `8887488`
+passes the sequence file through `satyrn-agent-pax`. Tests cover stop on
+error, fresh sessions, and the explicit Pax UI flag. A local four-prompt Mac
+smoke returned the expected answers ALPHA, BETA, ALPHA, BETA in order. Its raw
+evidence stays in the local evidence store outside Git. This is a local
+mechanism proof, not a Medium case qualification.
+
+The E-04 counted campaign still needs owner cost and host approval and the
+separate RunPod qualification and smoke trials. No RunPod resource was
+provisioned and no spend occurred. A macOS prompt for Command Line Tools
+appeared during local git tooling. No installation was approved; use the
+`devenv shell` tooling and cancel the prompt unless the owner chooses to
+install Apple tools.
 
 ## Open decisions
 

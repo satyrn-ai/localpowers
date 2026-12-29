@@ -83,8 +83,8 @@ this order and records every started slot. A started slot is never rerun.
   digest, model profile digest, image digest, driver version, GPU SKU and
   UUID, native `libds4.so` digest, and Satyrn Evals, Satyrn Agent, and ds4-py
   revision digests.
-- Use the reviewed local integration pins: Satyrn Evals `3c26aa3`, Satyrn
-  Agent `63427f7`, and ds4-py `b3c86ed`. Install local ds4-py with
+- Use the reviewed local integration pins: Satyrn Evals `8887488`, Satyrn
+  Agent `63427f7`, and ds4-py `caa0efa`. Install local ds4-py with
   `scripts/install-local-ds4py.sh` inside `devenv shell` before the pilot.
 - Preserve the two frontend profiles separately. Do not treat the stock
   `run_command` name and the Pax `shell` name as the same literal flag.

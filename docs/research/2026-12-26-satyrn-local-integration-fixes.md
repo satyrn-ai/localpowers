@@ -186,3 +186,10 @@ the local integration work.
 Related records: [Satyrn Evals gap harvest](2026-12-25-satyrn-evals-gap-harvest.md),
 [LP.3 baseline PrismML result](2026-12-25-lp3-baseline-prism-results.md),
 `PATHS.md`, [development process](../sdd.md).
+
+## Dated continuation (2026-12-29)
+
+Read the [Satyrn local integration fixes continuation](2026-12-29-satyrn-local-integration-fixes-continuation.md)
+for the post-E-05 upstream work index, local commit state, verification facts,
+open checks, and missing report items. This original record stays as the
+2026-12-26 snapshot.

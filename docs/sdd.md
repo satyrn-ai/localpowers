@@ -123,6 +123,11 @@ A run that decides a product change or comparative claim needs preregistration
 before the run starts. Record the arms, run count, measurements, and decision
 rule. Do not change these values afterward to get a preferred result.
 
+Use the terms in the [glossary](glossary.md). Write learner text with case,
+trial, Plain, Remedy, and passed. Introduce control only when a comparison
+needs it. A public record is the authoritative `result.json` for one trial. Do
+not use `result record` or `trial record` when you mean `result.json`.
+
 Include these items in each applicable eval record:
 
 - Dataset or suite name, version, source, and license.
@@ -132,6 +137,60 @@ Include these items in each applicable eval record:
 - Baseline, comparison arms, metrics, and decision rule.
 - Links to raw run artifacts and their retention location.
 - Cost and latency when they affect the decision.
+
+Report the following for every comparison:
+
+- Quality for all planned trials and for valid trials. Show fixed-sample and
+  valid-only passes, check fractions, per-check outcomes, earlier regressions,
+  invalid causes, missing records, and unstarted trials. Keep an unobserved
+  check separate from a failed check.
+- Resources for all recorded trials and for valid trials. State the median,
+  total, maximum, and coverage. Include the cost of invalid trials and the
+  largest failure contributors. At eight trials, show ordered values or the
+  range. Do not make precise tail percentile claims with a small sample.
+- Typical behavior and expensive failures together. A table with only medians
+  is incomplete. A faster failed trial cannot earn an efficiency verdict.
+- Total resources across all attempts per valid pass. When there are zero
+  passes, report this ratio as undefined. Report the actual total expenditure.
+  Keep initialization, idle time, billing, and parallel campaign elapsed time
+  separate from summed trial seconds.
+- Peak context occupancy separately from cumulative tokens. Keep truncation,
+  overflow, timeouts, and context loss visible as reliability outcomes.
+- A missing measurement as missing. A measured zero is a value. Keep these two
+  results apart. Omit or mark unavailable measures that the evidence cannot
+  supply.
+
+Use total tokens and model turns as the primary resource measures for the same
+model and tokenizer. Define the turn counter for both frontends. Distinguish
+model turns, requests, and prompt boundaries. Report both values even when
+they correlate. Use elapsed time as a secondary measure for comparisons across
+hosts. Treat an explicit latency goal, wall timeout, or dollar cap as binding.
+
+An optional budget index compares resource use for a complete matched sample.
+Let T be total tokens per planned trial and R be total model turns per planned
+trial. Use all trials, including invalid trials. Require complete measurements
+and positive control values.
+
+```text
+control = 100
+treatment = 100 × (w × T_treatment / T_control + (1 − w) × R_treatment / R_control)
+```
+
+Lower values mean less resource use. Start with equal weights for exploration
+only. Report the two components, their correlation, and sensitivity to weights
+of 0.25, 0.50, and 0.75. If the conclusion changes, report a tradeoff. Suppress
+the index for missing data, zero denominators, or incompatible metrics. Do not
+reward missing work. Keep quality, invalid rate, context safety, and cost
+limits outside the index. Preregister the weights, quality tolerance, minimum
+resource benefit, and failure limits before a deciding comparison. Retain the
+original decision rule.
+
+Do not use optional stopping. Fix the sample size before the first counted
+trial. Do not stop on an interim result, add slots, replace a slot, or change
+the order. If a cost cap or host stop prevents remaining slots, report the
+block as incomplete and keep the started records. A regrade stays separate
+from the original scores. A regrade keeps the original public record, original
+validity, and original costs. Do not count a regrade as a new trial.
 
 Before you add suites or transcripts, make sure that the dataset license
 permits redistribution. Review the sensitive-content requirements too. Raw Pi
@@ -143,10 +202,12 @@ do not go into Git.
 Keep [the glossary](glossary.md) as the single reader-facing glossary for
 project-specific or potentially ambiguous terms. Keep each definition to one
 or two sentences. Link other glossary terms inside a definition, and list
-forbidden aliases when that prevents confusion. Surface conflicts with
-existing definitions, compare terms against current code and records, and
-update the glossary as soon as a term is resolved. Do not put specs, plans, or
-implementation details in the glossary.
+forbidden aliases when that prevents confusion. Link the
+[Satyrn Evals glossary](https://github.com/satyrn-ai/satyrn-evals/blob/main/docs/glossary.md)
+for shared evaluation terms instead of copying their definitions. Surface
+conflicts with existing definitions, compare terms against current code and
+records, and update the glossary as soon as a term is resolved. Do not put
+specs, plans, or implementation details in the glossary.
 
 ## Archive behavior
 

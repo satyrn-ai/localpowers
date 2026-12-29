@@ -110,3 +110,38 @@ evidence root listed above.
 - Public-check regression fixture: known-good passed, known-broken failed, and
   the `models.py` plus `models/` shadow fixture failed.
 - Localpowers quality gate and strict site build: passed.
+
+## Dated correction (2026-12-29)
+
+This correction reopens only the Goal exhaustion classification part of E-03.
+Items 2 through 5 stay closed. The original LP.5c sample, slot 1 erratum,
+public records, validity, costs, decision rule, and positive verdict do not
+change.
+
+At Satyrn Agent `30171e0`,
+`src/satyrn_agent/capabilities/acceptance.py:391-403` examines the shared
+output limit, last cause, and prior rejection. Pydantic AI shares the limit
+across output failures. A scripted review used the installed Agent
+capabilities, a streaming Pydantic AI FunctionModel, a failing public command,
+and two permitted output retries. No live model ran. The observed event counts
+follow.
+
+| Scripted responses | Goal rejections | Emitted `goal_exhausted` | Required disposition |
+| --- | ---: | --- | --- |
+| Three rejected answers | 3 | Yes | Genuine Goal exhaustion |
+| Two empty responses, then one rejected answer | 1 | Yes | Mixed causes, invalid |
+| Rejected answer, empty response, rejected answer | 2 | Yes | Mixed causes, invalid |
+| Rejected answer, then two empty responses | 1 | No | Preserve the non-Goal failure |
+
+The required fix attributes each consumed output retry and terminal refusal to
+its source within the current run. Emit `goal_exhausted` only when Goal
+accounts for the complete exhaustion. Preserve unknown and mixed causes as
+agent failures. Test another output validator, rejection followed by success,
+parser and request failures, and state reset between prompts. Assert the event
+sequence, exit status, and resulting Satyrn Evals public record. Keep both
+flags off by default. LP.5c had zero Goal rejections. This classifier defect
+did not determine the historical verdict.
+
+Regrades stay separate from original scores. A regrade keeps the original
+public record, original validity, and original costs. Do not count a regrade
+as a new trial. Report missing submissions explicitly.

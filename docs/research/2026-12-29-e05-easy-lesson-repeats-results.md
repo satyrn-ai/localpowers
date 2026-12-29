@@ -93,3 +93,26 @@ The sample is descriptive. It does not claim statistical significance, does not 
 ## Closure
 
 E-05 is complete. All 12 Easy lesson pairs have a fixed 8-slot-per-arm CUDA sample with fresh controls, a published register, recorded omissions, and costs. The Easy phase now has a CUDA transfer for the collection and a 12-pair CUDA lesson repeat. Medium preparation continues with the qualified grader revision `agentclinic-medium-r2`.
+
+## Dated correction (2026-12-29)
+
+- Equal fixed pass counts: E-05 has eight comparisons with equal fixed pass
+  counts. The eight are LPE2, LPE3, LPE4, LPE5, LPE6, LPE7, LPE8, and LPE12.
+  LPE3 has 0 of 8 fixed passes for control and 0 of 8 for treatment. Include
+  LPE3 in this group. The original table and 192-slot denominator do not
+  change.
+- Omitted measures: This record does not report all completion, retry,
+  resource, and cost measures. It does not give total resources per valid pass,
+  maximum values, or the largest failure contributors for every measure. Slot
+  111, the LPE4 control verifier failure, has no check observations. Mark
+  these measures unavailable until a corrected public-record report supplies
+  them. The original counts, medians, validity, and pair decisions do not
+  change.
+- Regrades: A regrade stays separate from original scores. It keeps the
+  original public record, original validity, and original costs. Do not count
+  a regrade as a new trial. E-05 has 192 public records, 192 verifier
+  workspaces, and 192 launch and final digest pairs.
+- Block-aware scorecards and review: Add block-aware scorecard entries after
+  reconciliation. Formal PR review stays pending until a pull request exists.
+- Medium: No Easy result automatically enters M-02. The original decision stays
+  descriptive. It selects no bundle for Medium.

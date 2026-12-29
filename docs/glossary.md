@@ -3,6 +3,11 @@
 This file defines project-specific or potentially ambiguous terms used across
 Localpowers documentation.
 
+The [Satyrn Evals glossary](https://github.com/satyrn-ai/satyrn-evals/blob/main/docs/glossary.md)
+defines case, case id, manifest, host profile, model profile, fixture proof,
+prompt sequence, public record, and run capture metrics. Localpowers links to
+those definitions and does not copy them.
+
 ## Acceptance check
 
 A public test that a case declares to decide if a task workspace satisfies its
@@ -12,17 +17,75 @@ Related: [completion gate](#completion-gate), [false completion](#false-completi
 
 ## Arm
 
-A variant of an evaluation run that changes one factor, such as a skill, an
-extension, or a workflow. All arms use the same case and grader.
+A configuration under comparison on the same case and grader. The
+[Satyrn Evals glossary](https://github.com/satyrn-ai/satyrn-evals/blob/main/docs/glossary.md)
+owns the shared definition.
 
-Related: [preregistration](#preregistration), [suite](#suite).
+Related: [CLI arm label](#cli-arm-label), [preregistration](#preregistration).
 
 ## Baseline
 
-A recorded run of a fixed small model with no added help. The baseline is the
-comparison point for every later intervention.
+A comparison point from an earlier run or fixture. Related:
+[no-help model baseline](#no-help-model-baseline),
+[known-good baseline](#known-good-baseline),
+[known-broken baseline](#known-broken-baseline).
 
-Related: [evidence rules](sdd.md#research-and-eval-evidence).
+## Block
+
+A fixed schedule and decision rule. Keep the runner key `block_id` for
+compatibility.
+
+Related: [campaign](#campaign), [planned trial](#planned-trial).
+
+## Budget index
+
+An optional resource score for one treatment against its control in a complete
+matched sample. It uses total tokens per planned trial and total model turns
+per planned trial, has no monetary unit, and stays outside quality and cost
+limits.
+
+Related: [control](#control), [treatment](#treatment), [reporting CLI](reporting-cli.md).
+
+## Bundle
+
+A set of changes that combines several remedies. Test a bundle with fresh
+controls and a separate identity.
+
+Related: [remedy](#remedy).
+
+## Campaign
+
+A group of blocks under one cost approval.
+
+Related: [block](#block).
+
+## Case
+
+One task with its workspace, prompts, checks, and grader. The
+[Satyrn Evals glossary](https://github.com/satyrn-ai/satyrn-evals/blob/main/docs/glossary.md)
+owns the definition.
+
+Related: [case manifest](#case-manifest), [trial](#trial).
+
+## Case manifest
+
+The approved list of cases with their hashes and metadata. The
+[Satyrn Evals glossary](https://github.com/satyrn-ai/satyrn-evals/blob/main/docs/glossary.md)
+owns the manifest definition.
+
+Related: [case](#case), [evidence manifest](#evidence-manifest).
+
+## Cell
+
+One combination of factors in a block.
+
+Related: [pair](#pair), [block](#block).
+
+## CLI arm label
+
+The `--arm` value is metadata for an arm. It cannot establish comparability.
+
+Related: [arm](#arm), [effective configuration identity](#effective-configuration-identity).
 
 ## Completion gate
 
@@ -31,6 +94,18 @@ acceptance check passes. It uses bounded retries and records accept, reject,
 and exhaustion events.
 
 Related: [acceptance check](#acceptance-check), [intervention](#intervention).
+
+## Comparison
+
+A design that links conditions or [experiments](#experiment) for a decision. Use
+[control](#control) and [treatment](#treatment) terms only when a comparison
+needs them.
+
+## Control
+
+The reference condition in a comparison. A control can contain assistance.
+
+Related: [treatment](#treatment), [comparison](#comparison).
 
 ## Cycle
 
@@ -47,13 +122,6 @@ judgment.
 
 Related: [escalation path](#escalation-path).
 
-## False completion
-
-A trial where the agent ends with exit code 0 while the hidden grader finds
-one or more failed checks.
-
-Related: [acceptance check](#acceptance-check), [trial](#trial).
-
 ## Effective configuration identity
 
 A digest of the configuration that ran: arm, agent and model settings,
@@ -62,18 +130,30 @@ capabilities. It excludes host paths and the host profile hash.
 
 Related: [arm](#arm), [trial](#trial).
 
-## Intervention
-
-A deterministic guard action that changes or refuses an agent action, such as
-a guard block or a timeout replacement.
-
-Related: [trial](#trial).
-
 ## Escalation path
 
 The ordered set of interventions from a bare model to stronger deterministic
 controls. It starts with prompt and skill changes and ends with low-level
 engine controls.
+
+## Evidence manifest
+
+A JSON Lines list of retained files with `path`, `size`, and `sha256`. Keep raw
+evidence outside Git.
+
+Related: [raw evidence](#raw-evidence), [case manifest](#case-manifest).
+
+## Experiment
+
+One dataset evaluation. A [comparison](#comparison) can link several
+evaluations through an explicit design.
+
+## False completion
+
+A trial whose [public record](#public-record) shows agent exit code 0 and one or
+more failed hidden grader checks.
+
+Related: [acceptance check](#acceptance-check), [valid trial](#valid-trial).
 
 ## Feature
 
@@ -81,6 +161,15 @@ A product increment, such as Add Complaint. New case editions use Feature in
 place of Phase. Do not rename historical records.
 
 Related: [cycle](#cycle), [stage](#stage).
+
+## Fixture proof
+
+The qualification check with a [known-good baseline](#known-good-baseline) and a
+[known-broken baseline](#known-broken-baseline). The
+[Satyrn Evals glossary](https://github.com/satyrn-ai/satyrn-evals/blob/main/docs/glossary.md)
+owns the definition.
+
+Related: [host qualification](#host-qualification).
 
 ## Harvest
 
@@ -90,15 +179,76 @@ need a future port.
 
 Related: [research and evidence rules](sdd.md#research-and-eval-evidence).
 
+## Host qualification
+
+The separate proof that a host meets a host profile and sandbox requirement. It
+does not prove the model, case, or task result.
+
+Related: [fixture proof](#fixture-proof), [smoke trial](#smoke-trial).
+
+## Intervention
+
+A deterministic guard action that changes or refuses an agent action, such as
+a guard block or a timeout replacement.
+
+Related: [trial](#trial).
+
+## Known-broken baseline
+
+A fixture implementation with a known fault that fails the expected check. Use
+it with a [known-good baseline](#known-good-baseline) for
+[fixture proof](#fixture-proof).
+
+## Known-good baseline
+
+A fixture implementation that passes the relevant checks. Use it for
+[fixture proof](#fixture-proof).
+
 ## Localpowers
 
 The workflow harness in this repository. It keeps Superpowers artifact formats
 and workflow for small local models.
 
+## No-help model baseline
+
+The Localpowers starting measurement of a fixed small model with no added help.
+Do not treat another case or stack as this baseline.
+
+Related: [baseline](#baseline), [control](#control).
+
+## Pair
+
+Two conditions in a comparison, usually a control and a treatment.
+
+Related: [control](#control), [treatment](#treatment), [block](#block).
+
+## Passed
+
+The outcome of a [valid trial](#valid-trial) when the hidden grader passes all
+checks. An invalid trial earns no valid pass even when all checks pass.
+
+Related: [false completion](#false-completion).
+
 ## Pathology
 
 A failure shape in which a small model gets stuck, does the wrong thing, or
 takes too long.
+
+Related: [remedy](#remedy).
+
+## Plain
+
+The reference Easy condition without a Remedy. In a comparison, Plain is the
+control, and `LPE Easy collection` stays a searchable alias.
+
+Related: [remedy](#remedy), [control](#control).
+
+## Planned trial
+
+One entry in the schedule with a stable ID before execution. Keep `slot` as the
+runner key for compatibility.
+
+Related: [slot](#slot), [public record](#public-record).
 
 ## Port map
 
@@ -114,6 +264,23 @@ before a decision-making eval run starts.
 
 Related: [research and evidence rules](sdd.md#research-and-eval-evidence).
 
+## Public record
+
+The authoritative `result.json` for one trial. The
+[Satyrn Evals glossary](https://github.com/satyrn-ai/satyrn-evals/blob/main/docs/glossary.md)
+owns the definition, and `result record` and `trial record` are forbidden
+aliases for `result.json`.
+
+Related: [planned trial](#planned-trial), [valid trial](#valid-trial).
+
+## Raw evidence
+
+The original transcripts, prompts, trial output, and workspaces. Raw evidence
+stays in a local store and does not go into Git.
+
+Related: [evidence manifest](#evidence-manifest),
+[research and evidence rules](sdd.md#research-and-eval-evidence).
+
 ## Registered capability
 
 An agent runtime component that the agent installs for a trial, such as a
@@ -122,12 +289,13 @@ skill loader, a guardrail, or an extension capability.
 Related: [effective configuration identity](#effective-configuration-identity),
 [intervention](#intervention).
 
-## Raw evidence
+## Remedy
 
-The original transcripts, prompts, trial output, and workspaces. Raw evidence
-stays in a local store and does not go into Git.
+A candidate change for a measured problem. A bundle combines changes, and
+Satyrn Agent `--remediations minimum` selects a different deterministic policy
+that stays off for Easy.
 
-Related: [research and evidence rules](sdd.md#research-and-eval-evidence).
+Related: [plain](#plain), [pathology](#pathology).
 
 ## Retained evidence
 
@@ -141,10 +309,23 @@ is not a skill execution.
 
 Related: [arm](#arm), [stage](#stage).
 
+## Slot
+
+The runner key for one planned trial. Preserve it for runner compatibility.
+
+Related: [planned trial](#planned-trial), [block](#block).
+
 ## Small model
 
 A local model that fits on a developer workstation. Its limited context and
 reasoning budget make workflow reliability a design problem.
+
+## Smoke trial
+
+A trial that exercises the live path outside the counted sample. Keep smoke
+trials separate from planned trials in a counted block.
+
+Related: [host qualification](#host-qualification), [trial](#trial).
 
 ## Stage
 
@@ -156,14 +337,20 @@ Related: [cycle](#cycle), [feature](#feature).
 
 A named group of related eval cases with their fixtures and checks.
 
-Related: [arm](#arm).
+Related: [case](#case).
+
+## Treatment
+
+The change under study in a comparison.
+
+Related: [control](#control), [comparison](#comparison).
 
 ## Trial
 
-One recorded run of one [arm](#arm) on one case. A trial record names the
-model, configuration, outputs, and metrics.
+One execution of one case with one configuration. A trial can have a
+[public record](#public-record) or can be unstarted or missing a record.
 
-Related: [retained evidence](#retained-evidence).
+Related: [planned trial](#planned-trial), [public record](#public-record).
 
 ## User documentation
 
@@ -171,3 +358,17 @@ The public pages in `docs/` that explain how to use Localpowers. A spec, plan,
 research note, or ADR is not user documentation.
 
 Related: [development process](sdd.md#user-documentation).
+
+## Valid trial
+
+A trial whose public record has mechanical status `valid`. An invalid trial
+stays in the fixed denominator and keeps its checks and costs.
+
+Related: [public record](#public-record), [trial](#trial).
+
+## Worker
+
+The execution resource assigned to a planned trial. Keep the worker identifier
+separate from the physical device identity.
+
+Related: [planned trial](#planned-trial).

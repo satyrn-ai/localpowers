@@ -298,3 +298,12 @@ The public preregistration no longer copies the owner account identifier.
 The case manifest keeps the approval evidence. The numeric results, sample,
 erratum, and decision rule did not change. The correction record is
 [E-03 LP.5c corrections](2026-12-29-e03-lp5c-corrections.md).
+
+## Dated correction (2026-12-29)
+
+The original design fields, sample, slot 1 erratum, measures, decision rule,
+and positive verdict do not change. A later review reopened only the Goal
+exhaustion classification part of E-03. Read the dated correction in
+[E-03 LP5c corrections](2026-12-29-e03-lp5c-corrections.md#dated-correction-2026-12-29).
+Regrades stay separate from the original public records. A regrade keeps
+original validity and costs and is not a new trial.

@@ -16,6 +16,7 @@ exists.
 | Localpowers | `localpowers` | `main`, current local repository |
 | Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `400066d` |
 | Satyrn Evals Easy collection case branch | `satyrn-evals` (local branch, no worktree) | `experiment/lpe-easy-collection` at `79a6155` |
+| Satyrn Evals Medium qualification branch | `satyrn-evals` (local branch, no worktree) | `feat/m01-medium-qualification` at `0edb9f0` (held) |
 | Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `cf16f29` |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `caa0efa` |
 | AgentClinic workshop prototype | `satyrn-evals/.worktrees/agentclinic-workshop-case` | `prototype/agentclinic-workshop-case` at `30d7436` |

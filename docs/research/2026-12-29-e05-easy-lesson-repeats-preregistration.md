@@ -127,3 +127,12 @@ Publish all 12 pairs, including null, negative, invalid, and inactive results.
 - Native library digest: `971194554a1999879c1e79019bf7dca4472c08dac58805707dc4f289363763e2`, built once from patch tree `b28aef393a2d` and copied to all four workers
 - Runner block ID and plan paths: `e05-easy-repeats-20261229`; four worker plans are in the raw evidence archives under `plan.json` per worker
 - Raw evidence root and manifest digest: `localpowers-evidence/e05-easy-repeats-2026-12-29` with manifest SHA-256 `847959d6732127254b7025fa1dc4d26c7854923147ea11dd667a71736c668a3b` and 8 files
+
+## Dated note (2026-12-29)
+
+The original design fields, sample, order, arms, measures, decision framing, and
+cap do not change. E-05 has eight comparisons with equal fixed pass counts:
+LPE2, LPE3, LPE4, LPE5, LPE6, LPE7, LPE8, and LPE12. LPE3 belongs in that
+group. Regrades stay separate from original scores and keep original validity
+and costs. Missing measures stay marked as unavailable. No Easy result
+automatically enters M-02.

@@ -154,3 +154,38 @@ E-04 is complete. The matched CUDA host comparison and the fresh Easy
 collection result exist for all four cells. The next Easy work is the five
 LP.5c corrections and the E-05 lesson repeats, with separate approvals. The
 first Medium work is M-01 qualification preparation.
+
+## Dated correction (2026-12-29)
+
+- Failed tool calls: The interpretation section reverses the failed tool call
+  comparison. Stock plain had 20 failed tool calls. Pax plain had 17 failed
+  tool calls. Pax plain used more tokens, wall time, and compactions than stock
+  plain. Both plain cells passed 0 of 8 fixed slots. The original table and
+  32-slot denominator do not change.
+- Sampling and seed evidence: The preregistration required actual sampling
+  values and seed policy evidence. The public records lack these values. The
+  model profile was not applied. The configuration identity gap remains. Do
+  not infer runtime sampling values from the command.
+- Approval timing: The counted block completed from 03:29:26Z to 04:12:08Z on
+  2026-12-29. Commit `3b8e15c` (2026-12-29 03:07:28Z) added
+  [E-04 CUDA proc verification](2026-12-29-e04-cuda-proc-verification.md) and
+  still described the counted approval as pending. Commit `6eec360`
+  (2026-12-29 04:19:59Z) recorded the completed fields with the
+  [E-04 preregistration](2026-12-28-e04-cuda-controls-preregistration.md) after
+  the block ended. The tracked record has no dated approval or frozen plan
+  evidence before slot 1. The worker archives hold `plan.json` per worker.
+  This record discloses the timing gap. Do not infer that the spending was
+  unauthorized.
+- Missing measures: This record does not report all completion, retry,
+  resource, and cost measures. The 32 worker summaries lack the follow-up
+  measure. Mark these measures unavailable in this record until a corrected
+  report supplies them. The original totals, medians, fixed sample, and
+  validity do not change.
+- Regrades and identity: A regrade stays separate from the original scores. It
+  keeps the original public record, original validity, and original costs. Do
+  not count a regrade as a new trial. All 32 runs have verifier workspaces in
+  the four worker archives. No run has `workspace-launch.sha256` or
+  `workspace-final.sha256`. Workspace identity is weaker than E-05. The local
+  regrade inventory records this coverage.
+- Review and scorecards: Add block-aware scorecard entries after
+  reconciliation. Formal PR review stays pending until a pull request exists.

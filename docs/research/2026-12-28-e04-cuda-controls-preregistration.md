@@ -195,3 +195,24 @@ support a comparison.
 - Satyrn Agent, Satyrn Evals, and ds4-py digests: `d307bf8`, `e91d7e2`, and `caa0efa`
 - Runner block ID and local plan paths: `e04-cuda-20261229`; four worker plans are in the raw evidence archives under `plan.json` per worker.
 - Raw evidence root and manifest digest: `localpowers-evidence/e04-cuda-counted-2026-12-29` with manifest SHA-256 `7b744266bf06de7a8685d9bc2ccd8cd53f1c7ea3fd5076336f884bc482a2ca46` and 9 files. Earlier pilot and verification roots remain listed above.
+
+## Dated errata (2026-12-29)
+
+- Sampling and seed evidence: This preregistration required actual sampling
+  values and seed policy evidence. The public records lack these values. The
+  model profile was not applied. The configuration identity gap remains. Keep
+  the original design, sample, case IDs, hashes, and decisions unchanged.
+- Approval timing: The counted block completed from 03:29:26Z to 04:12:08Z on
+  2026-12-29. Commit `3b8e15c` (2026-12-29 03:07:28Z) added
+  [E-04 CUDA proc verification](2026-12-29-e04-cuda-proc-verification.md) and
+  still described the counted approval as pending. Commit `6eec360`
+  (2026-12-29 04:19:59Z) recorded the completed fields with the
+  [E-04 results](2026-12-29-e04-cuda-controls-results.md) after the block
+  ended. No dated approval or frozen plan evidence appears in the tracked
+  record before slot 1. The worker archives hold `plan.json` per worker. This
+  erratum discloses the timing gap. Do not infer that the spending was
+  unauthorized.
+- Regrades and measures: Regrades stay separate from original scores. A
+  regrade keeps original validity and costs. Mark unavailable measures as
+  missing. The original preregistration fields, case IDs, hashes, and decisions
+  stay unchanged.

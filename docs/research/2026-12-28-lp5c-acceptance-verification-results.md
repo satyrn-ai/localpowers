@@ -251,3 +251,13 @@ separation and preflight identity generation, the public-check `models.py`
 contract, and the public preregistration account identifier. The fixed sample,
 slot 1 erratum, original result files, decision rule, and positive verdict did
 not change.
+
+## Dated correction (2026-12-29)
+
+The paragraph above says that five corrections closed. A later review reopened
+only the Goal exhaustion classification part of E-03. Items 2 through 5 stay
+closed. The original sample, public records, validity, costs, decision rule,
+and positive verdict do not change. Read the dated correction in
+[E-03 LP5c corrections](2026-12-29-e03-lp5c-corrections.md#dated-correction-2026-12-29).
+Regrades stay separate from original scores and keep original validity and
+costs.

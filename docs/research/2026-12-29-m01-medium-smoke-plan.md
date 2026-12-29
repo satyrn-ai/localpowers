@@ -16,8 +16,12 @@ one non-counted Pax four-prompt smoke trial?
 
 ## Frozen stack and inputs
 
-- Satyrn Evals integration: `1908675` (code merge `411220b`; `origin/main`
-  `d41d763` merged).
+- Satyrn Evals integration: `cf452f0` (code merge `411220b`; `origin/main`
+  `d41d763` merged). The first fresh-stack validation exposed a Linux `/proc/self`
+  regression from the Nono supervisor merge. `cf452f0` restores launcher-process
+  capability application on Linux while keeping the upstream Darwin supervisor.
+  The first validation smoke remains in raw evidence as an invalid attempt; no
+  M-01 model trial ran before the fix.
 - Satyrn Agent integration: `f6edbd6` (upstream `526070f` merged at `040b65a`;
   canonical qwen35 patch series `0001`-`0122` re-exported).
 - ds4-py integration: `03849bb` (upstream `8b382dc` merged at `05137c3`).

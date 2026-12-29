@@ -71,7 +71,21 @@ Other upstream delivery facts:
   launcher commits (`ds4-py caa0efa`, `Agent cf16f29`) and an older Agent lock
   pin. Reconcile them on the next `integration/agentclinic-bonsai9b` sync with
   `origin/main` (`ca943bb`) and update lock JSON, markdown, and `PATHS.md`.
-- `satyrn-agent#108` and `satyrn-agent#111` remain open.
+- `satyrn-agent#108` (`fix(ds4): stage session payloads under TMPDIR`) merged
+  upstream on 2026-12-29 at 16:58:43Z as
+  `526070fb4521c9f3caf7ca730db0d2741b66efc5`, from approved head
+  `891818c5138d0e456190fec705ffbdaf131cf1d6`, with all 6 CI checks green. It
+  added one native patch file,
+  `patches/qwen35/0075-fix-ds4-stage-session-payloads-under-TMPDIR.patch`
+  (+34 lines), so `ds4_session_stage_payload` uses `TMPDIR` with `/tmp`
+  fallback. No issue auto-closed; issue #101 remains open. The remote branch,
+  local branch `fix/ds4-configurable-session-temp`, and its worktree were
+  removed.
+- At the next `satyrn-agent` `origin/main` sync, compare upstream patch `0075`
+  with the local integration's higher-numbered Bonsai patch range (`0113` to
+  `0122`) and check whether the local branch also stages payloads or overlaps.
+  Also reconcile the `#112` ds4-py pin and sequence routing changes.
+- `satyrn-agent#111` remains open.
 - The Satyrn Evals integration branch has not yet merged the new `origin/main`
   tip. The next integration sync must also update its lock and markdown
   records.
@@ -103,7 +117,7 @@ None of the post-E-05 items in this record is delivered upstream.
 | Permanent evaluation and budget-index rules | Satyrn Evals and Localpowers | Localpowers SDD, glossary, and public-record CLI support | Localpowers `main` at `a29582c` (through `b59eee8`) | None |
 | Automated acceptance checks | Localpowers and Satyrn Evals | `Localpowers 010ee59` | Localpowers `main` at `a29582c` (through `b59eee8`) | None |
 | Case composition study | Satyrn Evals | None | None | None |
-| Pax sequence launcher and ds4-py pin | Satyrn Agent, ds4-py, and Satyrn Evals | Agent `cf16f29` and ds4-py `caa0efa` | Local integration worktrees | Stock `ds4py` prompt-sequence CLI merged upstream at `8b382dc` (PR #97, issue #96). `satyrn-agent#112` merged upstream at `ca943bb` with pin `8b382dc`. Local Pax sequence launcher `caa0efa` and `cf16f29` remain local. Agent #108 and #111 remain open. |
+| Pax sequence launcher and ds4-py pin | Satyrn Agent, ds4-py, and Satyrn Evals | Agent `cf16f29` and ds4-py `caa0efa` | Local integration worktrees | Stock `ds4py` prompt-sequence CLI merged upstream at `8b382dc` (PR #97, issue #96). `satyrn-agent#112` merged upstream at `ca943bb` with pin `8b382dc`. `satyrn-agent#108` merged upstream at `526070f` for patch `0075`. Local Pax sequence launcher `caa0efa` and `cf16f29` remain local. Agent #111 remains open. |
 
 The upstream Satyrn Agent merge `ca943bb` is at
 `ca943bb8cf28986fa4080a277233036e35dfe2d0`.

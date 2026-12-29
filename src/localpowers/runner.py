@@ -208,7 +208,7 @@ def run_plan(
                 }
             )
             continue
-        state: dict[str, object] | None = None
+        state: dict[str, object] = {}
         try:
             expected = _preflight(slot, cwd, timeout_seconds)
             state = {
@@ -226,7 +226,7 @@ def run_plan(
             result_path = _result_path(completed.stdout)
             record = json.loads(result_path.read_text(encoding="utf-8"))
         except Exception as error:  # noqa: BLE001 - record every slot fault
-            if state is not None:
+            if state:
                 state.update(
                     {
                         "status": "runner_error",
@@ -253,7 +253,6 @@ def run_plan(
         mechanical = _text(record_object.get("mechanical_status"))
         outcome = _text(record_object.get("status"))
         if errors:
-            assert state is not None
             state.update(
                 {
                     "status": "configuration_mismatch",
@@ -275,7 +274,6 @@ def run_plan(
             halted = True
             halt_reason = f"slot {number} configuration mismatch: {'; '.join(errors)}"
             break
-        assert state is not None
         state.update(
             {
                 "status": "completed",

@@ -16,7 +16,7 @@ exists.
 | Localpowers | `localpowers` | `main`, current local repository |
 | Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `400066d` |
 | Satyrn Evals Easy collection case branch | `satyrn-evals` (local branch, no worktree) | `experiment/lpe-easy-collection` at `79a6155` |
-| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `30171e0` |
+| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `cf16f29` |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `caa0efa` |
 | AgentClinic workshop prototype | `satyrn-evals/.worktrees/agentclinic-workshop-case` | `prototype/agentclinic-workshop-case` at `30d7436` |
 | Satyrn Agent harness spike | `satyrn-evals/.worktrees/agentclinic-satyrn-agent` | `experiment/agentclinic-satyrn-agent` at `fc89980` |
@@ -137,22 +137,26 @@ AgentClinic suites, and the LP.2 and LP.3 gap work. The full fix record is in
 
 ### Satyrn Agent integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `30171e0`. This worktree holds
+Branch `integration/agentclinic-bonsai9b` at `cf16f29`. This worktree holds
 the current Satyrn Agent stack for the integration:
 
 - Latest main merged with Bonsai 2.5 Metal stack PRs #51, #52, and #90.
 - Merged Bonsai 2 9B Metal and CUDA PRs #106 and #107.
 - Merged PR #108 TMPDIR session payload staging and renumbered its patch to
   `patches/qwen35/0122-...` after the Bonsai patch stack.
-- Keeps the ds4-py pin at commit `fb813a8`.
+- Keeps the ds4-py pin at commit `fb813a8`. Multi-prompt Pax sequences need
+  the reviewed local ds4-py at `caa0efa`; a locked `fb813a8` launcher is
+  refused until that ds4-py commit is published and the pin moves.
 - Added the `satyrn-agent acp` entrypoint through the Pax launcher and
   entrypoint. It strips the `acp` token, launches Pax in ACP mode with the
   Satyrn extension, and removes the incompatible `--minimal` flag.
 - Added ordered prompt sequence support with `--prompt-sequence-file`. The
-  command validates a JSON list of non-empty strings, runs the prompts in order
-  through `ds4py.noninteractive.run_noninteractive`, and stops on the first
-  non-zero result. It rejects incompatible `--ui pax` and prompt options and
-  needs `--non-interactive`. Tests cover the prompt file and banner behavior.
+  stock command validates a JSON list of non-empty strings, runs the prompts in
+  order through `ds4py.noninteractive.run_noninteractive`, and stops on the
+  first non-zero result. It needs `--non-interactive`. The Pax command keeps
+  its parent process for a sequence, requires a ds4-py launcher with sequence
+  support, and stops on the first non-zero child result. Tests cover the prompt
+  file, the sequence controller, the old-launcher refusal, and banner behavior.
 - Added the eval telemetry contract: `--version`, `model_usage` events, and
   `offload_evidence` events for Metal and CUDA.
 - Added the explicit input policy (`--no-context-files`, `--no-skills`,

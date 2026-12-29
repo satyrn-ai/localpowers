@@ -16,8 +16,8 @@ exists.
 | Localpowers | `localpowers` | `main`, current local repository |
 | Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `0f36ff5` (M-01 smoke used `cf452f0`; code merge `411220b`) |
 | Satyrn Evals Medium qualification branch | `satyrn-evals` (local branch, no worktree) | `feat/m01-medium-qualification` at `0edb9f0` (historical; corrected r2 integrated at `a515d85`) |
-| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `f6edbd6` |
-| ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `03849bb` |
+| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `e60bfd5` |
+| ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `65584c7` |
 | Integration helper assets | `satyrn-evals/.worktrees/agentclinic-satyrn-agent-aux` | local helper worktree |
 | Mellum prior work | `../pauleveritt/mellum-worker` | local checkout |
 | Other Mellum snapshot | `mellum-source` | local snapshot |
@@ -151,12 +151,14 @@ fix record is in
 
 ### Satyrn Agent integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `f6edbd6`. This worktree holds
+Branch `integration/agentclinic-bonsai9b` at `e60bfd5`. This worktree holds
 the current Satyrn Agent stack for the integration. The 2026-12-29 sync merged
 upstream `526070f` at `040b65a`, adopted PR #112 stock prompt sequence routing
 through `ds4py.agent_cli`, kept local Pax sequence support, and removed the
-canonical qwen35 series at `f6edbd6` after upstream patch `0075`. Model-free and
-abnormal suites: 813 passed; `prek run --all-files` passed.
+canonical qwen35 series at `f6edbd6` after upstream patch `0075`. `e60bfd5`
+requires in-process Pax sequence support and delegates sequences without child
+processes. Model-free and abnormal suites: 814 passed; `prek run --all-files`
+passed.
 
 - Latest main merged with Bonsai 2.5 Metal stack PRs #51, #52, and #90.
 - Merged Bonsai 2 9B Metal and CUDA PRs #106 and #107.
@@ -164,17 +166,18 @@ abnormal suites: 813 passed; `prek run --all-files` passed.
   the change; the series was canonically re-exported at `f6edbd6` after the
   merge.
 - The Agent lock pins public ds4-py `8b382dc`. Local Pax sequence support uses
-  the reviewed overlay `03849bb` installed by
-  `scripts/install-local-ds4py.sh`; a locked launcher without sequence support
-  is refused.
+  the reviewed overlay `65584c7` installed by
+  `scripts/install-local-ds4py.sh`; a launcher without in-process sequence
+  support is refused.
 - Added the `satyrn-agent acp` entrypoint through the Pax launcher and
   entrypoint. It strips the `acp` token, launches Pax in ACP mode with the
   Satyrn extension, and removes the incompatible `--minimal` flag.
 - Stock ordered prompt sequences use upstream `ds4py.agent_cli` through
-  `--prompt-sequence-file` after the #112 merge. The local Pax command keeps its
-  parent process for a sequence, requires a ds4-py launcher with sequence
-  support, and stops on the first non-zero child result. Tests cover the prompt
-  file, the sequence controller, the old-launcher refusal, and banner behavior.
+  `--prompt-sequence-file` after the #112 merge. The local Pax command runs
+  every prompt in the sandboxed launcher process with one saved session,
+  requires a ds4-py launcher with in-process sequence support, and stops on the
+  first non-zero prompt result. Tests cover the prompt file, the sequence
+  controller, the old-launcher refusal, and banner behavior.
 - Added the eval telemetry contract: `--version`, `model_usage` events, and
   `offload_evidence` events for Metal and CUDA.
 - Added the explicit input policy (`--no-context-files`, `--no-skills`,
@@ -205,7 +208,7 @@ abnormal suites: 813 passed; `prek run --all-files` passed.
 - Added `configuration_effective`, `capability_registered`, and marked
   timeout replacements at `69678b8`. The composition seam uses the ds4-py
   `CapabilityAgentExtension` hook. The lock pins public ds4-py `8b382dc`, and
-  local runs overlay the reviewed worktree `03849bb`.
+  local runs overlay the reviewed worktree `65584c7`.
 - Fixed Goal exhaustion attribution at `be15c7b`. Every consumed output retry
   is attributed to its source. `goal_exhausted` is emitted only when Goal
   accounts for every retry. Mixed and non-Goal causes stay agent failures.
@@ -215,14 +218,17 @@ abnormal suites: 813 passed; `prek run --all-files` passed.
 
 ### ds4-py integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `03849bb`. This worktree merges
+Branch `integration/agentclinic-bonsai9b` at `65584c7`. This worktree merges
 upstream `main` `8b382dc` (PRs #94 and #97) at `05137c3` and keeps the local
 `CapabilityAgentExtension` protocol, `compose_capabilities()` hook, capability
-instruction rendering, and Pax prompt sequence support. The upstream parser
-owns stock prompt-sequence validation; the local Pax launcher accepts sequences
-when its sequence support is present. Full non-live suite: 3,353 passed, 4
-skipped, 19 deselected with a temporary HOME; `prek run --all-files` passed.
-The Satyrn Agent lock pins public `8b382dc`; local runs overlay this worktree.
+instruction rendering, and Pax prompt sequence support. `65584c7` runs all
+prompts of a Pax sequence in the sandboxed launcher process through one saved
+conversation, with no child process for the narrowed Linux `/proc/self` grant.
+The upstream parser owns stock prompt-sequence validation; the local Pax
+launcher accepts sequences when in-process sequence support is present. Full
+non-live suite: 3,356 passed, 23 skipped with a temporary HOME; `prek run --all-files`
+passed. The Satyrn Agent lock pins public `8b382dc`; local runs overlay this
+worktree.
 
 Historical prototype and spike branches were removed or detached during the
 2026-12-29 fork cleanup. Their integrated content lives in the Satyrn Evals

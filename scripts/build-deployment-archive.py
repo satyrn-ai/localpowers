@@ -5,6 +5,7 @@ The archive contains only tracked files from the three integration commits and
 uses the layout expected by the worker setup script. It refuses an archive whose
 files differ from the commit's tracked file list.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -31,14 +32,24 @@ def tracked_files(repo: Path, commit: str) -> set[str]:
 
 def repo_archive(repo: Path, commit: str, prefix: str) -> tarfile.TarFile:
     raw = subprocess.check_output(
-        ["git", "-C", str(repo), "archive", "--format=tar", f"--prefix={prefix}/", commit]
+        [
+            "git",
+            "-C",
+            str(repo),
+            "archive",
+            "--format=tar",
+            f"--prefix={prefix}/",
+            commit,
+        ]
     )
     return tarfile.open(fileobj=io.BytesIO(raw), mode="r:")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument(
+        "--root", type=Path, default=Path(__file__).resolve().parents[2]
+    )
     parser.add_argument("--evals-commit", required=True)
     parser.add_argument("--agent-commit", required=True)
     parser.add_argument("--ds4py-commit", required=True)

@@ -55,9 +55,10 @@ not open `/proc` to all processes.
 - A direct model-free probe with the real `pydantic_ai_pax` CLI, the real ds4
   plugin, and a fake engine ran two prompts in one process. It opened the
   engine twice and wrote one native session directory with two step snapshots.
-- Satyrn Agent model-free and abnormal suites: 814 passed. `prek run --all-files`
-  passed. The new sequence tests use the installed local ds4-py and an old
-  ds4-py refusal test.
+- Satyrn Agent model-free and abnormal suites: 814 passed against both the
+  locked ds4-py and the local overlay. `prek run --all-files` passed. The new
+  sequence tests cover the old-launcher refusal and delegation without process
+  replacement; they do not require the local overlay.
 - Localpowers tests, static gate, and strict site build passed after the
   records update.
 

@@ -90,7 +90,9 @@ and was deleted after retrieval; estimated cost is about `$0.07`.
 | Tree manifest SHA-256 | `70d4ffef0931f537bc441f78de4f6d353018828a06259176feb8c6e1a2a2a259` |
 
 The deployment archive combines Evals `5af3393`, Agent `3a7a775`, and ds4-py
-`0f17468`.
+`0f17468`. The local Metal library at `.ds4/ds4py/lib/libds4.dylib` was rebuilt
+from the same tree and has SHA-256
+`d650866b746804e9badd9e1dc9be574ef9f395950df0ba9691538dd33106f913`.
 
 ## Historical blocks and next steps
 

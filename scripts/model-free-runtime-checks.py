@@ -14,7 +14,6 @@ import os
 import shlex
 import shutil
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 from typing import cast
@@ -36,6 +35,8 @@ REQUIRED_PACKAGES = (
 DS4_FILES = ("pax_launcher.py", "pax_plugin.py", "agent.py", "pax_entrypoint.py")
 BASE_TOOLS = ("read_file", "write_file", "edit_file", "shell")
 EXTRA_TOOLS = ("list_files", "grep")
+HTTP_OK = 200
+REQUEST_LIMIT_WRAP_REQUESTS = 2
 
 
 def _sha256(path: Path) -> str:
@@ -54,7 +55,7 @@ def _run(
     env: dict[str, str] | None = None,
 ) -> dict[str, object]:
     try:
-        completed = subprocess.run(
+        completed = subprocess.run(  # noqa: S603
             command,
             cwd=cwd,
             env=env,
@@ -127,14 +128,12 @@ def _request_script(request_path: str) -> str:
 def _parse_interpreters(stdout: str) -> dict[str, object] | None:
     try:
         parsed = json.loads(stdout.strip().splitlines()[-1])
-    except (IndexError, json.JSONDecodeError):
+    except IndexError, json.JSONDecodeError:
         return None
     return parsed if isinstance(parsed, dict) else None
 
 
-def _command_with_python(
-    documented: list[str], arguments: list[str]
-) -> list[str]:
+def _command_with_python(documented: list[str], arguments: list[str]) -> list[str]:
     return [*documented, *arguments]
 
 
@@ -183,7 +182,7 @@ def _interpreter_check(
     }
 
 
-def check_environment(
+def check_environment(  # noqa: PLR0912, PLR0913
     workspace: Path,
     *,
     documented_command: str,
@@ -231,7 +230,10 @@ def check_environment(
 
     offline = _offline_command(documented, imports)
     if offline is None:
-        checks["offline"] = {"ok": None, "reason": "documented command is not uv run python"}
+        checks["offline"] = {
+            "ok": None,
+            "reason": "documented command is not uv run python",
+        }
     else:
         offline_result = _run(offline, cwd=workspace, timeout=timeout)
         offline_parsed = _parse_interpreters(str(offline_result["stdout"]))
@@ -267,9 +269,7 @@ def check_environment(
         checks["request"] = {"ok": None, "reason": "request path not supplied"}
     else:
         request_result = _run(
-            _command_with_python(
-                documented, ["-c", _request_script(request_path)]
-            ),
+            _command_with_python(documented, ["-c", _request_script(request_path)]),
             cwd=workspace,
             timeout=timeout,
         )
@@ -277,7 +277,7 @@ def check_environment(
         request_ok = (
             request_result["returncode"] == 0
             and request_parsed is not None
-            and request_parsed.get("status_code") == 200
+            and request_parsed.get("status_code") == HTTP_OK
         )
         checks["request"] = {
             "ok": request_ok,
@@ -358,8 +358,8 @@ def _package_info() -> dict[str, object]:
 
 def _pax_static_checks() -> dict[str, object]:
     from pydantic_ai_harness.coder import Coder  # noqa: PLC0415
-    from pydantic_ai_pax.config.builtins import MINIMAL_PLUGINS  # noqa: PLC0415
     from pydantic_ai_pax.builtin_plugins import coder as pax_coder  # noqa: PLC0415
+    from pydantic_ai_pax.config.builtins import MINIMAL_PLUGINS  # noqa: PLC0415
 
     coder_source = inspect.getsource(pax_coder)
     wrap_default = inspect.signature(Coder).parameters["wrap_up_at_limits"].default
@@ -379,7 +379,6 @@ async def _tool_allowlist_probe() -> dict[str, object]:
     from pydantic_ai.messages import ModelResponse, TextPart  # noqa: PLC0415
     from pydantic_ai.models.function import FunctionModel  # noqa: PLC0415
     from pydantic_ai_harness.coder import Coder  # noqa: PLC0415
-
     from satyrn_agent.capabilities.tool_allowlist import ToolAllowlist  # noqa: PLC0415
 
     async def probe(allowed: tuple[str, ...]) -> list[str]:
@@ -414,10 +413,10 @@ async def _tool_allowlist_probe() -> dict[str, object]:
         "base_tools": base,
         "extended_tools": extended,
         "base_ok": set(base) == set(BASE_TOOLS),
-        "extended_ok": set(extended) == set((*BASE_TOOLS, *EXTRA_TOOLS)),
+        "extended_ok": set(extended) == {*BASE_TOOLS, *EXTRA_TOOLS},
         "aliases_absent": not any(name in extended for name in aliases),
         "ok": set(base) == set(BASE_TOOLS)
-        and set(extended) == set((*BASE_TOOLS, *EXTRA_TOOLS))
+        and set(extended) == {*BASE_TOOLS, *EXTRA_TOOLS}
         and not any(name in extended for name in aliases),
     }
 
@@ -472,12 +471,14 @@ async def _wrap_up_probe() -> dict[str, object]:
         "wrapped_up_by": wrapped,
         "last_request": last,
         "ok": wrapped == "request_limit"
-        and len(requests) == 2
+        and len(requests) == REQUEST_LIMIT_WRAP_REQUESTS
         and bool(last.get("wrap_up_prompt")),
     }
 
 
-def _ds4py_source_check(source: Path, installed: dict[str, object]) -> dict[str, object]:
+def _ds4py_source_check(
+    source: Path, installed: dict[str, object]
+) -> dict[str, object]:
     root = source / "src" / "ds4py"
     files: dict[str, object] = {}
     mismatches: list[str] = []
@@ -494,8 +495,14 @@ def _ds4py_source_check(source: Path, installed: dict[str, object]) -> dict[str,
             mismatches.append(name)
     commit: str | None = None
     try:
-        result = subprocess.run(
-            ["git", "-C", str(source), "rev-parse", "HEAD"],
+        result = subprocess.run(  # noqa: S603
+            [  # noqa: S607
+                "git",
+                "-C",
+                str(source),
+                "rev-parse",
+                "HEAD",
+            ],
             capture_output=True,
             text=True,
             timeout=10,
@@ -503,7 +510,7 @@ def _ds4py_source_check(source: Path, installed: dict[str, object]) -> dict[str,
         )
         if result.returncode == 0:
             commit = result.stdout.strip()
-    except (OSError, subprocess.TimeoutExpired):
+    except OSError, subprocess.TimeoutExpired:
         commit = None
     return {
         "source": str(source.resolve()),

@@ -180,6 +180,56 @@ Pax as the reference for qualification and transfer measurement. Record any
 later bundle change as its own comparison; do not mix it with a remedy
 intervention.
 
+## Worker setup speedups to try in Satyrn Evals
+
+The transfer exposed avoidable pre-slot wall time: each worker rebuilt the
+native CUDA library and ran `ds4-check` (~4-5 minutes) before the run used the
+canonical library anyway; `uv sync` installed Python environments on every pod;
+parallel pods on cgroup-v1 hosts failed qualification only after provisioning
+and upload; and slot launch, evidence retrieval, hashing, and termination used
+manual steps. These are operational improvements, not changes to the
+experiment.
+
+Local changes added in Localpowers (not sent upstream):
+
+- `scripts/worker-setup-fast.sh`: verifies the clean archive tree, installs the
+  pinned code and Python environments, runs the model-free four-prompt Pax
+  check, copies the pinned canonical `libds4.so` and ABI manifest with SHA-256
+  checks, and writes the host profile. It removes the per-worker `ds4-check`
+  and CUDA build. Qualification and validation still run on every worker.
+- `scripts/worker-batch.py`: runs already-provisioned workers over SSH. It
+  rejects hosts without mounted cgroup v2 before upload, supports parallel
+  workers, uploads the code archive/tree manifest/canonical library, runs the
+  fast bootstrap, qualification, one configured validation smoke, and the
+  configured slots (including a paired control/gate schedule on one worker)
+  under the pod lifetime deadline, retrieves a selective evidence archive with
+  SHA-256, and writes a worker summary. It does not create or delete pods; it
+  prints pod ids for termination. It supports `--dry-run`.
+- Both scripts copy the canonical native library instead of rebuilding it and
+  keep archive-tree, digest, qualification, and CUDA validation checks visible.
+  Expected saving is about 15-20 minutes per 4-worker block from skipping the
+  native rebuild, plus less manual idle time from the preflight/batch loop.
+
+Candidates to send to Satyrn Evals:
+
+1. Add a supported fast worker bootstrap that accepts a pinned canonical native
+   library and ABI manifest, verifies digests, and skips per-worker native
+   rebuilds. Requalification on each worker must remain.
+2. Add a cgroup-v2 preflight and placement/queue gate before setup, upload, or
+   slot work. Reject ineligible hosts early and keep placement history.
+3. Provide a worker batch command that runs setup, qualification, validation,
+   fixed slots (including paired arms on a fresh worker), evidence archive with
+   hash manifest, and pod termination. Keep pre-existing pods untouched and
+   record the shutdown owner.
+4. Support a reusable prebuilt worker image, environment cache, or wheelhouse
+   for the pinned toolchains and canonical library, with per-worker digest and
+   qualification checks.
+5. Support a minimal fixed validation policy per block: one LPE7 smoke per
+   worker when the arm uses the same agent flags, and paired-worker blocks to
+   reduce pod setup without changing the matched schedule.
+6. Make evidence retrieval emit a portable archive manifest and worker summary
+   that can be indexed directly by `evidence-index`.
+
 ## Cost and limits
 
 The estimated transfer spend is about `$4.23` from about 285 pod-minutes

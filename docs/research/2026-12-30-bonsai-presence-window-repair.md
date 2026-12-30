@@ -2,8 +2,10 @@
 
 - Date: 2026-12-30
 - Status: repaired at Satyrn Agent `3a7a775`; canonical native library
-  rebuilt; no new paid batch launched. Historical blocks on the pre-fix native
-  library keep their recorded identities and need explicit deviation labels.
+  rebuilt; the fresh post-fix M-03 control completed and is recorded in the
+  [presence-repaired control results](2026-12-30-m03-presence-repaired-control-results.md).
+  Historical blocks on the pre-fix native library keep their recorded
+  identities and need explicit deviation labels.
 - Evidence: `localpowers-evidence/presence-repair-2026-12-30`; manifest
   SHA-256 `1b59923bfc8ae922ffc72fcd99d932eeeb38f0432ae913870cc10cbc1849feb8`.
 - Related: [M-03 repaired control results](2026-12-30-m03-repaired-control-results.md),

@@ -144,6 +144,21 @@ qualification or validation, or risk to the cap. If a slot writes no
 continue the worker's fixed order when the host works. Do not move slots to
 another worker.
 
+## Infrastructure amendment before slot 1
+
+Recorded at 2026-12-30T01:30Z, before any counted slot. The first W2, W3,
+and W4 workers landed on hosts without a mounted cgroup v2 directory. Their
+qualification failed the safe command cleanup precondition. Those three pods
+were terminated. Only one eligible cgroup v2 Secure RTX 4090 host in EUR-IS-2
+was available at a time. To keep four fresh workers and the fixed schedule, the
+workers run sequentially on fresh pods with the same image, GPU, model volume,
+and placement filter `minRamPerGpu: 120`; W1 was provisioned first and W2 to W4
+follow after each preceding pod is archived and terminated. The fixed schedule
+and its order do not change: W1 runs C1 then T1; W2 runs T2 then C2; W3 runs C3
+then T3; W4 runs T4 then C4. Each worker still has a two-hour lifetime bound
+from pod creation. The sample of 8 slots, arms, case revisions, and `$8` cap do
+not change. Results report this infrastructure fact.
+
 ## Measurements and reporting
 
 For every scheduled slot, report the worker, arm, case hash, run id, mechanical

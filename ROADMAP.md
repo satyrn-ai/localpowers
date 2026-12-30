@@ -76,12 +76,13 @@ before implementation.
 | Easy follow-up studies | After the corrections and CUDA pre-baseline qualification. Keep the LPE3 efficiency study. | Registered separate comparisons for repetition, specification wording, shell instruction, tool discovery, and conditional environment instruction. No Easy result enters M-02. | planned; no new trial or spend authorized |
 | M-01 Qualify Medium | Prepare in parallel. Require grader and runtime evidence before counting M-02. | Exact identities, isolated grading, continuity, event order, evidence retrieval, and spend estimate. | complete: fresh-worker smoke on Satyrn Evals `7e2f888`, Agent `caaaadd`, ds4-py `65584c7` passed qualification and validation; stock was valid and failed 0/18 checks; Pax completed four prompts in one valid conversation and failed 1/18 checks; estimated spend `$1.45`; M-02 approval pending |
 | M-02 Measure plain Medium | After M-01 and the gate order. A fresh no-help model baseline precedes any selected remedy. No Easy result automatically enters M-02. | Final grades, observed stops, frontend differences, invalids, and earliest supported failure diagnosis. | exploratory n=4 per frontend iteration complete on 2026-12-30 with `$12` cap: 8/8 valid, 0/8 passes, 23/144 checks, 7/8 false completions; stock 0/4 and 7/72, Pax 0/4 and 16/72; estimated `$4.65`; [results](docs/research/2026-12-30-m02-plain-medium-baseline-results.md); final M-02 baseline stays separate |
-| M-03 Establish the Feature edition | Use a new identity after M-02. | Qualified wording and a fresh plain Pax control on that edition. | planned |
-| M-03a Establish the Superpowers reference | Use M-03 and actual pinned skills. | Reproducible reference run, artifact review, stage omissions, and cost per feature. | planned |
-| M-04 Address one observed failure | Use M-02, M-03, and M-03a to select a failure that recurs on the target edition. | One intervention, fresh matched control, activation record, and verdict. If evidence cannot identify a failure, record the limit and defer the intervention. | candidate |
-| M-05 Deliver the first Localpowers workflow | Build a small Pax plugin from M-04 evidence. Covers the LP.5e direction. | One bounded repair, independent Harness test, and two-way Superpowers handoff. | candidate |
+| Easy-to-Medium transfer | After the exploratory M-02 iteration. Compare fresh plain Pax with Pax plus the measured Easy bundle on the same Medium task and grader. | A registered comparison with fixed sample and cap, measured final grades, false completion, resource use, and a frozen Easy bundle for later Medium work. | draft preregistration: [draft](docs/research/2026-12-30-easy-to-medium-transfer-preregistration-draft.md); no spend approved |
+| M-03 Establish the Feature edition | Use a new identity after the transfer evidence and Easy-bundle freeze. | Qualified wording and a fresh plain Pax control on that edition. | planned |
+| M-03a Establish the Superpowers reference | Use M-03, the frozen Easy bundle, and actual pinned skills. | Reproducible reference run, artifact review, stage omissions, and cost per feature. | planned |
+| M-04 Address one observed failure | Use M-02, the Easy-to-Medium transfer, M-03, and M-03a to select a failure that persists with the Easy bundle. | One intervention, fresh matched control with the frozen Easy bundle, activation record, and verdict. If evidence cannot identify a failure, record the limit and defer the intervention. | candidate |
+| M-05 Deliver the first Localpowers workflow | Build a small Pax plugin from M-04 evidence on the frozen Easy bundle base. Covers the LP.5e direction. | One bounded repair, independent Harness test, and two-way Superpowers handoff. | candidate |
 | M-06 Compare Localpowers and Superpowers | Freeze both implementations on one Pax host. | Interleaved fresh trials with the same inputs, decision rules, budgets, and grading. | planned |
-| H-01 Measure transfer | Freeze the M-06 candidate before Hard. | Fresh control and candidate across 11 prompts and 34 checks. Keep tuning in a later block. | planned |
+| H-01 Measure transfer | Freeze the M-06 candidate and the Medium configuration, including its Easy bundle, before Hard. | Fresh control and candidate across 11 prompts and 34 checks. Keep tuning in a later block. | planned |
 | Learning Center | Publish measured lessons, scorecards, challenges, and reproduction steps. Covers LP.8a to LP.8c. | Public pages that pass the strict site build and cite retained evidence. | LP.8a complete. LP.8b current. LP.8c next |
 
 ## Historical crosswalk
@@ -217,8 +218,14 @@ Do independent work in parallel where possible. Freeze the measured stack for
 each block. A change to a shared dependency needs a new identity and a new
 block.
 
-Use the Medium baseline to select one failure before selecting a remedy. Later
-compare Localpowers with Superpowers on application correctness, workflow
+Use the Medium baseline to select one failure before selecting a remedy. Build
+the tiers cumulatively. Medium starts from the measured Easy bundle. Hard
+starts from the frozen Medium configuration, which includes Easy. Measure the
+Easy bundle on Medium next. Freeze it as the common base for Medium remedies
+and both workflow comparisons. Carry the resulting configuration into Hard.
+Keep plain Pax as a reference for qualification and transfer measurement.
+
+Later compare Localpowers with Superpowers on application correctness, workflow
 compatibility, and cost. Use the original Medium prompts first, subject to
 grader qualification. If the grader fails qualification, keep the original for
 diagnostic runs only, repair it, and establish a fresh control.
@@ -437,6 +444,38 @@ the four Medium features. It is not which loop remedy comes next. LP.5d
 remains a candidate mechanism study. The Medium baseline must show which
 pathology dominates before a mechanism becomes the next cycle.
 
+The Medium remedy plan is cumulative. Measure the Easy bundle on Medium. Freeze
+that bundle as the common base for Medium remedies and both workflow
+comparisons. Then carry the result into Hard. Keep plain Pax as a reference for
+qualification and transfer measurement.
+
+### Easy-to-Medium transfer
+
+The next counted comparison is the Easy-to-Medium transfer. Compare fresh
+plain Pax with Pax plus the measured Easy bundle on the same Medium task and
+grader. Keep the four Medium prompts and the hidden checks fixed while adding
+the Easy inputs or settings. Record the exact Easy bundle and its revision.
+The E-04 Pax treatment is an available candidate. Record any differences if the
+comparison uses an adapted bundle. Measure final grades, false completion,
+typical resource use, and expensive failures.
+
+Give the transfer comparison its own preregistration. The draft is
+[Easy-to-Medium transfer preregistration draft](docs/research/2026-12-30-easy-to-medium-transfer-preregistration-draft.md).
+No spend is approved. Keep the exploratory M-02 records under their original
+identity. Use them for diagnosis. If an Easy component transfers poorly, record
+the regression and measure any proposed change to the bundle separately.
+
+Freeze the measured Easy bundle as the common base for subsequent Medium
+trials. Repeat the control on a new Feature edition if the inputs change. Use
+the same Easy base for the Superpowers reference and the Localpowers workflow
+comparison. Select a Medium remedy only for a failure that persists with the
+Easy bundle.
+
+Later compare Localpowers with Superpowers on application correctness, workflow
+compatibility, and cost. Use the original Medium prompts first, subject to
+grader qualification. If the grader fails qualification, keep the original for
+diagnostic runs only, repair it, and establish a fresh control.
+
 There are three starting options:
 
 1. Preserve the imported Medium prompts for the reference run. This gives the
@@ -559,6 +598,10 @@ Keep the control separate from the reference implementation:
 | Superpowers on Pax | Plain Pax with pinned upstream skills and the explicit benchmark interaction protocol | How often does the real reference workflow complete the job? |
 | Localpowers on Pax | Same coding profile with the Localpowers plugin and declared capabilities | Can deterministic transitions improve completion and preserve handoff? |
 
+The frozen Easy bundle from the transfer comparison is the common base for
+M-03, M-03a, M-05, M-06, and the later Hard transfer. Use a fresh plain Pax
+control when inputs change.
+
 M-03a records pinned skill files, activation, stage artifacts, and review
 path. Use a frozen response policy for clarification and approval. Give both
 workflows the same information at equivalent stages. Record unanswered
@@ -585,25 +628,52 @@ Report application correctness and process compliance separately.
 The package names and commands below are proposals. No distribution name or
 release is reserved.
 
-| Proposed distribution | Start under src/localpowers | Responsibility and allowed dependencies |
-| --- | --- | --- |
-| `localpowers-core` | `core` | Typed feature state, transition rules, artifact reader and writer, compatibility data. Python and Pydantic only. No agent runtime imports. |
-| `localpowers-harness` | `harness` | Reusable capability factories, hooks, verifier protocols, and typed events. Uses core, Pydantic AI, and Harness. No Pax, Satyrn, Evals, or cloud imports. |
-| `localpowers-pax` | `pax` | Primary plugin, settings, commands, session binding, progress display, and capability selection. Depends on core, harness, and Pax. Keep only Pax adapters here. |
-| Existing Localpowers research tools | Current scorecard module | Consume exported evidence. Keep reporting, cloud scheduling, and grading out of the installed plugin. |
+Use independently buildable uv workspace members. A workspace member is a
+Python distribution with its own `pyproject.toml`. Add each member when its
+first consumer needs it. Keep one lock for local development and give each
+wheel explicit dependency bounds.
 
-Begin with modules in the existing project and one locked environment. Use
-optional dependencies so a reporting import does not start Pax. Keep the Evals
+| Distribution | Responsibility |
+| --- | --- |
+| `localpowers-harness` | Opt-in Python capability factories and event types. It imports Pydantic AI and Harness. Consumers can install a remedy without Pax, a Satyrn model, or the Localpowers research tools. |
+| `localpowers-pax` | Pax plugin, typed settings, session lifecycle, commands, and display. It composes selected Harness capabilities. It supplies the primary Localpowers product. |
+| `localpowers-core` | Shared workflow state and Superpowers-compatible artifact handling when two consumers need them. Keep this dependency free of host runtimes. Add it with the first genuine shared contract. |
+| Existing Localpowers research tools | Consume exported evidence. Keep reporting, cloud scheduling, and grading out of the installed plugin. |
+
+Create no package for a lesson that only configures an upstream capability.
+Use small, separately selectable capabilities within `localpowers-harness`. Add
+another distribution when it needs independent dependencies or release
+ownership. Keep grading and reporting in their current owners. Keep the Evals
 adapter in Evals and the ds4 launcher in Satyrn Agent. Pass workspace, process
 runner, event sink, budget, and storage through explicit interfaces. Do not
 require Satyrn to read a plan or use a Harness capability.
 
-Split modules into workspace members when a second consumer needs an
-independent install or release. Build wheels under one uv workspace with the
-locked interpreter. Prove a standalone Harness consumer can run a scripted
-feature transition without Pax. Prove a Pax session can load the plugin
-without Satyrn or RunPod. Prove the same wheels work with Satyrn Agent. Publish
-only after separate approval.
+Register capabilities from Pax `Plugin.get_capabilities()`. Use the Harness
+tool implementation or typed `before_tool_execute` and `after_tool_execute`
+hooks for tool checks and retries. Prefer Harness repetition detection, tool
+output limits, and wrap-up controls when the hypothesis fits. Observe typed
+events through `AbstractCapability` or `Hooks`. Use Harness `Goal` for bounded
+output verification where the public contract supports it. Bind session
+resources with Pax session and conversation events and Pydantic AI run hooks.
+Define reset and persistence for feature boundaries, resume, fork, and
+cancellation. Evaluate native Harness planning and workflow primitives for a
+specific transition. Keep user-visible commands and display in Pax. Use one
+controller for the same decision in headless and interactive runs.
+
+Give each tool and each policy one owner. Record the final capability list. A
+remedy must compose with the installed Coder and Satyrn Agent setup and use
+native cancellation, timeout, and resource cleanup. Keep raw tool arguments and
+output in local evidence only. Export small typed records for observation,
+decision, recovery, and budget.
+
+Build the wheels in clean environments. Prove a Harness capability with a
+scripted model without Pax. Prove plugin load, deliberate activation, recovery,
+and cleanup in plain Pax. Repeat through Satyrn Agent via Pax and the Evals
+entry point. Cover normal calls, missing opportunities, false triggers,
+cancellation, and required session transitions. Record wheel identity,
+effective configuration, and capability identity before a CUDA trial. Preserve
+Markdown handoff in both directions for the workflow package. Publish only
+after separate approval.
 
 Connect to the installed Pax host after reading its plugin guide and
 `builtin_plugins/coder.py`. Pin the runtime that loads the plugin. Resolve one
@@ -666,20 +736,16 @@ separate states.
 | Minimal-launch loop detector and tool availability | Pax, Satyrn Agent, ds4-py, and Satyrn Evals | Examine the existing loop nudge before a new controller. Compare tool names and schemas. Test the `list_files` and `grep` allowlist change with fixed instructions. |
 | CUDA pre-baseline qualification | Evals, Satyrn Agent, ds4-py, and Localpowers | Examine a clean sandbox per worker, interpreter and package origins, runtime identity, and one clean launch per frontend before a new Easy baseline. Model-free runtime checks are prepared at `782b8ab` and await integration and CUDA execution. |
 
-Current local state: Localpowers `main` is at `f1ea75c` plus the documentation
-updates. It includes the terms, evidence rules, reporting CLI, runner identity
-checks, acceptance checks through `b59eee8`, regrade review `f855434`, and the
-retrospective event-search merge `1bec288`. Branch
+Current local state: Localpowers `main` includes the terms, evidence rules,
+reporting CLI, runner identity checks, acceptance checks through `b59eee8`,
+regrade review `f855434`, retrospective event-search merge `1bec288`, M-01
+qualification, and the exploratory M-02 plain Medium baseline. Branch
 `feat/model-free-runtime-checks` at `782b8ab` is prepared locally and not
-integrated. Satyrn Evals integration is at `7e90951` with Goal attribution
-tests, grader isolation, corrected Medium r2, and the Easy static contract
-repair. The paired regrade is complete. Satyrn Agent integration is at
-`be15c7b` with the Goal attribution fix after `cf16f29` for the Pax sequence
-launcher. ds4-py integration is at `caa0efa`. The Satyrn Agent lock still names
-ds4-py `fb813a8`. The historical Medium branch `feat/m01-medium-qualification`
-at `0edb9f0` is superseded by the integrated corrected r2 case. A locked
-`fb813a8` launcher is refused until the ds4-py commit is published and the pin
-moves. Read the
+integrated. Satyrn Evals integration is at `d3d01cc` (code `c9ae111`) after
+the PR #113 sync. Satyrn Agent integration is at `caaaadd` with the local Pax
+in-process sequence fix and PR #111/#120. ds4-py integration is at `93e3a8b`
+after the PR #98 sync. The Satyrn Agent lock pins public ds4-py `8b382dc`;
+local runs use the reviewed `93e3a8b` overlay. Read the
 [continuation](docs/research/2026-12-29-satyrn-local-integration-fixes-continuation.md)
 for verification facts and missing report items.
 
@@ -940,9 +1006,10 @@ The open decisions are:
 8. Use the imported Medium prompts first, or start with the Feature edition
    first? The recommendation is the imported prompts, subject to grader
    qualification.
-9. After M-01 provides smoke trials and a cost estimate, approve the M-02
-   sample size, GPU, maximum spend, and shutdown owner. No Easy result
-   automatically enters M-02.
+9. M-01 qualification and the exploratory M-02 iteration are complete. Approve
+   the final M-02 baseline and the Easy-to-Medium transfer preregistration,
+   sample, GPU, maximum spend, and shutdown owner. No Easy result automatically
+   enters M-02.
 10. Decide whether LP.5d stays a candidate for M-04 or a separate Easy
     follow-up, and does not run ahead of the Medium baseline by default.
 11. Approve the separate shell Study A instruction and Study B Harness/Pax

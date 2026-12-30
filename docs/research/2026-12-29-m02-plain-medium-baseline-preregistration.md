@@ -1,13 +1,14 @@
 # M-02 plain Medium baseline preregistration
 
 - Date: 2026-12-29
-- Status: preregistered before the first counted slot and amended before slot
-  1 by owner decision to n=4 per frontend, 8 slots total. This block is an
-  exploratory M-02 plain Medium iteration. It is not the final M-02 baseline.
-  A final M-02 baseline needs a separate preregistration and approval. This
-  record fixes the stack, case, sample, frontend schedule, cost cap, stop
-  rules, and reporting rules. It is descriptive. It makes no comparative claim
-  and no significance claim.
+- Status: complete. Preregistered before the first counted slot and amended
+  before slot 1 by owner decision to n=4 per frontend, 8 slots total. Results
+  are in [M-02 plain Medium baseline results](2026-12-30-m02-plain-medium-baseline-results.md).
+  This block is an exploratory M-02 plain Medium iteration. It is not the final
+  M-02 baseline. A final M-02 baseline needs a separate preregistration and
+  approval. This record fixes the stack, case, sample, frontend schedule, cost
+  cap, stop rules, and reporting rules. It is descriptive. It makes no
+  comparative claim and no significance claim.
 - Approval: owner approved the M-02 plain Medium baseline on the current stack
   with a `$12` maximum spend cap on 2026-12-29 UTC. The agent owns shutdown.
 - Related records:

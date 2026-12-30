@@ -75,7 +75,7 @@ before implementation.
 | E-07 Easy-All | After a reproducible single-feature path and a frozen treatment. | One new three-prompt case measures retention, compaction, and cumulative correctness. | planned |
 | Easy follow-up studies | After the corrections and CUDA pre-baseline qualification. Keep the LPE3 efficiency study. | Registered separate comparisons for repetition, specification wording, shell instruction, tool discovery, and conditional environment instruction. No Easy result enters M-02. | planned; no new trial or spend authorized |
 | M-01 Qualify Medium | Prepare in parallel. Require grader and runtime evidence before counting M-02. | Exact identities, isolated grading, continuity, event order, evidence retrieval, and spend estimate. | complete: fresh-worker smoke on Satyrn Evals `7e2f888`, Agent `caaaadd`, ds4-py `65584c7` passed qualification and validation; stock was valid and failed 0/18 checks; Pax completed four prompts in one valid conversation and failed 1/18 checks; estimated spend `$1.45`; M-02 approval pending |
-| M-02 Measure plain Medium | After M-01 and the gate order. A fresh no-help model baseline precedes any selected remedy. No Easy result automatically enters M-02. | Final grades, observed stops, frontend differences, invalids, and earliest supported failure diagnosis. | preregistered exploratory iteration on 2026-12-29 with `$12` cap: amended before slot 1 to 8 slots, 4 stock and 4 Pax, four fresh RTX 4090 workers, fixed schedule; final M-02 baseline stays separate |
+| M-02 Measure plain Medium | After M-01 and the gate order. A fresh no-help model baseline precedes any selected remedy. No Easy result automatically enters M-02. | Final grades, observed stops, frontend differences, invalids, and earliest supported failure diagnosis. | exploratory n=4 per frontend iteration complete on 2026-12-30 with `$12` cap: 8/8 valid, 0/8 passes, 23/144 checks, 7/8 false completions; stock 0/4 and 7/72, Pax 0/4 and 16/72; estimated `$4.65`; [results](docs/research/2026-12-30-m02-plain-medium-baseline-results.md); final M-02 baseline stays separate |
 | M-03 Establish the Feature edition | Use a new identity after M-02. | Qualified wording and a fresh plain Pax control on that edition. | planned |
 | M-03a Establish the Superpowers reference | Use M-03 and actual pinned skills. | Reproducible reference run, artifact review, stage omissions, and cost per feature. | planned |
 | M-04 Address one observed failure | Use M-02, M-03, and M-03a to select a failure that recurs on the target edition. | One intervention, fresh matched control, activation record, and verdict. If evidence cannot identify a failure, record the limit and defer the intervention. | candidate |
@@ -114,7 +114,7 @@ home-page finding.
 | Band | What changes | Current evidence |
 | --- | --- | --- |
 | Easy | Prompts, project notes, specs, project files, tool policy, or model settings only. No extensions, guards, acceptance gates, or workflow hooks. | The Mac n=8 block had 6/8 fixed-sample passes against 2/8 for control. E-04 found a descriptive CUDA transfer. E-05 repeated 12 lesson pairs with stock Satyrn Agent only and excluded Pax. E-04 and E-05 corrections and paired regrades are complete; open gaps stay visible. |
-| Medium | Deterministic controls and workflows: guards, gates, acceptance contracts, loop and budget controls, verification, and reusable workflows. | LP.5c tested an acceptance gate on one case and host. Corrected `agentclinic-medium-r2` is integrated at `7e90951`. The fresh-worker non-counted M-01 smoke on 2026-12-29 passed qualification and validation. Stock was valid and failed 0/18 checks; Pax completed four prompts in one valid conversation and failed 1/18 checks. M-01 qualification is complete; M-02 spend remains open. |
+| Medium | Deterministic controls and workflows: guards, gates, acceptance contracts, loop and budget controls, verification, and reusable workflows. | LP.5c tested an acceptance gate on one case and host. Corrected `agentclinic-medium-r2` is integrated at `7e90951`. The fresh-worker non-counted M-01 smoke on 2026-12-29 passed qualification and validation. Stock was valid and failed 0/18 checks; Pax completed four prompts in one valid conversation and failed 1/18 checks. M-01 qualification is complete. The exploratory n=4 per frontend M-02 iteration completed on 2026-12-30: 8/8 valid, 0/8 passes, 23/144 checks, 7/8 false completions, estimated `$4.65`; final M-02 baseline and remedy selection remain open. |
 | Hard | Transfer of a frozen Medium candidate to a larger task set. | No fresh Hard control yet. |
 
 Easy here means the Localpowers workshop learning path. Mellum Easy builds a
@@ -424,12 +424,13 @@ widen `/proc`. The fresh-worker M-01 smoke passed qualification and validation;
 both stock and Pax smoke trials were mechanically valid. Results are in
 [M-01 Medium smoke fresh-worker results](docs/research/2026-12-29-m01-medium-smoke-fresh-results.md).
 No Easy result automatically enters M-02. The M-02 plain Medium exploratory
-iteration is preregistered in
-[M-02 plain Medium baseline preregistration](docs/research/2026-12-29-m02-plain-medium-baseline-preregistration.md)
-with owner approval and a `$12` cap. It was amended before slot 1 to 8 fixed
-slots, 4 stock and 4 Pax, on four fresh RTX 4090 workers. A separate final
-M-02 baseline is still required. It waits for the
-[gate order](#post-e-05-gate-order) and runs before any selected remedy.
+iteration completed on 2026-12-30. It used 8 fixed slots, 4 stock and 4 Pax, on
+four fresh RTX 4090 workers. Results are in
+[M-02 plain Medium baseline results](docs/research/2026-12-30-m02-plain-medium-baseline-results.md).
+The block had 8/8 valid trials, 0/8 passes, 23/144 checks, and 7/8 false
+completions. Feature 4 held most of the cost and failure evidence. A separate
+final M-02 baseline and remedy selection are still required. Read the updated
+Medium remedies handoff for the proposed Easy-to-Medium transfer progression.
 
 The first Medium research question is where the first failure happens across
 the four Medium features. It is not which loop remedy comes next. LP.5d

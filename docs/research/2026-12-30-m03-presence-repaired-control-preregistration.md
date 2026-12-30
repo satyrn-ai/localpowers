@@ -34,7 +34,7 @@ their native identities; do not pool them with this post-fix cohort.
 | Arm | Fresh plain Pax with frozen Easy bundle |
 | Case | `agentclinic-medium-r2-feature-easy` (`d2db34d5...`) |
 | Agent | `satyrn-agent-pax`, tool allowlist `read_file,write_file,edit_file,shell` |
-| Satyrn Evals | `5af3393` (code `f7124bd`) |
+| Satyrn Evals | `7a64a84` (code `f7124bd`) |
 | Satyrn Agent | `3a7a775` |
 | ds4-py | `0f17468` |
 | Nono Python package | `0.16.0+satyrn.1` |
@@ -44,8 +44,8 @@ their native identities; do not pool them with this post-fix cohort.
 | Host profile SHA-256 | `604841f2f8dfa3c0e329d0d027ce4891b6380b1e23f9a1bd6015c5f26c87b6fd` |
 | Native library SHA-256 | `6451555ddf64adf1aa9ba38ee310d4e6bb6026a929bc37e78484b192176c972d` |
 | ABI manifest SHA-256 | `d9af52db69a15712231d1fce8fbb6c622196f5934718ecccbcf048d5f25b79ce` |
-| Deployment archive | `presence-code-clean.tgz`, SHA-256 `96e13b1be589ab8332210a0c45f3f83b723d6bb9c867abda62c24c7769dcd4a5`, 1,805 files |
-| Tree manifest SHA-256 | `70d4ffef0931f537bc441f78de4f6d353018828a06259176feb8c6e1a2a2a259` |
+| Deployment archive | `presence-code-clean.tgz`, SHA-256 `6aeac1f8fee80819d61a94b94f80bff3c69839f80e97da38676df9a705185d73`, 1,805 files |
+| Tree manifest SHA-256 | `55bc2600ccb595f5168cba9db245a91745af4cbef69e8605bc74cbcd342180d7` |
 | qwen35 patch series | `0001-0123`; materialized tree hash `e9704d1ec3c76f383533d1b73f179a543406e5d8` |
 
 Use the fast worker bootstrap with the pinned canonical native library (no
@@ -100,6 +100,10 @@ bindings pass with layouts ok. The corrected native identity is:
 `6451555ddf64adf1aa9ba38ee310d4e6bb6026a929bc37e78484b192176c972d`;
 ABI manifest SHA-256
 `d9af52db69a15712231d1fce8fbb6c622196f5934718ecccbcf048d5f25b79ce`.
-The deployment archive and tree manifest are unchanged. The failed validation
-attempt stays under the evidence root as
+The deployment archive was rebuilt from Evals `7a64a84`, Agent `3a7a775`,
+and ds4-py `0f17468` after the Evals lock correction; its SHA-256 is
+`6aeac1f8fee80819d61a94b94f80bff3c69839f80e97da38676df9a705185d73` and
+the tree manifest SHA-256 is
+`55bc2600ccb595f5168cba9db245a91745af4cbef69e8605bc74cbcd342180d7`. The
+failed validation attempt stays under the evidence root as
 `attempts/worker-1-validation-failure`; W1 F1 has not started.

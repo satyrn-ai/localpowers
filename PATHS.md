@@ -14,7 +14,7 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `5af3393` (code `f7124bd`; origin/main `4ce4474` merged at `ede74b9`; M-01 smoke used `cf452f0`) |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `7a64a84` (code `f7124bd`; origin/main `4ce4474` merged at `ede74b9`; M-01 smoke used `cf452f0`) |
 | Satyrn Evals Medium qualification branch | `satyrn-evals` (local branch, no worktree) | `feat/m01-medium-qualification` at `0edb9f0` (historical; corrected r2 integrated at `a515d85`) |
 | Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `3a7a775` (origin/main `300f782` merged at `3350f15`; Bonsai 2 9B presence-window patch `0123`) |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `0f17468` (origin/main `e5fa3f2` merged at `baed864`; compaction tail fix at `0f17468`) |
@@ -49,7 +49,7 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `5af3393` (code `f7124bd`;
+Branch `integration/agentclinic-bonsai9b` at `7a64a84` (code `f7124bd`;
 origin/main `4ce4474` merged at `ede74b9`, after `06d9e92` at `c9ae111`;
 M-01 smoke used `cf452f0`).
 This worktree combines the macOS harness fixes, prompt sequences, workshop
@@ -100,7 +100,7 @@ The lock and markdown were refreshed at `c9efad2`. The full fix record is in
 - Added `integration/agentclinic-bonsai9b.lock.json` and
   `integration/agentclinic-bonsai9b.md`. They record the exact stack, model
   choices, prompt-sequence contract, ACP state, and trial results. Both were
-  refreshed at `5af3393` after recording the ds4-py compaction repair and the
+  refreshed at `7a64a84` after recording the ds4-py compaction repair and the
   Bonsai 2 9B presence-window repair; the earlier records were `c9efad2`,
   `3f62485`, `61e3986`, and `b572e59`.
 - Adapted the Satyrn Agent harness spike to the model profile design.
@@ -393,4 +393,4 @@ full rule is in [ADR 0003](docs/adr/0003-raw-evidence-outside-git.md) and
 
 - Easy-to-Medium transfer raw evidence: `easy-to-medium-transfer-2026-12-30`, manifest SHA-256 `b361f4dbc3083fd661837c62905b02dcc530977ce0bce2b27797a3fb1feacca5`.
 - M-03 Feature edition raw evidence: `m03-feature-edition-2026-12-30`, manifest SHA-256 `1bc57b1f7d5da7d88a3a08eebb60550b4231c2d0808bee7a0f6315ea4dbed71a`.
-- Bonsai 2 9B presence-window repair evidence: `presence-repair-2026-12-30`, manifest SHA-256 `9a3b5f4befb9cd8c52df25e48d31fe129bdcd6a82d07ac3ae4899186866a367f`.
+- Bonsai 2 9B presence-window repair evidence: `presence-repair-2026-12-30`, manifest SHA-256 `1b59923bfc8ae922ffc72fcd99d932eeeb38f0432ae913870cc10cbc1849feb8`.

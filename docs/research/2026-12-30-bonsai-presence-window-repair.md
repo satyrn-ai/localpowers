@@ -5,7 +5,7 @@
   rebuilt; no new paid batch launched. Historical blocks on the pre-fix native
   library keep their recorded identities and need explicit deviation labels.
 - Evidence: `localpowers-evidence/presence-repair-2026-12-30`; manifest
-  SHA-256 `9a3b5f4befb9cd8c52df25e48d31fe129bdcd6a82d07ac3ae4899186866a367f`.
+  SHA-256 `1b59923bfc8ae922ffc72fcd99d932eeeb38f0432ae913870cc10cbc1849feb8`.
 - Related: [M-03 repaired control results](2026-12-30-m03-repaired-control-results.md),
   [Easy-to-Medium transfer results](2026-12-30-easy-to-medium-transfer-results.md),
   [M-02 plain Medium baseline results](2026-12-30-m02-plain-medium-baseline-results.md),
@@ -61,7 +61,7 @@ Reconstruction and gates:
 
 - `ds4-check --model qwen35` passed on all 123 qwen35 patches; the materialized
   tree hash is `e9704d1ec3c76f383533d1b73f179a543406e5d8`.
-- The Satyrn Evals integration lock and record were updated at `5af3393`.
+- The Satyrn Evals integration lock and record were updated at `7a64a84`.
   Evals: 908 passed, 28 skipped, 98 subtests; `prek run --all-files` and
   `zensical build --strict --clean` passed.
 - Satyrn Agent `prek run --all-files` passed. The full test suite passed 895
@@ -86,10 +86,10 @@ and was deleted after retrieval; estimated cost is about `$0.07`.
 | `libds4.so.gz` SHA-256 | `80d933a91e565ce963c2362958022621ccb8dd0c3da8aff00da16e21b4299ecf` |
 | `libds4.abi.json.gz` SHA-256 | `90ef386d973ac35a9a78dcece6ba97a51d853260e9062c781fda8dabc62b2462` |
 | `ds4py check` | 80 bindings including Satyrn extension bindings; 58 required ok; layouts ok |
-| Deployment archive | `presence-code-clean.tgz`, SHA-256 `96e13b1be589ab8332210a0c45f3f83b723d6bb9c867abda62c24c7769dcd4a5`, 1,805 files |
-| Tree manifest SHA-256 | `70d4ffef0931f537bc441f78de4f6d353018828a06259176feb8c6e1a2a2a259` |
+| Deployment archive | `presence-code-clean.tgz`, SHA-256 `6aeac1f8fee80819d61a94b94f80bff3c69839f80e97da38676df9a705185d73`, 1,805 files |
+| Tree manifest SHA-256 | `55bc2600ccb595f5168cba9db245a91745af4cbef69e8605bc74cbcd342180d7` |
 
-The deployment archive combines Evals `5af3393`, Agent `3a7a775`, and ds4-py
+The deployment archive combines Evals `7a64a84`, Agent `3a7a775`, and ds4-py
 `0f17468`. The local Metal library at `.ds4/ds4py/lib/libds4.dylib` was rebuilt
 from the same tree and has SHA-256
 `d650866b746804e9badd9e1dc9be574ef9f395950df0ba9691538dd33106f913`.

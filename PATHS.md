@@ -373,3 +373,5 @@ open. When the record is published or superseded, keep the record and selected
 sanitized hashed excerpts, and remove a raw root that no record names. The
 full rule is in [ADR 0003](docs/adr/0003-raw-evidence-outside-git.md) and
 [the evidence page](docs/evidence.md).
+
+- Easy-to-Medium transfer raw evidence: `easy-to-medium-transfer-2026-12-30`, manifest SHA-256 `b361f4dbc3083fd661837c62905b02dcc530977ce0bce2b27797a3fb1feacca5`.

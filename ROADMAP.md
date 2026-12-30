@@ -76,7 +76,7 @@ before implementation.
 | Easy follow-up studies | After the corrections and CUDA pre-baseline qualification. Keep the LPE3 efficiency study. | Registered separate comparisons for repetition, specification wording, shell instruction, tool discovery, and conditional environment instruction. No Easy result enters M-02. | planned; no new trial or spend authorized |
 | M-01 Qualify Medium | Prepare in parallel. Require grader and runtime evidence before counting M-02. | Exact identities, isolated grading, continuity, event order, evidence retrieval, and spend estimate. | complete: fresh-worker smoke on Satyrn Evals `7e2f888`, Agent `caaaadd`, ds4-py `65584c7` passed qualification and validation; stock was valid and failed 0/18 checks; Pax completed four prompts in one valid conversation and failed 1/18 checks; estimated spend `$1.45`; M-02 approval pending |
 | M-02 Measure plain Medium | After M-01 and the gate order. A fresh no-help model baseline precedes any selected remedy. No Easy result automatically enters M-02. | Final grades, observed stops, frontend differences, invalids, and earliest supported failure diagnosis. | exploratory n=4 per frontend iteration complete on 2026-12-30 with `$12` cap: 8/8 valid, 0/8 passes, 23/144 checks, 7/8 false completions; stock 0/4 and 7/72, Pax 0/4 and 16/72; estimated `$4.65`; [results](docs/research/2026-12-30-m02-plain-medium-baseline-results.md); final M-02 baseline stays separate |
-| Easy-to-Medium transfer | After the exploratory M-02 iteration. Compare fresh plain Pax with Pax plus the measured Easy bundle on the same Medium task and grader. | A registered comparison with fixed sample and cap, measured final grades, false completion, resource use, and a frozen Easy bundle for later Medium work. | preregistered and approved: n=4 per arm, `$8` cap, adapted case `a6846d53...`; [preregistration](docs/research/2026-12-30-easy-to-medium-transfer-preregistration.md) |
+| Easy-to-Medium transfer | After the exploratory M-02 iteration. Compare fresh plain Pax with Pax plus the measured Easy bundle on the same Medium task and grader. | A registered comparison with fixed sample and cap, measured final grades, false completion, resource use, and a frozen Easy bundle for later Medium work. | complete exploratory n=4 per arm: 8/8 valid, 0/8 passes, control 15/72 checks, treatment 18/72; false completions 2/4 versus 4/4; treatment used about 44% fewer tokens and 45% less wall time; adapted Easy bundle frozen as common base with mixed-evidence caveat; estimated `$4.23`; [results](docs/research/2026-12-30-easy-to-medium-transfer-results.md) |
 | M-03 Establish the Feature edition | Use a new identity after the transfer evidence and Easy-bundle freeze. | Qualified wording and a fresh plain Pax control on that edition. | planned |
 | M-03a Establish the Superpowers reference | Use M-03, the frozen Easy bundle, and actual pinned skills. | Reproducible reference run, artifact review, stage omissions, and cost per feature. | planned |
 | M-04 Address one observed failure | Use M-02, the Easy-to-Medium transfer, M-03, and M-03a to select a failure that persists with the Easy bundle. | One intervention, fresh matched control with the frozen Easy bundle, activation record, and verdict. If evidence cannot identify a failure, record the limit and defer the intervention. | candidate |
@@ -115,7 +115,7 @@ home-page finding.
 | Band | What changes | Current evidence |
 | --- | --- | --- |
 | Easy | Prompts, project notes, specs, project files, tool policy, or model settings only. No extensions, guards, acceptance gates, or workflow hooks. | The Mac n=8 block had 6/8 fixed-sample passes against 2/8 for control. E-04 found a descriptive CUDA transfer. E-05 repeated 12 lesson pairs with stock Satyrn Agent only and excluded Pax. E-04 and E-05 corrections and paired regrades are complete; open gaps stay visible. |
-| Medium | Deterministic controls and workflows: guards, gates, acceptance contracts, loop and budget controls, verification, and reusable workflows. | LP.5c tested an acceptance gate on one case and host. Corrected `agentclinic-medium-r2` is integrated at `7e90951`. The fresh-worker non-counted M-01 smoke on 2026-12-29 passed qualification and validation. Stock was valid and failed 0/18 checks; Pax completed four prompts in one valid conversation and failed 1/18 checks. M-01 qualification is complete. The exploratory n=4 per frontend M-02 iteration completed on 2026-12-30: 8/8 valid, 0/8 passes, 23/144 checks, 7/8 false completions, estimated `$4.65`; final M-02 baseline and remedy selection remain open. |
+| Medium | Deterministic controls and workflows: guards, gates, acceptance contracts, loop and budget controls, verification, and reusable workflows. | LP.5c tested an acceptance gate on one case and host. Corrected `agentclinic-medium-r2` is integrated at `7e90951`. The fresh-worker non-counted M-01 smoke on 2026-12-29 passed qualification and validation. Stock was valid and failed 0/18 checks; Pax completed four prompts in one valid conversation and failed 1/18 checks. M-01 qualification is complete. The exploratory n=4 per frontend M-02 iteration completed on 2026-12-30: 8/8 valid, 0/8 passes, 23/144 checks, 7/8 false completions, estimated `$4.65`; final M-02 baseline and remedy selection remain open. The Easy-to-Medium transfer completed 8/8 valid and 0/8 passes; control 15/72 checks and treatment 18/72, treatment lower resource use; the adapted Easy bundle is frozen as the common base with a mixed-evidence caveat; estimated `$4.23`. |
 | Hard | Transfer of a frozen Medium candidate to a larger task set. | No fresh Hard control yet. |
 
 Easy here means the Localpowers workshop learning path. Mellum Easy builds a
@@ -459,10 +459,18 @@ The E-04 Pax treatment is an available candidate. Record any differences if the
 comparison uses an adapted bundle. Measure final grades, false completion,
 typical resource use, and expensive failures.
 
-Give the transfer comparison its own preregistration. The draft is
+Give the transfer comparison its own preregistration. The final record is
 [Easy-to-Medium transfer preregistration](docs/research/2026-12-30-easy-to-medium-transfer-preregistration.md).
 The owner approved n=4 per arm, the `$8` cap, and the adapted case
 `agentclinic-medium-r2-easy`.
+
+The comparison completed on 2026-12-30 with 8/8 valid slots and 0/8 passes.
+Control passed 15/72 checks and treatment passed 18/72; false completions were
+2/4 control and 4/4 treatment. Treatment used about 44% fewer tokens and 45%
+less wall time. The adapted Easy bundle is frozen as the common base with the
+mixed-evidence caveat recorded in the
+[results](docs/research/2026-12-30-easy-to-medium-transfer-results.md).
+The next step is M-03 on a Feature edition with the frozen Easy base.
 Keep the exploratory M-02 records under their original
 identity. Use them for diagnosis. If an Easy component transfers poorly, record
 the regression and measure any proposed change to the bundle separately.

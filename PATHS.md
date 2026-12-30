@@ -14,9 +14,9 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `c9efad2` (code `f7124bd`; origin/main `4ce4474` merged at `ede74b9`; M-01 smoke used `cf452f0`) |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `5af3393` (code `f7124bd`; origin/main `4ce4474` merged at `ede74b9`; M-01 smoke used `cf452f0`) |
 | Satyrn Evals Medium qualification branch | `satyrn-evals` (local branch, no worktree) | `feat/m01-medium-qualification` at `0edb9f0` (historical; corrected r2 integrated at `a515d85`) |
-| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `caaaadd` (origin/main `300f782` merged at `3350f15`) |
+| Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `3a7a775` (origin/main `300f782` merged at `3350f15`; Bonsai 2 9B presence-window patch `0123`) |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `0f17468` (origin/main `e5fa3f2` merged at `baed864`; compaction tail fix at `0f17468`) |
 | Integration helper assets | `satyrn-evals/.worktrees/agentclinic-satyrn-agent-aux` | local helper worktree |
 | Mellum prior work | `../pauleveritt/mellum-worker` | local checkout |
@@ -49,7 +49,7 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `c9efad2` (code `f7124bd`;
+Branch `integration/agentclinic-bonsai9b` at `5af3393` (code `f7124bd`;
 origin/main `4ce4474` merged at `ede74b9`, after `06d9e92` at `c9ae111`;
 M-01 smoke used `cf452f0`).
 This worktree combines the macOS harness fixes, prompt sequences, workshop
@@ -100,8 +100,9 @@ The lock and markdown were refreshed at `c9efad2`. The full fix record is in
 - Added `integration/agentclinic-bonsai9b.lock.json` and
   `integration/agentclinic-bonsai9b.md`. They record the exact stack, model
   choices, prompt-sequence contract, ACP state, and trial results. Both were
-  refreshed at `c9efad2` after recording the ds4-py compaction repair; the
-  earlier records were `3f62485`, `61e3986`, and `b572e59`.
+  refreshed at `5af3393` after recording the ds4-py compaction repair and the
+  Bonsai 2 9B presence-window repair; the earlier records were `c9efad2`,
+  `3f62485`, `61e3986`, and `b572e59`.
 - Adapted the Satyrn Agent harness spike to the model profile design.
 - Recorded the initial Bonsai workshop trial, the second trial, and the Phase 2
   and Phase 3 trial results. All branches and commits remain local.
@@ -169,7 +170,7 @@ The lock and markdown were refreshed at `c9efad2`. The full fix record is in
 
 ### Satyrn Agent integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `caaaadd`. This worktree holds
+Branch `integration/agentclinic-bonsai9b` at `3a7a775`. This worktree holds
 the current Satyrn Agent stack for the integration. The 2026-12-29 sync merged
 upstream `526070f` at `040b65a`, adopted PR #112 stock prompt sequence routing
 through `ds4py.agent_cli`, kept local Pax sequence support, and removed the
@@ -178,8 +179,16 @@ requires in-process Pax sequence support and delegates sequences without child
 processes. The later sync merged upstream `300f782` at `3350f15`, including PR
 #111 Pax test-terminal cleanup and PR #120 closing #118 with child-shell TMPDIR
 and leading-slash workspace path handling. `caaaadd` adds a Darwin `mktemp`
-template in the workspace test. Model-free and abnormal suites: 837 passed;
-`prek run --all-files` passed.
+template in the workspace test. `3a7a775` adds qwen35 patch `0123`, which fixes
+the Bonsai 2 9B presence-window seed at `ds4_session_begin_sampling`. The
+materialized tree hash is `e9704d1ec3c76f383533d1b73f179a543406e5d8`; the
+canonical CUDA library is SHA-256
+`4bfc4af9232ab63c624d9726e52eb66bf2c7f73e090105b03762b58627195dd1` with ABI
+manifest SHA-256
+`0c5d1a067355fe86ed21b5174754afefec5859e75ac7bd6d51e02223091d53f6`. The full
+suite passed 895 tests with 35 skipped using the reviewed local ds4-py
+`0f17468` overlay; `prek run --all-files` passed. See the
+[presence-window repair record](docs/research/2026-12-30-bonsai-presence-window-repair.md).
 
 - Latest main merged with Bonsai 2.5 Metal stack PRs #51, #52, and #90.
 - Merged Bonsai 2 9B Metal and CUDA PRs #106 and #107.
@@ -187,7 +196,7 @@ template in the workspace test. Model-free and abnormal suites: 837 passed;
   the change; the series was canonically re-exported at `f6edbd6` after the
   merge.
 - The Agent lock pins public ds4-py `8b382dc`. Local Pax sequence support uses
-  the reviewed overlay `baed864` installed by
+  the reviewed overlay `0f17468` installed by
   `scripts/install-local-ds4py.sh`; a launcher without in-process sequence
   support is refused.
 - Added the `satyrn-agent acp` entrypoint through the Pax launcher and
@@ -384,3 +393,4 @@ full rule is in [ADR 0003](docs/adr/0003-raw-evidence-outside-git.md) and
 
 - Easy-to-Medium transfer raw evidence: `easy-to-medium-transfer-2026-12-30`, manifest SHA-256 `b361f4dbc3083fd661837c62905b02dcc530977ce0bce2b27797a3fb1feacca5`.
 - M-03 Feature edition raw evidence: `m03-feature-edition-2026-12-30`, manifest SHA-256 `1bc57b1f7d5da7d88a3a08eebb60550b4231c2d0808bee7a0f6315ea4dbed71a`.
+- Bonsai 2 9B presence-window repair evidence: `presence-repair-2026-12-30`, manifest SHA-256 `f05668f1122790fe37597ae21266f58301066e7880f70840d5735eeb13aee652`.

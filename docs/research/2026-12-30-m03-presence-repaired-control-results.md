@@ -174,3 +174,5 @@ The block used one native library build and no matched comparison arm. Two of
 four slots are mechanically invalid. Earlier correctness is unknown because
 per-prompt snapshots are unavailable. These limits prevent a wording or remedy
 claim.
+
+Follow-up: the F4 `image input requires M5 vision support` error was a text-only compaction-content false positive; it is repaired at ds4-py `4f89b08` in the [F4 compaction-vision fix record](2026-12-30-f4-compaction-vision-fix.md). The F4 result stays invalid.

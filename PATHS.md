@@ -14,10 +14,10 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `7a64a84` (code `f7124bd`; origin/main `4ce4474` merged at `ede74b9`; M-01 smoke used `cf452f0`) |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `4b25636` (code `f7124bd`; origin/main `4ce4474` merged at `ede74b9`; M-01 smoke used `cf452f0`) |
 | Satyrn Evals Medium qualification branch | `satyrn-evals` (local branch, no worktree) | `feat/m01-medium-qualification` at `0edb9f0` (historical; corrected r2 integrated at `a515d85`) |
 | Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `3a7a775` (origin/main `300f782` merged at `3350f15`; Bonsai 2 9B presence-window patch `0123`) |
-| ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `0f17468` (origin/main `e5fa3f2` merged at `baed864`; compaction tail fix at `0f17468`) |
+| ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `4f89b08` (origin/main `e5fa3f2` merged at `baed864`; compaction tail fix at `0f17468`; compaction-vision fix at `4f89b08`) |
 | Integration helper assets | `satyrn-evals/.worktrees/agentclinic-satyrn-agent-aux` | local helper worktree |
 | Mellum prior work | `../pauleveritt/mellum-worker` | local checkout |
 | Other Mellum snapshot | `mellum-source` | local snapshot |
@@ -49,7 +49,7 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `7a64a84` (code `f7124bd`;
+Branch `integration/agentclinic-bonsai9b` at `4b25636` (code `f7124bd`;
 origin/main `4ce4474` merged at `ede74b9`, after `06d9e92` at `c9ae111`;
 M-01 smoke used `cf452f0`).
 This worktree combines the macOS harness fixes, prompt sequences, workshop
@@ -100,7 +100,7 @@ The lock and markdown were refreshed at `c9efad2`. The full fix record is in
 - Added `integration/agentclinic-bonsai9b.lock.json` and
   `integration/agentclinic-bonsai9b.md`. They record the exact stack, model
   choices, prompt-sequence contract, ACP state, and trial results. Both were
-  refreshed at `7a64a84` after recording the ds4-py compaction repair and the
+  refreshed at `4b25636` after recording the ds4-py compaction repairs and the
   Bonsai 2 9B presence-window repair; the earlier records were `c9efad2`,
   `3f62485`, `61e3986`, and `b572e59`.
 - Adapted the Satyrn Agent harness spike to the model profile design.
@@ -196,7 +196,7 @@ suite passed 895 tests with 35 skipped using the reviewed local ds4-py
   the change; the series was canonically re-exported at `f6edbd6` after the
   merge.
 - The Agent lock pins public ds4-py `8b382dc`. Local Pax sequence support uses
-  the reviewed overlay `0f17468` installed by
+  the reviewed overlay `4f89b08` installed by
   `scripts/install-local-ds4py.sh`; a launcher without in-process sequence
   support is refused.
 - Added the `satyrn-agent acp` entrypoint through the Pax launcher and
@@ -262,11 +262,11 @@ process for the narrowed Linux `/proc/self` grant. `93e3a8b` adds the upstream
 stock prompt-sequence validation; the local Pax launcher accepts sequences
 when in-process sequence support is present. Full suite: 3,357 passed, 23
 skipped with a temporary HOME; `prek run --all-files` passed. The Satyrn Agent
-lock pins public `8b382dc`; local runs overlay this worktree at `0f17468`.
+lock pins public `8b382dc`; local runs overlay this worktree at `4f89b08`.
 The compaction tail fix at `0f17468` recovers request-scoped tail messages when adopting canonical history; full suite: 3,358 passed, 23 skipped; `prek run --all-files` passed.
 
 The upstream `e5fa3f2` merge changes only `tests/bench/test_bakeoff_restore.py`
-and does not change valid runs. The installer snapshot pin is `0f17468`.
+and does not change valid runs. The installer snapshot pin is `4f89b08`.
 Historical prototype and spike branches were removed or detached during the
 2026-12-29 fork cleanup. Their integrated content lives in the Satyrn Evals
 integration worktree. The unregistered helper directory

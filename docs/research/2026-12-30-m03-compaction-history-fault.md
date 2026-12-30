@@ -1,7 +1,7 @@
 # M-03 compaction history bind fault
 
 - Date: 2026-12-30
-- Status: open infrastructure fault; recorded from M-03 F2 and F3.
+- Status: repaired at ds4-py `0f17468`; fresh M-03 control on the repaired stack pending.
 - Evidence: `localpowers-evidence/m03-feature-edition-2026-12-30`, worker-2
   and worker-3 archives; manifest SHA-256
   `1bc57b1f7d5da7d88a3a08eebb60550b4231c2d0808bee7a0f6315ea4dbed71a`.
@@ -56,5 +56,28 @@ Pax check on every M-03 worker. F1 and F4 did not hit this fault.
    counted M-04 or later Medium trial. Do not reuse or replace the invalid M-03
    slots.
 
-No runtime fix is included here. Do not claim the Feature-edition control supports a wording comparison until
-this fault is repaired and a fresh control is run on the changed stack.
+## Repair and verification (2026-12-30)
+
+Root cause: Pydantic AI's request-scoped tail lowering turns a capability
+instruction part (for example `WrapUpAtLimits`) into trailing
+`SystemPromptPart`/`UserPromptPart` entries on the processed last request and
+merges adjacent requests. The native binder binds that processed request view
+under one key, while canonical history keeps the base request and capability
+request separate and unkeyed. On compaction, `plan_tail` cannot recover the
+bound key and reports the missing record.
+
+Fix at ds4-py `0f17468`: `MessageBinder.adopt` now rejoins canonical adjacent
+requests when their base parts and request-scoped capability tail match a
+bound processed message whose key is absent. The bound processed message is
+reused for compaction, so the native keyed range remains consistent and the
+next turn still runs. The regression test
+`test_compaction_after_wrap_up_limit_keeps_bound_history` covers a scripted
+multi-prompt Agent run with `WrapUpAtLimits`, manual compaction, and a
+subsequent prompt. It failed before the fix with the missing-record error and
+passes after it.
+
+Verification: ds4-py full suite 3,358 passed, 23 skipped; `prek run
+--all-files` and `ty` passed. Local integration is at `0f17468`; the installer
+pin is `0f17468`. The original M-03 F2/F3 records stay invalid. A fresh
+Feature-edition control on the repaired stack remains required before claiming
+a wording comparison.

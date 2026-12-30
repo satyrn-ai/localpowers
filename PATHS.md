@@ -17,7 +17,7 @@ exists.
 | Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `3f62485` (code `f7124bd`; origin/main `4ce4474` merged at `ede74b9`; M-01 smoke used `cf452f0`) |
 | Satyrn Evals Medium qualification branch | `satyrn-evals` (local branch, no worktree) | `feat/m01-medium-qualification` at `0edb9f0` (historical; corrected r2 integrated at `a515d85`) |
 | Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `caaaadd` (origin/main `300f782` merged at `3350f15`) |
-| ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `baed864` (origin/main `e5fa3f2` merged at `baed864`) |
+| ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `0f17468` (origin/main `e5fa3f2` merged at `baed864`; compaction tail fix at `0f17468`) |
 | Integration helper assets | `satyrn-evals/.worktrees/agentclinic-satyrn-agent-aux` | local helper worktree |
 | Mellum prior work | `../pauleveritt/mellum-worker` | local checkout |
 | Other Mellum snapshot | `mellum-source` | local snapshot |
@@ -253,10 +253,11 @@ process for the narrowed Linux `/proc/self` grant. `93e3a8b` adds the upstream
 stock prompt-sequence validation; the local Pax launcher accepts sequences
 when in-process sequence support is present. Full suite: 3,357 passed, 23
 skipped with a temporary HOME; `prek run --all-files` passed. The Satyrn Agent
-lock pins public `8b382dc`; local runs overlay this worktree.
+lock pins public `8b382dc`; local runs overlay this worktree at `0f17468`.
+The compaction tail fix at `0f17468` recovers request-scoped tail messages when adopting canonical history; full suite: 3,358 passed, 23 skipped; `prek run --all-files` passed.
 
 The upstream `e5fa3f2` merge changes only `tests/bench/test_bakeoff_restore.py`
-and does not change valid runs. The installer snapshot pin is `baed864`.
+and does not change valid runs. The installer snapshot pin is `0f17468`.
 Historical prototype and spike branches were removed or detached during the
 2026-12-29 fork cleanup. Their integrated content lives in the Satyrn Evals
 integration worktree. The unregistered helper directory

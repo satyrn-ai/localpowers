@@ -14,7 +14,7 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `d3d01cc` (code `c9ae111`; origin/main `06d9e92` merged at `c9ae111`; M-01 smoke used `cf452f0`) |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `b572e59` (code `00fc1ef`; origin/main `06d9e92` merged at `c9ae111`; M-01 smoke used `cf452f0`) |
 | Satyrn Evals Medium qualification branch | `satyrn-evals` (local branch, no worktree) | `feat/m01-medium-qualification` at `0edb9f0` (historical; corrected r2 integrated at `a515d85`) |
 | Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `caaaadd` (origin/main `300f782` merged at `3350f15`) |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `93e3a8b` (origin/main `b3a7dcc` merged at `93e3a8b`) |
@@ -49,7 +49,7 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `d3d01cc` (code `c9ae111`;
+Branch `integration/agentclinic-bonsai9b` at `b572e59` (code `00fc1ef`;
 origin/main `06d9e92` merged at `c9ae111`, after `4b4e9bd` at `a760b0c`; M-01
 smoke used `cf452f0`).
 This worktree combines the macOS harness fixes, prompt sequences, workshop
@@ -63,14 +63,17 @@ mapping to the upstream timeout contract; `45b601b` aligned new GPU docs with
 local ADR 0008. `7e2f888` made the `/dev/nvidia-caps` grant conditional after
 the fresh-worker validation found that path absent. The later sync merged
 `origin/main` `06d9e92` (PR #113) at `c9ae111` and kept the local
-configuration-block docs. Full suite: 903 passed, 28 skipped, 98 subtests;
+configuration-block docs. The local adapted case `agentclinic-medium-r2-easy`
+is added at `00fc1ef` with hash
+`a6846d538e378e400787c6fc15d6df1d276185208fe865ff031c2ab6caba9f43`.
+Full suite: 903 passed, 28 skipped, 98 subtests;
 static gate and strict site build passed. `cf452f0`
 restored Linux launcher-process sandbox capability application after the first
 M-01 fresh-stack smoke failed. Test-only repair `8b0e869` and environment
 refactor `0f36ff5` followed the smoke. The fresh-worker M-01 smoke passed
 qualification and validation and both smoke trials were mechanically valid; see
 [M-01 Medium smoke fresh-worker results](docs/research/2026-12-29-m01-medium-smoke-fresh-results.md).
-The lock and markdown were refreshed at `d3d01cc`. The full fix record is in
+The lock and markdown were refreshed at `b572e59`. The full fix record is in
 [the local integration fixes record](docs/research/2026-12-26-satyrn-local-integration-fixes.md).
 
 - Merged PR #57 multi-model runs, PR #66 Darwin shell grants, PR #67 seeded agent
@@ -94,7 +97,7 @@ The lock and markdown were refreshed at `d3d01cc`. The full fix record is in
 - Added `integration/agentclinic-bonsai9b.lock.json` and
   `integration/agentclinic-bonsai9b.md`. They record the exact stack, model
   choices, prompt-sequence contract, ACP state, and trial results. Both were
-  refreshed at `d3d01cc` after the PR #113 and ds4-py #98 sync.
+  refreshed at `b572e59` after adding the Easy-bundle Medium case revision.
 - Adapted the Satyrn Agent harness spike to the model profile design.
 - Recorded the initial Bonsai workshop trial, the second trial, and the Phase 2
   and Phase 3 trial results. All branches and commits remain local.

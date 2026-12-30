@@ -159,6 +159,15 @@ then T3; W4 runs T4 then C4. Each worker still has a two-hour lifetime bound
 from pod creation. The sample of 8 slots, arms, case revisions, and `$8` cap do
 not change. Results report this infrastructure fact.
 
+A second capacity amendment was recorded at 2026-12-30T03:20Z, before T4.
+W1 and W2 ran on a 125 GB RAM, 16 vCPU cgroup-v2 host. W3 and W4 ran on a
+100 GB RAM, 6 vCPU cgroup-v2 host because the first host was not available
+after W2. The balanced schedule still puts C1, T1 and T2, C2 on the first
+host and C3, T3 and T4, C4 on the second host. Host profile SHA-256 remained
+`604841f2f8dfa3c0e329d0d027ce4891b6380b1e23f9a1bd6015c5f26c87b6fd`. The
+sample, arms, cases, and `$8` cap do not change. Results report this host
+hardware difference.
+
 ## Measurements and reporting
 
 For every scheduled slot, report the worker, arm, case hash, run id, mechanical

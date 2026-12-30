@@ -14,7 +14,7 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `61e3986` (code `ede74b9`; origin/main `4ce4474` merged at `ede74b9`; M-01 smoke used `cf452f0`) |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `3f62485` (code `f7124bd`; origin/main `4ce4474` merged at `ede74b9`; M-01 smoke used `cf452f0`) |
 | Satyrn Evals Medium qualification branch | `satyrn-evals` (local branch, no worktree) | `feat/m01-medium-qualification` at `0edb9f0` (historical; corrected r2 integrated at `a515d85`) |
 | Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `caaaadd` (origin/main `300f782` merged at `3350f15`) |
 | ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `baed864` (origin/main `e5fa3f2` merged at `baed864`) |
@@ -49,7 +49,7 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `61e3986` (code `ede74b9`;
+Branch `integration/agentclinic-bonsai9b` at `3f62485` (code `f7124bd`;
 origin/main `4ce4474` merged at `ede74b9`, after `06d9e92` at `c9ae111`;
 M-01 smoke used `cf452f0`).
 This worktree combines the macOS harness fixes, prompt sequences, workshop
@@ -76,7 +76,7 @@ M-01 fresh-stack smoke failed. Test-only repair `8b0e869` and environment
 refactor `0f36ff5` followed the smoke. The fresh-worker M-01 smoke passed
 qualification and validation and both smoke trials were mechanically valid; see
 [M-01 Medium smoke fresh-worker results](docs/research/2026-12-29-m01-medium-smoke-fresh-results.md).
-The lock and markdown were refreshed at `61e3986`. The full fix record is in
+The lock and markdown were refreshed at `3f62485`. The full fix record is in
 [the local integration fixes record](docs/research/2026-12-26-satyrn-local-integration-fixes.md).
 
 - Merged PR #57 multi-model runs, PR #66 Darwin shell grants, PR #67 seeded agent
@@ -100,8 +100,8 @@ The lock and markdown were refreshed at `61e3986`. The full fix record is in
 - Added `integration/agentclinic-bonsai9b.lock.json` and
   `integration/agentclinic-bonsai9b.md`. They record the exact stack, model
   choices, prompt-sequence contract, ACP state, and trial results. Both were
-  refreshed at `61e3986` after the upstream PR #114 sync; the earlier case
-  record was `b572e59`.
+  refreshed at `3f62485` after adding the M-03 Feature edition case; the
+  earlier records were `61e3986` and `b572e59`.
 - Adapted the Satyrn Agent harness spike to the model profile design.
 - Recorded the initial Bonsai workshop trial, the second trial, and the Phase 2
   and Phase 3 trial results. All branches and commits remain local.

@@ -106,6 +106,33 @@ merge commits include #67 `60bf3121d70358900b48dfc862c605fcc2424514`, #89
   case files, and case hashes are unchanged. Local integration merged it at
   `c9ae111` and kept its configuration-block docs; full tests passed 903 with 28
   skipped and 98 subtests. No issue closed.
+- `ds4-py#99` (`test/pty-interrupt-race`, test-only pty flake fix) merged
+  upstream as `e5fa3f2b2230396cbdde0e8aa61922b8d958452c` from reviewed head
+  `e2a2259ae93ede1c87fc277f40ae87c31c022018`. All 6 CI checks passed before
+  merge. The diff changes `tests/bench/test_bakeoff_restore.py` only; no
+  production code or valid-run behavior changed. The remote branch and local
+  worktree are removed. Local integration merged it at `baed864`; full tests
+  passed 3,357 with 23 skipped, and the installer overlay pin is `baed864`.
+  No issue closed.
+- `satyrn-evals#114` (upstreamed `evidence-index` command and spec/ADR,
+  `Refs #73`) merged upstream as
+  `4ce44742bc34b8f3e3480a0a86b302aca8d86b62` from reviewed head
+  `d9cbb416176c3ef6a7ab7722234e4fbb44ec4f4a`. All CI checks passed; the
+  merged file blobs match the reviewed head. The change adds the upstream
+  hardened `evidence.py`, `test_evidence.py`, spec, ADR split, docs, and CLI
+  command with no case hash changes. Local integration merged it at `ede74b9`
+  and recorded the sync at `61e3986`. The upstream hardened evidence code and
+  tests are kept; local ADR numbering is preserved with ADR 0017 for the
+  upstream ADR 0006 retention policy and ADR 0008 for the index command.
+  Local manifest fields and both Medium r2 case hashes are unchanged. See the
+  Full suite: 908 passed, 28 skipped, 98 subtests; static gate and strict
+  site build passed.
+- `satyrn-evals#73` closed as `CLOSED` / `COMPLETED` after `#114` merged. Both
+  Localpowers ADR 0003 links to the merged upstream ADR 0008 and raw evidence
+  index design returned HTTP 200 after merge; all five acceptance criteria are
+  met. Labels on the closed issue are `localpowers` only. The closing comment
+  cites `4ce4474` and the verified links. Only `satyrn-evals#100` remains an
+  open `blocker`-labeled issue.
 
 Other upstream delivery facts:
 

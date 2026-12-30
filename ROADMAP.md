@@ -77,7 +77,7 @@ before implementation.
 | M-01 Qualify Medium | Prepare in parallel. Require grader and runtime evidence before counting M-02. | Exact identities, isolated grading, continuity, event order, evidence retrieval, and spend estimate. | complete: fresh-worker smoke on Satyrn Evals `7e2f888`, Agent `caaaadd`, ds4-py `65584c7` passed qualification and validation; stock was valid and failed 0/18 checks; Pax completed four prompts in one valid conversation and failed 1/18 checks; estimated spend `$1.45`; M-02 approval pending |
 | M-02 Measure plain Medium | After M-01 and the gate order. A fresh no-help model baseline precedes any selected remedy. No Easy result automatically enters M-02. | Final grades, observed stops, frontend differences, invalids, and earliest supported failure diagnosis. | exploratory n=4 per frontend iteration complete on 2026-12-30 with `$12` cap: 8/8 valid, 0/8 passes, 23/144 checks, 7/8 false completions; stock 0/4 and 7/72, Pax 0/4 and 16/72; estimated `$4.65`; [results](docs/research/2026-12-30-m02-plain-medium-baseline-results.md); final M-02 baseline stays separate |
 | Easy-to-Medium transfer | After the exploratory M-02 iteration. Compare fresh plain Pax with Pax plus the measured Easy bundle on the same Medium task and grader. | A registered comparison with fixed sample and cap, measured final grades, false completion, resource use, and a frozen Easy bundle for later Medium work. | complete exploratory n=4 per arm: 8/8 valid, 0/8 passes, control 15/72 checks, treatment 18/72; false completions 2/4 versus 4/4; treatment used about 44% fewer tokens and 45% less wall time; adapted Easy bundle frozen as common base with mixed-evidence caveat; estimated `$4.23`; [results](docs/research/2026-12-30-easy-to-medium-transfer-results.md) |
-| M-03 Establish the Feature edition | Use a new identity after the transfer evidence and Easy-bundle freeze. | Qualified wording and a fresh plain Pax control on that edition. | preregistered: `agentclinic-medium-r2-feature-easy` (`d2db34d5...`), n=4 plain Pax control, `$8` cap; [preregistration](docs/research/2026-12-30-m03-feature-edition-preregistration.md) |
+| M-03 Establish the Feature edition | Use a new identity after the transfer evidence and Easy-bundle freeze. | Qualified wording and a fresh plain Pax control on that edition. | control complete with infrastructure fault: case `agentclinic-medium-r2-feature-easy` (`d2db34d5...`, qualified); 4 slots; 2 valid, 2 mechanical invalid (compaction history bind fault); 0/4 passes, 10/72 all-record checks, 6/36 valid-only, 1 false completion; estimated `$1.91`; [results](docs/research/2026-12-30-m03-feature-edition-results.md) |
 | M-03a Establish the Superpowers reference | Use M-03, the frozen Easy bundle, and actual pinned skills. | Reproducible reference run, artifact review, stage omissions, and cost per feature. | planned |
 | M-04 Address one observed failure | Use M-02, the Easy-to-Medium transfer, M-03, and M-03a to select a failure that persists with the Easy bundle. | One intervention, fresh matched control with the frozen Easy bundle, activation record, and verdict. If evidence cannot identify a failure, record the limit and defer the intervention. | candidate |
 | M-05 Deliver the first Localpowers workflow | Build a small Pax plugin from M-04 evidence on the frozen Easy bundle base. Covers the LP.5e direction. | One bounded repair, independent Harness test, and two-way Superpowers handoff. | candidate |
@@ -470,7 +470,13 @@ Control passed 15/72 checks and treatment passed 18/72; false completions were
 less wall time. The adapted Easy bundle is frozen as the common base with the
 mixed-evidence caveat recorded in the
 [results](docs/research/2026-12-30-easy-to-medium-transfer-results.md).
-The next step is M-03 on a Feature edition with the frozen Easy base.
+M-03 established the qualified Feature edition case `agentclinic-medium-r2-feature-easy`
+with the frozen Easy base. Its four-slot control completed with two valid and
+two mechanically invalid slots (the same compaction history bind fault), no
+passes, 10/72 all-record checks, 6/36 valid-only checks, and one false
+completion. The control is inconclusive until the compaction fault is repaired
+and a fresh control is run on a changed stack. See the
+[M-03 results](docs/research/2026-12-30-m03-feature-edition-results.md).
 Keep the exploratory M-02 records under their original
 identity. Use them for diagnosis. If an Easy component transfers poorly, record
 the regression and measure any proposed change to the bundle separately.

@@ -1,8 +1,10 @@
 # M-03a Superpowers reference results
 
 - Date: 2026-12-30
-- Status: one-slot reference sample complete. The counted slot R1 is in the
-  fixed sample and is mechanically invalid with outcome `timeout`.
+- Status: block stopped at the validation gate. The preregistered slot R1 was
+  launched in error after the skill-bearing validation smoke returned
+  mechanically invalid (`timeout`). The run is kept as a protocol deviation
+  and raw evidence; it is not a valid preregistered reference sample.
 - Purpose: record the first pinned Superpowers reference trial on the repaired
   Medium Feature edition with the frozen Easy bundle.
 - Related records:
@@ -70,9 +72,11 @@ completed with successful `run_end`. The smoke had 281 turns, 278 tool calls,
 3 failed tool calls, 7 compactions, and 111,749 tokens.
 
 The preregistration required a mechanically valid validation smoke before
-slot 1. The validation smoke did not meet that gate. The owner approved
-proceeding with counted slot R1. Record this gate deviation; do not remove
-the validation timeout from the record.
+slot 1. The validation smoke did not meet that gate. The validation gate therefore failed. The preregistration required mechanical
+validity before slot 1, so the block should have stopped. The owner's general
+approval to proceed did not amend that gate. I launched R1 in error. Record the
+gate failure and the protocol deviation; do not remove the validation timeout
+or present R1 as a compliant preregistered run.
 
 ## Slot R1 result
 
@@ -152,6 +156,15 @@ The protocol violations are: no decisions file or other required stage
 artifact was written; only `using-superpowers` loaded; and no commit was made.
 There were no clarification or approval requests and no fixed responses were
 used in the trace.
+
+## Protocol deviation
+
+R1 should not have started. The preregistration required a mechanically valid
+validation smoke before slot 1, and the smoke failed with `mechanical_status:
+invalid` and `outcome_reason: timeout`. The earlier owner approval did not
+waive that requirement in writing before the slot started. The block stops at
+the validation gate. Keep R1 raw evidence and cost, but do not count R1 as a
+compliant preregistered reference trial or use it for a Superpowers claim.
 
 ## Cost and evidence
 

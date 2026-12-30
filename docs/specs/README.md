@@ -12,3 +12,4 @@ behavior, public contracts, or bounded research runs.
 | 2026-12-28 | [LP.5c acceptance verification and completion enforcement design](2026-12-28-lp5c-acceptance-verification-design.md) | Case-owned public acceptance check, bounded Harness RequireVerification and Goal policy, and preregistered experiment design. |
 | 2026-12-29 | [Evaluation reporting CLI design](2026-12-29-reporting-cli-design.md) | Public record and runner state reconciliation, identity checks, per-arm statistics, directional statements, and a qualified budget index. |
 | 2026-12-30 | [Model-free runtime checks design](2026-12-30-model-free-runtime-checks-design.md) | Read-only workspace environment checks and model-free Agent/Pax runtime probes. |
+| 2026-12-30 | [M-04 per-feature acceptance contract design](2026-12-30-m04-per-feature-acceptance-contract-design.md) | Draft: ordered public acceptance contracts for prompt-sequence cases and per-feature completion gate evidence. |

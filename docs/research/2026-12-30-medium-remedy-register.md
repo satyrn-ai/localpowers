@@ -1,0 +1,79 @@
+# Medium remedy register
+
+- Date: 2026-12-30
+- Status: M-04 candidate register. No paid M-04 trial is authorized.
+- Purpose: record observed Medium failures that persist with the frozen Easy
+  bundle, merge overlapping candidates, and select one candidate for a draft
+  spec, user documentation, and plan.
+- Sources: [M-02 results](2026-12-30-m02-plain-medium-baseline-results.md),
+  [Easy-to-Medium transfer results](2026-12-30-easy-to-medium-transfer-results.md),
+  [M-03 results](2026-12-30-m03-feature-edition-results.md),
+  [LP.5c acceptance verification results](2026-12-28-lp5c-acceptance-verification-results.md),
+  [harvest inventory](2026-12-25-harvest-inventory.md),
+  [workshop extension inventory](2026-12-25-ai-dev-workshop-harvest.md#extension-inventory),
+  [AgentClinic harvest](2026-12-25-agentclinic-harvest.md),
+  [Tinypowers harvest](2026-12-25-tinypowers-harvest.md), and
+  [Superpowers harvest](2026-12-25-superpowers-harvest.md).
+
+## Observed failure evidence
+
+| Failure pattern | M-02 plain baseline | Easy-to-Medium transfer | M-03 Feature edition |
+| --- | --- | --- | --- |
+| False completion with unmet requirements | 7/8 slots; 0/8 passes | 6/8 slots; control 2/4, treatment 4/4; 0/8 passes | F1: 1/2 valid slots false completion; F1 3/18 checks |
+| Expensive Feature 3/4 loops and repeated work | Feature 4 held 335,418 of 464,389 tokens and 26 of 31 compactions | Treatment still used 135,176 tokens and 188 turns in T4; control 174,051 tokens and 371 turns | 500,615 tokens, 953 turns, 33 compactions across 4 slots; F4 hit `request_limit` |
+| Feature 4 contract failures | 0/40 checks | Control 0/20; treatment 4/20 (all T4) | 0/20 observed |
+| Compaction history integrity | No failure in 8 slots | No mechanical compaction fault | F2 and F3 mechanical invalid, exit 1, no outcome reason; `compaction history does not cover the bound transcript: missing ['ec4969bd...']` |
+| Public acceptance gate behavior | Not applied | Not applied | Not applied |
+| Live-server spiral | No dominant live-server trace in this block | No dominant live-server trace | No dominant live-server trace |
+
+The false-completion pattern is the most persistent model failure across all
+three Medium blocks. Feature 3 and Feature 4 carry the highest resource cost,
+but the sample cannot yet separate a loop remedy from a completion-contract
+remedy. The M-03 compaction fault is an infrastructure failure, not a model
+remedy target, and it blocks a clean M-03 control.
+
+## Candidate register
+
+| ID | Failure pattern | Source commit and path | Historical evidence | Current equivalent | Proposed disposition |
+| --- | --- | --- | --- | --- | --- |
+| MR-1 | Agent declares completion while public requirements fail | LP.5c gate at `63427f7`; `docs/acceptance-verification.md`; `docs/specs/2026-12-28-lp5c-acceptance-verification-design.md`; `cases/agentclinic-workshop-01-complaints-board-lp5c-acceptance-r2` | LP.5c on Easy Phase 2: gate arm 5/8 fixed-sample passes, acceptance control 2/8, base control 2/8; false completions dropped 3 to 1; one gate false accept | Satyrn Agent `RequireVerification` + `Goal` flags; Evals `inputs.acceptance`; one check per case; not active on Medium Feature edition | **Selected for M-04 draft**: extend to per-feature public acceptance contracts on the Feature edition, then compare a fresh matched plain Pax control with the gate arm under the frozen Easy bundle. No paid trial until the compaction fault is fixed and M-03 control is rerun on the changed stack. |
+| MR-2 | Repeated expensive work and request-limit exhaustion in Features 3 and 4 | LP.5d candidate; `ToolErrorRecovery`, `LLMCompaction`, compaction-tail capabilities; harvest loop-detector and wrap-up controls | M-02 and transfer show high tokens, turns, compactions, and failed tool calls; loop detector not active in Medium blocks | No counted loop intervention on Medium; `LP.5d` remains a candidate | Defer behind MR-1. First measure repeated identical calls and opportunities in the clean Feature edition control. Do not add a loop guard ahead of diagnosis. |
+| MR-3 | Compaction checkpoint loses a bound transcript message | Satyrn Agent `capabilities/compaction_tail.py`; ds4-py compaction/session path; M-03 F2 and F3 stderr | First observed in M-03 F2 and F3; 2/4 slots mechanical invalid, exit 1, no outcome reason | Same stack `3f62485` / `caaaadd` / `baed864`; no repair yet | **Repair prerequisite**: diagnose and fix the compaction bind fault before another paid Medium block. Treat it as infrastructure, not a remedy. Record a fresh control if the stack changes. |
+| MR-4 | Feature 4 identity, resolve, reopen, and order checks fail | M-02 and transfer grader results; `cases/agentclinic-medium-r2-feature-easy/grader/` | M-02 0/40 checks; transfer control 0/20, treatment 4/20; M-03 0/20 observed | Hidden grader checks; public acceptance contract absent | Merge into MR-1 for the public contract surface. Do not create a second Feature 4 remedy before the contract gate is measured. |
+| MR-5 | Missing or duplicated turns, trace gaps, or completion follow-up faults | Satyrn Agent/evals integration; LP.5c history; prior integration repairs | Earlier fixes restored four-prompt continuity and model-free checks; transfer and M-03 traces show all prompt spans started except failures recorded above | Current stack passes model-free four-prompt and prompt continuity checks | Closed for the current stack except MR-3. Keep the model-free checks in qualification; do not reopen without new trace evidence. |
+| MR-6 | Live-server spiral and broad search/tool loops | Easy harvest: workshop server controls and search controls; `EASY-PATHOLOGY-REVIEW.tmp.md` | Easy event search and Easy bundle work addressed live-server and discovery behavior | Frozen Easy bundle `AGENTS.md` prohibits live servers and scopes verification; no dominant live-server evidence in Medium blocks | Deferred. Keep the Easy controls in the frozen base; do not add a Medium server guard without observed Medium evidence. |
+
+## Selected candidate and scope
+
+MR-1 is selected for the M-04 draft: a **per-feature public acceptance
+contract** for the Feature edition on top of the existing LP.5c acceptance
+gate. It targets the persistent false-completion pattern with the strongest
+evidence across M-02, transfer, and M-03. It reuses the existing public
+acceptance trust boundary: the case owns public checks and digests, the arm
+owns gate policy, and the hidden grader remains the final oracle.
+
+The draft must solve one gap from LP.5c: the current case declaration has one
+acceptance check, while the Medium task has four ordered prompts and needs a
+check at each feature boundary. Do not expose hidden grader files. Do not
+change the frozen Easy bundle. Do not combine the contract gate with a loop
+remedy, a wording change, a model profile, or a new compaction policy.
+
+## Merge, ownership, and permissions
+
+- Merge MR-4 into MR-1 because both describe unmet public requirements.
+- Keep MR-2 deferred as a separate mechanism study.
+- Keep MR-3 separate as an infrastructure repair prerequisite.
+- MR-5 is closed for the current stack; MR-6 stays in Easy history unless
+  Medium evidence appears.
+- No workshop code is proposed for redistribution in MR-1. The gate builds on
+  local Satyrn Agent, Satyrn Evals, and Pydantic AI Harness code already in
+  this repository's local integration. Any later reuse of workshop code needs
+  its source-specific permission recorded before redistribution.
+
+## Draft records
+
+- [M-04 per-feature acceptance contract design](../specs/2026-12-30-m04-per-feature-acceptance-contract-design.md)
+- [Feature acceptance contract user documentation](../feature-acceptance-contract.md)
+- [M-04 per-feature acceptance contract plan](../plans/2026-12-30-m04-per-feature-acceptance-contract.md)
+
+These are drafts for review. They do not authorize a paid M-04 trial.

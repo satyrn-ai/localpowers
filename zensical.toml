@@ -26,6 +26,7 @@ nav = [
   { "Evaluation reporting CLI" = "reporting-cli.md" },
   { "Model-free runtime checks" = "qualification-checks.md" },
   { "Acceptance verification" = "acceptance-verification.md" },
+  { "Feature acceptance contract" = "feature-acceptance-contract.md" },
   { "Development process" = "sdd.md" },
   { "Raw evidence" = "evidence.md" },
   { "Glossary" = "glossary.md" },

@@ -42,8 +42,8 @@ their native identities; do not pool them with this post-fix cohort.
 | Weights SHA-256 | `3561df7ac7d26a71ffa991ac2db740b10841c3a350aa2676ccd3ff5d428b4e8b` |
 | Model profile SHA-256 | `14889906891bb7b0d768a37d44dc4aa3dc2b084125648a92537f5b6ff16fb3f4` |
 | Host profile SHA-256 | `604841f2f8dfa3c0e329d0d027ce4891b6380b1e23f9a1bd6015c5f26c87b6fd` |
-| Native library SHA-256 | `4bfc4af9232ab63c624d9726e52eb66bf2c7f73e090105b03762b58627195dd1` |
-| ABI manifest SHA-256 | `0c5d1a067355fe86ed21b5174754afefec5859e75ac7bd6d51e02223091d53f6` |
+| Native library SHA-256 | `6451555ddf64adf1aa9ba38ee310d4e6bb6026a929bc37e78484b192176c972d` |
+| ABI manifest SHA-256 | `d9af52db69a15712231d1fce8fbb6c622196f5934718ecccbcf048d5f25b79ce` |
 | Deployment archive | `presence-code-clean.tgz`, SHA-256 `96e13b1be589ab8332210a0c45f3f83b723d6bb9c867abda62c24c7769dcd4a5`, 1,805 files |
 | Tree manifest SHA-256 | `70d4ffef0931f537bc441f78de4f6d353018828a06259176feb8c6e1a2a2a259` |
 | qwen35 patch series | `0001-0123`; materialized tree hash `e9704d1ec3c76f383533d1b73f179a543406e5d8` |
@@ -85,3 +85,21 @@ M-03 or transfer cohorts.
 Evidence goes outside Git under
 `localpowers-evidence/m03-presence-repaired-control-2026-12-30` with a manifest
 and SHA-256.
+
+
+## Dated amendment before slot 1 (2026-12-30)
+
+The first W1 validation smoke failed mechanically because the first rebuilt
+canonical ABI manifest used only ds4-py core bindings and omitted the Satyrn
+Agent extension bindings (`ds4_engine_has_dflash` and related probes were
+absent). No counted slot started. The same patch tree was rebuilt in the
+Satyrn Agent environment with the extension entry points present; the manifest
+now has 80 bindings, including the Satyrn extension bindings, and 58 required
+bindings pass with layouts ok. The corrected native identity is:
+`libds4.so` SHA-256
+`6451555ddf64adf1aa9ba38ee310d4e6bb6026a929bc37e78484b192176c972d`;
+ABI manifest SHA-256
+`d9af52db69a15712231d1fce8fbb6c622196f5934718ecccbcf048d5f25b79ce`.
+The deployment archive and tree manifest are unchanged. The failed validation
+attempt stays under the evidence root as
+`attempts/worker-1-validation-failure`; W1 F1 has not started.

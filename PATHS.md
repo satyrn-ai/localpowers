@@ -183,9 +183,9 @@ template in the workspace test. `3a7a775` adds qwen35 patch `0123`, which fixes
 the Bonsai 2 9B presence-window seed at `ds4_session_begin_sampling`. The
 materialized tree hash is `e9704d1ec3c76f383533d1b73f179a543406e5d8`; the
 canonical CUDA library is SHA-256
-`4bfc4af9232ab63c624d9726e52eb66bf2c7f73e090105b03762b58627195dd1` with ABI
+`6451555ddf64adf1aa9ba38ee310d4e6bb6026a929bc37e78484b192176c972d` with ABI
 manifest SHA-256
-`0c5d1a067355fe86ed21b5174754afefec5859e75ac7bd6d51e02223091d53f6`. The full
+`d9af52db69a15712231d1fce8fbb6c622196f5934718ecccbcf048d5f25b79ce`. The full
 suite passed 895 tests with 35 skipped using the reviewed local ds4-py
 `0f17468` overlay; `prek run --all-files` passed. See the
 [presence-window repair record](docs/research/2026-12-30-bonsai-presence-window-repair.md).
@@ -393,4 +393,4 @@ full rule is in [ADR 0003](docs/adr/0003-raw-evidence-outside-git.md) and
 
 - Easy-to-Medium transfer raw evidence: `easy-to-medium-transfer-2026-12-30`, manifest SHA-256 `b361f4dbc3083fd661837c62905b02dcc530977ce0bce2b27797a3fb1feacca5`.
 - M-03 Feature edition raw evidence: `m03-feature-edition-2026-12-30`, manifest SHA-256 `1bc57b1f7d5da7d88a3a08eebb60550b4231c2d0808bee7a0f6315ea4dbed71a`.
-- Bonsai 2 9B presence-window repair evidence: `presence-repair-2026-12-30`, manifest SHA-256 `f05668f1122790fe37597ae21266f58301066e7880f70840d5735eeb13aee652`.
+- Bonsai 2 9B presence-window repair evidence: `presence-repair-2026-12-30`, manifest SHA-256 `9a3b5f4befb9cd8c52df25e48d31fe129bdcd6a82d07ac3ae4899186866a367f`.

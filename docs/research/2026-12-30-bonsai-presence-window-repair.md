@@ -5,7 +5,7 @@
   rebuilt; no new paid batch launched. Historical blocks on the pre-fix native
   library keep their recorded identities and need explicit deviation labels.
 - Evidence: `localpowers-evidence/presence-repair-2026-12-30`; manifest
-  SHA-256 `f05668f1122790fe37597ae21266f58301066e7880f70840d5735eeb13aee652`.
+  SHA-256 `9a3b5f4befb9cd8c52df25e48d31fe129bdcd6a82d07ac3ae4899186866a367f`.
 - Related: [M-03 repaired control results](2026-12-30-m03-repaired-control-results.md),
   [Easy-to-Medium transfer results](2026-12-30-easy-to-medium-transfer-results.md),
   [M-02 plain Medium baseline results](2026-12-30-m02-plain-medium-baseline-results.md),
@@ -81,11 +81,11 @@ and was deleted after retrieval; estimated cost is about `$0.07`.
 
 | New native identity | Value |
 | --- | --- |
-| Native library SHA-256 | `4bfc4af9232ab63c624d9726e52eb66bf2c7f73e090105b03762b58627195dd1` |
-| ABI manifest SHA-256 | `0c5d1a067355fe86ed21b5174754afefec5859e75ac7bd6d51e02223091d53f6` |
-| `libds4.so.gz` SHA-256 | `2bb1c87695c21dd3e2cd4a834e59092bc3bedf35867a20b1ff040574c51c7122` |
-| `libds4.abi.json.gz` SHA-256 | `0687e8d02487a8a0e774781eb726df935592c8f8bd107e3d51578b9b6af04443` |
-| `ds4py check` | 58 required bindings ok; layouts ok |
+| Native library SHA-256 | `6451555ddf64adf1aa9ba38ee310d4e6bb6026a929bc37e78484b192176c972d` |
+| ABI manifest SHA-256 | `d9af52db69a15712231d1fce8fbb6c622196f5934718ecccbcf048d5f25b79ce` |
+| `libds4.so.gz` SHA-256 | `80d933a91e565ce963c2362958022621ccb8dd0c3da8aff00da16e21b4299ecf` |
+| `libds4.abi.json.gz` SHA-256 | `90ef386d973ac35a9a78dcece6ba97a51d853260e9062c781fda8dabc62b2462` |
+| `ds4py check` | 80 bindings including Satyrn extension bindings; 58 required ok; layouts ok |
 | Deployment archive | `presence-code-clean.tgz`, SHA-256 `96e13b1be589ab8332210a0c45f3f83b723d6bb9c867abda62c24c7769dcd4a5`, 1,805 files |
 | Tree manifest SHA-256 | `70d4ffef0931f537bc441f78de4f6d353018828a06259176feb8c6e1a2a2a259` |
 

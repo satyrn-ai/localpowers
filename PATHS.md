@@ -394,3 +394,6 @@ full rule is in [ADR 0003](docs/adr/0003-raw-evidence-outside-git.md) and
 - Easy-to-Medium transfer raw evidence: `easy-to-medium-transfer-2026-12-30`, manifest SHA-256 `b361f4dbc3083fd661837c62905b02dcc530977ce0bce2b27797a3fb1feacca5`.
 - M-03 Feature edition raw evidence: `m03-feature-edition-2026-12-30`, manifest SHA-256 `1bc57b1f7d5da7d88a3a08eebb60550b4231c2d0808bee7a0f6315ea4dbed71a`.
 - Bonsai 2 9B presence-window repair evidence: `presence-repair-2026-12-30`, manifest SHA-256 `1b59923bfc8ae922ffc72fcd99d932eeeb38f0432ae913870cc10cbc1849feb8`.
+- M-03 quality-arm raw evidence: `m03-repaired-control-2026-12-30`, manifest SHA-256 `c45b9573eb5dee52418d23a3b65843a56ab51420efbed24ae9e1828996377410`.
+- M-03 presence-repaired control raw evidence: `m03-presence-repaired-control-2026-12-30`, manifest SHA-256 `9336e9a7d813cdb61118e0fe595b6e0ebd6e997ba75f5e9429b268d9aa2f460f`.
+- M-03 post-fix control raw evidence: `m03-presence2-control-2026-12-30`, manifest SHA-256 `f71e71f16f732fccc91279e276b4d3443034d620ac42609ad3e27a522b0889f9`.

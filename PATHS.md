@@ -14,10 +14,10 @@ exists.
 | Role | Path from `~/projects/satyrn` | Branch and commit |
 | --- | --- | --- |
 | Localpowers | `localpowers` | `main`, current local repository |
-| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `3f59e78` (code `7e2f888`; origin/main `4b4e9bd` merged at `a760b0c`; M-01 smoke used `cf452f0`) |
+| Satyrn Evals integration | `satyrn-evals/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `d3d01cc` (code `c9ae111`; origin/main `06d9e92` merged at `c9ae111`; M-01 smoke used `cf452f0`) |
 | Satyrn Evals Medium qualification branch | `satyrn-evals` (local branch, no worktree) | `feat/m01-medium-qualification` at `0edb9f0` (historical; corrected r2 integrated at `a515d85`) |
 | Satyrn Agent integration | `satyrn-agent/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `caaaadd` (origin/main `300f782` merged at `3350f15`) |
-| ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `65584c7` |
+| ds4-py integration | `ds4-py/.worktrees/integration-agentclinic` | `integration/agentclinic-bonsai9b` at `93e3a8b` (origin/main `b3a7dcc` merged at `93e3a8b`) |
 | Integration helper assets | `satyrn-evals/.worktrees/agentclinic-satyrn-agent-aux` | local helper worktree |
 | Mellum prior work | `../pauleveritt/mellum-worker` | local checkout |
 | Other Mellum snapshot | `mellum-source` | local snapshot |
@@ -49,8 +49,9 @@ the current stack. They can change during later cycles.
 
 ### Satyrn Evals integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `3f59e78` (code `7e2f888`;
-origin/main `4b4e9bd` merged at `a760b0c`; M-01 smoke used `cf452f0`).
+Branch `integration/agentclinic-bonsai9b` at `d3d01cc` (code `c9ae111`;
+origin/main `06d9e92` merged at `c9ae111`, after `4b4e9bd` at `a760b0c`; M-01
+smoke used `cf452f0`).
 This worktree combines the macOS harness fixes, prompt sequences, workshop
 cases, imported AgentClinic suites, and the LP.2 and LP.3 gap work. The
 2026-12-29 sync merged `origin/main` `d41d763` (PRs #66-#68, #79-#81, #83, #85,
@@ -60,14 +61,16 @@ launcher deltas. The later sync merged `origin/main` `4b4e9bd` (PR #110 GPU
 targets and PR #112 closing #101) at `a760b0c` and reconciled local cleanup
 mapping to the upstream timeout contract; `45b601b` aligned new GPU docs with
 local ADR 0008. `7e2f888` made the `/dev/nvidia-caps` grant conditional after
-the fresh-worker validation found that path absent. Full suite: 900 passed, 28
-skipped, 98 subtests; static gate and strict site build passed. `cf452f0`
+the fresh-worker validation found that path absent. The later sync merged
+`origin/main` `06d9e92` (PR #113) at `c9ae111` and kept the local
+configuration-block docs. Full suite: 903 passed, 28 skipped, 98 subtests;
+static gate and strict site build passed. `cf452f0`
 restored Linux launcher-process sandbox capability application after the first
 M-01 fresh-stack smoke failed. Test-only repair `8b0e869` and environment
 refactor `0f36ff5` followed the smoke. The fresh-worker M-01 smoke passed
 qualification and validation and both smoke trials were mechanically valid; see
 [M-01 Medium smoke fresh-worker results](docs/research/2026-12-29-m01-medium-smoke-fresh-results.md).
-The lock and markdown were refreshed at `3f59e78`. The full fix record is in
+The lock and markdown were refreshed at `d3d01cc`. The full fix record is in
 [the local integration fixes record](docs/research/2026-12-26-satyrn-local-integration-fixes.md).
 
 - Merged PR #57 multi-model runs, PR #66 Darwin shell grants, PR #67 seeded agent
@@ -91,7 +94,7 @@ The lock and markdown were refreshed at `3f59e78`. The full fix record is in
 - Added `integration/agentclinic-bonsai9b.lock.json` and
   `integration/agentclinic-bonsai9b.md`. They record the exact stack, model
   choices, prompt-sequence contract, ACP state, and trial results. Both were
-  refreshed at `3f59e78` after the fresh-worker smoke and optional caps fix.
+  refreshed at `d3d01cc` after the PR #113 and ds4-py #98 sync.
 - Adapted the Satyrn Agent harness spike to the model profile design.
 - Recorded the initial Bonsai workshop trial, the second trial, and the Phase 2
   and Phase 3 trial results. All branches and commits remain local.
@@ -177,7 +180,7 @@ template in the workspace test. Model-free and abnormal suites: 837 passed;
   the change; the series was canonically re-exported at `f6edbd6` after the
   merge.
 - The Agent lock pins public ds4-py `8b382dc`. Local Pax sequence support uses
-  the reviewed overlay `65584c7` installed by
+  the reviewed overlay `93e3a8b` installed by
   `scripts/install-local-ds4py.sh`; a launcher without in-process sequence
   support is refused.
 - Added the `satyrn-agent acp` entrypoint through the Pax launcher and
@@ -221,7 +224,7 @@ template in the workspace test. Model-free and abnormal suites: 837 passed;
 - Added `configuration_effective`, `capability_registered`, and marked
   timeout replacements at `69678b8`. The composition seam uses the ds4-py
   `CapabilityAgentExtension` hook. The lock pins public ds4-py `8b382dc`, and
-  local runs overlay the reviewed worktree `65584c7`.
+  local runs overlay the reviewed worktree `93e3a8b`.
 - Fixed Goal exhaustion attribution at `be15c7b`. Every consumed output retry
   is attributed to its source. `goal_exhausted` is emitted only when Goal
   accounts for every retry. Mixed and non-Goal causes stay agent failures.
@@ -231,17 +234,18 @@ template in the workspace test. Model-free and abnormal suites: 837 passed;
 
 ### ds4-py integration worktree
 
-Branch `integration/agentclinic-bonsai9b` at `65584c7`. This worktree merges
-upstream `main` `8b382dc` (PRs #94 and #97) at `05137c3` and keeps the local
-`CapabilityAgentExtension` protocol, `compose_capabilities()` hook, capability
-instruction rendering, and Pax prompt sequence support. `65584c7` runs all
-prompts of a Pax sequence in the sandboxed launcher process through one saved
-conversation, with no child process for the narrowed Linux `/proc/self` grant.
-The upstream parser owns stock prompt-sequence validation; the local Pax
-launcher accepts sequences when in-process sequence support is present. Full
-non-live suite: 3,356 passed, 23 skipped with a temporary HOME; `prek run --all-files`
-passed. The Satyrn Agent lock pins public `8b382dc`; local runs overlay this
-worktree.
+Branch `integration/agentclinic-bonsai9b` at `93e3a8b`. This worktree merges
+upstream `main` `b3a7dcc` (PR #98, after `8b382dc` at `05137c3`) at `93e3a8b`
+and keeps the local `CapabilityAgentExtension` protocol,
+`compose_capabilities()` hook, capability instruction rendering, and Pax
+prompt sequence support. `65584c7` runs all prompts of a Pax sequence in the
+sandboxed launcher process through one saved conversation, with no child
+process for the narrowed Linux `/proc/self` grant. `93e3a8b` adds the upstream
+`RecursionError` guard for deep prompt-sequence JSON. The upstream parser owns
+stock prompt-sequence validation; the local Pax launcher accepts sequences
+when in-process sequence support is present. Full suite: 3,357 passed, 23
+skipped with a temporary HOME; `prek run --all-files` passed. The Satyrn Agent
+lock pins public `8b382dc`; local runs overlay this worktree.
 
 Historical prototype and spike branches were removed or detached during the
 2026-12-29 fork cleanup. Their integrated content lives in the Satyrn Evals

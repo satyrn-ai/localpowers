@@ -84,6 +84,29 @@ merge commits include #67 `60bf3121d70358900b48dfc862c605fcc2424514`, #89
   it, and `localpowers` was added to `satyrn-evals#29` (closed), `#33` (open),
   `#100` (open, keeps `blocker`), and `#101` (closed, keeps `localpowers`).
 
+### Newly merged upstream items (2026-12-30)
+
+- `ds4-py#98` (`fix/prompt-sequence-minors`, Refs #97) merged upstream as
+  `b3a7dcca32410bb74e6cacb50d084450fd3cf250` from head
+  `319b901cc644983473b285b9b0701ed6c3c62d7f`. All 6 CI checks passed before
+  merge. The remote branch and local temporary worktree are deleted. The
+  runtime change catches `RecursionError` in `_read_prompt_sequence` and raises
+  `Ds4pyError` with the path and error message. It also fixes two docs lines.
+  Valid sequences and valid runs are unchanged. Local integration merged it at
+  `93e3a8b`; the installer pin is `93e3a8b`, and full tests passed 3,357 with
+  23 skipped. Issue #96 stays closed.
+- `satyrn-evals#113` (`test/timeout-outcome-minors`, Refs #112) merged upstream
+  as `06d9e9255acf4a65be3a104a1d1b337a9c94451c` from head
+  `3ca1d682e7cd8f71c09d0a41738c48010833d91e`. The merged file blobs match the
+  reviewed head. All CI checks passed on the head after a macOS runner queue
+  rerun. The remote branch and local temporary worktree are deleted. The change
+  types `ArmSummary.outcome_reasons` with `OutcomeReason` keys, adds
+  `outcome_reason` to one `docs/run-evals.md` field list, and adds three
+  `timed_out` sequence merge tests. Trial behavior, report schema version,
+  case files, and case hashes are unchanged. Local integration merged it at
+  `c9ae111` and kept its configuration-block docs; full tests passed 903 with 28
+  skipped and 98 subtests. No issue closed.
+
 Other upstream delivery facts:
 
 - `satyrn-evals#108` (`feat(nono): use the Nono supervisor for macOS cleanup`,

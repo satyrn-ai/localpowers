@@ -8,6 +8,7 @@
 - Sources: [M-02 results](2026-12-30-m02-plain-medium-baseline-results.md),
   [Easy-to-Medium transfer results](2026-12-30-easy-to-medium-transfer-results.md),
   [M-03 results](2026-12-30-m03-feature-edition-results.md),
+  [M-03 repaired control results](2026-12-30-m03-repaired-control-results.md),
   [LP.5c acceptance verification results](2026-12-28-lp5c-acceptance-verification-results.md),
   [harvest inventory](2026-12-25-harvest-inventory.md),
   [workshop extension inventory](2026-12-25-ai-dev-workshop-harvest.md#extension-inventory),
@@ -39,17 +40,22 @@ tool calls with identical arguments as an observed failure pattern:
 F3 supplies trace evidence of the pattern; exclude its grade from valid-only
 comparisons. The original Easy transfer treatment did not show a comparable
 sequence in its traces. The M-03 compaction fault is an infrastructure
-failure, not a model remedy target, and it blocks a clean M-03 control.
+failure, not a model remedy target. It is repaired at ds4-py `0f17468` and did
+not recur in the repaired M-03 control. The repaired control has 3 valid and 1
+invalid timeout slot, 0/4 passes, 19/72 all-record checks, 18/54 valid-only
+checks, and 2/4 false completions. F3 Feature 3 used 200 turns and 170,589
+tokens before timeout during Feature 4; F4 Feature 3 used 200 turns and
+153,398 tokens before `request_limit`. These long tool loops agree with MR-2.
 
 ## Candidate register
 
 | ID | Failure pattern | Source commit and path | Historical evidence | Current equivalent | Proposed disposition |
 | --- | --- | --- | --- | --- | --- |
-| MR-1 | Agent declares completion while public requirements fail | LP.5c gate at `63427f7`; `docs/acceptance-verification.md`; `docs/specs/2026-12-28-lp5c-acceptance-verification-design.md`; `cases/agentclinic-workshop-01-complaints-board-lp5c-acceptance-r2` | LP.5c on Easy Phase 2: gate arm 5/8 fixed-sample passes, acceptance control 2/8, base control 2/8; false completions dropped 3 to 1; one gate false accept | Satyrn Agent `RequireVerification` + `Goal` flags; Evals `inputs.acceptance`; one check per case; not active on Medium Feature edition | **Selected for M-04 draft**: extend to per-feature public acceptance contracts on the Feature edition, then compare a fresh matched plain Pax control with the gate arm under the frozen Easy bundle. No paid trial until the compaction fault is fixed and M-03 control is rerun on the changed stack. |
-| MR-2 | Repeated successful tool calls with identical arguments consume the request budget | LP.5d candidate; Harness repetition detector; `ToolErrorRecovery`, `LLMCompaction`, compaction-tail capabilities; harvest loop-detector and wrap-up controls | Observed repeats: C3 52 TestClient shell calls (Feature 4), F4 176 TestClient shell calls (Feature 3), F3 134 cat calls (Feature 2); all exit 0; C3 and F4 hit request limit; F3 excluded from valid-only due MR-3 | Existing Harness repetition detector; replay the observed sequences and legitimate test reruns after file changes | **Promote to a separate M-04 loop follow-up**: replay the repeated sequences through the existing Harness repetition detector; measure interruptions, resumed progress, false interruptions, overall grading, and expensive failures; if the detector needs a change, add the smallest capability or configuration; fix the repaired stack first. |
-| MR-3 | Compaction checkpoint loses a bound transcript message | Satyrn Agent/ds4-py compaction path; [fault record](2026-12-30-m03-compaction-history-fault.md); M-03 F2 and F3 stderr | First observed in M-03 F2 and F3; 2/4 slots mechanical invalid, exit 1, no outcome reason | Same stack `3f62485` / `caaaadd` / `baed864`; no repair yet | **Repair prerequisite**: diagnose and fix the compaction bind fault before another paid Medium block. Treat it as infrastructure, not a remedy. Record a fresh control if the stack changes. |
+| MR-1 | Agent declares completion while public requirements fail | LP.5c gate at `63427f7`; `docs/acceptance-verification.md`; `docs/specs/2026-12-28-lp5c-acceptance-verification-design.md`; `cases/agentclinic-workshop-01-complaints-board-lp5c-acceptance-r2` | LP.5c on Easy Phase 2: gate arm 5/8 fixed-sample passes, acceptance control 2/8, base control 2/8; false completions dropped 3 to 1; one gate false accept | Satyrn Agent `RequireVerification` + `Goal` flags; Evals `inputs.acceptance`; one check per case; not active on Medium Feature edition | **Selected for M-04 draft**: extend to per-feature public acceptance contracts on the Feature edition, then compare a fresh matched plain Pax control with the gate arm under the frozen Easy bundle. Compaction repair and fresh M-03 repaired control are complete; no paid trial. |
+| MR-2 | Repeated successful tool calls with identical arguments consume the request budget | LP.5d candidate; Harness repetition detector; `ToolErrorRecovery`, `LLMCompaction`, compaction-tail capabilities; harvest loop-detector and wrap-up controls | Observed repeats: C3 52 TestClient shell calls (Feature 4), F4 176 TestClient shell calls (Feature 3), F3 134 cat calls (Feature 2); all exit 0; C3 and F4 hit request limit; F3 excluded from valid-only due MR-3. Repaired control: 200-turn Features in F2, F3, and F4; F3 timeout and F4 request limit | Existing Harness repetition detector; replay the observed sequences and legitimate test reruns after file changes | **Promote to a separate M-04 loop follow-up**: replay the repeated sequences through the existing Harness repetition detector; measure interruptions, resumed progress, false interruptions, overall grading, and expensive failures; if the detector needs a change, add the smallest capability or configuration; repaired stack ready. |
+| MR-3 | Compaction checkpoint loses a bound transcript message | Satyrn Agent/ds4-py compaction path; [fault record](2026-12-30-m03-compaction-history-fault.md); M-03 F2 and F3 stderr | First observed in M-03 F2 and F3; 2/4 slots mechanical invalid, exit 1, no outcome reason | Repaired at ds4-py `0f17468`; [repaired control](2026-12-30-m03-repaired-control-results.md) showed no recurrence in 4 slots | **Complete prerequisite**: repaired and verified; keep original invalid slots and the repaired-control record separate. Treat it as infrastructure, not a remedy. |
 | MR-4 | Feature 4 identity, resolve, reopen, and order checks fail | M-02 and transfer grader results; `cases/agentclinic-medium-r2-feature-easy/grader/` | M-02 0/40 checks; transfer control 0/20, treatment 4/20; M-03 0/20 observed | Hidden grader checks; public acceptance contract absent | Merge into MR-1 for the public contract surface. Do not create a second Feature 4 remedy before the contract gate is measured. |
-| MR-5 | Missing or duplicated turns, trace gaps, or completion follow-up faults | Satyrn Agent/evals integration; LP.5c history; prior integration repairs | Earlier fixes restored four-prompt continuity and model-free checks; transfer and M-03 traces show all prompt spans started except failures recorded above | Current stack passes model-free four-prompt and prompt continuity checks | Closed for the current stack except MR-3. Keep the model-free checks in qualification; do not reopen without new trace evidence. |
+| MR-5 | Missing or duplicated turns, trace gaps, or completion follow-up faults | Satyrn Agent/evals integration; LP.5c history; prior integration repairs | Earlier fixes restored four-prompt continuity and model-free checks; transfer and M-03 traces show all prompt spans started except failures recorded above | Current stack passes model-free four-prompt and prompt continuity checks | Closed for the current stack; MR-3 is also complete. Keep the model-free checks in qualification; do not reopen without new trace evidence. |
 | MR-6 | Live-server spiral and broad search/tool loops | Easy harvest: workshop server controls and search controls; `EASY-PATHOLOGY-REVIEW.tmp.md` | Easy event search and Easy bundle work addressed live-server and discovery behavior | Frozen Easy bundle `AGENTS.md` prohibits live servers and scopes verification; no dominant live-server evidence in Medium blocks | Deferred. Keep the Easy controls in the frozen base; do not add a Medium server guard without observed Medium evidence. |
 
 ## Selected candidate and scope
@@ -69,9 +75,9 @@ grading evidence for a quality claim.
 MR-2 is a separate M-04 loop follow-up, not combined with the acceptance
 experiment. Replay the observed repeated successful calls through the existing
 Harness repetition detector and replay normal test reruns after file changes
-before adding another capability. Fix the compaction fault and obtain a fresh
-control first. If the refreshed control gives too few opportunities, record
-the evidence gap and defer the loop experiment.
+before adding another capability. The compaction repair and fresh M-03 control
+are complete. If the refreshed control gives too few opportunities, record the
+evidence gap and defer the loop experiment.
 
 The draft must solve one gap from LP.5c: the current case declaration has one
 acceptance check, while the Medium task has four ordered prompts and needs a
@@ -83,7 +89,7 @@ remedy, a wording change, a model profile, or a new compaction policy.
 
 - Merge MR-4 into MR-1 because both describe unmet public requirements.
 - Keep MR-2 as a separate M-04 loop follow-up with its own preregistration.
-- Keep MR-3 separate as an infrastructure repair prerequisite.
+- Keep MR-3 complete as an infrastructure repair prerequisite.
 - MR-5 is closed for the current stack; MR-6 stays in Easy history unless
   Medium evidence appears.
 - Keep M-03a (pinned Superpowers reference) in parallel on the repaired stack.

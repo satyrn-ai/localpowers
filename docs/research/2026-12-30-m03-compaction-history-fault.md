@@ -1,7 +1,7 @@
 # M-03 compaction history bind fault
 
 - Date: 2026-12-30
-- Status: repaired at ds4-py `0f17468`; fresh M-03 control on the repaired stack pending.
+- Status: repaired at ds4-py `0f17468` and verified in the [M-03 repaired Feature edition control](2026-12-30-m03-repaired-control-results.md); no recurrence in 4 slots.
 - Evidence: `localpowers-evidence/m03-feature-edition-2026-12-30`, worker-2
   and worker-3 archives; manifest SHA-256
   `1bc57b1f7d5da7d88a3a08eebb60550b4231c2d0808bee7a0f6315ea4dbed71a`.
@@ -78,6 +78,6 @@ passes after it.
 
 Verification: ds4-py full suite 3,358 passed, 23 skipped; `prek run
 --all-files` and `ty` passed. Local integration is at `0f17468`; the installer
-pin is `0f17468`. The original M-03 F2/F3 records stay invalid. A fresh
-Feature-edition control on the repaired stack remains required before claiming
-a wording comparison.
+pin is `0f17468`. The original M-03 F2/F3 records stay invalid. The [M-03 repaired Feature edition control](2026-12-30-m03-repaired-control-results.md)
+completed on the repaired stack with the fault absent across 4 slots; keep the
+original M-03 invalid slots.

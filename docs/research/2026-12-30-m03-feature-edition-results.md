@@ -150,9 +150,12 @@ seen in M-02 and the Easy transfer. Do not claim that Feature wording improves
 or worsens outcomes.
 
 The compaction history bind error is repaired at ds4-py `0f17468`; see the
-[fault record](2026-12-30-m03-compaction-history-fault.md). Requalify and rerun
-a fresh control on the repaired stack before a wording or remedy claim. Keep
-this block and its invalid slots in the record; do not replace F2 or F3.
+[fault record](2026-12-30-m03-compaction-history-fault.md). The [repaired
+Feature edition control](2026-12-30-m03-repaired-control-results.md) completed
+on the repaired stack with 3 valid slots, 1 invalid timeout slot, 0/4 passes,
+19/72 all-record checks, 18/54 valid-only checks, and 2/4 false completions;
+the fault did not recur. Keep this block and its invalid slots in the record;
+do not replace F2 or F3.
 
 ## Cost and limits
 

@@ -18,6 +18,7 @@
 #   SATYRN_EXPECTED_MODEL_PROFILE_SHA256.
 set -euo pipefail
 export UV_CACHE_DIR=/root/.cache/uv
+export UV_LOCK_TIMEOUT="${UV_LOCK_TIMEOUT:-600}"
 CODE_ARCHIVE="${SATYRN_CODE_ARCHIVE:-/tmp/satyrn-worker/code.tgz}"
 TREE_MANIFEST="${SATYRN_TREE_MANIFEST:-/tmp/satyrn-worker/tree-manifest.json}"
 CANONICAL_LIB="${SATYRN_CANONICAL_LIB:-/tmp/satyrn-worker/libds4.so.gz}"
@@ -140,7 +141,7 @@ git config --global user.email agent@satyrn.local
 git config --global user.name "Satyrn Worker"
 
 uv python install 3.14 > /root/m01/python-install.log 2>&1
-uv venv --python 3.14 /root/m01/grader-venv > /root/m01/grader-venv.log 2>&1
+uv venv --clear --python 3.14 /root/m01/grader-venv > /root/m01/grader-venv.log 2>&1
 uv pip install --python /root/m01/grader-venv/bin/python "fastapi[standard]==0.115.10" turbohtml==1.5.0 httpx pytest==8.3.4 >> /root/m01/grader-venv.log 2>&1
 
 cd /root/m01/satyrn/satyrn-evals/.worktrees/integration-agentclinic

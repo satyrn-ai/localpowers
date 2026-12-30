@@ -142,7 +142,7 @@ seen in M-02 and the Easy transfer. Do not claim that Feature wording improves
 or worsens outcomes.
 
 Before the next paid Medium block, investigate and fix the compaction history
-bind error (`compaction history does not cover the bound transcript`) in the
+bind error in the [fault record](2026-12-30-m03-compaction-history-fault.md). (`compaction history does not cover the bound transcript`) in the
 local Satyrn Agent/ds4-py stack, then requalify and rerun a fresh control if
 the stack changes. Keep this block and its invalid slots in the record; do not
 replace F2 or F3.

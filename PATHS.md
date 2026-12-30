@@ -397,3 +397,4 @@ full rule is in [ADR 0003](docs/adr/0003-raw-evidence-outside-git.md) and
 - M-03 quality-arm raw evidence: `m03-repaired-control-2026-12-30`, manifest SHA-256 `c45b9573eb5dee52418d23a3b65843a56ab51420efbed24ae9e1828996377410`.
 - M-03 presence-repaired control raw evidence: `m03-presence-repaired-control-2026-12-30`, manifest SHA-256 `9336e9a7d813cdb61118e0fe595b6e0ebd6e997ba75f5e9429b268d9aa2f460f`.
 - M-03 post-fix control raw evidence: `m03-presence2-control-2026-12-30`, manifest SHA-256 `f71e71f16f732fccc91279e276b4d3443034d620ac42609ad3e27a522b0889f9`.
+- M-03a Superpowers reference raw evidence: `m03a-superpowers-reference-2026-12-30`, manifest SHA-256 `78d7136f3f64eee178584c45bfde24239da67bf4814b48544eb22a930afcada1`.

@@ -77,12 +77,13 @@ before implementation.
 | M-01 Qualify Medium | Prepare in parallel. Require grader and runtime evidence before counting M-02. | Exact identities, isolated grading, continuity, event order, evidence retrieval, and spend estimate. | complete: fresh-worker smoke on Satyrn Evals `7e2f888`, Agent `caaaadd`, ds4-py `65584c7` passed qualification and validation; stock was valid and failed 0/18 checks; Pax completed four prompts in one valid conversation and failed 1/18 checks; estimated spend `$1.45`; M-02 approval pending |
 | M-02 Measure plain Medium | After M-01 and the gate order. A fresh no-help model baseline precedes any selected remedy. No Easy result automatically enters M-02. | Final grades, observed stops, frontend differences, invalids, and earliest supported failure diagnosis. | exploratory n=4 per frontend iteration complete on 2026-12-30 with `$12` cap: 8/8 valid, 0/8 passes, 23/144 checks, 7/8 false completions; stock 0/4 and 7/72, Pax 0/4 and 16/72; estimated `$4.65`; [results](docs/research/2026-12-30-m02-plain-medium-baseline-results.md); final M-02 baseline stays separate |
 | Easy-to-Medium transfer | After the exploratory M-02 iteration. Compare fresh plain Pax with Pax plus the measured Easy bundle on the same Medium task and grader. | A registered comparison with fixed sample and cap, measured final grades, false completion, resource use, and a frozen Easy bundle for later Medium work. | complete exploratory n=4 per arm: 8/8 valid, 0/8 passes, control 15/72 checks, treatment 18/72; false completions 2/4 versus 4/4; treatment used about 44% fewer tokens and 45% less wall time; adapted Easy bundle frozen as common base with mixed-evidence caveat; estimated `$4.23`; [results](docs/research/2026-12-30-easy-to-medium-transfer-results.md) |
-| M-03 Establish the Feature edition | Use a new identity after the transfer evidence and Easy-bundle freeze. | Qualified wording and a fresh plain Pax control on that edition. | control complete with infrastructure fault: case `agentclinic-medium-r2-feature-easy` (`d2db34d5...`, qualified); 4 slots; 2 valid, 2 mechanical invalid (compaction history bind fault); 0/4 passes, 10/72 all-record checks, 6/36 valid-only, 1 false completion; estimated `$1.91`; [results](docs/research/2026-12-30-m03-feature-edition-results.md) |
-| M-03a Establish the Superpowers reference | Use M-03, the frozen Easy bundle, and actual pinned skills. | Reproducible reference run, artifact review, stage omissions, and cost per feature. | planned |
-| M-04 Address one observed failure | Use M-02, the Easy-to-Medium transfer, M-03, and M-03a to select a failure that persists with the Easy bundle. | One intervention, fresh matched control with the frozen Easy bundle, activation record, and verdict. If evidence cannot identify a failure, record the limit and defer the intervention. | candidate selected MR-1 per-feature acceptance contract; [register](docs/research/2026-12-30-medium-remedy-register.md), [draft spec](docs/specs/2026-12-30-m04-per-feature-acceptance-contract-design.md), [docs](docs/feature-acceptance-contract.md), [draft plan](docs/plans/2026-12-30-m04-per-feature-acceptance-contract.md); MR-3 compaction repair and fresh M-03 control are prerequisites; no paid trial |
-| M-05 Deliver the first Localpowers workflow | Build a small Pax plugin from M-04 evidence on the frozen Easy bundle base. Covers the LP.5e direction. | One bounded repair, independent Harness test, and two-way Superpowers handoff. | candidate |
-| M-06 Compare Localpowers and Superpowers | Freeze both implementations on one Pax host. | Interleaved fresh trials with the same inputs, decision rules, budgets, and grading. | planned |
-| H-01 Measure transfer | Freeze the M-06 candidate and the Medium configuration, including its Easy bundle, before Hard. | Fresh control and candidate across 11 prompts and 34 checks. Keep tuning in a later block. | planned |
+| M-03 Establish the Feature edition | Use the qualified Feature edition and frozen Easy base after a runtime repair. | Qualified wording and a fresh plain Pax control on that edition, with prompt entry, successful prompt end, and final grader checks reported separately. | control invalid due infrastructure fault: case `agentclinic-medium-r2-feature-easy` (`d2db34d5...`, qualified); original 4 slots had 2 valid and 2 mechanical invalid (compaction history bind fault), 0/4 passes, 10/72 all-record checks, 6/36 valid-only, 1 false completion; repair compaction, requalify, and rerun a fresh control; keep original records and corrected feature-boundary summary; [results](docs/research/2026-12-30-m03-feature-edition-results.md), [fault record](docs/research/2026-12-30-m03-compaction-history-fault.md) |
+| M-03a Establish the Superpowers reference | Use the repaired stack, the frozen Easy bundle, the Feature edition, and actual pinned skills. Can start in parallel after the stack is ready; not a blanket dependency for M-04. | Reproducible reference run, artifact review, stage omissions, and cost per feature. Require the reference first only for a remedy tied to a Superpowers stage. | planned; parallel with Medium remedy work |
+| M-04 Address one observed failure | After the repaired stack and fresh M-03 control, measure per-feature public acceptance (MR-1) against a fresh matched control with the same public check files, frozen Easy bundle, and grading. | One intervention per comparison, activation record, checks, rejections, repairs, false accepts, premature stops, later-feature effects, budget, and independent grading verdict. | candidate selected MR-1 per-feature acceptance contract; [register](docs/research/2026-12-30-medium-remedy-register.md), [draft spec](docs/specs/2026-12-30-m04-per-feature-acceptance-contract-design.md), [docs](docs/feature-acceptance-contract.md), [draft plan](docs/plans/2026-12-30-m04-per-feature-acceptance-contract.md); MR-3 compaction repair and fresh M-03 control are prerequisites; no paid trial |
+| Separate M-04 follow-up: loop interruption | After the repaired stack and fresh M-03 control, where the refreshed control gives sufficient opportunities. Replay repeated successful tool calls (C3, F4, F3) and normal test reruns after file changes through the existing Harness repetition detector. | Separate preregistration, matched control, interruptions, resumed progress, false interruptions, overall grading, and expensive-failure results. If opportunities are insufficient, record the gap and defer. | MR-2 promoted from resource signal to observed failure pattern; replay first; add only the smallest needed capability or configuration; no paid trial |
+| M-05 Deliver the first Localpowers workflow | After measured standalone remedy results. Build a small Pax plugin on the frozen Easy bundle base. Covers the LP.5e direction. | One bounded repair, independent Harness test, and two-way Superpowers handoff. Keep remedy activation explicit. | candidate |
+| M-06 Compare Localpowers and Superpowers | After M-05 and the M-03a reference. Freeze both implementations on one Pax host with the same Easy base, case, grading, and budgets. | Interleaved fresh trials with predeclared remedy settings in both conditions and the same inputs, decision rules, budgets, and grading. | planned |
+| H-01 Measure transfer | Freeze the complete M-06 candidate and the Medium configuration, including its Easy bundle, before Hard. | Fresh control and candidate across 11 prompts and 34 checks. Keep tuning in a later block. | planned |
 | Learning Center | Publish measured lessons, scorecards, challenges, and reproduction steps. Covers LP.8a to LP.8c. | Public pages that pass the strict site build and cite retained evidence. | LP.8a complete. LP.8b current. LP.8c next |
 
 ## Historical crosswalk
@@ -97,7 +98,7 @@ references unchanged. Use this crosswalk for navigation only.
 | LP.3b | E-01 Complaints board | Qualified starting line. |
 | LP.5a and LP.5b | Shared agent inputs and evidence | Case inputs and capability records. |
 | LP.5c | E-03 Acceptance verification and corrections | Experiment complete. Goal attribution reopened in E-03. |
-| LP.5d | M-04 possible loop experiment or separate Easy follow-up | Do not schedule it ahead of the Medium baseline by default. |
+| LP.5d | Separate M-04 loop follow-up after the repaired M-03 control | Replay the existing Harness repetition detector before adding a capability; do not schedule it ahead of the refreshed Medium control. |
 | LP.5e | M-05 Deliver the first Localpowers workflow | Workflow direction. |
 | LP.5f | E-02 Easy persuasion and configuration lessons | 12 screens and collection confirmation complete. |
 | LP.6 | Deferred engine stream | Low-level ds4 experiments stay deferred. |
@@ -115,7 +116,7 @@ home-page finding.
 | Band | What changes | Current evidence |
 | --- | --- | --- |
 | Easy | Prompts, project notes, specs, project files, tool policy, or model settings only. No extensions, guards, acceptance gates, or workflow hooks. | The Mac n=8 block had 6/8 fixed-sample passes against 2/8 for control. E-04 found a descriptive CUDA transfer. E-05 repeated 12 lesson pairs with stock Satyrn Agent only and excluded Pax. E-04 and E-05 corrections and paired regrades are complete; open gaps stay visible. |
-| Medium | Deterministic controls and workflows: guards, gates, acceptance contracts, loop and budget controls, verification, and reusable workflows. | LP.5c tested an acceptance gate on one case and host. Corrected `agentclinic-medium-r2` is integrated at `7e90951`. The fresh-worker non-counted M-01 smoke on 2026-12-29 passed qualification and validation. Stock was valid and failed 0/18 checks; Pax completed four prompts in one valid conversation and failed 1/18 checks. M-01 qualification is complete. The exploratory n=4 per frontend M-02 iteration completed on 2026-12-30: 8/8 valid, 0/8 passes, 23/144 checks, 7/8 false completions, estimated `$4.65`; final M-02 baseline and remedy selection remain open. The Easy-to-Medium transfer completed 8/8 valid and 0/8 passes; control 15/72 checks and treatment 18/72, treatment lower resource use; the adapted Easy bundle is frozen as the common base with a mixed-evidence caveat; estimated `$4.23`. |
+| Medium | Deterministic controls and workflows: guards, gates, acceptance contracts, loop and budget controls, verification, and reusable workflows. | LP.5c tested an acceptance gate on one case and host. Corrected `agentclinic-medium-r2` is integrated at `7e90951`. The fresh-worker non-counted M-01 smoke on 2026-12-29 passed qualification and validation. Stock was valid and failed 0/18 checks; Pax completed four prompts in one valid conversation and failed 1/18 checks. M-01 qualification is complete. The exploratory n=4 per frontend M-02 iteration completed on 2026-12-30: 8/8 valid, 0/8 passes, 23/144 checks, 7/8 false completions, estimated `$4.65`; final M-02 baseline and remedy selection remain open. The Easy-to-Medium transfer completed 8/8 valid and 0/8 passes; control 15/72 checks and treatment 18/72, treatment lower resource use; the adapted Easy bundle is frozen as the common base with a mixed-evidence caveat; estimated `$4.23`. The first M-03 control had 2 valid and 2 mechanically invalid slots (compaction history bind fault); repair and rerun the fresh control before M-04. Observed repeated successful tool calls support a separate loop follow-up; per-feature acceptance remains the first quality remedy. |
 | Hard | Transfer of a frozen Medium candidate to a larger task set. | No fresh Hard control yet. |
 
 Easy here means the Localpowers workshop learning path. Mellum Easy builds a
@@ -436,13 +437,13 @@ four fresh RTX 4090 workers. Results are in
 [M-02 plain Medium baseline results](docs/research/2026-12-30-m02-plain-medium-baseline-results.md).
 The block had 8/8 valid trials, 0/8 passes, 23/144 checks, and 7/8 false
 completions. Feature 4 held most of the cost and failure evidence. A separate
-final M-02 baseline and remedy selection are still required. Read the updated
-Medium remedies handoff for the proposed Easy-to-Medium transfer progression.
+final M-02 baseline remains on the roadmap, but it is not on the critical path
+for testing Medium remedies on top of Easy.
 
-The first Medium research question is where the first failure happens across
-the four Medium features. It is not which loop remedy comes next. LP.5d
-remains a candidate mechanism study. The Medium baseline must show which
-pathology dominates before a mechanism becomes the next cycle.
+The current evidence supports two standalone Medium remedy candidates:
+per-feature public acceptance and repeated successful tool-call interruption.
+Measure each separately before M-05. LP.5d is the loop follow-up candidate;
+replay the existing Harness repetition detector before adding a capability.
 
 The Medium remedy plan is cumulative. Measure the Easy bundle on Medium. Freeze
 that bundle as the common base for Medium remedies and both workflow
@@ -471,21 +472,34 @@ less wall time. The adapted Easy bundle is frozen as the common base with the
 mixed-evidence caveat recorded in the
 [results](docs/research/2026-12-30-easy-to-medium-transfer-results.md).
 M-03 established the qualified Feature edition case `agentclinic-medium-r2-feature-easy`
-with the frozen Easy base. Its four-slot control completed with two valid and
-two mechanically invalid slots (the same compaction history bind fault), no
-passes, 10/72 all-record checks, 6/36 valid-only checks, and one false
-completion. The control is inconclusive until the compaction fault is repaired
-and a fresh control is run on a changed stack. See the
-[M-03 results](docs/research/2026-12-30-m03-feature-edition-results.md).
-Keep the exploratory M-02 records under their original
-identity. Use them for diagnosis. If an Easy component transfers poorly, record
-the regression and measure any proposed change to the bundle separately.
+with the frozen Easy base. Its first four-slot control had two valid and two
+mechanically invalid slots (compaction history bind fault), no passes, 10/72
+all-record checks, 6/36 valid-only checks, and one false completion. All four
+trials entered Features 1 to 3; only F1 and F2 ended Feature 3 successfully.
+F1 and F2 entered Feature 4; only F1 ended it successfully. F2 failed with the
+compaction fault during Feature 4; F3 failed with it during Feature 3; F4 hit
+`request_limit` during Feature 3. Keep the original records and corrected
+feature-boundary summary; report prompt entry, successful prompt end, and final
+grader checks separately. Earlier feature correctness remains unknown. Repair
+the compaction history binding fault with a regression, requalify the repaired
+stack, and run a fresh control on the Feature edition with Easy. See the
+[M-03 results](docs/research/2026-12-30-m03-feature-edition-results.md) and
+[fault record](docs/research/2026-12-30-m03-compaction-history-fault.md).
+Keep the exploratory M-02 records under their original identity. Use them for
+diagnosis. If an Easy component transfers poorly, record the regression and
+measure any proposed change to the bundle separately.
 
 Freeze the measured Easy bundle as the common base for subsequent Medium
-trials. Repeat the control on a new Feature edition if the inputs change. Use
-the same Easy base for the Superpowers reference and the Localpowers workflow
-comparison. Select a Medium remedy only for a failure that persists with the
-Easy bundle.
+trials. Repeat the control when inputs or the stack change. Use the same Easy
+base for the Superpowers reference and the Localpowers workflow comparison.
+M-04 measures per-feature public acceptance (MR-1) separately from the loop
+interruption follow-up (MR-2). Use a matched control with the same public check
+files and change only the enforcement policy. Replay repeated successful calls
+and legitimate test reruns through the existing Harness repetition detector
+before adding a capability. Keep M-03a parallel after the repaired stack is
+ready; do not make it a blanket M-04 dependency. If the refreshed control gives
+too few opportunities for a remedy, record the evidence gap and defer that
+experiment.
 
 Later compare Localpowers with Superpowers on application correctness, workflow
 compatibility, and cost. Use the original Medium prompts first, subject to
@@ -1026,8 +1040,10 @@ The open decisions are:
    the final M-02 baseline and the Easy-to-Medium transfer preregistration,
    sample, GPU, maximum spend, and shutdown owner. No Easy result automatically
    enters M-02.
-10. Decide whether LP.5d stays a candidate for M-04 or a separate Easy
-    follow-up, and does not run ahead of the Medium baseline by default.
+10. LP.5d is promoted to the separate M-04 loop follow-up after the repaired
+    M-03 control and sufficient observed opportunities; it is not combined with
+    the per-feature acceptance remedy and does not run ahead of the refreshed
+    Medium control.
 11. Approve the separate shell Study A instruction and Study B Harness/Pax
     result presentation work. Do not combine them in the first comparison.
     Approve the command-outcome evidence contract before event-derived reporting

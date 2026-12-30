@@ -92,22 +92,30 @@ edition.
 
 ## Feature outcomes
 
-Features 1, 2, and 3 were entered and completed in all 4 trials. Feature 4 was
-entered and completed in 2 trials; F3 stopped with the compaction fault during
-Feature 2 and F4 hit `request_limit` during Feature 3. Feature walls exclude
-grading and harness overhead.
+Corrected on 2026-12-30 from the session events and prompt-run boundaries.
+Report prompt entry, successful prompt end, and final grader checks
+separately. Earlier feature correctness is unknown; the block kept no
+per-prompt workspace snapshots.
 
-| Feature | Entered / completed | Checks all / valid | Tokens | Turns | Tool calls | Failed tools | Compactions | Wall total / median / max |
+All 4 trials entered Features 1 and 2 and ended them successfully. All 4
+entered Feature 3; only F1 and F2 ended Feature 3 successfully. F3 failed
+during Feature 3 with the compaction history bind fault, and F4 hit
+`request_limit` during Feature 3. F1 and F2 entered Feature 4; only F1 ended
+Feature 4 successfully. F2 failed during Feature 4 with the compaction history
+bind fault. Feature walls and resource values below cover the trace span,
+including the failed spans; they are not successful-boundary grades.
+
+| Feature | Entered / successful end (of 4) | Final grader checks all / valid | Tokens | Turns | Tool calls | Failed tools | Compactions | Wall total / median / max |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 Home Page | 4/4 / 4/4 | 2/16 / 2/8 | 42,776 | 83 | 79 | 2 | 1 | 160.8s / 28.75s / 76.6s |
-| 2 Complaints Board | 4/4 / 4/4 | 8/24 / 4/12 | 90,134 | 231 | 227 | 2 | 6 | 676.9s / 25.55s / 611.9s |
-| 3 Add Complaint | 4/4 / 4/4 | 0/12 / 0/6 | 227,447 | 425 | 423 | 1 | 17 | 1,855.8s / 388.4s / 1,052.5s |
-| 4 Resolve and Reopen | 2/4 entered / 2 completed | 0/20 / 0/10 | 140,258 | 214 | 213 | 5 | 9 | 743.3s / 371.65s / 709.5s |
+| 1 Home Page | 4 / 4 | 2/16 / 2/8 | 42,776 | 83 | 79 | 2 | 1 | 160.8s / 28.75s / 76.6s |
+| 2 Complaints Board | 4 / 4 | 8/24 / 4/12 | 90,134 | 231 | 227 | 2 | 6 | 676.9s / 25.55s / 611.9s |
+| 3 Add Complaint | 4 / 2 | 0/12 / 0/6 | 227,447 | 425 | 423 | 1 | 17 | 1,855.8s / 388.4s / 1,052.5s |
+| 4 Resolve and Reopen | 2 / 1 | 0/20 / 0/10 | 140,258 | 214 | 213 | 5 | 9 | 743.3s / 371.65s / 709.5s |
 
 Feature 3 held the largest token, turn, and compaction cost (227,447 tokens,
-425 turns, 17 compactions). The observed check table is dominated by the
+425 turns, 17 compactions). The final grader check table is dominated by the
 model-contract check (4/4 passed); most navigation, layout, add-form, and
-Feature 4 checks failed in every trial.
+Feature 4 checks failed in every trial. Final checks are not boundary checks.
 
 ## Per-check outcomes
 

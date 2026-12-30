@@ -18,9 +18,11 @@ The agent stderr in both archives records:
 
 ```text
 compaction history does not cover the bound transcript: missing
-['ec4969bdc574402f81cc033e87b8e461'] from [...]
+['ec4969bdc574402f81cc033e87b8e461'] from [...]   # F2
+['c03bb9ca72ec411599d19b252e895983'] from [...]   # F3
 ```
 
+F2 failed during Feature 4 after entering it; F3 failed during Feature 3.
 F2 worker metadata shows `slots_rc` F2=1. F3 worker metadata shows F3=1. Both
 public records still hold observed checks (2/18 each), but both are invalid and
 leave the valid denominator. F1 was valid with a false completion; F4 was

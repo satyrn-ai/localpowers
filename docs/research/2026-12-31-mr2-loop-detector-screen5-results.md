@@ -31,3 +31,26 @@ Fixed-sample passes: `0/2`. Valid slots: `1/2`. Estimated compute cost: about
 
 Raw evidence root: `mr2-loop-detector-screen5-2026-12-31`, manifest SHA-256
 `eeb2006b761508e69d587e5bb95d7519ef5704943c41f0d314b138b9720f89eb`.
+
+
+## Local reproduction and repair
+
+The T1 fault was reproduced locally with a deterministic binder test, with no
+GPU or RunPod spend. After a compaction, the first new detector nudge carries an
+`InstructionBaselinePart` that rendering ignores. The merged-request matcher
+compared part-level projections, counted that ignored part as an extra part,
+and did not match the pair. The length-based early break then stopped the
+matcher from trying later missing records with the same size, so all nine
+nudge keys stayed missing.
+
+ds4-py `9a85927` compares message-level projections and uses the projected
+length for the matching guard. The change also stops the matcher when no
+missing keys remain. Regression test
+`test_merged_nudges_after_instruction_baseline_recover_for_compaction` fails on
+the parent commit and passes on the repair; it covers three nudges across one
+instruction baseline and confirms that compaction keeps every bound key.
+ds4-py suite: 3,369 passed, 23 skipped; `prek` passed. Evals `7eb534a` pins the
+new ds4-py commit in `integration/agentclinic-bonsai9b.lock.json`.
+
+No GPU was used for this repair. The next step is to build a new archive and
+preregister a fresh matched screen; keep screen 5 and screen 4 unchanged.

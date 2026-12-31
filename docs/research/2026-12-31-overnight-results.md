@@ -63,8 +63,13 @@ Localpowers 73 passed. `prek` passed on each changed repository.
   nudges (6/18 checks, 22 compactions), but the treatment still hit
   `compaction history does not cover the bound transcript` after 319 turns and
   15 nudges, missing nine keys after the 11:50:35 compaction. That late
-  post-compaction multi-nudge case remains open; do not add another paid
-  loop-detector block until it is reproduced locally and repaired.
+  post-compaction multi-nudge case was reproduced locally and repaired at
+  ds4-py `9a85927`: the matcher now compares message projections, so the
+  ignored `InstructionBaselinePart` does not add a false extra part, and it uses
+  the projected length for the guard. The regression test fails on the parent
+  commit and passes on the repair; ds4-py suite 3,369 passed, 23 skipped;
+  `prek` passed. No GPU was used for the repair. A fresh archive and
+  preregistered screen are the next step.
 - **Verifier symlink handling in the confirmation archive:** G3 in the
   confirmation block was `grader_failed` because an agent-created workspace
   `venv` contained a symlink. Evals `ed16726` repairs future archives; G3 stays

@@ -42,7 +42,8 @@ Config JSON schema (paths are local unless noted):
     {"id": "W1", "pod_id": "pod-id", "host": "1.2.3.4", "port": 22022,
      "created_at": "2026-12-30T04:00:00Z", "evidence": "worker-1",
      "slots": [{"id": "F1", "case": "case-id", "arm": "arm label",
-                "require_verification": false, "acceptance_goal": false}]}
+                "require_verification": false, "acceptance_goal": false,
+                "timeout_seconds": 1200}]}
   ]
 }
 
@@ -110,6 +111,7 @@ class SlotConfig:
     arm: str
     require_verification: bool = False
     acceptance_goal: bool = False
+    timeout_seconds: int = 1200
 
 
 @dataclass(frozen=True)
@@ -233,6 +235,12 @@ def load_config(path: Path) -> BatchConfig:
                         slot_raw,
                         "acceptance_goal",
                         f"workers[{index}].slots[{slot_index}]",
+                    ),
+                    timeout_seconds=_optional_positive_int(
+                        slot_raw,
+                        "timeout_seconds",
+                        f"workers[{index}].slots[{slot_index}]",
+                        default=1200,
                     ),
                 )
             )
@@ -647,6 +655,7 @@ def _run_worker(  # noqa: C901, PLR0911, PLR0912, PLR0915
                 f"--arm {shlex.quote(slot.arm)} "
                 f"--tool-allowlist {shlex.quote(cfg.tool_allowlist)}"
                 f"{gate_flags} "
+                f"--timeout-seconds {slot.timeout_seconds} "
                 "--host-profile /root/m01/host-profile.json "
                 "--model-profile /root/m01/model-profile.json "
                 f"--run-root /root/transfer/{shlex.quote(slot.id)}"

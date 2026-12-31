@@ -400,3 +400,4 @@ full rule is in [ADR 0003](docs/adr/0003-raw-evidence-outside-git.md) and
 - M-03a Superpowers reference raw evidence: `m03a-superpowers-reference-2026-12-30`, manifest SHA-256 `78d7136f3f64eee178584c45bfde24239da67bf4814b48544eb22a930afcada1`.
 - M-03a validation speedup raw evidence: `m03a-validation-speedup-2026-12-31`, manifest SHA-256 `f75ad775a19525550411aa647346fef5448688f6a871239ba54758d5796c2c37`.
 - M-04 MR-1 acceptance screen raw evidence: `m04-mr1-acceptance-screen-2026-12-31`, manifest SHA-256 `b38acd0ca555fc4ac51b422e486e7a67a6da9770b1207188fd74c7d17bb19e7c`.
+- M-04 MR-1 acceptance rerun raw evidence: `m04-mr1-acceptance-rerun-2026-12-31`, manifest SHA-256 `53eb73640346faf5fb37226c9071009308f57403cd5621eb9b734ee4ec14d64e`.

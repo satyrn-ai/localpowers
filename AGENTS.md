@@ -37,6 +37,9 @@ several records. Link the related records instead.
 - Do not create GitHub issues until the user asks. Record proposed cycles,
   findings, and follow-ups in the local report or research record. File them
   later when the user requests it.
+- When an upstream ticket cites Localpowers or a local change, link the public
+  Localpowers record and the pushed upstream branch and commit. Do not use a
+  local-only hash or branch as the only source.
 - Use Pax as the development agent. DeepSeek Flash
   (`deepseek:deepseek-flash`) is the implementer. Kimi K3.1 is the reviewer.
 - Use only models permitted by the

@@ -80,7 +80,7 @@ implement workflow:
    update the user documentation to match the result.
 6. Review the result, the user documentation, and the evidence before cycle
    closure. Before human review, use the
-   [PR review loop](https://github.com/rochecompaan/pi-config/tree/main/skills/pr-review-loop).
+   [PR review loop](https://github.com/rochecompaan/patchmill/tree/main/skills/pr-review-loop).
    Use it again after pushing changes to a reviewed pull request. Record every
    finding and its outcome in the pull request description.
 

@@ -6,6 +6,10 @@
   proposed, implemented locally, integrated locally, and delivered upstream.
 - Authority: this record gives no approval to spend, provision, upload, file
   issues, push, or merge.
+- Role: official log of local integration fixes, findings, and upstream
+  ticket candidates for Localpowers.
+- Log rule: later dated sections supersede earlier status bullets in this
+  file when they disagree.
 
 ## Local state
 
@@ -190,7 +194,7 @@ Other upstream delivery facts:
   with the local integration's higher-numbered Bonsai patch range (`0113` to
   `0122`) and check whether the local branch also stages payloads or overlaps.
   Also reconcile the `#112` ds4-py pin and sequence routing changes.
-- `satyrn-agent#111` remains open.
+- `satyrn-agent#111` merged upstream on 2026-12-29; see `Newly merged upstream items (2026-12-29)`.
 - The Satyrn Evals integration branch has not yet merged the new `origin/main`
   tip. The next integration sync must also update its lock and markdown
   records.
@@ -1312,8 +1316,8 @@ checkouts were fast-forwarded; merged worktrees and branches were removed.
   `8b382dc`; `localpowers` keeps the helper directory
   `satyrn-evals/.worktrees/agentclinic-satyrn-agent-aux`. Local historical
   branches without merged ancestry remain as branch refs without worktrees.
-- Remaining upstream item: `satyrn-agent#111` stays open; the local behavior is
-  already carried. Evals issue #33 stays open for its narrowed test-only row.
+- Remaining upstream item: `satyrn-agent#111` merged at `4986c2a` (superseded
+  open status corrected here); local behavior is carried. Evals issue #33 stays open for its narrowed test-only row.
   No push or merge to a remote was performed.
 
 
@@ -1325,3 +1329,250 @@ Related records: [Satyrn local integration fixes](2026-12-26-satyrn-local-integr
 [E-05 Easy lesson repeats results](2026-12-29-e05-easy-lesson-repeats-results.md),
 [reporting CLI](../reporting-cli.md), [glossary](../glossary.md),
 [SDD](../sdd.md), and `PATHS.md`.
+
+## Upstream delivery update (2026-12-30 to 2026-12-31)
+
+The `satyrn-evals` `origin/main` tip moved from `4ce4474` to
+`d9c95ea`. Two upstream pull requests by `rochecompaan` merged:
+
+- `satyrn-evals#109` (`docs(adr): allow frontier-model consultation`) merged on
+  2026-12-30 at 14:45:55Z as `4dacfd0`. It adds ADR 0009 on upstream `main` and
+  updates upstream ADR 0001, `AGENTS.md`, and `CONTRIBUTING.md`. This is a model
+  policy change on upstream `main`. Localpowers keeps its own open-weight model
+  policy record and model rules until Localpowers decides on a separate change.
+- `satyrn-evals#115` (`feat(vast-ai): automate eval VM lifecycle`) merged on
+  2026-12-30 at 20:26:12Z as `d9c95ea`. It adds automated Vast.ai VM lifecycle
+  support in `src/satyrn_evals/vast_ai.py`. Local integration has not merged it
+  into the `integration/agentclinic-bonsai9b` branch in this record.
+
+Other upstream `origin/main` tips at this update: `satyrn-agent` `300f782` and
+`ds4-py` `e5fa3f2`. `satyrn-evals` has zero open pull requests at this check.
+Local `integration/agentclinic-bonsai9b` branches do not contain upstream
+`#109` or `#115` yet. For older status bullets above that conflict with this
+table, this dated section and the 2026-12-31 integration snapshot below govern.
+
+## Overnight findings and open blockers (2026-12-31)
+
+Sources: [overnight work results](2026-12-31-overnight-results.md),
+[screen 4 results](2026-12-31-mr2-loop-detector-screen4-results.md), and
+[screen 5 preregistration](2026-12-31-mr2-loop-detector-screen5-preregistration.md).
+The window ran from about 02:00 UTC to about 07:15 UTC on 2026-12-31 under the
+owner's 8-hour GPU pre-authorization and `$20` cap. Paid blocks stopped at about
+07:15 UTC after recurring compaction binder faults. Block estimates sum to
+about `$7.25`. The RunPod daily snapshot at about 07:12 UTC reported `$7.38`
+for the day, below the `$20` cap. All temporary and counted pods were deleted
+at stop time. Later `mr2` work landed repairs through commit `0f00b11` and
+froze screen 5 without starting a paid screen 5 slot at freeze time. The
+`Localpowers` owner thread then started an active binder investigation and
+repair turn at 11:03 UTC (`Let's address the binder bug`).
+
+### Integration snapshot for overnight and screen 5 work
+
+These branch tips were current when this section was added. Later commits in
+the owner's binder repair turn supersede them.
+
+| Repository | `integration/agentclinic-bonsai9b` tip | Upstream `origin/main` base |
+| --- | --- | --- |
+| Satyrn Evals | `5cf99aeb19e938dbe3a269eb721a5301bf0b988b` (forwards `DS4_PAX_DETECT_LOOPS`) | `d9c95ea` |
+| Satyrn Agent | `25b9154e95848fe92e1d0ccf4d61aa044e0dddeb` | `300f782` |
+| ds4-py | `4fd49a89be19d8dd542c1aad28655624ad5dbbbd` | `e5fa3f2` |
+
+### Block results in the overnight report
+
+| Block | Valid / slots | Fixed passes | All checks | Est. cost | Outcome summary |
+| --- | ---: | ---: | ---: | ---: | --- |
+| M-04 rerun (ds4-py `bae2371`) | 1/2 | 0/2 | 6/36 | `$0.73` | C1 valid failed with false completion; G1 invalid retry-feedback binder fault |
+| M-04 fixed screen (ds4-py `c22e0a4`) | 1/2 | 0/2 | 4/36 | `$0.73` | G1 valid failed with one rejection; C1 invalid `ClearToolResults` note-count fault |
+| M-04 cleared-note aborted block | 0 started | 0 | 0 | about `$0.05` | Stopped at worker preflight; host lacked cgroup v2 |
+| M-04 cleared-note screen 2 | 0/2 | 0/2 | 1/36 | `$0.85` | C1 invalid bound merged-request fault; G1 invalid project-Python and retry-budget faults |
+| M-04 cleared-note screen 3 | 2/2 | 0/2 | 1/36 | `$0.69` | Both valid failed; G1 ran a real acceptance check and rejected it |
+| M-04 larger-n confirmation | 6/8 | 0/8 | 33/144 | `$3.10` | Control 3/4 valid (23/72 checks, 2 false completions); gate 3/4 valid (10/72 checks, 0 false completions, 13 public acceptance checks and 5 rejections); C2 timeout and G3 verifier symlink fault invalid |
+| MR-2 loop screen 3 | 1/2 | 0/2 | 4/36 | `$0.55` | T1 valid `parser_error` (2/18); C1 invalid compaction binder fault; no nudge observed |
+| MR-2 loop screen 4 | 0/2 | 0/2 | 4/36 | `$0.60` | Both slots invalid compaction binder faults at 52 and 71 turns |
+
+The larger-n confirmation remains the primary larger-n result for its block.
+Its invalid slots (C2 timeout and G3 verifier symlink) stay in the eight-slot
+denominator. It makes no winner claim.
+
+### Local-only repairs landed during the overnight and MR-2 window
+
+None of these commits are on upstream `origin/main` yet. Every local repair
+lists its branch commit so ticket review can tell fixed-local faults from open
+faults.
+
+- ds4-py `c22e0a4`: ignore transient Pydantic `_FrameworkAdded` framing notes in
+  compaction projection.
+- ds4-py `a3bc941`: normalize cleared-tool-results note counts during unkeyed
+  recovery.
+- ds4-py `1d17b2b`: rejoin separate canonical requests to a bound merged
+  request and keep cleared-note keys during normal request keying.
+- ds4-py `f1e3bc9`: recover a stale-key opening request during bound-merge
+  recovery.
+- ds4-py `e895aa9` and `2fcaff0`: enable built-in `detect_loops` nudge in minimal
+  Pax by default and add `DS4_PAX_DETECT_LOOPS` control toggle.
+- ds4-py `4fd49a8`: project instruction capability nudges as system prompts
+  (fixes `detect_loops` nudge projected as a capability instruction instead of
+  the prepared system prompt).
+- Satyrn Agent `25b9154`: run acceptance checks with the seeded project
+  interpreter from `UV_PROJECT_ENVIRONMENT` and match Goal exhaustion to the
+  host output retry budget. Screen 3 confirmed a valid G1 run that executed a
+  real acceptance check and rejected it.
+- Satyrn Evals `ed16726`: omit workspace symlinks from verifier snapshots
+  without following them.
+- Satyrn Evals `5cf99ae`: forward `DS4_PAX_DETECT_LOOPS` into the agent sandbox
+  so the control toggle reaches the agent.
+- Localpowers `1d43b92` (and per-slot timeout work in `worker-batch.py`):
+  per-slot counted timeout and per-slot environment variables in
+  `worker-batch.py`.
+
+Final local test state recorded in the overnight report: ds4-py 3,367 passed
+and 23 skipped; Satyrn Agent 915 passed and 35 skipped; Satyrn Evals 942 passed,
+28 skipped, and 98 subtests; Localpowers 73 passed. `prek` passed on each changed
+repository.
+
+### Open defect findings and ticket candidates from the official log
+
+Each item below records where it was observed. Per Paul decision on
+2026-12-31, a ticket for a crash or binder fault can state that isolated
+reproduction on clean upstream `main` is still needed. Ticket text must not
+claim verified reproduction on clean `origin/main` unless a subthread proves
+it. Every ticket draft must also list the local overlay commit range and any
+local-only repair already applied, so reviewers can tell local integration
+deltas from upstream code.
+
+#### OF-1: Compaction binder coverage and bound-request faults in long runs (OPEN)
+
+- Error string A (still open after all local repairs below):
+  `compaction history does not cover the bound transcript`. Occurs after ds4
+  compaction at a missing bound key, recorded at `before_compact reason
+  tool_result` after earlier compactions. In MR-2 screen 4 after ds4-py
+  `f1e3bc9`, C1 (`agent_failed`, invalid, exit 1, 52 turns, 1 compaction, 1/18
+  checks) and T1 (`agent_failed`, invalid, exit 1, 71 turns, 2 compactions,
+  3/18 checks) both hit this error with no trace nudge event before the fault
+  (raw evidence `mr2-loop-detector-screen4-2026-12-31`, manifest SHA-256
+  `9dc12dc36dbac769f5b4df0467401c37899a66661cda32865b476f833e0a171a`).
+- Error string B (observed before later local repairs, not reproduced in
+  screen 3): retry-feedback binder fault (M-04 rerun G1 on ds4-py `bae2371`),
+  `ClearToolResults` note-count fault (M-04 fixed screen C1 on ds4-py
+  `c22e0a4`), and bound merged-request fault (M-04 cleared-note screen 2 C1).
+  Local repairs `c22e0a4`, `a3bc941`, `1d17b2b`, and `f1e3bc9` targeted these
+  variants. Screen 3 passed 2/2 valid slots with 0 binder faults after those
+  repairs, but screen 4 showed error string A still fails at longer turns.
+- Provenance: observed on local ds4-py integration overlay (series through
+  `f1e3bc9`, base upstream `origin/main` `e5fa3f2`). Many local binder edits sit
+  on top of `origin/main`. Ticket must state `needs isolated reproduction on
+  clean upstream origin/main` and give the local commits and minimal history
+  conditions (Pydantic compaction with `ClearToolResults` or summarizing
+  compaction, multiple compactions, bound-merge with cleared notes, Pax
+  minimal loop path).
+- Impact: blocks paid long-run Localpowers blocks and MR-2 detector screens.
+  MR-2 paid detector screens paused until this fault is reproduced locally and
+  repaired. Live status at write time: `Localpowers` owner turn 306 is
+  actively investigating this binder bug on local integration. Ticket review
+  must check whether that turn landed a further local fix commit before
+  setting ticket status or labels.
+
+#### OF-2: Verifier snapshot fails grading on workspace symlinks (FIXED LOCALLY)
+
+- Observed: G3 in M-04 larger-n confirmation ended `grader_failed` because an
+  agent-created workspace `venv` contained a symlink. Slot stays invalid in the
+  original eight-slot denominator; its four public goal accepts and two
+  rejections do not count as hidden grading.
+- Local fix: Satyrn Evals `ed16726` omits workspace symlinks from verifier
+  snapshots without following them. Upstream `origin/main` is `d9c95ea`.
+- Ticket candidate: upstream verifier snapshot symlink handling (file a
+  ticket only, no PR in this pass). Ticket must link `ed16726` as an unpushed
+  local reference and state exact repro (case workspace with `.venv` symlink
+  or similar symlink in workspace before verifier packaging). Also record
+  related non-cgroup-v2 host preflight rejections below if reviewer merges them.
+
+#### OF-3: Acceptance-check interpreter and retry-budget faults (FIXED LOCALLY)
+
+- Observed: M-04 cleared-note screen 2 G1 was invalid from project-Python and
+  retry-budget faults before `25b9154`.
+- Local fix: Agent `25b9154` uses `UV_PROJECT_ENVIRONMENT` seeded interpreter
+  and host output retry budget. Later larger-n gate slot ran real public
+  acceptance checks (13 checks, 5 rejections, 8 goal accepts).
+- Scope check for ticket review: verify whether upstream `satyrn-agent`
+  `origin/main` (`300f782`) contains the same acceptance-check runner path or
+  whether this code is local-only on integration. File an upstream ticket only
+  for behavior present on upstream `origin/main` (or explicitly state that
+  the affected path is local integration code if Paul chooses to track
+  upstream parity).
+
+#### OF-4: Loop-detector projection and toggle-forwarding gaps (FIXED LOCALLY)
+
+- Observed: `detect_loops` nudge capability part was projected as a capability
+  instruction rather than the prepared system prompt, and Evals did not
+  forward `DS4_PAX_DETECT_LOOPS` into the agent sandbox.
+- Local fixes: ds4-py `4fd49a8` (nudge projection) and Evals `5cf99ae` (toggle
+  forwarding). Screen 3 and screen 4 observed no trace nudge event. Model-free
+  replay evidence is in
+  [MR-2 replay](2026-12-31-mr2-loop-replay.md). Screen 5 is frozen at Localpowers
+  commit `0f00b11` with stack Evals `5cf99ae`, Agent `25b9154`, ds4-py `4fd49a8`
+  (screen 5 result not yet recorded in this log).
+- Ticket review rule: these are local integration loop-detector remedies and
+  config forwarding. File upstream tickets only for general upstream harness
+  or capability-projection gaps on `origin/main`, and cross-link OF-1 rather
+  than duplicating binder failures in detector tickets.
+
+#### OF-5: Non-cgroup-v2 host failures consume preflight/pod setup time (OPEN)
+
+- Observed: an M-04 cleared-note block aborted before slots started (0 started,
+  about `$0.05`) when a host lacked cgroup v2. A separate pod was rejected
+  before upload for non-cgroup-v2. Linux container host requirements are
+  already documented on upstream `main` (`docs/run-evals.md`, PR #82).
+- Ticket candidate (enhancement, `runpod`): fail faster or preflight-check
+  cgroup v2 and worker prerequisites before full environment install on
+  RunPod hosts, or surface unsupported host rejection cleanly in worker setup
+  logs. Check existing issues before filing (no open duplicate known in this
+  record).
+
+### Items reviewed and excluded from upstream defect tickets in this pass
+
+These items come from the overnight report and `What is still missing from
+this report` above. They are study inputs, Localpowers-local planning work,
+or evidence provenance gaps rather than verified upstream code defects.
+Ticket triage must not file them as upstream bug tickets without Paul
+approval. Cross-reference existing upstream issues where they overlap.
+
+- Study and planning items with no upstream code defect: M-03a Superpowers
+  reference preregistered trial missing (M-06 depends on it); M-05 Add
+  Complaint fixture, `localpowers-pax` package scaffold, and local scripted
+  proof before paid M-05; MR-2 detector-effect evidence until a valid screen
+  observes nudges; Study A / Study B shell work, LPE3 efficiency study, and
+  Easy follow-up studies listed above.
+- Model behavior or outcome observations from a single exploratory block:
+  gate vs control acceptance-check counts and false completions in the
+  M-04 larger-n confirmation; F1/F2 pass/false-completion rates in earlier
+  M-03 blocks. Keep in study records, not upstream bug tickets.
+- Items that overlap existing open upstream `localpowers` issues and must map
+  to existing issues rather than new duplicate tickets during triage:
+  - Tracked resumable batch runner and runner identity/CLI fields: overlaps
+    `satyrn-evals#99` and `#102` (and `#59` / `#74` where linked). Runner
+    features such as per-slot timeout and per-slot env vars live in local
+    Localpowers `worker-batch.py` today; decide under `#99` or a new issue
+    after reading `#99` current scope.
+  - Extended `preflight-identity` fields, public-record observed fields, and
+    design-freeze contract: cross-check `satyrn-evals` open issues and `#59`
+    before filing.
+  - Static contract limits (runtime import error can pass static check) and
+    Phase 2 grader contract: `satyrn-evals#100` is open and assigned to
+    `rochecompaan`. Do not open a duplicate grader ticket; add evidence or
+    link on `#100` only if Paul approves.
+  - Same-UID `/proc` environment reads: `satyrn-evals#33` is open on purpose.
+  - E-04/E-05 missing provenance artifacts (approval-time evidence, launch and
+    final workspace digests, slot 111 partial workspace and missing check
+    observations, four exploratory roots without top-level `result.json`,
+    `satyrn-agent-workshop-n6-2026-12-27` disposition, final billing and
+    independent pod-termination proof, GPU costs as estimates): historical
+    Localpowers evidence-index provenance limits. List separately in ticket
+    triage for Paul to decide which (if any) belong in an upstream harness
+    evidence-retention issue versus a Localpowers-only provenance note.
+  - Local-only Agent branch coverage gap (97.86% earlier, 97.59% at presence
+    repair on local branch) and `feat/model-free-runtime-checks` branch at
+    `782b8ab` not integrated: local integration hygiene items, not upstream
+    tickets unless reproduced against upstream `origin/main` tests.
+
+This section feeds the ticket triage pass for Roche. It does not itself
+file issues or authorize paid runs.

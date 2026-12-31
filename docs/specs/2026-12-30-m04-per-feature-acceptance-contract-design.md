@@ -1,7 +1,8 @@
 # M-04 Per-feature acceptance contract design
 
-- Status: draft for owner review. Not implemented. No paid M-04 trial is
-  authorized.
+- Status: implemented and qualified on Evals `6c5ef59`, Agent `63c4078`,
+  and ds4-py `45e4cc2`. No paid M-04 trial is authorized until the
+  preregistration is frozen.
 - Date: 2026-12-30
 - Cycle: proposed M-04 Address one observed failure
 - Related records: [Medium remedy register](../research/2026-12-30-medium-remedy-register.md),

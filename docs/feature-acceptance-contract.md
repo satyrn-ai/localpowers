@@ -1,7 +1,7 @@
 # Feature acceptance contract
 
-> Proposed M-04 design. Not implemented. Do not use these options on a paid
-> trial yet.
+> Implemented M-04 design. Do not use these options on a paid trial until the
+> M-04 preregistration is frozen and approved.
 
 The Feature acceptance contract is a proposed extension of
 [acceptance verification](acceptance-verification.md) for ordered prompt

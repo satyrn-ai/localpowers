@@ -12,7 +12,7 @@ plans live in `docs/plans/`. Completed plans move to `docs/plans/archive/`.
 | 2026-12-29 | [Evaluation reporting CLI](2026-12-29-reporting-cli.md) | Active: summary-based CLI at `73659f8`, integrated at `a29582c` through `b59eee8`. Formal review stays open. |
 | 2026-12-30 | [Reporting public records](2026-12-30-reporting-public-records.md) | Active: public-record slice at `010ee59`, integrated at `a29582c` through `b59eee8`. Formal review stays open. |
 | 2026-12-30 | [Model-free runtime checks](2026-12-30-model-free-runtime-checks.md) | Active: prepared environment and runtime probes. |
-| 2026-12-30 | [M-04 per-feature acceptance contract](2026-12-30-m04-per-feature-acceptance-contract.md) | Draft for owner review: ordered public acceptance contracts, prompt-sequence gate wiring, and future M-04 comparison. |
+| 2026-12-30 | [M-04 per-feature acceptance contract](2026-12-30-m04-per-feature-acceptance-contract.md) | Implemented and qualified: ordered public acceptance contracts, prompt-sequence gate wiring, and M-04 comparison preregistration draft. |
 
 ## Archived plans
 

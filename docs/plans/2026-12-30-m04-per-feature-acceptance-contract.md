@@ -4,9 +4,9 @@
   `63c4078`, and ds4-py `45e4cc2`; acceptance case `b293b194...`; Task 5
   preregistration frozen at `docs/research/2026-12-31-m04-mr1-acceptance-preregistration.md`;
   screen C1/G1 ran on 2026-12-31 and both slots were invalid (C1 timeout,
-  G1 compaction history bind fault); fault repaired at ds4-py `bae2371`; rerun
-  preregistration frozen at
-  `docs/research/2026-12-31-m04-mr1-acceptance-rerun-preregistration.md`.
+  G1 compaction history bind fault); second rerun also invalid; final retry-feedback/framework-note repair at
+  ds4-py `c22e0a4`; fixed-stack preregistration at
+  `docs/research/2026-12-31-m04-mr1-acceptance-fixed-preregistration.md`.
 - Date: 2026-12-30
 - Spec: [M-04 per-feature acceptance contract design](../specs/2026-12-30-m04-per-feature-acceptance-contract-design.md)
 - User documentation: [Feature acceptance contract](../feature-acceptance-contract.md)

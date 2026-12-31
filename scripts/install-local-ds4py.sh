@@ -5,7 +5,7 @@ set -euo pipefail
 satyrn_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 ds4py_dir="${SATYRN_DS4PY_WORKTREE:-$satyrn_root/ds4-py/.worktrees/integration-agentclinic}"
 agent_dir="${SATYRN_AGENT_WORKTREE:-$satyrn_root/satyrn-agent/.worktrees/integration-agentclinic}"
-expected_commit="${SATYRN_DS4PY_COMMIT:-bae2371}"
+expected_commit="${SATYRN_DS4PY_COMMIT:-c22e0a4}"
 
 if ! command -v uv >/dev/null 2>&1; then
   echo "install-local-ds4py: run this command inside devenv shell" >&2

@@ -43,7 +43,7 @@ Config JSON schema (paths are local unless noted):
      "created_at": "2026-12-30T04:00:00Z", "evidence": "worker-1",
      "slots": [{"id": "F1", "case": "case-id", "arm": "arm label",
                 "require_verification": false, "acceptance_goal": false,
-                "timeout_seconds": 1200}]}
+                "timeout_seconds": 1200, "env": {}}]}
   ]
 }
 
@@ -112,6 +112,7 @@ class SlotConfig:
     require_verification: bool = False
     acceptance_goal: bool = False
     timeout_seconds: int = 1200
+    env: tuple[tuple[str, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -193,6 +194,22 @@ def _strings(raw: dict[str, object], key: str, label: str) -> tuple[str, ...]:
     return tuple(cast("list[str]", value))
 
 
+def _slot_env(raw: dict[str, object], label: str) -> tuple[tuple[str, str], ...]:
+    value = raw.get("env", {})
+    if not isinstance(value, dict):
+        raise SystemExit(f"config: {label}.env must be an object")
+    env: list[tuple[str, str]] = []
+    for key, item in value.items():
+        if not isinstance(key, str) or not key.isidentifier():
+            raise SystemExit(
+                f"config: {label}.env keys must be environment identifiers"
+            )
+        if not isinstance(item, str):
+            raise SystemExit(f"config: {label}.env.{key} must be a string")
+        env.append((key, item))
+    return tuple(sorted(env))
+
+
 def _parse_time(value: str) -> datetime:
     return datetime.fromisoformat(value)
 
@@ -241,6 +258,10 @@ def load_config(path: Path) -> BatchConfig:
                         "timeout_seconds",
                         f"workers[{index}].slots[{slot_index}]",
                         default=1200,
+                    ),
+                    env=_slot_env(
+                        slot_raw,
+                        f"workers[{index}].slots[{slot_index}]",
                     ),
                 )
             )
@@ -647,7 +668,11 @@ def _run_worker(  # noqa: C901, PLR0911, PLR0912, PLR0915
                 gate_flags += " --require-verification"
             if slot.acceptance_goal:
                 gate_flags += " --acceptance-goal"
+            env_prefix = "".join(
+                f"export {key}={shlex.quote(value)}; " for key, value in slot.env
+            )
             slot_command = (
+                f"{env_prefix}"
                 f"rm -rf /root/transfer/{shlex.quote(slot.id)}; mkdir -p /root/transfer; "
                 f"cd {EVALS_DIR} && timeout {remaining} uv run --frozen satyrn-evals run "
                 f"--case {shlex.quote(slot.case)} --provider nono "

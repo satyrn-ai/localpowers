@@ -406,3 +406,4 @@ full rule is in [ADR 0003](docs/adr/0003-raw-evidence-outside-git.md) and
 - M-04 cleared-note aborted preflight evidence: `m04-mr1-acceptance-cleared-note-2026-12-31`.
 - M-04 cleared-note screen 2 raw evidence: `m04-mr1-acceptance-cleared-note-screen2-2026-12-31`, manifest SHA-256 `fa2f028c28504171ec50538606cd82b9d6e2365090cddc1af424b31823a93971`.
 - M-04 cleared-note screen 3 raw evidence: `m04-mr1-acceptance-cleared-note-screen3-2026-12-31`, manifest SHA-256 `e8ffacb4b98e3387cac128e6724e561d09a1c6de8109d6dd7f74d4f4c08c370a`.
+- M-04 MR-1 acceptance larger-n confirmation raw evidence: `m04-mr1-acceptance-confirmation-2026-12-31`, manifest SHA-256 `dac99873cb63420c4f2be7d49ed74cec27ad237fe6479597133f2d876174d3a6`.

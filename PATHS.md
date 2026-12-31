@@ -408,3 +408,4 @@ full rule is in [ADR 0003](docs/adr/0003-raw-evidence-outside-git.md) and
 - M-04 cleared-note screen 3 raw evidence: `m04-mr1-acceptance-cleared-note-screen3-2026-12-31`, manifest SHA-256 `e8ffacb4b98e3387cac128e6724e561d09a1c6de8109d6dd7f74d4f4c08c370a`.
 - M-04 MR-1 acceptance larger-n confirmation raw evidence: `m04-mr1-acceptance-confirmation-2026-12-31`, manifest SHA-256 `dac99873cb63420c4f2be7d49ed74cec27ad237fe6479597133f2d876174d3a6`.
 - MR-2 loop detector screen 3 raw evidence: `mr2-loop-detector-screen3-2026-12-31`, manifest SHA-256 `c7f4159ed67fbd70b6171191406760c105049d85955afefd7a4635ab7b283ef8`.
+- MR-2 loop detector screen 4 raw evidence: `mr2-loop-detector-screen4-2026-12-31`, manifest SHA-256 `9dc12dc36dbac769f5b4df0467401c37899a66661cda32865b476f833e0a171a`.

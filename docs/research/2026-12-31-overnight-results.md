@@ -55,19 +55,25 @@ Localpowers 73 passed. `prek` passed on each changed repository.
 
 ## Open blockers and findings
 
-- **Compaction binder reliability:** Even after the requested repairs, longer
-  runs still hit `compaction history does not cover the bound transcript` in
-  the Pydantic compaction/Pax Coder path. MR-2 screen 4 failed on both arms at
-  52 and 71 turns with one and two compactions. Stop paid long-run blocks until
-  these binder cases are reproduced locally and repaired. The current failure
-  occurs at `before_compact reason tool_result` after earlier compactions.
+- **Compaction binder reliability:** The screen 4 failures came from two
+  causes: the Evals sandbox did not forward `DS4_PAX_DETECT_LOOPS`, and ds4-py
+  projected instruction-voice capability parts (`LoopNudgePart`) as
+  `capability-instruction` instead of `system-prompt`. Repairs `5cf99ae` and
+  `4fd49a8` fixed those cases. Screen 5 then gave a valid control with zero
+  nudges (6/18 checks, 22 compactions), but the treatment still hit
+  `compaction history does not cover the bound transcript` after 319 turns and
+  15 nudges, missing nine keys after the 11:50:35 compaction. That late
+  post-compaction multi-nudge case remains open; do not add another paid
+  loop-detector block until it is reproduced locally and repaired.
 - **Verifier symlink handling in the confirmation archive:** G3 in the
   confirmation block was `grader_failed` because an agent-created workspace
   `venv` contained a symlink. Evals `ed16726` repairs future archives; G3 stays
   invalid in the original block. Its four public goal accepts and two
   rejections are recorded but do not count as hidden grading.
 - **No MR-2 intervention evidence:** screens 3 and 4 yielded no valid treatment
-  opportunity and no observed nudge. Do not claim a detector effect.
+  opportunity and no observed nudge. Screen 5 observed 15 treatment nudges and
+  zero control nudges, but the treatment failed on the binder fault and produced
+  no valid pass evidence. Do not claim a detector effect.
 - **M-03a reference remains incomplete:** no compliant preregistered
   Superpowers reference trial exists. M-06 still depends on one.
 - **M-05 planning:** required Add Complaint fixture, plugin packages, and local
@@ -75,9 +81,24 @@ Localpowers 73 passed. `prek` passed on each changed repository.
 
 ## Cost and cleanup
 
-Estimated block compute costs sum to about `$7.25` (excluding short-lived
-preflight retries). The RunPod billing snapshot for 2026-12-31 UTC at about
-07:12 UTC reports `$7.38` account total for the day, below the `$20` overnight
-cap. All temporary and counted pods were terminated; `list_pods` returned no
-live pods. The pre-existing EXITED pod `shltjc2qoriuhr` was not touched. No push
-or GitHub issue was made.
+Estimated block compute costs sum to about `$8.47` (including screen 5 at about
+`$1.22`, excluding short-lived preflight retries). The RunPod billing snapshot
+for 2026-12-31 UTC at about 12:08 UTC reports `$8.83` account total for the day,
+below the `$20` overnight cap. All temporary and counted pods were terminated;
+`list_pods` returned no live pods. The pre-existing EXITED pod `shltjc2qoriuhr`
+was not touched. No push or GitHub issue was made.
+
+## Follow-up after the stop challenge
+
+At about 11:02 UTC the owner asked why the work stopped and instructed that the
+binder fault be fixed while the window remains open. Work resumed:
+
+- ds4-py `4fd49a8` and Evals `5cf99ae` repaired the nudge projection and control
+  toggle. Local ds4-py tests: 3,368 passed, 23 skipped; Evals: 942 passed, 28
+  skipped; both `prek` checks passed.
+- MR-2 screen 5 ran matched arms on the repaired archive. Control C1 was valid
+  with zero nudges and 6/18 checks; treatment T1 emitted 15 nudges and became
+  invalid at a late compaction binder fault. Results and evidence are recorded
+  in [screen 5 results](2026-12-31-mr2-loop-detector-screen5-results.md).
+- The remaining post-compaction multi-nudge binder case is the current open
+  blocker. All pods from screen 5 were deleted.

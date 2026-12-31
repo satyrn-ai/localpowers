@@ -30,3 +30,24 @@ Fixed-sample passes: `0/2`. Valid slots: `0/2`. Estimated compute cost: about
 
 Raw evidence root: `mr2-loop-detector-screen4-2026-12-31`, manifest SHA-256
 `9dc12dc36dbac769f5b4df0467401c37899a66661cda32865b476f833e0a171a`.
+
+## Later correction: root cause of screen 4
+
+The screen 4 failure was not only a stale-key opening case. It had two causes:
+
+1. The Evals sandbox did not forward `DS4_PAX_DETECT_LOOPS`. Both screen 4 arms
+   loaded `detect_loops` and emitted nudges, so the control did not truly omit
+   the detector. Evals `5cf99ae` forwards the variable and adds a regression
+   test.
+2. A detector nudge (`LoopNudgePart`) renders as an instruction-voice capability
+   part. Inline system-prompt merging joined that part to the preceding
+   tool-return request, but ds4-py projected instruction-voice capability parts
+   as `capability-instruction`, not as `system-prompt`. The binder could not
+   rejoin the merged and split requests and lost bound keys. ds4-py `4fd49a8`
+   projects instruction-voice capability parts as system prompts and adds a
+   regression test.
+
+The screen 4 block and its invalid status stay unchanged. Screen 5 retested the
+repair with a corrected control; it fixed the screen 4 failure but exposed a
+later post-compaction multi-nudge case (see
+[screen 5 results](2026-12-31-mr2-loop-detector-screen5-results.md)).

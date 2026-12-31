@@ -1576,3 +1576,72 @@ approval. Cross-reference existing upstream issues where they overlap.
 
 This section feeds the ticket triage pass for Roche. It does not itself
 file issues or authorize paid runs.
+
+## Official log update for OF-1 and OF-4 (2026-12-31)
+
+This section supersedes the open status of error string A in `OF-1` and the
+pending screen 5 status in `OF-4` above. Sources are commits `0b68ccd` and
+`2719017` on Localpowers `main`, plus [screen 5 results](2026-12-31-mr2-loop-detector-screen5-results.md)
+and [overnight results](2026-12-31-overnight-results.md).
+
+### What screen 4 root-cause review found
+
+Screen 4 had two causes, not one stale-key opening fault:
+
+1. The Evals sandbox did not forward `DS4_PAX_DETECT_LOOPS`. Both screen 4 arms
+   loaded `detect_loops`, so the control arm also emitted nudges. Evals
+   `5cf99ae` forwards the variable and adds a regression test.
+2. `LoopNudgePart` rendered as an instruction-voice capability part. Inline
+   system prompt merging joined it to the preceding tool-return request, and
+   ds4-py projected it as `capability-instruction` instead of `system-prompt`.
+   The binder did not rejoin the merged and split requests and lost bound
+   keys. ds4-py `4fd49a8` projects instruction-voice capability parts as
+   system prompts and adds a regression test.
+
+Local tests for those two repairs: ds4-py 3,368 passed and 23 skipped, and
+Evals 942 passed and 28 skipped. Both `prek` checks passed.
+
+### Screen 5 result (new post-compaction multi-nudge binder fault)
+
+Screen 5 ran the matched arms on that repaired stack. Screen 5 control C1
+(`DS4_PAX_DETECT_LOOPS=0`) was valid: `agent_failed` exit 1,
+`outcome_reason: request_limit`, zero nudges, 370 turns, 285,208 tokens, 22
+compactions, and 6/18 checks. Its event log had zero capability or nudge events
+and zero binder faults. Screen 5 treatment T1 (default enabled) loaded
+`detect_loops` and emitted 15 nudges: `agent_failed` invalid, exit 1, 319 turns,
+164,034 tokens, 11 compactions, and 5/18 checks. Screen 5 cost about `$1.22`,
+and both pods were deleted.
+
+- Open error string (still on treatment arm after all local repairs):
+  `compaction history does not cover the bound transcript`.
+- Failure point: after a compaction at `11:50:35`, nine bound keys were
+  missing while nine more nudges were added after that compaction.
+- Contrast with control: the control ran 22 compactions with `detect_loops`
+  disabled and had zero binder faults. The treatment ran 11 compactions with
+  15 `LoopNudgePart` nudges and failed on keys added after a compaction.
+- Evidence: raw evidence root `mr2-loop-detector-screen5-2026-12-31`, manifest
+  SHA-256 `eeb2006b761508e69d587e5bb95d7519ef5704943c41f0d314b138b9720f89eb`.
+- Screen 5 totals: fixed-sample passes 0/2, valid slots 1/2, both slots in the
+  two-slot denominator, and no detector effect claim.
+- Ticket status rule: the screen 4 `LoopNudgePart` projection and toggle
+  forwarding causes are fixed locally at ds4-py `4fd49a8` and Evals `5cf99ae`.
+  Only the post-compaction multi-nudge binder fault remains open. Ticket text
+  must name this exact open case and must not claim clean `origin/main`
+  reproduction without a test. Per Paul decision, state `needs isolated
+  reproduction on clean upstream origin/main`.
+- Live local work at write time: `Localpowers` owner turn 312 is
+  reconstructing the screen 5 T1 sequence locally from its event log without
+  GPU use. Later local repair commits supersede this status line in the dated
+  log.
+
+### Updated cost and label facts
+
+- Updated overnight block estimate including screen 5: about `$8.47` excluding
+  short preflight retries. RunPod daily snapshot at about 12:08 UTC reported
+  `$8.83` for the day, below the `$20` cap. All pods from screen 5 were deleted
+  (`list_pods` returned no live pods in owner record).
+- GitHub label `blocker` was renamed to `evals-blocker` on `satyrn-evals`,
+  `satyrn-agent`, and `ds4-py` (red `#B60205`, description `Blocks a Localpowers
+  eval run or study block`). Issue `#100` now has `evals-blocker` and
+  `localpowers`. Platform labels (`cuda`, `runpod`, `mac`, `devenv`) are not
+  used. Ticket triage skips items specific to RunPod.

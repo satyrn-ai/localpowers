@@ -33,6 +33,8 @@ let
 in
 
 {
+  cachix.pull = [ "satyrn-evals" ];
+
   # Apple SDK 27 supplies the current Metal headers for the pinned llama.cpp.
   apple.sdk =
     if pkgs.stdenv.hostPlatform.isDarwin

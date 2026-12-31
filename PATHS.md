@@ -410,3 +410,4 @@ full rule is in [ADR 0003](docs/adr/0003-raw-evidence-outside-git.md) and
 - MR-2 loop detector screen 3 raw evidence: `mr2-loop-detector-screen3-2026-12-31`, manifest SHA-256 `c7f4159ed67fbd70b6171191406760c105049d85955afefd7a4635ab7b283ef8`.
 - MR-2 loop detector screen 4 raw evidence: `mr2-loop-detector-screen4-2026-12-31`, manifest SHA-256 `9dc12dc36dbac769f5b4df0467401c37899a66661cda32865b476f833e0a171a`.
 - MR-2 loop detector screen 5 raw evidence: `mr2-loop-detector-screen5-2026-12-31`, manifest SHA-256 `eeb2006b761508e69d587e5bb95d7519ef5704943c41f0d314b138b9720f89eb`.
+- MR-2 loop detector screen 6 raw evidence: `mr2-loop-detector-screen6-2026-12-31`, manifest SHA-256 `a91f6cd92b927644933e8e5fc3228e43c3a3674462ae4509da47e986d1200700`.

@@ -5,8 +5,8 @@
 - Purpose: record the inputs, first bounded workflow, proof surface, and blockers
   for M-05 before paid work.
 - Related records: [overnight work plan](2026-12-31-overnight-work-plan.md),
-  [roster and plugin contract](../ROADMAP.md#localpowers-pax-plugin),
-  [Superpowers compatibility](../ROADMAP.md#superpowers-compatibility-and-comparison-arms),
+  the roster and plugin contract in `ROADMAP.md`,
+  Superpowers compatibility in `ROADMAP.md`,
   and [M-03a results](2026-12-30-m03a-superpowers-reference-results.md).
 
 ## Required inputs

@@ -44,6 +44,9 @@ Config JSON schema (paths are local unless noted):
      "slots": [{"id": "F1", "case": "case-id", "arm": "arm label"}]}
   ]
 }
+
+Set a worker's "slots" to [] to run setup, qualification, and the
+validation smoke only, then archive evidence without running a counted slot.
 """
 
 from __future__ import annotations
@@ -197,8 +200,8 @@ def load_config(path: Path) -> BatchConfig:
     for index, item in enumerate(workers_raw):
         worker_raw = _mapping(item, f"workers[{index}]")
         slots_raw = worker_raw.get("slots")
-        if not isinstance(slots_raw, list) or not slots_raw:
-            raise SystemExit(f"config: workers[{index}].slots must be non-empty")
+        if not isinstance(slots_raw, list):
+            raise SystemExit(f"config: workers[{index}].slots must be a list")
         slots: list[SlotConfig] = []
         for slot_index, slot_item in enumerate(slots_raw):
             slot_raw = _mapping(slot_item, f"workers[{index}].slots[{slot_index}]")

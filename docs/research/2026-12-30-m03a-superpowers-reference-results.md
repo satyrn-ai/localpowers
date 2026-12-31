@@ -206,3 +206,17 @@ remote command timeout of 540 seconds and an SSH wrapper timeout of 600
 seconds. Counted runs keep their prompts, request limit, and timeout unless a
 new preregistration changes them. This changes validation speed only; the R1
 result and gate deviation stay unchanged.
+
+On 2026-12-31 UTC, a fresh Secure RTX 4090 pod (`ysuxpli97g0v1e`) verified
+the short smoke on Evals `2763503` and ds4-py `45e4cc2`. Setup and
+qualification passed. The validation run reported `mechanical_status: valid`,
+cleanup `complete`, CUDA full offload, and `duration_seconds: 140.252409`
+(2 min 20 s). It ran one prompt with 23 turns, 22 tool calls, 12,235 tokens,
+and no compactions. All 18 checks failed because a one-prompt slice cannot
+complete the four-prompt Feature task; mechanical validity is the gate. The
+runtime block recorded `prompt_limit: 1`, `request_limit: 40`, and
+`timeout_seconds: 300`. The pod downloaded the 2 GB model because the old
+volume was not visible, then was deleted after evidence retrieval; estimated
+compute cost was about `$0.17`. Raw evidence root:
+`m03a-validation-speedup-2026-12-31`, `manifest.jsonl` SHA-256
+`f75ad775a19525550411aa647346fef5448688f6a871239ba54758d5796c2c37`.

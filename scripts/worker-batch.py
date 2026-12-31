@@ -41,7 +41,8 @@ Config JSON schema (paths are local unless noted):
   "workers": [
     {"id": "W1", "pod_id": "pod-id", "host": "1.2.3.4", "port": 22022,
      "created_at": "2026-12-30T04:00:00Z", "evidence": "worker-1",
-     "slots": [{"id": "F1", "case": "case-id", "arm": "arm label"}]}
+     "slots": [{"id": "F1", "case": "case-id", "arm": "arm label",
+                "require_verification": false, "acceptance_goal": false}]}
   ]
 }
 
@@ -107,6 +108,8 @@ class SlotConfig:
     id: str
     case: str
     arm: str
+    require_verification: bool = False
+    acceptance_goal: bool = False
 
 
 @dataclass(frozen=True)
@@ -143,6 +146,13 @@ def _string(raw: dict[str, object], key: str, label: str) -> str:
     value = raw.get(key)
     if not isinstance(value, str) or not value:
         raise SystemExit(f"config: {label}.{key} must be a non-empty string")
+    return value
+
+
+def _bool(raw: dict[str, object], key: str, label: str) -> bool:
+    value = raw.get(key, False)
+    if not isinstance(value, bool):
+        raise SystemExit(f"config: {label}.{key} must be a boolean")
     return value
 
 
@@ -213,6 +223,16 @@ def load_config(path: Path) -> BatchConfig:
                     ),
                     arm=_string(
                         slot_raw, "arm", f"workers[{index}].slots[{slot_index}]"
+                    ),
+                    require_verification=_bool(
+                        slot_raw,
+                        "require_verification",
+                        f"workers[{index}].slots[{slot_index}]",
+                    ),
+                    acceptance_goal=_bool(
+                        slot_raw,
+                        "acceptance_goal",
+                        f"workers[{index}].slots[{slot_index}]",
                     ),
                 )
             )
@@ -614,13 +634,19 @@ def _run_worker(  # noqa: C901, PLR0911, PLR0912, PLR0915
                 )
                 _log(log_path, lines, f"slot {slot.id} skipped: deadline reached")
                 continue
+            gate_flags = ""
+            if slot.require_verification:
+                gate_flags += " --require-verification"
+            if slot.acceptance_goal:
+                gate_flags += " --acceptance-goal"
             slot_command = (
                 f"rm -rf /root/transfer/{shlex.quote(slot.id)}; mkdir -p /root/transfer; "
                 f"cd {EVALS_DIR} && timeout {remaining} uv run --frozen satyrn-evals run "
                 f"--case {shlex.quote(slot.case)} --provider nono "
                 f"--agent {shlex.quote(cfg.agent)} "
                 f"--arm {shlex.quote(slot.arm)} "
-                f"--tool-allowlist {shlex.quote(cfg.tool_allowlist)} "
+                f"--tool-allowlist {shlex.quote(cfg.tool_allowlist)}"
+                f"{gate_flags} "
                 "--host-profile /root/m01/host-profile.json "
                 "--model-profile /root/m01/model-profile.json "
                 f"--run-root /root/transfer/{shlex.quote(slot.id)}"

@@ -193,3 +193,16 @@ prompt 4 after passing 14 of 18 checks. Keep the invalid record in the fixed
 sample. Do not claim a pass rate, a winner, or a Superpowers effect from n=1.
 Before any later Superpowers comparison, preregister a revised timeout and
 validation-smoke design that fits the full four-prompt sequence.
+
+
+## Validation speed follow-up
+
+After the block stopped, the validation smoke was separated from the full
+counted task. Satyrn Evals commit `a4d0423` adds `--prompt-limit`,
+`--request-limit`, and `--timeout-seconds` overrides and records them in the
+runtime configuration block. `scripts/worker-batch.py` now defaults validation
+to one prompt, request limit 40, and a 300-second agent timeout, with a
+remote command timeout of 540 seconds and an SSH wrapper timeout of 600
+seconds. Counted runs keep their prompts, request limit, and timeout unless a
+new preregistration changes them. This changes validation speed only; the R1
+result and gate deviation stay unchanged.

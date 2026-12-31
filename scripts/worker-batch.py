@@ -33,7 +33,8 @@ Config JSON schema (paths are local unless noted):
   },
   "qualify_cases": ["agentclinic-medium-r2-feature-easy"],
   "validation": {"case": "lpe7-case", "arm": "validation", "agent": "satyrn-agent-pax",
-                 "tool_allowlist": "read_file,write_file,edit_file,shell"},
+                 "tool_allowlist": "read_file,write_file,edit_file,shell",
+                 "prompt_limit": 1, "request_limit": 40, "timeout_seconds": 300},
   "agent": "satyrn-agent-pax",
   "tool_allowlist": "read_file,write_file,edit_file,shell",
   "max_pod_hours": 2.0,
@@ -93,6 +94,9 @@ class ValidationConfig:
     arm: str
     agent: str
     tool_allowlist: str
+    prompt_limit: int = 1
+    request_limit: int = 40
+    timeout_seconds: int = 300
 
 
 @dataclass(frozen=True)
@@ -136,6 +140,17 @@ def _string(raw: dict[str, object], key: str, label: str) -> str:
     value = raw.get(key)
     if not isinstance(value, str) or not value:
         raise SystemExit(f"config: {label}.{key} must be a non-empty string")
+    return value
+
+
+def _optional_positive_int(
+    raw: dict[str, object], key: str, label: str, *, default: int
+) -> int:
+    value = raw.get(key)
+    if value is None:
+        return default
+    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+        raise SystemExit(f"config: {label}.{key} must be a positive integer")
     return value
 
 
@@ -244,6 +259,15 @@ def load_config(path: Path) -> BatchConfig:
             arm=_string(validation_raw, "arm", "validation"),
             agent=_string(validation_raw, "agent", "validation"),
             tool_allowlist=_string(validation_raw, "tool_allowlist", "validation"),
+            prompt_limit=_optional_positive_int(
+                validation_raw, "prompt_limit", "validation", default=1
+            ),
+            request_limit=_optional_positive_int(
+                validation_raw, "request_limit", "validation", default=40
+            ),
+            timeout_seconds=_optional_positive_int(
+                validation_raw, "timeout_seconds", "validation", default=300
+            ),
         ),
         agent=_string(raw, "agent", "root"),
         tool_allowlist=_string(raw, "tool_allowlist", "root"),
@@ -532,23 +556,35 @@ def _run_worker(  # noqa: C901, PLR0911, PLR0912, PLR0915
                     qualify=qualify,
                 )
         validation_cmd = cfg.validation
+        validation_options = (
+            f"--prompt-limit {validation_cmd.prompt_limit} "
+            f"--request-limit {validation_cmd.request_limit} "
+            f"--timeout-seconds {validation_cmd.timeout_seconds} "
+        )
+        validation_remote_timeout = validation_cmd.timeout_seconds + 240
         validation_command = (
             f"rm -rf /root/m01/validate-fast && cd {EVALS_DIR} && "
-            "uv run --frozen satyrn-evals run "
+            f"timeout {validation_remote_timeout} uv run --frozen satyrn-evals run "
             f"--case {shlex.quote(validation_cmd.case)} --provider nono "
             f"--agent {shlex.quote(validation_cmd.agent)} "
             f"--arm {shlex.quote(validation_cmd.arm)} "
             f"--tool-allowlist {shlex.quote(validation_cmd.tool_allowlist)} "
+            f"{validation_options}"
             "--host-profile /root/m01/host-profile.json "
             "--model-profile /root/m01/model-profile.json "
             "--run-root /root/m01/validate-fast"
         )
-        validation_result = _ssh(cfg, worker, validation_command, timeout=1200)
+        validation_result = _ssh(
+            cfg, worker, validation_command, timeout=validation_remote_timeout + 60
+        )
         (evidence_dir / "validation.out").write_text(
             validation_result.stdout + validation_result.stderr, encoding="utf-8"
         )
         validation_summary = {
             "case": validation_cmd.case,
+            "prompt_limit": validation_cmd.prompt_limit,
+            "request_limit": validation_cmd.request_limit,
+            "timeout_seconds": validation_cmd.timeout_seconds,
             "rc": validation_result.returncode,
         }
         _log(log_path, lines, f"validation rc={validation_result.returncode}")

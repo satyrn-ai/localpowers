@@ -28,7 +28,7 @@ available session evidence, which is a missing-opportunity/observability gap.
 Fixed-sample passes: `0/2`. Valid slots: `1/2`. Estimated compute cost: about
 `$0.55`. Both pods were deleted after evidence retrieval.
 
-Raw evidence root: `mr2-loop-detector-screen3-2026-12-31`.
+Raw evidence root: `mr2-loop-detector-screen3-2026-12-31`, manifest SHA-256 `c7f4159ed67fbd70b6171191406760c105049d85955afefd7a4635ab7b283ef8`.
 
 ## Interpretation
 

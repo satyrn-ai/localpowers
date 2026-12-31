@@ -2,8 +2,8 @@
 
 - Status: Tasks 1-4 implemented and qualified on Evals `6c5ef59`, Agent
   `63c4078`, and ds4-py `45e4cc2`; acceptance case `b293b194...`; Task 5
-  preregistration draft at `docs/research/2026-12-31-m04-mr1-acceptance-preregistration.md`;
-  no paid M-04 trial is authorized until it is frozen.
+  preregistration frozen at `docs/research/2026-12-31-m04-mr1-acceptance-preregistration.md`;
+  no paid M-04 slot has started.
 - Date: 2026-12-30
 - Spec: [M-04 per-feature acceptance contract design](../specs/2026-12-30-m04-per-feature-acceptance-contract-design.md)
 - User documentation: [Feature acceptance contract](../feature-acceptance-contract.md)

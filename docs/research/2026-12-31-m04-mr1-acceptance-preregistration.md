@@ -1,8 +1,9 @@
-# M-04 MR-1 per-feature acceptance contract preregistration (DRAFT)
+# M-04 MR-1 per-feature acceptance contract preregistration
 
 - Date: 2026-12-31
-- Status: DRAFT for owner spend approval. No paid M-04 slot is authorized until
-  this record is frozen before slot 1.
+- Status: FROZEN before slot 1 on 2026-12-31 under the owner's approval to
+  proceed with the `$4` compute cap. No paid slot has started at freeze time.
+  The two-hour pod limit and assistant shutdown owner are frozen.
 - Purpose: screen the MR-1 per-feature public acceptance gate against a fresh
   matched plain Pax control on the same acceptance case and frozen Easy bundle.
 - Related records:
@@ -40,6 +41,7 @@ the screen.
 | Host profile SHA-256 | `604841f2f8dfa3c0e329d0d027ce4891b6380b1e23f9a1bd6015c5f26c87b6fd` |
 | Agent and allowlist | `satyrn-agent-pax`; `read_file,write_file,edit_file,shell` |
 | Other policy | No plugin, extension, loop recovery, completion follow-up, minimum remediation, or model profile |
+| Short validation smoke | `agentclinic-medium-r2-feature-easy`, one prompt, request limit 40, 300 s agent timeout |
 
 Qualification of the acceptance case passed on `6c5ef59` with the local host
 profile. The case adds only the four public acceptance files and the ordered
@@ -68,14 +70,13 @@ denominator.
 | Lifetime limit | Two hours per pod from creation |
 | Rate | `$0.89/hr` |
 | Expected spend | About `$1.00` to `$2.00` for the two screening pods including setup and validation |
-| Proposed cap | `$4` new compute for this screen; owner approval required before freeze |
+| Cap | `$4` new compute for this screen, approved by the owner |
 | Shutdown owner | Assistant |
 | Cleanup | Terminate both pods after evidence retrieval |
 
 The slow counted four-prompt slot keeps its fixed four prompts, request limit
 200, and 1,200-second agent timeout unless the owner approves a preregistered
-timeout change. Validation uses the short validation smoke: one prompt, request
-limit 40, and 300-second agent timeout.
+timeout change. Validation uses the short validation smoke `agentclinic-medium-r2-feature-easy` with one prompt, request limit 40, and 300-second agent timeout. The two workers are W1 for `C1` and W2 for `G1`.
 
 ## Qualification and stop rules
 

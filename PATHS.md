@@ -404,3 +404,4 @@ full rule is in [ADR 0003](docs/adr/0003-raw-evidence-outside-git.md) and
 - M-04 MR-1 acceptance fixed-stack screen raw evidence: `m04-mr1-acceptance-fixed-2026-12-31`, manifest SHA-256 `aa7afd6d153e7ef1656332553eff8082f6d57e8e18bca5c53d19d50362981764`.
 - MR-2 loop detector replay raw evidence: `mr2-loop-replay-2026-12-31`, manifest SHA-256 `28ae0875f696dd62d8f688888d8f15d16bca4ca34602694cb0a0ce00489fd528`.
 - M-04 cleared-note aborted preflight evidence: `m04-mr1-acceptance-cleared-note-2026-12-31`.
+- M-04 cleared-note screen 2 raw evidence: `m04-mr1-acceptance-cleared-note-screen2-2026-12-31`, manifest SHA-256 `fa2f028c28504171ec50538606cd82b9d6e2365090cddc1af424b31823a93971`.

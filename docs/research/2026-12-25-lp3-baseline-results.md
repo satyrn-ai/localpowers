@@ -15,7 +15,7 @@ The error message was:
 
 ```text
 inference readiness failed: <urlopen error [Errno 61] Connection refused>;
-runtime log: ... failed to load model '/Users/pauleveritt/models/Ternary-Bonsai-2-9B-PQ2_0.gguf' |
+runtime log: ... failed to load model '../../models/Ternary-Bonsai-2-9B-PQ2_0.gguf' |
 ... exiting due to model loading error
 ```
 

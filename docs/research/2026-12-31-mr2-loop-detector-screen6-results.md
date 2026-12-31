@@ -73,3 +73,29 @@ Raw evidence root: `mr2-loop-detector-screen6-2026-12-31`, manifest SHA-256
 `52d106fd34bfb6f87552e91316bb6a284ac40ece6b146255d54572d5a7341ca8`) and
 `worker-2/archive.tgz` (1,703,849 bytes, SHA-256
 `894b1308f95dbda0cb3daedcc9dc89b30bafa649d61db34bd867717eb4e47b12`).
+
+## Local repair
+
+The T1 fault was reproduced locally with the regression test, with no GPU or
+RunPod spend. A reserve compaction rendered an identical-length summary
+replacement (`old_tokens == new_tokens == 20479`, 429 generated tokens) and
+committed it. `LLMCompaction` did not treat a non-shrinking replacement as
+noop. `ReserveSettlement` ignored `RoomResult.made_room == False` and accepted
+an exact fit or resumed with zero slots. Stall detection compared only the
+prior post-recovery state.
+
+ds4-py `7412ddb` makes reserve and tool-result compaction treat a non-shrinking
+replacement as noop. It does not commit or emit `compacted` for that
+replacement. Reserve recovery requires `room.made_room` and detects zero
+progress against both pre-recovery and prior post-recovery states. Existing
+invariants and `ContextExhausted` remain.
+
+Regression test
+`tests/agent/test_compaction_stream.py::test_reserve_compaction_that_frees_nothing_does_not_commit_or_resume`
+failed before the fix and passes after the fix. ds4-py suite: 3,370 passed,
+23 skipped; `prek` passed. Evals `a2a5e2a` pins the new ds4-py commit in
+`integration/agentclinic-bonsai9b.lock.json`.
+
+Screen 6 T1 stays invalid and unchanged in the two-slot denominator. No GPU was
+used for this repair. The next step is a fresh archive and a preregistered
+screen after review.
